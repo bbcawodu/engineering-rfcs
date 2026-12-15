@@ -20,6 +20,10 @@
 
 Full domain slices and backend services **SHOULD** follow the canonical directory layouts below; small single-purpose packages **MAY** flatten unused subdirectories provided layer isolation, explicit barrel `index.ts` exports, and zero junk-drawer `*Utils` monoliths (**`MUST`**) are preserved.
 
+#### Nested `package.json` & Domain Documentation Boundary (`MUST` / `SHOULD`)
+* **True Publishable Package Roots (`MUST`):** Place a standalone `package.json`, `README.md`, and `DEMO.md` **only** at real workspace/publish package boundaries (e.g., monorepo `packages/<pkg>/`) or generate them deterministically from a single package-spec manifest into `dist-packages/<pkg>/` at build time.
+* **Internal Multi-Package Source Domains (`MUST NOT` duplicate `package.json` / `SHOULD` add domain `README.md`):** Do **not** place hand-maintained `package.json` files inside internal `src/<domain>/` directories when a build manifest splits that domain into multiple granular packages (prevents dual-source drift and Node ESM boundary conflicts). Instead, complex multi-package source domains (`>= 2` emitted packages or `> 5` subdirs) **SHOULD** include a concise, single-screen `src/<domain>/README.md` mapping subdirs → published packages, install/publish commands, targeted tests, and links to the canonical root `DEMO.md`.
+
 #### A. Client Vertical-Slice / Feature Package Topology
 ```text
 <FeatureOrDomainSlice>/
@@ -208,6 +212,10 @@ Choosing between relative and absolute-style imports depends on the **module bou
 | **Same slice / `<= 2` parent hops** | Relative path (`MUST`) | `import { selectIsReady } from './selectors/index.ts';` | Keeps vertical slices self-contained and trivially extractable into standalone npm packages without rewriting import prefixes. |
 | **Deep cross-slice (`>= 3` parent hops)** | Node.js Subpath Imports `#*` (`SHOULD`) | `import { createStore } from '#core/store';` | Standard `package.json` `"imports"` works natively in Node 22+, TypeScript `NodeNext`, Vite, and Webpack 5 with zero build-plugin hacks. |
 | **Publishable libraries (`tsc` emit)** | `tsconfig.json` `paths` aliases (`MUST NOT`) | `@/core/store` *(prohibited in published libs)* | `tsc` does **not** rewrite `paths` in emitted `dist/` ESM files and Node native type-stripping ignores them, crashing downstream consumers at runtime. |
+
+#### Cross-Repo Dependency Ingestion Policy (`SHOULD` — Tier 2 Soft Heuristic)
+* Cross-repo npm dependencies in `package.json` **SHOULD** be declared as **registry semver ranges** (`"^x.y.z"`) ingested via `npm install` against an injectable registry (local Verdaccio for fast incremental development; GitHub Packages, AWS CodeArtifact, Artifactory, or npmjs for CI/production) rather than relative `file:../` symlinks.
+* **Why This Balances Speed & Enterprise Readiness:** Local Verdaccio publishing preserves fast incremental iteration without sacrificing real tarball verification (`"files"` whitelists, `"exports"` maps, compiled `dist/` emit, lockfile integrity hashes, and production parity). Relative `file:` references **MAY** be used only inside single-repo workspace examples or temporary local spikes, never as the resting state of independent consumer repos.
 
 ---
 
