@@ -4,11 +4,11 @@
 
 **Sections 7 and 8 — Canonical slice layouts, causal statement order, contract JSDoc, tri-state async, and 5-tier error taxonomy.**
 
-![RFC-001 v2.2](https://img.shields.io/badge/RFC--001-v2.2%20Active-0ea5e9.svg)
+![RFC-001 v2.4](https://img.shields.io/badge/RFC--001-v2.4%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-03%20Readability-22c55e.svg)
 
-[RFC Hub](../../README.md) · [RFC-001 Overview](./README.md) · [01 Architecture](./01-architecture-and-isolation.md) · [02 DI & Backend](./02-backend-middleware-di.md) · [03 Readability](./03-readability-and-conventions.md) · [04 Testing & Gates](./04-testing-and-merge-gates.md) · [05 Checklist](./05-checklist-and-anti-patterns.md)
+[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001 Overview&nbsp;</kbd>](./README.md) [<kbd>&nbsp;01 Architecture&nbsp;</kbd>](./01-architecture-and-isolation.md) [<kbd>&nbsp;02 DI & Backend&nbsp;</kbd>](./02-backend-middleware-di.md) [<kbd>&nbsp;03 Readability&nbsp;</kbd>](./03-readability-and-conventions.md) [<kbd>&nbsp;04 Testing & Gates&nbsp;</kbd>](./04-testing-and-merge-gates.md) [<kbd>&nbsp;05 Checklist&nbsp;</kbd>](./05-checklist-and-anti-patterns.md)
 
 </div>
 
@@ -16,7 +16,9 @@
 
 ## 7. Canonical File Topologies, Naming & Barrel Specification
 
-### 7.1 Canonical Directory Topologies (`MUST`)
+### 7.1 Canonical Directory Topologies (`SHOULD`, Boundary Isolation `MUST`)
+
+Full domain slices and backend services **SHOULD** follow the canonical directory layouts below; small single-purpose packages **MAY** flatten unused subdirectories provided layer isolation, explicit barrel `index.ts` exports, and zero junk-drawer `*Utils` monoliths (**`MUST`**) are preserved.
 
 #### A. Client Vertical-Slice / Feature Package Topology
 ```text
@@ -72,9 +74,9 @@
 │   └── __tests__/unit/          # Mirroring controllers/, services/, utils/ 1:1
 ```
 
-### 7.2 Naming Grammar (`MUST`)
+### 7.2 Naming Grammar (`MUST` for Boundaries, `SHOULD` for Internal Helpers)
 
-Every exported symbol **MUST** communicate its architectural role and purity through its prefix/suffix:
+Architectural boundary symbols (`select*`, `is*`/`getIs*`, `mock*`, `create*` factories) **MUST** follow the naming grammar below; internal stylistic verb prefixes (`watchThen*`, `initDeps*`) **SHOULD** follow it where they improve scanability without pedantic verbosity:
 
 | Symbol Kind | Required Naming Pattern | Examples |
 | :--- | :--- | :--- |
@@ -127,7 +129,7 @@ Treat every function body like short technical prose made of distinct logical pa
    * Automated AST linters **MUST** enforce an objective ceiling of **`>= 12` consecutive executable statements** inside a function/loop block (ignoring pure declarative object/array/template literals) so walls of code are caught mechanically before human review.
 
 #### C. Intent-Driven Object & Contract Comments (`MUST` / `MUST NOT`)
-* **Exported Domain Objects & Contracts (`MUST`):** Every exported `interface`, exported object-shape `type`, and exported configuration/lookup object constant (`export const MAP = { ... }`) **MUST** carry a concise 1–3 line JSDoc (`/** ... */`) explaining **what boundary or domain concept it models, its key invariants, or why it exists**.
+* **Exported Domain Objects & Contracts (`MUST` / `SHOULD`):** Every exported `interface`, exported object-shape `type`, and public configuration/schema object constant **MUST** carry a concise 1–3 line JSDoc (`/** ... */`) explaining **what boundary or domain concept it models, its key invariants, or why it exists**; self-evident internal lookup maps (`HTTP_STATUS = { OK: 200 }`) **SHOULD** omit redundant JSDoc per the Anti-Noise Rule below.
 * **Non-Obvious Field Semantics (`SHOULD`):** Add inline property JSDoc **only** when units, coordinate origins, duck-typed runtime compatibility, sentinel semantics, or external wire constraints are not self-evident from the identifier and type (e.g., viewport pixel origin, inclusive/exclusive bounds, legacy Smart TV duck-typing).
 * **Anti-Noise Rule (`MUST NOT`):** Never write tautological comments that restate the symbol name or type (`/** The id */ id: string;`, `// return actions`). Comment **why, units, invariants, and trade-offs**—never syntax.
 
@@ -196,6 +198,17 @@ export function extractGamepadActions(
 }
 ```
 
+### 7.6 Module Import Specifier Policy (`MUST` / `SHOULD`)
+
+Choosing between relative and absolute-style imports depends on the **module boundary** and **runtime target** (Node ESM + published TypeScript libraries vs. bundled apps):
+
+| Boundary | Normative Specifier | Example | Rationale |
+| :--- | :--- | :--- | :--- |
+| **Cross-package** | Bare package name (`MUST`) | `import { resolveBasePath } from '@build-once-spa/runtime-base-path';` | Enforces explicit `package.json` dependency edges and prevents reaching into private sibling internals (`../../packages/...`). |
+| **Same slice / `<= 2` parent hops** | Relative path (`MUST`) | `import { selectIsReady } from './selectors/index.ts';` | Keeps vertical slices self-contained and trivially extractable into standalone npm packages without rewriting import prefixes. |
+| **Deep cross-slice (`>= 3` parent hops)** | Node.js Subpath Imports `#*` (`SHOULD`) | `import { createStore } from '#core/store';` | Standard `package.json` `"imports"` works natively in Node 22+, TypeScript `NodeNext`, Vite, and Webpack 5 with zero build-plugin hacks. |
+| **Publishable libraries (`tsc` emit)** | `tsconfig.json` `paths` aliases (`MUST NOT`) | `@/core/store` *(prohibited in published libs)* | `tsc` does **not** rewrite `paths` in emitted `dist/` ESM files and Node native type-stripping ignores them, crashing downstream consumers at runtime. |
+
 ---
 
 ## 8. Control Flow, State Invariants & Defensive Programming
@@ -214,8 +227,8 @@ Async data and entitlement states **MUST** distinguish three semantically differ
   * Plugin factories (`VideoPlayerCatalog(context, config)`, `RichPresence(context, config)`), store initializers, and service constructors **MUST** validate required configuration synchronously and throw an explicit `TypeError` naming every required field (`config must contain titleServiceBase, playbackServiceBase, ...`).
 * **Tier B — Non-Fatal Background / Telemetry Runtime Validation (`MUST warn + early return`):**
   * Non-critical background actions (e.g., watch-history progress ticks, presence pings, analytics beacons) **MUST** validate every required payload field (`!payload.videoId`, `!Number.isFinite(payload.checkpoint)`), log `console.warn(new TypeError(...))` including the serialized payload, and return cleanly so malformed telemetry **never** crashes playback or UI navigation.
-* **Linear Guard Clauses (`MUST`):**
-  * Entrypoints, controllers, hooks, and watchers **MUST** use flat early-return guard clauses (`max nesting depth <= 2`).
+* **Linear Guard Clauses (`SHOULD` / `MUST`):**
+  * Entrypoints, controllers, hooks, and watchers **SHOULD** use flat early-return guard clauses (`max nesting depth <= 2`) and **MUST NOT** exceed nesting depth `3` (avoiding artificial micro-helper extraction for legitimate `for → if → try` loops).
 * **Transport-Aware Lifecycle & Idempotency Guards (`MUST`):**
   * Page-unload teardown requests (`beforeunload` / `unload`) **MUST** use unload-safe browser primitives (`fetch` with keepalive / `sendBeacon`, not `axios`) with an inline comment explaining why, guarded by an idempotency boolean (`let clearRequestSent = false`) and paired with symmetric `removeEventListener` cleanup.
 

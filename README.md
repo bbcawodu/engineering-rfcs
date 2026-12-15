@@ -8,7 +8,7 @@
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Active RFCs: 3](https://img.shields.io/badge/Active%20RFCs-3-22c55e.svg)
 
-[RFC-001: Coding Style & Testing](./rfcs/rfc-001/README.md) · [RFC-002: Build-Once SPA & Smart TV Delivery](./rfcs/rfc-002/README.md) · [RFC-003: Zero-Trust Auth & Serverless IAM](./rfcs/rfc-003/README.md)
+[<kbd>&nbsp;RFC-001: Coding Style & Testing&nbsp;</kbd>](./rfcs/rfc-001/README.md) [<kbd>&nbsp;RFC-002: Build-Once SPA & Smart TV Delivery&nbsp;</kbd>](./rfcs/rfc-002/README.md) [<kbd>&nbsp;RFC-003: Zero-Trust Auth & Serverless IAM&nbsp;</kbd>](./rfcs/rfc-003/README.md)
 
 </div>
 
@@ -21,9 +21,9 @@
 
 | RFC | Title | Status | Enforcement Mechanism |
 | :-: | :--- | :---: | :--- |
-| **[RFC-001](./rfcs/rfc-001/README.md)** | Full-Stack Engineering Coding Style, Abstraction Boundaries, Semantic Readability & Merge-Gate Testing *(Hub + 5 Chapters)* | `Active (v2.2)` | `lint-rfc001.ts` AST linter, `audit_rfc.py`, `check-coverage-gate.ts`, `.github/rulesets/main-branch-protection.json` |
-| **[RFC-002](./rfcs/rfc-002/README.md)** | Build-Once Runtime Base-Path, Subpath Edge Routing & Packaged Smart TV Delivery | `Active (v1.0)` | `@build-once-spa/{runtime-base-path,vite,cdk-spa-preview,deploy-cli,npm-publisher}` + CloudFront JS 2.0 + local edge simulator |
-| **[RFC-003](./rfcs/rfc-003/README.md)** | Zero-Trust Client Auth, Least-Privilege Serverless IAM & Authoritative Media Leases | `Active (v1.0)` | AWS CDK IAM assertion tests (`0` wildcard `*` policies, `dynamodb:LeadingKeys`, split KMS keys, GitHub OIDC Permission Boundary) |
+| **[RFC-001](./rfcs/rfc-001/README.md)** | Full-Stack Engineering Coding Style, Abstraction Boundaries, Semantic Readability, Invariant Governance & Merge-Gate Testing *(Hub + 5 Chapters)* | `Active (v2.4)` | `lint-rfc001.ts` AST linter, `audit_rfc.py`, `audit_doc_hero.py`, `check-coverage-gate.ts`, `.github/rulesets/main-branch-protection.json` |
+| **[RFC-002](./rfcs/rfc-002/README.md)** | Build-Once Runtime Base-Path, Subpath Edge Routing, Preview SEO Isolation & Packaged Smart TV Delivery | `Active (v1.1)` | `@build-once-spa/{runtime-base-path,vite,cdk-spa-preview,deploy-cli,npm-publisher}` + CloudFront JS 2.0 + `X-Robots-Tag` + local edge simulator |
+| **[RFC-003](./rfcs/rfc-003/README.md)** | Zero-Trust Client Auth, Least-Privilege Serverless IAM, Key Rotation & Denial-of-Wallet Boundaries | `Active (v1.1)` | AWS CDK IAM/concurrency/DLQ assertion tests (`0` wildcard `*` policies, `dynamodb:LeadingKeys`, split KMS keys, `kid` JWKS rotation, OIDC Permission Boundary) |
 
 ---
 
@@ -31,9 +31,9 @@
 
 ```mermaid
 flowchart TD
-    RFC1["RFC-001: Coding Style, Readability & Testing (v2.2)"] --> GATE["Automated CI & GitHub Main Rulesets"]
-    RFC2["RFC-002: Build-Once SPA & Smart TV Delivery"] --> GATE
-    RFC3["RFC-003: Zero-Trust Auth & Serverless IAM"] --> GATE
+    RFC1["RFC-001: Coding Style, Readability & Invariants (v2.4)"] --> GATE["Automated CI & GitHub Main Rulesets"]
+    RFC2["RFC-002: Build-Once SPA, Preview SEO & TV Delivery (v1.1)"] --> GATE
+    RFC3["RFC-003: Zero-Trust Auth, IAM & Cost Caps (v1.1)"] --> GATE
     GATE --> R1["Delivery Platform & Tooling"]
     GATE --> R2["Modular Client Components"]
     GATE --> R3["Multi-Target Media Composer"]
@@ -42,8 +42,13 @@ flowchart TD
 
 ---
 
-## RFC Lifecycle
+## RFC Lifecycle, Design-Shift Ratchet & Granular Repo Sync
 
-1. **Draft:** Problem statement, baseline costs, and rejected alternatives reviewed before implementation.
-2. **Active:** Backed by automated AST, CDK, coverage, or wire-protocol assertions so invariants cannot silently regress.
-3. **Amended:** Versioned (`v2.0` → `v2.1` → `v2.2`) with explicit delta entries and backward-compatible migration steps.
+1. **Draft:** Problem statement, baseline costs, explicit invariants, and rejected alternatives reviewed before implementation.
+2. **Active:** Backed by automated AST, CDK, coverage, hero-tab, link, or wire-protocol assertions so invariants cannot silently regress.
+3. **Amended (Design-Shift Trigger):** Versioned (`v2.0` → `v2.1` → `v2.2` → `v2.3` → `v2.4`) whenever a **significant shift in design thinking** is detected—such as reframing procedural rules into mechanical invariants, tightening boundary contracts, or weakening overly rigid `MUST` rules into `SHOULD` heuristics. Every amendment ships with:
+   - The **Problem & Shift Delta** (what changed and why),
+   - **Hard Invariants (`MUST`) vs. Soft Heuristics (`SHOULD`)** (preventing Goodhart's Law / proxy gaming),
+   - **Updated Mechanical Verifier + AI Tooling Sync** (so both CI and AI coding agents enforce the new invariant immediately), and
+   - **Explicit Supersession / Sunset Criteria** (how obsolete invariants are retired without ossifying the architecture).
+4. **Granular, Controllable Repo Sync:** Dependent repositories adopt RFC version deltas in **small, opt-in, per-invariant slices** (one repo and one invariant family at a time, gated by targeted automated tests) rather than unreviewable big-bang sweeps across every codebase simultaneously.

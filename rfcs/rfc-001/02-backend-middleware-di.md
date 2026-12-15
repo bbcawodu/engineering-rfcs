@@ -4,11 +4,11 @@
 
 **Section 6 — Client safe-default capability contracts, legacy TV safety, and serverless Middleware-DI pipelines.**
 
-![RFC-001 v2.2](https://img.shields.io/badge/RFC--001-v2.2%20Active-0ea5e9.svg)
+![RFC-001 v2.4](https://img.shields.io/badge/RFC--001-v2.4%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-02%20DI%20%26%20Backend-22c55e.svg)
 
-[RFC Hub](../../README.md) · [RFC-001 Overview](./README.md) · [01 Architecture](./01-architecture-and-isolation.md) · [02 DI & Backend](./02-backend-middleware-di.md) · [03 Readability](./03-readability-and-conventions.md) · [04 Testing & Gates](./04-testing-and-merge-gates.md) · [05 Checklist](./05-checklist-and-anti-patterns.md)
+[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001 Overview&nbsp;</kbd>](./README.md) [<kbd>&nbsp;01 Architecture&nbsp;</kbd>](./01-architecture-and-isolation.md) [<kbd>&nbsp;02 DI & Backend&nbsp;</kbd>](./02-backend-middleware-di.md) [<kbd>&nbsp;03 Readability&nbsp;</kbd>](./03-readability-and-conventions.md) [<kbd>&nbsp;04 Testing & Gates&nbsp;</kbd>](./04-testing-and-merge-gates.md) [<kbd>&nbsp;05 Checklist&nbsp;</kbd>](./05-checklist-and-anti-patterns.md)
 
 </div>
 
@@ -92,6 +92,7 @@ Code targeting Smart TVs, consoles, or embedded browsers:
 * **MUST** import deterministic polyfills first in the Tier 4 entrypoint before any application code.
 * **MUST NOT** call modern host APIs (`window.crypto.randomUUID`, `globalThis`, vendor globals `window.tizen`/`window.webOS`/`window.VIZIO`/`window.Hisense`) without presence guards and graceful fallbacks.
 * **MUST** wrap external script loaders and optional platform side effects in isolated `try/catch` blocks that log warnings and degrade safely to the default context.
+* **MUST NOT** rely solely on raw `{ once: true }` DOM event-listener options on legacy Smart TV WebViews without explicit teardown/removal emulation, and **MUST** isolate multi-controller gamepad/input state per `gamepad.index` with deadzone/repeat gating.
 
 ### 6.6 Backend Middleware-Injected Service Architecture (`MUST`)
 
@@ -120,7 +121,7 @@ flowchart LR
      1. Parse and validate inputs with immediate early-return `createFailedResponse("Invalid Request", "<exact field message>", 400)`.
      2. Invoke **one** domain method on `event.dependencies.<service>`.
      3. Return a standardized JSON envelope via shared helpers (`createSuccessfulResponse(message, data, statusCode)` / `createFailedResponse(type, message, statusCode)` with uniform shape `{ code, type, message, data? }`), translating known domain/upstream errors (`instanceof DynamoDbItemNotFound` → `404`, corrupt token → `498`, insufficient scope → `490`, rate limited → `429`) and **rethrowing unknown errors** so infrastructure alarms capture real 5xx faults.
-   * Every HTTP service **SHOULD** maintain a contract-first `open-api.yaml` matching its controller routes and envelopes.
+   * Every external or cross-repo HTTP service **MUST** maintain a contract-first `open-api.yaml` verified against its declared routes by an automated route-parity test (internal single-consumer helpers **SHOULD** maintain one).
 4. **Domain Services & Bounded Retry/Remediation (`src/services/`) (`MUST`):**
    * Own storage access, upstream API clients, and domain invariants.
    * Classify known upstream error codes in explicit readonly arrays (`CORRUPT_TOKEN_CODES`, `INSUFFICIENT_SCOPE_TOKEN_CODES`) queried via boolean predicates (`isCorruptTokenError`, `isInsufficientScopeTokenError`).

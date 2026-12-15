@@ -4,11 +4,11 @@
 
 **Section 10 — Expressive behavioral specs, 4-quadrant matrix, 3-tier pyramid, coverage safety floors, and GitHub rulesets.**
 
-![RFC-001 v2.2](https://img.shields.io/badge/RFC--001-v2.2%20Active-0ea5e9.svg)
+![RFC-001 v2.4](https://img.shields.io/badge/RFC--001-v2.4%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04%20Testing%20%26%20Gates-22c55e.svg)
 
-[RFC Hub](../../README.md) · [RFC-001 Overview](./README.md) · [01 Architecture](./01-architecture-and-isolation.md) · [02 DI & Backend](./02-backend-middleware-di.md) · [03 Readability](./03-readability-and-conventions.md) · [04 Testing & Gates](./04-testing-and-merge-gates.md) · [05 Checklist](./05-checklist-and-anti-patterns.md)
+[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001 Overview&nbsp;</kbd>](./README.md) [<kbd>&nbsp;01 Architecture&nbsp;</kbd>](./01-architecture-and-isolation.md) [<kbd>&nbsp;02 DI & Backend&nbsp;</kbd>](./02-backend-middleware-di.md) [<kbd>&nbsp;03 Readability&nbsp;</kbd>](./03-readability-and-conventions.md) [<kbd>&nbsp;04 Testing & Gates&nbsp;</kbd>](./04-testing-and-merge-gates.md) [<kbd>&nbsp;05 Checklist&nbsp;</kbd>](./05-checklist-and-anti-patterns.md)
 
 </div>
 
@@ -16,8 +16,8 @@
 
 ## 10. Testing, Fixtures & Code Review Discipline
 
-### 10.1 Co-Located 1:1 Unit Tests, `sut` Convention & Expressive Behavioral Grammar (`MUST`)
-* **Client slices:** Every Tier 1 utility, Tier 2 hook/controller/watcher, Tier 3 device capability getter, and Tier 4 gate/view **MUST** have a co-located test in an adjacent `__tests__/` directory (`<module>/__tests__/<name>.test.*`). Top-level `tests/` is reserved for cross-package wire/contract integration, CDK/IAM assertion, and headless browser E2E suites.
+### 10.1 Co-Located Unit Tests, `sut` Convention & Expressive Behavioral Grammar (`MUST` / `SHOULD`)
+* **Client slices:** Every exported behavioral unit or domain contract (T1–T4) **MUST** be covered by unit tests (co-located 1:1 file mirroring under `<module>/__tests__/<name>.test.*` **SHOULD** be used where cohesive; trivial barrels and static constants **MUST NOT** spawn vacuous test files). Top-level `tests/` is reserved for cross-package wire/contract integration, CDK/IAM assertion, and headless browser E2E suites.
 * **Backend services:** Mirror `src/{controllers,services,utils}` 1:1 under `src/__tests__/unit/` alongside shared SDK mocks in `src/__mocks__/` (`aws-sdk`, `axios`).
 * **Expressive Behavioral Spec Grammar (`MUST`):** Structure every test suite so its output reads like an executable domain specification:
   * Nest `describe('<ModuleOrService>')` → `describe('<methodOrWorkflow>')` → `it('should <observable outcome> when <precondition / boundary>')`.
@@ -61,10 +61,10 @@ Every production repository **MUST** implement all applicable tiers of the **Thr
 
 ### 10.4 Hard PR & `main` Merge-Gate Governance (`MUST`)
 * **Automated Merge Rejection (`MUST`):** Public Pull Requests and merges to `main` **MUST** be blocked automatically by CI workflows and GitHub Repository Rulesets unless **every** gate passes:
-  1. **Scoped Coverage Safety Floor (`MUST`):** First-party source coverage meets minimum floors (**`lines >= 80%`, `branches >= 75%`, `functions >= 80%`**) enforced mechanically by CI (`test:coverage:gate`) as a regression safety net—**never** as a vanity metric divorced from §10.1 behavioral assertions.
+  1. **Scoped Coverage Safety Floor (`MUST` Core / `SHOULD` Declarative Glue):** Core domain, runtime, and security modules **MUST** meet minimum coverage floors (**`lines >= 80%`, `branches >= 75%`, `functions >= 80%`**) enforced mechanically by CI (`test:coverage:gate`) as a regression safety net—**never** as a vanity metric divorced from §10.1 behavioral assertions. Thin CLI wrappers and declarative IaC/CDK stacks **SHOULD** prioritize structural CDK/IAM assertions over line-coverage percentages.
   2. **All Three Test Tiers Green (`MUST`):** Unit, Wire/Contract Integration + CDK/IAM Assertions, and Headless Browser E2E pass with `0` skipped failures.
-  3. **Static & Spec Compliance (`MUST`):** Strict TypeScript (`0` errors, `0` escape hatches), RFC-001 v2.2 AST lint (`0` findings), PR Quality Contract (`check-quality`), and secret/PII/path publish-safety scan (`0` hits).
-  4. **Branch Protection Ruleset on `main` (`MUST`):** Require pull request before merging, require approvals (Major + Minor reviewers), dismiss stale approvals on new pushes, require conversation resolution, require up-to-date branch status checks, and block force-pushes and branch deletion.
+  3. **Static & Spec Compliance (`MUST`):** Strict TypeScript (`0` errors, `0` escape hatches), RFC-001 v2.4 AST lint (`0` findings), PR Quality Contract (`check-quality`), doc hero/relative-link verification (`audit_doc_hero.py`), and secret/PII/path publish-safety scan (`0` hits).
+  4. **Branch Protection Ruleset on `main` (`MUST`):** Require pull request before merging, require up-to-date branch status checks, require conversation resolution, and block force-pushes and branch deletion. Multi-engineer repositories **MUST** require independent Major + Minor reviewer approvals (dismissing stale approvals on new pushes); solo-maintained OSS repositories **SHOULD** enforce automated CI gates + PR review history without deadlocking the sole maintainer.
 * **Deployed-Preview Sign-Off:**
   * Local unit tests are necessary but **NOT sufficient** for merge sign-off on client apps.
   * Changes affecting routing, assets, playback, auth, or platform behavior **MUST** be verified on a **live deployed preview URL** (or exact local edge-parity server mimicking subpath routing, preview gates, and deep-link rewrites) across both **Happy Paths** and **Sad Paths**.

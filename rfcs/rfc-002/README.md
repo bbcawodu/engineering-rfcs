@@ -4,11 +4,11 @@
 
 **Standardizes single-artifact promotion across root domains, ephemeral PR subpaths, canary channels, and packaged `file://` Smart TV WebViews.**
 
-![RFC-002](https://img.shields.io/badge/RFC--002-v1.0%20Active-0ea5e9.svg)
+![RFC-002](https://img.shields.io/badge/RFC--002-v1.1%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Twelve-Factor](https://img.shields.io/badge/Standard-Twelve--Factor%20V-22c55e.svg)
 
-[RFC Hub](../../README.md) · [RFC-001](../rfc-001/README.md) · [RFC-003](../rfc-003/README.md)
+[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001&nbsp;</kbd>](../rfc-001/README.md) [<kbd>&nbsp;RFC-003&nbsp;</kbd>](../rfc-003/README.md)
 
 </div>
 
@@ -43,6 +43,8 @@ Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in stric
 - Missing files containing a static extension (`.js`, `.css`, `.png`, `.json`) **MUST** return `404` and **MUST NOT** rewrite to `index.html`.
 - Hashed assets **MUST** carry `Cache-Control: public, max-age=31536000, immutable`; HTML entrypoints and `version.json` **MUST** use short revalidated caching (`max-age=300` or `no-store` when preview-gated).
 - Preview-token gating **MUST** respond `403` (`Cache-Control: no-store`) to unauthenticated `/previews/*` requests, exchange valid `?preview_token=...` for an `HttpOnly; Secure; SameSite=Lax` cookie, and `302` with the token stripped from the URL.
+- **Preview SEO Isolation (`MUST`):** Every `/previews/*` response (both `200` preview mounts and `403` gated denials) **MUST** emit `X-Robots-Tag: noindex, nofollow` so ephemeral staging/PR builds are never indexed by search engines.
+- **Ephemeral Preview Billing Hygiene (`SHOULD` — Tier 2 Soft Heuristic):** S3 artifact buckets hosting `/previews/*` **SHOULD** enforce automated S3 Lifecycle expiration (`14–30` days) and PR-close prefix cleanup so forgotten preview artifacts never accumulate unbounded storage bills.
 
 ---
 
@@ -64,5 +66,5 @@ flowchart LR
 
 - [ ] Single artifact promotes unchanged from `/previews/pr-<n>/` to `/releases/<id>/` and `/`.
 - [ ] Bare subpath normalization, deep-link refresh, missing static asset `404`, and `version.json` SHA matching pass via live edge verification.
-- [ ] Preview gating and canary cache-key isolation verified against both CloudFront CDK assertions and a local edge simulator.
+- [ ] Preview gating, `X-Robots-Tag: noindex, nofollow` preview SEO isolation, S3 preview lifecycle expiration, and canary cache-key isolation verified against both CloudFront CDK assertions and a local edge simulator.
 - [ ] Packaged `file://` fallback and ES2017 `./legacy` emit verified in CI.

@@ -2,13 +2,13 @@
 
 # RFC-001: Full-Stack Engineering Coding Style, Abstraction Boundaries & Modularity Specification
 
-**Executive Spine (v2.2) — Problem-first full-stack engineering standard for client libraries, app composers, build tooling, and AWS serverless services.**
+**Executive Spine (v2.4) — Problem-first full-stack engineering standard for client libraries, app composers, build tooling, and AWS serverless services.**
 
-![RFC-001 v2.2](https://img.shields.io/badge/RFC--001-v2.2%20Active-0ea5e9.svg)
+![RFC-001 v2.4](https://img.shields.io/badge/RFC--001-v2.4%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-Executive%20Spine-22c55e.svg)
 
-[RFC Hub](../../README.md) · [RFC-001 Overview](./README.md) · [01 Architecture](./01-architecture-and-isolation.md) · [02 DI & Backend](./02-backend-middleware-di.md) · [03 Readability](./03-readability-and-conventions.md) · [04 Testing & Gates](./04-testing-and-merge-gates.md) · [05 Checklist](./05-checklist-and-anti-patterns.md)
+[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001 Overview&nbsp;</kbd>](./README.md) [<kbd>&nbsp;01 Architecture&nbsp;</kbd>](./01-architecture-and-isolation.md) [<kbd>&nbsp;02 DI & Backend&nbsp;</kbd>](./02-backend-middleware-di.md) [<kbd>&nbsp;03 Readability&nbsp;</kbd>](./03-readability-and-conventions.md) [<kbd>&nbsp;04 Testing & Gates&nbsp;</kbd>](./04-testing-and-merge-gates.md) [<kbd>&nbsp;05 Checklist&nbsp;</kbd>](./05-checklist-and-anti-patterns.md)
 
 </div>
 
@@ -18,7 +18,7 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-001` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v2.2`) |
+| **Status** | Active Specification (`v2.4`) |
 | **Scope** | All client applications, shared component/plugin libraries, platform SDKs, build/deploy tooling, and API/event-driven serverless backend services |
 | **Normative Language** | `MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHOULD`, `MAY`, and `OPTIONAL` follow [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119). |
 
@@ -26,9 +26,9 @@
 
 | Chapter | Scope | Key Enforced Invariants |
 | :--- | :--- | :--- |
-| **[01 — Architecture & Layer Isolation](./01-architecture-and-isolation.md)** | §4, §5, §9 | Zero-Platform-Awareness Law, unidirectional tiers, EventBus + plugin lifecycle, 4-tier granularity (`<= 150 LOC`), build-once runtime & staged bootstrap gates |
+| **[01 — Architecture & Layer Isolation](./01-architecture-and-isolation.md)** | §4, §5, §9 | Zero-Platform-Awareness Law, unidirectional tiers, EventBus + plugin lifecycle, 4-tier granularity (`<= 150 LOC` soft target / `<= 250 LOC` hard ceiling), build-once runtime & staged bootstrap gates |
 | **[02 — DI, Capability Contracts & Backend](./02-backend-middleware-di.md)** | §6 | Safe-default `DeviceContext`, declarative `VideoCapabilityProfile`, DI `MediaBackendContract`, legacy TV safety, serverless `Router -> Middleware DI -> Controller -> Service` |
-| **[03 — Readability, Topologies & Control Flow](./03-readability-and-conventions.md)** | §7, §8 | Canonical client/backend folders, naming grammar, atomic `select*`, **§7.5 semantic paragraphing & contract JSDoc**, tri-state async, 5-tier `BEX-*` errors |
+| **[03 — Readability, Topologies & Control Flow](./03-readability-and-conventions.md)** | §7, §8 | Canonical client/backend folders, naming grammar, atomic `select*`, **§7.5 semantic paragraphing & contract JSDoc**, **§7.6 import specifier policy**, tri-state async, 5-tier `BEX-*` errors |
 | **[04 — Semantic Testing & Merge Gates](./04-testing-and-merge-gates.md)** | §10 | Expressive `describe -> it("should ... when ...")` grammar, anti-coverage-theater, `mockFactory<T>`, 3-tier pyramid, **80/75/80 coverage floors & PR/`main` rulesets** |
 | **[05 — Anti-Patterns & Binary Checklist](./05-checklist-and-anti-patterns.md)** | §12, §13 | Concrete Before/After refactors & binary PR/AI compliance checklist |
 
@@ -169,3 +169,37 @@ Adopt **Option 1 (Layered Capability-Contract, Plugin-Registry & Middleware-DI A
   * `0` inline `new *Service(process.env...)` instantiations inside backend controllers.
   * `100%` of new domain slices ship with `selectors/`, `__fixtures__/`, config-permutation tests, and co-located `__tests__/`.
   * Adding a new target platform, player plugin, or backend provider touches `0` lines in shared UI components or core playback orchestration.
+
+---
+
+### 14.1 Active Amendment (`v2.4`): Invariant-Based Governance, Predicate Calibration & Granular Repo Sync
+
+> **Problem Statement:** Teams and AI agents frequently uncover major architectural insights during implementation or incident triage (e.g., shifting from ad-hoc procedural checklists to enforceable invariants, or discovering that a rigid numeric metric like LOC/coverage/folder layout is causing proxy gaming). Without an explicit **Design-Shift Protocol** and **Granular Repo Sync**, insights stay trapped in chat history or trigger chaotic big-bang refactors.
+
+#### A. Hard Structural Invariants (`MUST`) vs. Soft Heuristics (`SHOULD`)
+To capture the safety benefits of invariant-based systems while neutralizing **Goodhart's Law**, **alert fatigue**, and **architectural ossification**, every rule added to an RFC **MUST** declare its enforcement tier:
+
+| Tier | Normative Keyword | Purpose & Characteristics | Examples |
+| :--- | :---: | :--- | :--- |
+| **Tier 1 — Hard Structural Invariant** | `MUST` / `MUST NOT` | Binary, zero-ambiguity safety, isolation, or contract property whose violation causes silent data/security/contract bugs; enforced mechanically in CI with near-zero false positives (`< 1%`). | Zero `: any`; zero wildcard `*` IAM policies; zero `navigator.userAgent` outside `platform/`; OpenAPI route parity on external HTTP services; legacy TV explicit event teardown & `gamepad.index` isolation; valid `<kbd>` doc hero tabs & relative links; Link-Content Correspondence on live claims; `<= 250 LOC` anti-monolith ceiling. |
+| **Tier 2 — Soft Design Heuristic** | `SHOULD` | Cohesion, readability, or continuous-efficiency trigger meant to prompt iterative review—never gamed mechanically at the expense of correctness or safety. | `<= 150 LOC` soft modularity guideline; canonical 18-folder tree for full slices; `max nesting depth <= 2` (`<= 3` hard ceiling); 1:1 test file mirror; scoped coverage on thin CLI/CDK layers; **iterative & periodic token-efficiency and cloud/API billing-usage optimization reviews**. |
+| **Tier 3 — Provisional / Sunsettable Rule** | `MAY` / `EXPERIMENTAL` | Used during `0 → 1` prototyping; **MUST NOT** block unrelated merges until the domain boundary stabilizes (`>= 2` concrete consumers or `>= 1` production cycle). | Experimental adapter conventions or early prototype folder layouts. |
+
+#### B. Iterative & Periodic Efficiency Heuristics (`SHOULD` — Tier 2)
+Both **AI/workflow token efficiency** and **cloud/API billing optimization** are explicitly governed as **Tier 2 Soft Heuristics (`SHOULD`)** rather than rigid `MUST` gates (preventing Goodhart's Law where cutting tokens or pennies degrades test verification or security):
+1. **Token Efficiency (`SHOULD`):** Continuously trim wasted context (targeted line reads, parallel tool batching, compact CI summaries, periodic pruning of stale/duplicate rules & skill prompts at milestone boundaries).
+2. **Billing & Usage Optimization (`SHOULD`):** Periodically audit cloud and API spend per release/month (ephemeral preview S3 lifecycle expiration, DynamoDB TTL pruning, avoiding idle NAT Gateways, CDN cache-hit optimization, right-sized Lambda memory/timeouts, and task-appropriate compute/model tiers).
+3. **Portable PDF Alongside Markdown (`SHOULD`):** Generate companion `.pdf` exports alongside `.md` **when cost-, space-, and time-effective** (`$0` headless Chromium, `< 3s`, compact `< 500 KB`). In Git repositories, keep `.md` as the sole tracked source of truth and emit PDFs on demand into gitignored `dist-docs/` via `npm run docs:pdf` (or CI release assets) so binary diffs never bloat Git history; for standalone private/shareable guides outside Git, generate a sibling `.pdf` beside the `.md`.
+
+#### C. Design-Shift Detection & Automatic Amendment Triggers
+An engineer or AI agent **SHOULD** immediately draft an **RFC amendment + tooling/auditor update + illustrative doc example** whenever **any** of the following four triggers occur:
+1. **Procedural → Invariant Paradigm Shift:** A recurring failure mode previously handled by *"remember to check X"* is reframed into a falsifiable invariant with a mechanical check.
+2. **Cross-System Failure Pattern (`>= 2` Occurrences):** The same defect class (e.g., broken/mismatched external links, stale hero tabs, unisolated device globals, leaky IAM boundaries) surfaces across two or more modules, guides, or repositories.
+3. **Proxy Gaming or False-Positive Drift:** An existing hard rule begins producing false positives (`> 5%`) or perverse incentives (Goodhart's Law), requiring recalibration from `MUST` → `SHOULD` or replacement with a sharper semantic check.
+4. **Constraint Expiration (Invariant Sunset):** The underlying runtime, platform, or vendor limitation that justified an invariant disappears, requiring explicit deprecation so the codebase does not ossify.
+
+#### D. Controllable & Granular Repo Sync Protocol (`MUST` / `SHOULD`)
+Repositories **MUST NOT** undergo unreviewable big-bang rewrites across all services simultaneously when an RFC increments. Instead, RFC adoption **SHOULD** follow a controllable, granular slice sequence:
+1. **Scope to Applicable Invariants Only:** Apply an RFC delta only to repositories that actually own the affected boundary (e.g., `RFC-002 v1.1` preview SEO headers to the SPA edge construct; `RFC-003 v1.1` JWKS rotation & concurrency bounds to the Security Plane).
+2. **One Invariant Slice Per Change Set:** Pair each refactored invariant with its automated verification test (`unit`, `CDK assertion`, `OpenAPI parity`, or `link/hero audit`) before advancing to the next repo.
+3. **Dependency-Ordered Verification:** Run fast targeted tests per modified repo, followed by the full multi-repo gate before committing.

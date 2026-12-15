@@ -4,11 +4,11 @@
 
 **Sections 4, 5, and 9 — Zero-Platform-Awareness, plugin decoupling, 4-tier granularity, and runtime environment independence.**
 
-![RFC-001 v2.2](https://img.shields.io/badge/RFC--001-v2.2%20Active-0ea5e9.svg)
+![RFC-001 v2.4](https://img.shields.io/badge/RFC--001-v2.4%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-01%20Architecture-22c55e.svg)
 
-[RFC Hub](../../README.md) · [RFC-001 Overview](./README.md) · [01 Architecture](./01-architecture-and-isolation.md) · [02 DI & Backend](./02-backend-middleware-di.md) · [03 Readability](./03-readability-and-conventions.md) · [04 Testing & Gates](./04-testing-and-merge-gates.md) · [05 Checklist](./05-checklist-and-anti-patterns.md)
+[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001 Overview&nbsp;</kbd>](./README.md) [<kbd>&nbsp;01 Architecture&nbsp;</kbd>](./01-architecture-and-isolation.md) [<kbd>&nbsp;02 DI & Backend&nbsp;</kbd>](./02-backend-middleware-di.md) [<kbd>&nbsp;03 Readability&nbsp;</kbd>](./03-readability-and-conventions.md) [<kbd>&nbsp;04 Testing & Gates&nbsp;</kbd>](./04-testing-and-merge-gates.md) [<kbd>&nbsp;05 Checklist&nbsp;</kbd>](./05-checklist-and-anti-patterns.md)
 
 </div>
 
@@ -116,14 +116,20 @@ For modular client ecosystems (media players, editors, multi-surface shells) com
 
 The difference between **shallow splitting** and **true engineering abstraction** is **cohesion per unit of change**: every file exists for **one axis of variation** and **one unit-test boundary**.
 
-### 5.1 The Four-Tier Module Granularity Table
+### 5.1 The Four-Tier Module Granularity Table & Two-Threshold Size Policy
 
-| Tier | Module Archetype | Target Size | Responsibility Rule | Testability Requirement |
-| :--- | :--- | :---: | :--- | :--- |
-| **T1** | **Atomic Pure Function / Predicate / Parser** | `5–45 LOC` | One pure transformation, validator, or boolean predicate (`getIsTizenUserAgent`, `getBaseName`, `getScreenSize`, `markCorruptVideos`). | 100% deterministic unit test; zero DOM/network mocks unless probing host globals. |
-| **T2** | **Behavioral Hook / Reactive Controller / Watcher** | `20–90 LOC` | One discrete reactive workflow (`useGetSkipEvents`, `useLoadPlayhead`, `createPlayheadController`, `watchThenGetEpisodeVideos`). | 1:1 co-located unit test covering loading (`undefined`), disabled/empty, happy path, and error (`null`) matrix. |
-| **T3** | **Capability Context / Domain Service / Slice** | `30–140 LOC` | Client: declarative assembly of T1 probes into a typed contract (`getDeviceContext`, `deviceInfoSlice`). Backend: cohesive domain service class owning storage + upstream retry/remediation (`AuthService`, `RichPresenceService`). | Unit test verifying contract invariants, fallback spread, retry ceilings, and error classifications. |
-| **T4** | **Staged Gate / Thin Controller / Router / View Composer** | `15–150 LOC` | **Client Gates & Views**: enforce one readiness invariant or wire buses/hooks/slots. **Backend Router & Controllers**: compose middleware, validate input, call ONE service method, map errors to response envelopes. | Gate tests (unready vs. ready); controller tests covering 400 validation, 200/201 happy path, and every mapped error status. |
+Line count is a **cohesion heuristic**, not an end in itself. Artificial micro-splitting ("helper explosion") hurts readability just as much as 800-line spaghetti monoliths. `RFC-001` therefore separates a **soft cohesion target** from a **hard anti-monolith ceiling**:
+
+* **Soft Target (`<= 150 LOC`, `SHOULD`):** Healthy default budget for a single-responsibility module. Crossing `150 LOC` triggers an explicit cohesion check during review (*"Does this file hold two independent axes of variation or two test boundaries?"*)—not an automatic CI failure.
+* **Hard Ceiling (`<= 250 LOC`, `MUST`):** Non-test modules **MUST NOT** exceed `250 LOC` unless explicitly exempted for generated schemas or static lookup tables. Cohesive single-responsibility modules (e.g., an AWS CDK stack, protocol state machine, or parser) **MAY** occupy `151–250 LOC` when splitting would sever tightly coupled invariants.
+* **Non-Negotiable Structural Invariants (`MUST`):** Regardless of line count, every module **MUST** enforce at most one exported class per file, zero junk-drawer `*Utils` monoliths, unidirectional tier imports (§4.2), and §7.5 semantic paragraphing.
+
+| Tier | Module Archetype | Soft Target (`SHOULD`) | Hard Ceiling (`MUST`) | Responsibility Rule | Testability Requirement |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| **T1** | **Atomic Pure Function / Predicate / Parser** | `5–45 LOC` | `120 LOC` | One pure transformation, validator, or boolean predicate (`getIsTizenUserAgent`, `getBaseName`, `getScreenSize`, `markCorruptVideos`). | 100% deterministic unit test; zero DOM/network mocks unless probing host globals. |
+| **T2** | **Behavioral Hook / Reactive Controller / Watcher** | `20–90 LOC` | `180 LOC` | One discrete reactive workflow (`useGetSkipEvents`, `useLoadPlayhead`, `createPlayheadController`, `watchThenGetEpisodeVideos`). | 1:1 co-located unit test covering loading (`undefined`), disabled/empty, happy path, and error (`null`) matrix. |
+| **T3** | **Capability Context / Domain Service / Slice** | `30–140 LOC` | `250 LOC` | Client: declarative assembly of T1 probes into a typed contract (`getDeviceContext`, `deviceInfoSlice`). Backend: cohesive domain service class owning storage + upstream retry/remediation (`AuthService`, `RichPresenceService`). | Unit test verifying contract invariants, fallback spread, retry ceilings, and error classifications. |
+| **T4** | **Staged Gate / Thin Controller / Router / CDK Stack** | `15–150 LOC` | `250 LOC` | **Client Gates & Views**: enforce one readiness invariant or wire buses/hooks/slots. **Backend Router & Controllers / IaC**: compose middleware/resources, validate input, delegate to ONE service method, map errors to response envelopes. | Gate tests (unready vs. ready); controller/IaC tests covering validation, happy path, IAM/resource invariants, and error mapping. |
 
 ### 5.2 Granular Decomposition Rules (`MUST` / `SHOULD`)
 

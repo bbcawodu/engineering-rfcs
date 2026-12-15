@@ -4,11 +4,11 @@
 
 **Defines the server-only security boundary for Smart TV/console activation, OAuth 2.1 replay protection, DynamoDB concurrency leases, KMS edge signing, and AWS IAM blast-radius isolation.**
 
-![RFC-003](https://img.shields.io/badge/RFC--003-v1.0%20Active-0ea5e9.svg)
+![RFC-003](https://img.shields.io/badge/RFC--003-v1.1%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Security](https://img.shields.io/badge/IAM-Zero%20Wildcards-FF9900.svg)
 
-[RFC Hub](../../README.md) · [RFC-001](../rfc-001/README.md) · [RFC-002](../rfc-002/README.md)
+[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001&nbsp;</kbd>](../rfc-001/README.md) [<kbd>&nbsp;RFC-002&nbsp;</kbd>](../rfc-002/README.md)
 
 </div>
 
@@ -33,12 +33,16 @@
 ### 2.2 Authoritative Concurrency Leases & Edge Signing (`MUST`)
 - Playback authorization **MUST** enforce `BEX-PREMIUM-REQUIRED`, `BEX-MATURED-CONTENT`, `BEX-GEO-LOCATION` (`403`), and DynamoDB TTL-backed `BEX-STREAM-LIMIT-REACHED` (`429`) on the server before issuing playback/DRM JWTs and CloudFront Signed Cookies.
 - Production JWT and CloudFront policy signatures **MUST** execute via **AWS KMS asymmetric `kms:Sign`** (`ECC_NIST_P256`) so private signing keys never enter runtime memory; public verification keys are published on `/.well-known/jwks.json`.
+- **Key Rotation & JWT Lifetime Bounds (`MUST`):** Every signed JWT header **MUST** carry `kid`, `/.well-known/jwks.json` **MUST** support publishing overlapping active and retiring public keys during KMS rotation (preventing global viewer lockouts), and short-lived access/playback JWTs **MUST** enforce a hard maximum TTL (`<= 900s` / `15 min`).
 
 ### 2.3 Per-Function Least-Privilege IAM & OIDC Boundaries (`MUST`)
 - Every Lambda function **MUST** own an isolated IAM role with **zero** wildcard actions (`*` / `service:*`) and **zero** wildcard resources (`*`).
 - DynamoDB single-table access **MUST** be restricted via `ForAllValues:StringLike` on `dynamodb:LeadingKeys` (`DEVICE#*`/`TOKEN#*` vs. `LEASE#*` vs. `VAULT#*`).
 - Asymmetric signing KMS keys (`SIGN_VERIFY`) and symmetric vault encryption KMS keys (`ENCRYPT_DECRYPT`, automatic key rotation enabled) **MUST** be separate keys with non-overlapping IAM grants.
 - CI/CD deployments **MUST** authenticate via **GitHub Actions OIDC** locked to `repo:<org>/<repo>:ref:refs/heads/<branch>` and constrained by an explicit **IAM Permission Boundary** (zero static AWS access keys).
+- **Denial-of-Wallet & Billing Blast-Radius Bounds (`MUST` / `SHOULD`):**
+  - Public auth/lease Lambda endpoints and async Stream/SNS workers **MUST** enforce explicit timeout/memory bounds, API throttling or concurrency caps, and a dead-letter queue (DLQ) on async refresh consumers so retry storms or abuse cannot trigger runaway billing loops.
+  - Serverless stacks **SHOULD** (Tier 2 Soft Heuristic) avoid idle NAT Gateways, use DynamoDB `PAY_PER_REQUEST` with TTL item pruning, and undergo periodic billing-usage optimization reviews.
 
 ### 2.4 Proactive Partner Vault Refresh & Redacted Auditing (`MUST`)
 - Third-party OAuth credentials **MUST** be KMS-encrypted at rest with proactive TTL (`expiresAt - refreshBuffer`) fanning out via DynamoDB Stream → SNS → async refresh worker.
@@ -65,5 +69,5 @@ flowchart LR
 
 ## 4. Verification Checklist
 
-- [ ] Synthesized CloudFormation passes automated `aws-cdk-lib/assertions` checking zero `*` actions/resources, `dynamodb:LeadingKeys` partition locks, split KMS permissions, and OIDC Permission Boundary attachment.
-- [ ] Unit and dual-mode wire integration tests verify RFC 8628, OAuth 2.1 replay family revocation, `BEX-*` gates, proactive vault encryption/remediation, and recursive audit redaction.
+- [ ] Synthesized CloudFormation passes automated `aws-cdk-lib/assertions` checking zero `*` actions/resources, `dynamodb:LeadingKeys` partition locks, split KMS permissions, OIDC Permission Boundary attachment, API throttling / DLQ / Lambda bounds, and zero idle NAT Gateways.
+- [ ] Unit and dual-mode wire integration tests verify RFC 8628, OAuth 2.1 replay family revocation, `kid` multi-key JWKS rotation, `<= 900s` JWT TTL enforcement, `BEX-*` gates, proactive vault encryption/remediation, OpenAPI route parity, and recursive audit redaction.
