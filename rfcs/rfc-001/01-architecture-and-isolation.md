@@ -1,0 +1,179 @@
+<div align="center">
+
+# RFC-001 / 01: Architecture, Layer Isolation & Build-Once Invariants
+
+**Sections 4, 5, and 9 — Zero-Platform-Awareness, plugin decoupling, 4-tier granularity, and runtime environment independence.**
+
+![RFC-001 v2.2](https://img.shields.io/badge/RFC--001-v2.2%20Active-0ea5e9.svg)
+![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
+![Chapter](https://img.shields.io/badge/Chapter-01%20Architecture-22c55e.svg)
+
+[RFC Hub](../../README.md) · [RFC-001 Overview](./README.md) · [01 Architecture](./01-architecture-and-isolation.md) · [02 DI & Backend](./02-backend-middleware-di.md) · [03 Readability](./03-readability-and-conventions.md) · [04 Testing & Gates](./04-testing-and-merge-gates.md) · [05 Checklist](./05-checklist-and-anti-patterns.md)
+
+</div>
+
+---
+
+## 4. Architectural Invariants & Layer Isolation
+
+### 4.1 The Zero-Platform-Awareness Law (`MUST`)
+
+> **Invariant:** Shared UI components, domain logic, routing, state reducers, and core media orchestration **MUST NOT** inspect `navigator.userAgent`, `window.<vendorApi>`, `process.env.TARGET_PLATFORM`, or branch on `device === '...'` / `backend === '...'`.
+
+All platform, device, OEM, and vendor-backend knowledge **MUST** be strictly quarantined to **four explicit boundary modules**:
+1. **Device / Platform Capability Slice** (`DeviceInfo` / `PlatformContext`) — detection, hardware limits, native callbacks, lifecycle hooks, platform UI slots.
+2. **Backend Adapter Boundary** (`MediaBackendContract` / API adapters) — wire protocol, auth headers, response normalization.
+3. **Observability & Telemetry Adapters** (`Analytics`, `QoS`, `ErrorReporter`) — vendor SDK wiring.
+4. **Runtime Configuration / Feature Flags** (`Config`, `FeatureFlags`) — environment endpoints and rollout switches.
+
+Every other module in the repository **MUST** branch **only on declarative capability flags, typed capability profiles, or injected callbacks/slots**—never on platform identity strings.
+
+```mermaid
+flowchart TD
+    subgraph Entry["Tier 4: App Shell, Plugin Registration & Staged Bootstrap"]
+        B["bootstrap() — Polyfills + Linear Runtime Setup"]
+        S1["Stage 1: External Scripts / Runtime Host-to-Env Config Gate"]
+        S2["Stage 2: Store / Focus / Plugin Registration Gate"]
+        S3["Stage 3: Platform & Device Capability Gate"]
+        S4["Stage 4: Dependent Modules & Router"]
+        B --> S1 --> S2 --> S3 --> S4
+    end
+
+    subgraph Views["Tier 3: Thin View Composers"]
+        V["View Composer (Declarative Wiring Only — Zero Fetch / Zero Platform Checks)"]
+    end
+
+    subgraph Bus["Lateral Spine: Plugin Registry & Typed Event Buses"]
+        REG["modulesRegister({ name, install, destroy })"]
+        EB1["eventBusPlayer"]
+        EB2["eventBusAds"]
+        EB3["eventBusApp / TTS / Navigation"]
+    end
+
+    subgraph Subsystems["Tier 2: Isolated Domain Plugins & Subsystems"]
+        P1["Video Element Wrapper"]
+        P2["Playback Engine Adapter"]
+        P3["Player Core UI & Controls"]
+        P4["Catalog & Watchers Plugin"]
+        P5["Analytics & QoS Subscribers"]
+        P6["Ads Manager & Skip Cues"]
+        P7["Playhead / Watch History Plugin"]
+        P8["Policy Gates (Maturity / Paywall / Concurrency)"]
+        P9["Error Manager & Overlay"]
+    end
+
+    subgraph Contracts["Tier 1: Quarantined Capability & Backend Boundaries"]
+        DC["DeviceContext Contract (Safe Defaults + Per-Platform Overrides)"]
+        BC["BackendContract (DI Adapters + Boundary Normalizers)"]
+        CFG["Runtime Config & Build-Once Base-Path Resolver"]
+    end
+
+    S4 --> V
+    V --> REG
+    V --> EB1
+    V --> EB2
+    V --> EB3
+    Subsystems <--> Bus
+    Subsystems -->|"Selectors & Capability Flags Only"| DC
+    Subsystems -->|"DI Interface Only"| BC
+    Subsystems --> CFG
+```
+
+### 4.2 Unidirectional Dependency Rule (`MUST`)
+* **Tier 1 (Atomic Utilities, Types, Enums, Constants, Fixtures):**
+  * **MUST NOT** import from Tiers 2, 3, or 4.
+* **Tier 2 (Domain Slices, Plugins, UI Components, Event Subscribers):**
+  * **MAY** import from Tier 1 and typed contracts (`selectors`, `types`, `EventBus`).
+  * **MUST NOT** import from Views (Tier 3) or App Bootstrap (Tier 4).
+  * **MUST NOT** directly import sibling feature plugins across domains (e.g., `PlaybackEngine` **MUST NOT** import `WatchHistory`, `RichPresence`, `Analytics`, or `Paywall`).
+* **Tier 3 (Views / Composers):**
+  * Wire Tier 2 subsystems together declaratively via hooks/controllers and Event Buses.
+  * **MUST NOT** contain raw `fetch()` calls, complex DTO parsing, MSE/DRM manipulation, or vendor SDK logic.
+* **Tier 4 (App Entry / Composer / Target Release Packager):**
+  * Register plugins with explicit validated config and select platform/backend adapters.
+  * Boot the staged pipeline and delegate build-once/base-path/deploy mechanics to dedicated platform packages.
+
+### 4.3 Event-Bus Lateral Decoupling (`MUST`)
+When multiple orthogonal concerns react to the same domain lifecycle (e.g., playback triggering analytics, QoS beacons, watch-history checkpoints, rich presence, ad breaks, maturity gates, concurrent-stream checks, and TTS announcements):
+* Subsystems **MUST** communicate via scoped, typed Event Buses (e.g., `eventBusPlayer`, `eventBusAds`) rather than direct imperative cross-calls.
+* Each subscriber **MUST** own its registration and symmetric teardown (`unsubscribe` / `clearTimeout` / `removeEventListener`) and **MUST** fail safely without crashing the core playback path.
+* Removing or swapping any subscriber (e.g., sunsetting a presence feature or swapping an analytics vendor) **MUST** require editing only the Tier 3/Tier 4 composition wiring—zero edits to the playback engine or shared UI components.
+
+### 4.4 Self-Registering Plugin Lifecycle & Named Reactive Watchers (`MUST`)
+For modular client ecosystems (media players, editors, multi-surface shells) composed from independently published packages:
+* **Plugin Factory Contract (`MUST`):** Each feature package exports a factory `(hostContext, config) => Plugin` that:
+  1. Synchronously validates `config` (throwing `TypeError` on missing required endpoints/keys),
+  2. Registers its own isolated state slice/namespace (`registerModule('namespace', slice)`), and
+  3. Registers its lifecycle hooks with the core host via an explicit `{ name, install(), destroy() }` contract (`modulesRegister`).
+* **Watcher Orchestration Layer (`SHOULD`):** Multi-step reactive dependency chains (e.g., `routeSlug → fetchEpisode → fetchVideos → selectVideo → watchLanguageSwitch`) **SHOULD** live in a dedicated `watchers/` (or `orchestrators/`) directory rather than scattered across UI components:
+  * Each watcher pairs a pure **named** readiness validator (`<step>RequiredStateValidate(context)`) with a **named** guarded handler (`watchThen<Action>(context)`).
+  * Every watcher registration returns an explicit teardown handle that **MUST** be captured and invoked unconditionally in `destroy()`.
+* **Named Functions for Debuggability (`SHOULD`):** Use named function expressions (`function validateEpisodeSlug()`, `async function _injectDependencies()`) inside watchers, middleware, and async callbacks so production stack traces identify the exact failing step instead of `(anonymous)`.
+
+---
+
+## 5. Abstraction Level & Granularity Specification
+
+The difference between **shallow splitting** and **true engineering abstraction** is **cohesion per unit of change**: every file exists for **one axis of variation** and **one unit-test boundary**.
+
+### 5.1 The Four-Tier Module Granularity Table
+
+| Tier | Module Archetype | Target Size | Responsibility Rule | Testability Requirement |
+| :--- | :--- | :---: | :--- | :--- |
+| **T1** | **Atomic Pure Function / Predicate / Parser** | `5–45 LOC` | One pure transformation, validator, or boolean predicate (`getIsTizenUserAgent`, `getBaseName`, `getScreenSize`, `markCorruptVideos`). | 100% deterministic unit test; zero DOM/network mocks unless probing host globals. |
+| **T2** | **Behavioral Hook / Reactive Controller / Watcher** | `20–90 LOC` | One discrete reactive workflow (`useGetSkipEvents`, `useLoadPlayhead`, `createPlayheadController`, `watchThenGetEpisodeVideos`). | 1:1 co-located unit test covering loading (`undefined`), disabled/empty, happy path, and error (`null`) matrix. |
+| **T3** | **Capability Context / Domain Service / Slice** | `30–140 LOC` | Client: declarative assembly of T1 probes into a typed contract (`getDeviceContext`, `deviceInfoSlice`). Backend: cohesive domain service class owning storage + upstream retry/remediation (`AuthService`, `RichPresenceService`). | Unit test verifying contract invariants, fallback spread, retry ceilings, and error classifications. |
+| **T4** | **Staged Gate / Thin Controller / Router / View Composer** | `15–150 LOC` | **Client Gates & Views**: enforce one readiness invariant or wire buses/hooks/slots. **Backend Router & Controllers**: compose middleware, validate input, call ONE service method, map errors to response envelopes. | Gate tests (unready vs. ready); controller tests covering 400 validation, 200/201 happy path, and every mapped error status. |
+
+### 5.2 Granular Decomposition Rules (`MUST` / `SHOULD`)
+
+1. **No Junk-Drawer `*Utils.ts` Monoliths (`MUST NOT`):**
+   * **Anti-Pattern:** A single `deviceDetectionUtils.ts` combining user-agent regexes, vendor API checks, hardware queries, and fallback logic for 5 platforms.
+   * **Spec:** Decompose by **signal source** inside a dedicated directory:
+     ```text
+     supportedDevices/<platform>/deviceDetection/
+       ├── index.ts          # Compositional boolean predicate combining signals (~10–20 LOC)
+       ├── userAgent.ts      # Pure UA token predicates referencing centralized enums (~10–20 LOC)
+       ├── deviceAPI.ts      # Pure runtime vendor-API presence checks (~3–15 LOC)
+       └── deviceHardware.ts # Optional async hardware/SDK capability probes
+     ```
+2. **One Capability Probe = One File (`SHOULD`):**
+   * Inside `supportedDevices/<platform>/`, each non-trivial capability (`getAdsConfig`, `getAuthDeviceID`, `getIsTTSEnabled`, `getScreenSize`, `getModelDetails`, `exitAppCallback`, `speakUsingTTS`, `load<Platform>Scripts`) **SHOULD** reside in its own atomic file so `getDeviceContext` reads like a scannable declarative manifest.
+3. **Single-Responsibility Composition Wrappers (`MUST`):**
+   * Every bootstrap stage or provider boundary **MUST** earn its own dedicated file whose name states its exact job (`MountApp`, `InitStoreFocusApp`, `InitDeviceInfo`, `InitDeviceInfoDependentModules`, `AppRouter`, `RouteSwitch`).
+4. **Magic Strings & Numbers Prohibited (`MUST NOT`):**
+   * User-agent tokens, storage keys, error codes, upstream retry/corrupt status code lists, sort-key prefixes, route prefixes, DRM system names, and fallback sentinels (`NOT_SET_CONSTANT`, `DEFAULT_DEVICE_TYPE`) **MUST** live in `enums.*`, `constants/*`, or named readonly class/module constants.
+
+### 5.3 Higher-Order Parametric Factories with Greppable Symbol Comments (`SHOULD`)
+When identical domain accessors or transformations repeat across symmetrical state slots (e.g., `currentEpisode*` and `nextEpisode*`):
+* **MUST NOT** copy-paste 15 near-identical getters or selectors per slot.
+* **SHOULD** write ONE parametric factory (`createEpisodeGetters(slotName = 'currentEpisode')`) that generates the computed keys—**AND MUST place explicit greppable comments above each computed key** so static search (`grep` / IDE global find) continues to locate every generated symbol:
+  ```ts
+  // currentEpisodeName
+  // nextEpisodeName
+  [`${episodeToGet}Name`]: function (state, getters, rootState, rootGetters): string {
+    ...
+  },
+  ```
+
+---
+
+---
+
+## 9. Build-Once, Environment-Agnostic & Operational Invariants
+
+1. **Zero Compile-Time Environment or Path Lock-In (`MUST`):**
+   * SPAs and client libraries **MUST** build once into an environment-agnostic artifact and resolve host-to-environment config (`window.location.host` → runtime `mapConfig`), base paths, public asset URLs, and feature flags dynamically at runtime.
+   * **HTML Preload Scanner Invariant (`MUST`):** Entry HTML shells deployed under dynamic subpaths (`/previews/pr-142/items/123`) **MUST NOT** rely on static relative `<script src="./entry.js">` tags that race ahead of inline `<base href>` injection; entry scripts and vendor bundles **MUST** load through a runtime base-path asset resolver helper.
+2. **Delegation Over Re-Implementation (`MUST`):**
+   * Composer apps and component libraries **MUST** consume shared platform/infrastructure packages (runtime base-path resolver, bundler adapter, IaC hosting construct, deploy/quality CLI) directly and **MUST NOT** fork or duplicate base-path math, hosting definitions, or CI quality contracts locally.
+3. **Staged Bootstrap Gate Ordering (`MUST`):**
+   * Application startup **MUST** progress through strict ordered gates:
+     1. Polyfills & synchronous global handlers (`API`, crash/error handlers, telemetry boot),
+     2. External scripts & runtime host/env config (`MountApp`),
+     3. Store, Focus Engine, Plugin Registration, Router & Config providers (`InitStoreFocusApp`),
+     4. Device/Platform capability detection & vendor script loading (`InitDeviceInfo`),
+     5. Device-dependent modules (`Analytics`, `NetworkDetector`, `SystemUI`, `AppRouter`, `OnScreenKeyboard`) (`InitDeviceInfoDependentModules`).
+   * No downstream stage **MAY** mount before its upstream readiness predicate is satisfied.
+
+---

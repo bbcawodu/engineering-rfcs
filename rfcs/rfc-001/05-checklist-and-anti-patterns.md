@@ -1,0 +1,101 @@
+<div align="center">
+
+# RFC-001 / 05: Anti-Patterns & Binary Enforcement Checklist
+
+**Sections 12 and 13 — Concrete Before/After refactors and binary PR/AI review checklist.**
+
+![RFC-001 v2.2](https://img.shields.io/badge/RFC--001-v2.2%20Active-0ea5e9.svg)
+![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
+![Chapter](https://img.shields.io/badge/Chapter-05%20Checklist-22c55e.svg)
+
+[RFC Hub](../../README.md) · [RFC-001 Overview](./README.md) · [01 Architecture](./01-architecture-and-isolation.md) · [02 DI & Backend](./02-backend-middleware-di.md) · [03 Readability](./03-readability-and-conventions.md) · [04 Testing & Gates](./04-testing-and-merge-gates.md) · [05 Checklist](./05-checklist-and-anti-patterns.md)
+
+</div>
+
+---
+
+## 12. Concrete Anti-Patterns & Repository Gap Audit (Before vs. After)
+
+Applying `RFC-001` exposes why shallow file splitting still misses the true abstraction bar across client component libraries, application composers, and platform/backend repositories:
+
+### Gap 1: Platform Capabilities & Signal-Separated Detection (`G1` / `P1` → `R1`)
+* **Before (Shallow Split — Non-Compliant):**
+  * `src/platform/profiles.js` or `detectPlatform.js` combines UA checks, vendor API checks, and static capability objects.
+  * UI and player components inspect `platform.id === 'tizen'` directly.
+* **After (RFC-001 Compliant):**
+  * Canonical `src/slices/deviceInfo/` housing `types/`, `enums.js`, `constants/device.js` (`DEFAULT_VIDEO_CAPABILITY_PROFILE`, `LOW_SPEC_VIDEO_CAPABILITY_PROFILE`), `state/initialState.js` (safe no-op defaults), and atomic `selectors/index.js`.
+  * `supportedDevices/contextGetters.js`, `supportedDevices/default/`, and per-platform folders (`tizen/`, `webos/`, `vidaa/`, `playstation/`, `xbox/`), each with `deviceDetection/{index,userAgent,deviceAPI}.js`, atomic `get*.js` probes, `getDeviceContext.js`, and co-located `__tests__/`.
+
+### Gap 2: Player Subsystems as Self-Registering Event-Bus Plugins (`G3` / `P3` → `R3`)
+* **Before (Shallow Split — Non-Compliant):**
+  * `src/player/` wires engine setup, ads, QoS telemetry, playhead persistence, skip-cues, and error mapping directly behind one shared player controller.
+* **After (RFC-001 Compliant):**
+  * Core `videoPlayer` exposes `modulesRegister({ name, install, destroy })` plus scoped `eventBusPlayer` and `eventBusAds`.
+  * Independent domain slices (`video-element`, `player-engine`, `player-core-ui`, `player-catalog` + `watchers/`, `player-analytics`, `player-qos`, `player-ads-manager`, `player-watch-history`, `player-skip-cues`, `error-manager`, `policy-gates`) validate config with `TypeError`, register their own state namespace, subscribe via named handlers, and tear down deterministically in `destroy()`.
+
+### Gap 3: Staged Bootstrap Pipeline & Two-Tier Validation (`G6` / `P6` → `R6`, `R8`)
+* **Before (Shallow Split — Non-Compliant):**
+  * A single monolithic `bootstrap/initApp.js` runs env resolution, backend creation, store setup, router setup, and DOM mount inside one imperative function.
+  * Missing startup config fails late or silently; malformed background telemetry throws unhandled exceptions.
+* **After (RFC-001 Compliant):**
+  * Discrete single-gate stages (`bootstrap` → `mountApp` → `initStoreAndFocus` → `initDeviceInfo` → `initDeviceDependentModules` → `appRouter`).
+  * Fail-fast `TypeError` validation on every factory/config boundary paired with non-fatal `console.warn(new TypeError(...))` guards on background telemetry actions.
+
+### Gap 4: State Selectors, Parametric Factories, 5-Tier Errors & Co-Located Fixtures (`G5`, `G7`, `G8` → `R5`, `R7`, `R8`)
+* **Before (Shallow Split — Non-Compliant):**
+  * Direct nested property access (`state.device.profile`) and copy-pasted slot getters.
+  * Raw `Error(message)` strings mixing business blocks with technical faults.
+  * Tests only in top-level `tests/` using ad-hoc inline object literals.
+* **After (RFC-001 Compliant):**
+  * Atomic `selectors/index.js` and parametric factories (`createEpisodeGetters`) with greppable comments above computed keys.
+  * Five-tier `ErrorManager` separating `BusinessRestrictionErrorCodes` (`BEX-*`) from technical alerts with automatic route/service prefixes.
+  * Domain-owned `__fixtures__/*.fixtures.js` (`mockFactory`) and 1:1 co-located `__tests__/` alongside top-level edge/CDP E2E suites.
+
+### Gap 5: Backend / CLI Tooling Middleware DI & Envelopes (`G4` / `P4` → `R4`)
+* **Before (Shallow Split — Non-Compliant):**
+  * Handlers and CLI commands instantiate SDK clients inline (`new S3Client()`, `new SomeService(process.env...)`).
+  * Ad-hoc response and error payloads duplicated across files.
+* **After (RFC-001 Compliant):**
+  * Typed `createServices(config)` factory + immutable `injectDependencies` middleware.
+  * Thin controllers delegating to one service method and returning uniform `{ code, type, message, data? }` envelopes.
+  * Partial-failure-tolerant `Promise.all` fan-out and `sut`-structured unit tests with reusable SDK stub helpers.
+
+---
+
+## 13. Enforcement & Compliance Audit Checklist
+
+Use this binary checklist in every PR review, refactor plan, or AI agent prompt (`PASS` = every applicable item satisfied):
+
+### Client Architecture, Plugins & Isolation
+- [ ] Zero `navigator.userAgent`, `window.<vendor>`, or `platform === '...'` checks outside `DeviceInfo`, `BackendAdapter`, `Analytics/QoS`, or `Config`.
+- [ ] All platform-specific behavior is consumed via declarative capability flags, `VideoCapabilityProfile`, injected callbacks, or injected UI slots.
+- [ ] Cross-cutting subsystems self-register via `{ name, install, destroy }` and communicate over typed Event Buses with symmetric teardown—zero direct cross-imports between sibling feature plugins.
+- [ ] Multi-step reactive flows live in `watchers/` using named validators (`*RequiredStateValidate`) and named handlers (`watchThen*`) with full teardown in `destroy()`.
+- [ ] Backend wire formats are normalized at the DI adapter boundary; zero raw vendor DTO keys leak into UI or domain state.
+
+### Backend Middleware DI, Services & Pipelines
+- [ ] Routers compose pure middleware chains (`gateway → initConfig → injectDependencies → controller`) with zero business logic.
+- [ ] Services are created once in `createServices(config)` with constructor-injected collaborators and passed immutably via `event.dependencies`—zero inline `new Service(process.env...)` in controllers.
+- [ ] Controllers validate inputs with early-return `createFailedResponse`, call one service method, map known errors to standardized `{ code, type, message, data? }` envelopes, and rethrow unknown 5xx errors.
+- [ ] Retries enforce `maxTrys`/`tryCount` ceilings, never retry `429` or corrupt credentials, and auto-remediate corrupt/exhausted tokens; batch `Promise.all` fan-outs isolate per-item errors.
+- [ ] HTTP services maintain an up-to-date `open-api.yaml`; event-driven storage defines composite sort keys and documented consistency/TTL semantics.
+
+### Granularity, Topology, Naming & Control Flow
+- [ ] Domains follow the canonical client slice or backend service directory topology (§7.1) and §7.2 naming grammar.
+- [ ] No junk-drawer `*Utils` files combining multiple signal sources (`deviceDetection/{index,userAgent,deviceAPI}`).
+- [ ] Symmetrical domain accessors use parametric factories with greppable comments above computed keys.
+- [ ] Every capability context spreads `...initialState.<context>` first with safe no-op defaults; all consumers read state via atomic `select*` selectors.
+- [ ] Startup/factory boundaries throw `TypeError` on missing config; background telemetry actions warn + early-return; unload handlers use unload-safe transports with idempotency guards.
+- [ ] Async values preserve tri-state semantics (`undefined` vs. `null` vs. resolved); client errors use the 5-tier `ErrorManager` taxonomy; external data self-heals and quarantines corrupt entries.
+- [ ] Zero compile-time base-path/env lock-in; dynamic assets/entry scripts route through the build-once runtime resolver; bootstrap executes as linear gated stages.
+- [ ] Exported domain interfaces, object types, and lookup/config object constants carry concise intent-driven JSDoc (zero tautological noise comments); functions place fail-fast guards before allocation and separate logical phases with semantic blank lines (§7.5).
+- [ ] Zero tracked secrets, hardcoded workstation paths, `.DS_Store` files, or proprietary vendor strings in working trees or commit history prior to publishing.
+
+### Testing & Operational Verification
+- [ ] 1:1 co-located `__tests__/` exist on client slices and mirrored `__tests__/unit/` + `__mocks__/` on backend services, using `sut` and deterministic `beforeEach` resets.
+- [ ] Shared domain mocks use `mockFactory<T>(defaults)(overrides)` inside `__fixtures__/`; factory tests assert every omitted required config key throws `TypeError`.
+- [ ] Tests follow expressive behavioral grammar (`describe -> it('should ... when ...')`, one scenario per `it`, zero coverage theater), cover all four behavioral quadrants, and span Unit + Integration/CDK-IAM + Headless E2E tiers.
+- [ ] CI enforces scoped coverage safety floors (`lines >= 80%`, `branches >= 75%`, `functions >= 80%`), strict TS, RFC-001 AST lint, PR quality contract, and secret/publish-safety scans, backed by `main` branch protection rulesets rejecting non-compliant PRs.
+- [ ] Client changes are verified on a live deployed preview (or full edge-parity server) across happy and sad paths, satisfying all sections of the PR Quality Contract.
+
+---

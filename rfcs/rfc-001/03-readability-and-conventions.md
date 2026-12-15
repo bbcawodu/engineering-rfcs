@@ -1,0 +1,244 @@
+<div align="center">
+
+# RFC-001 / 03: Topologies, Naming, Semantic Readability (§7.5) & Defensive Control Flow
+
+**Sections 7 and 8 — Canonical slice layouts, causal statement order, contract JSDoc, tri-state async, and 5-tier error taxonomy.**
+
+![RFC-001 v2.2](https://img.shields.io/badge/RFC--001-v2.2%20Active-0ea5e9.svg)
+![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
+![Chapter](https://img.shields.io/badge/Chapter-03%20Readability-22c55e.svg)
+
+[RFC Hub](../../README.md) · [RFC-001 Overview](./README.md) · [01 Architecture](./01-architecture-and-isolation.md) · [02 DI & Backend](./02-backend-middleware-di.md) · [03 Readability](./03-readability-and-conventions.md) · [04 Testing & Gates](./04-testing-and-merge-gates.md) · [05 Checklist](./05-checklist-and-anti-patterns.md)
+
+</div>
+
+---
+
+## 7. Canonical File Topologies, Naming & Barrel Specification
+
+### 7.1 Canonical Directory Topologies (`MUST`)
+
+#### A. Client Vertical-Slice / Feature Package Topology
+```text
+<FeatureOrDomainSlice>/
+├── index.ts                     # Public barrel or self-registering plugin factory (explicit exports)
+├── package.json                 # Package boundary & explicit dependency manifest
+├── types/                       # (or types.ts if < 80 LOC) Interfaces, discriminated unions, profiles
+├── enums.ts                     # Closed string/numeric enums (zero magic strings)
+├── constants/                   # Immutable presets, defaults, keys, API URLs, capability profiles
+├── state/                       # Initial state & safe no-op capability defaults
+├── actions/                     # Async commands/thunks + explicit pending/fulfilled/rejected transitions
+├── reducers/ (or mutations/)    # Pure synchronous state transitions
+├── slice/                       # Declarative slice assembly (~10–25 LOC) + pure slice utils
+├── selectors/ (or getters/)     # Atomic named selectors / parametric getter factories
+├── watchers/                    # Named reactive state-graph orchestrators (install + destroy handles)
+├── hooks/ (or controllers/)     # One file per behavioral hook/controller + co-located __tests__/
+├── api/                         # Pure HTTP/transport calls separated from state actions
+├── supportedDevices/            # (Platform slice only) default/ + <platform>/ mirror topology
+│   ├── contextGetters.ts
+│   ├── getCurrentDeviceContext.ts
+│   ├── default/
+│   └── <platform>/
+│       ├── index.ts
+│       ├── getDeviceContext.ts
+│       ├── deviceDetection/{index,userAgent,deviceAPI}.ts
+│       ├── get<Capability>.ts
+│       ├── hooks/ (or controllers/)
+│       ├── uiComponents/
+│       └── __tests__/
+├── uiComponents/ (or views/)    # Bounded UI components + 1:1 __tests__/
+├── utils/                       # Pure T1 functions + 1:1 __tests__/
+└── __fixtures__/                # Reusable mockFactory<T> builders exported for downstream tests
+```
+
+#### B. Backend Microservice Topology
+```text
+<DomainService>/
+├── open-api.yaml                # Contract-first HTTP API specification
+├── serverless.yaml (or infra/)  # Infrastructure-as-code (functions, streams, topics, tables)
+├── config/                      # Stage-scoped declarative config (zero hardcoded secrets)
+├── src/
+│   ├── router/index.ts          # Pure middleware-to-controller composition
+│   ├── middleware/              # Cross-cutting middleware (injectDependencies, auth, cors)
+│   ├── lib/                     # Dependency wiring adapters (setupDependencies)
+│   ├── controllers/
+│   │   ├── constants/index.ts   # createSuccessfulResponse / createFailedResponse envelopes
+│   │   ├── apis/                # Thin HTTP controllers (validate -> delegate -> map status)
+│   │   └── streamEvents/        # Thin async Stream / SNS / SQS controllers
+│   ├── services/                # index.ts (createServices factory) + Domain Service classes
+│   ├── types/                   # dependencies.ts, event.ts, config.ts, errors.ts
+│   ├── utils/                   # Pure stream/buffer/compression/formatting helpers
+│   ├── __mocks__/               # Shared SDK & HTTP client test doubles (aws-sdk, axios)
+│   └── __tests__/unit/          # Mirroring controllers/, services/, utils/ 1:1
+```
+
+### 7.2 Naming Grammar (`MUST`)
+
+Every exported symbol **MUST** communicate its architectural role and purity through its prefix/suffix:
+
+| Symbol Kind | Required Naming Pattern | Examples |
+| :--- | :--- | :--- |
+| **Pure getter / probe** | `get<Noun>` | `getBaseName`, `getScreenSize`, `getAdsConfig`, `getCurrentDeviceContext` |
+| **Pure boolean predicate** | `getIs<Condition>` or `is<Condition>` | `getIsTizenUserAgent`, `getIsSamsungTVDevice`, `isCorruptTokenError`, `isOnScreenKeyboardEnabled` |
+| **State selector** | `select<FieldOrDerived>` | `selectDeviceContext`, `selectVideoCapabilityProfile`, `selectIsFetchDeviceInfoDone` |
+| **Parametric factory** | `create<Domain><Kind>` | `createEpisodeGetters`, `createActions`, `createServices`, `createSuccessfulResponse`, `createFailedResponse` |
+| **Reactive hook (React/Vue)** | `use<VerbOrNoun>` | `useGetSkipEvents`, `useLoadPlayhead`, `useAudioIsPremiumOrUnavailable`, `useScreensaverCallback` |
+| **Plain-JS reactive controller** | `create<Domain>Controller` | `createPlayheadController`, `createSkipEventsController`, `createMediaBackendAdapter` |
+| **Named watcher & validator** | `watchThen<Action>` / `<step>RequiredStateValidate` | `watchThenGetCurrentEpisodeVideos`, `continueWatchingRequiredStateValidate` |
+| **Async initializer / loader** | `init<Target>` / `load<Target>` / `setup<Target>` | `initDepsFetchDeviceInfo`, `loadTizenScripts`, `setupDependencies`, `setupUncaughtErrorHandler` |
+| **Client bootstrap gate / view** | `<StageVerb><ExactResponsibility>` / `<Domain>View` | `MountApp`, `InitStoreFocusApp`, `InitDeviceInfo`, `InitDeviceInfoDependentModules`, `TVVideoPlayerView` |
+| **Backend handler / controller / service** | `<action>Handler` / `<action>Controller` / `<Domain>Service` | `setRichPresenceHandler`, `setRichPresenceController`, `RichPresenceService`, `AuthService` |
+| **Test fixtures & SUT** | `mock<DomainType>` / `sut` | `mockDeviceContext`, `mockPlayerContent`, `let sut;` |
+| **Constant / preset / code list** | `UPPER_SNAKE_CASE` | `DEFAULT_VIDEO_CAPABILITY_PROFILE`, `DEVICE_CONTEXT_GETTERS`, `CORRUPT_TOKEN_CODES`, `ROUTE_CATEGORIES` |
+
+### 7.3 Atomic Selector Boundary (`MUST`)
+* Consumers **MUST NOT** traverse nested state trees (`state.deviceInfo.deviceContext.isTTSEnabled`).
+* Every slice **MUST** expose atomic named selectors (`selectIsTTSEnabled`, `selectVideoCapabilityProfile`, `selectIsFetchDeviceInfoDone`) composed cleanly from root slice selectors.
+* Derived readiness predicates (`status !== Status.IDLE && status !== Status.LOADING`) **MUST** live in `selectors/` (or `getters/`), never duplicated in views.
+
+### 7.4 Deprecation & Evolution Discipline (`SHOULD`)
+* When migrating a contract (e.g., from callback injection to Event-Bus emission), **SHOULD** keep the existing export annotated with `@deprecated` pointing directly to the replacement (`@deprecated Use TTSEvent.emit('speak') instead.`) until all consumers migrate.
+
+### 7.5 Semantic Readability, Statement Ordering & Object Contract Documentation (`MUST` / `SHOULD`)
+
+Mechanical formatters preserve token hygiene, not cognitive flow. To prevent both dense "walls of code" and subjective PR style bikeshedding, this specification separates **bot-enforced objective floors (`MUST`)** from **collaborative readability guidance (`SHOULD`)**:
+
+#### A. Canonical Top-Down Module Section Order (`SHOULD`)
+Every non-barrel source module **SHOULD** read predictably from external dependencies and domain contracts down to implementation:
+1. **Imports** (external packages → internal modules → `import type` declarations).
+2. **Module constants & named parameters** (eliminating inline magic numbers such as scoring weights or retry caps).
+3. **Exported domain types, interfaces & contracts** (annotated with intent-level JSDoc).
+4. **Internal types & narrow pure helpers** (small single-purpose T1 predicates/normalizers).
+5. **Exported public functions, factories, or class** (at most one exported class per file).
+
+#### B. Causal Statement Order (`MUST`) & Vertical Paragraphing (`SHOULD`)
+Treat every function body like short technical prose made of distinct logical paragraphs separated by a single blank line:
+1. **Fail-Fast Guards First (`MUST`):** Check preconditions and early returns **before** allocating accumulators, mutating state, or computing derived intermediates (`if (!input || input.disabled) return [];` comes *before* `const results = [];`).
+2. **Phase-Separated Paragraphs (`SHOULD`):** Separate distinct cognitive phases with one blank line:
+   * **Phase 1 — Preconditions / Guards** (validation, early returns)
+   * *(blank line)*
+   * **Phase 2 — Input Normalization & Local Setup** (defaults, destructuring, accumulators)
+   * *(blank line)*
+   * **Phase 3 — Core Computation / Branching** (inside multi-step loops, separate candidate filtering, geometry/derivation, and scoring/commit)
+   * *(blank line)*
+   * **Phase 4 — Side Effects / State Commit & Final Return**
+3. **Dense-Block Ceiling (`MUST` / `SHOULD`):**
+   * Any unbroken run of **`>= 10` consecutive executable statements** without a blank line **SHOULD** be broken into semantic paragraphs or extracted into a T1 helper.
+   * Automated AST linters **MUST** enforce an objective ceiling of **`>= 12` consecutive executable statements** inside a function/loop block (ignoring pure declarative object/array/template literals) so walls of code are caught mechanically before human review.
+
+#### C. Intent-Driven Object & Contract Comments (`MUST` / `MUST NOT`)
+* **Exported Domain Objects & Contracts (`MUST`):** Every exported `interface`, exported object-shape `type`, and exported configuration/lookup object constant (`export const MAP = { ... }`) **MUST** carry a concise 1–3 line JSDoc (`/** ... */`) explaining **what boundary or domain concept it models, its key invariants, or why it exists**.
+* **Non-Obvious Field Semantics (`SHOULD`):** Add inline property JSDoc **only** when units, coordinate origins, duck-typed runtime compatibility, sentinel semantics, or external wire constraints are not self-evident from the identifier and type (e.g., viewport pixel origin, inclusive/exclusive bounds, legacy Smart TV duck-typing).
+* **Anti-Noise Rule (`MUST NOT`):** Never write tautological comments that restate the symbol name or type (`/** The id */ id: string;`, `// return actions`). Comment **why, units, invariants, and trade-offs**—never syntax.
+
+#### D. Collaborative PR Review Governance
+* **Automated Floor (`MUST` — Blocking):** Missing exported contract JSDoc, dense executable blocks (`>= 12` lines), magic numbers, and guard-after-allocation defects are enforced by CI/AST checks—never debated manually.
+* **Expressive Paragraphing (`SHOULD` — Non-Blocking `nit:`):** Fine-grained line-break placement below the automated ceiling is reviewed collaboratively as optional `nit:` feedback rather than a merge blocker.
+
+#### E. Canonical Before vs. After Reference
+
+**Before (Dense, Guard-After-Allocation, Undocumented Contracts, Magic Number):**
+```ts
+export interface GamepadSnapshotLike {
+  index?: number;
+  connected?: boolean;
+  buttons?: ReadonlyArray<{ pressed?: boolean } | null | undefined>;
+  axes?: ReadonlyArray<number>;
+}
+
+export function extractGamepadActions(
+  gamepad: GamepadSnapshotLike | null | undefined,
+  previousButtons: ReadonlyArray<boolean> = [],
+): ExtractedGamepadAction[] {
+  const actions: ExtractedGamepadAction[] = [];
+  if (!gamepad || gamepad.connected === false) return actions;
+  const gamepadIndex = typeof gamepad.index === 'number' ? gamepad.index : undefined;
+  const deadzone = DEFAULT_GAMEPAD_DEADZONE;
+  const axisAction = resolveAxisDirection(gamepad.axes, deadzone);
+  if (axisAction) {
+    actions.push({ action: axisAction, source: 'gamepad-axis', gamepadIndex });
+  }
+  return actions;
+}
+```
+
+**After (Contract JSDoc, Guard-First Causal Order, Semantic Paragraphing):**
+```ts
+/**
+ * Duck-typed subset of the DOM `Gamepad` snapshot so input extraction runs
+ * deterministically in headless tests and legacy TV/console runtimes.
+ */
+export interface GamepadSnapshotLike {
+  /** Zero-based hardware slot index used to isolate state across simultaneous controllers. */
+  index?: number;
+  connected?: boolean;
+  buttons?: ReadonlyArray<{ pressed?: boolean } | null | undefined>;
+  /** Normalized analog stick axes in `[-1, 1]` where `[0]` is horizontal and `[1]` is vertical. */
+  axes?: ReadonlyArray<number>;
+}
+
+export function extractGamepadActions(
+  gamepad: GamepadSnapshotLike | null | undefined,
+  previousButtons: ReadonlyArray<boolean> = [],
+): ExtractedGamepadAction[] {
+  if (!gamepad || gamepad.connected === false) return [];
+
+  const actions: ExtractedGamepadAction[] = [];
+  const gamepadIndex = typeof gamepad.index === 'number' ? gamepad.index : undefined;
+  const deadzone = DEFAULT_GAMEPAD_DEADZONE;
+
+  const axisAction = resolveAxisDirection(gamepad.axes, deadzone);
+  if (axisAction) {
+    actions.push({ action: axisAction, source: 'gamepad-axis', gamepadIndex });
+  }
+
+  return actions;
+}
+```
+
+---
+
+## 8. Control Flow, State Invariants & Defensive Programming
+
+### 8.1 Tri-State Async Modeling (`MUST`)
+Async data and entitlement states **MUST** distinguish three semantically different values:
+
+| Value | Semantic Meaning | Example |
+| :--- | :--- | :--- |
+| `undefined` | **Not yet resolved / loading / unknown** | `withAds = account ? !account.isPremium : undefined` (`undefined` MUST NOT be treated as `false`!) |
+| `null` | **Explicitly failed / absent after resolution** | `skipEvents === null` (API fetch threw), `upNextContent === null` (confirmed no next episode) |
+| Concrete value (`T`, `[]`, `true`, `false`) | **Resolved valid domain state** | `skipEvents = []` (feature disabled or empty), `withAds = true` |
+
+### 8.2 Two-Tier Boundary Validation & Linear Control Flow (`MUST`)
+* **Tier A — Fatal Startup / Factory Validation (`MUST throw TypeError`):**
+  * Plugin factories (`VideoPlayerCatalog(context, config)`, `RichPresence(context, config)`), store initializers, and service constructors **MUST** validate required configuration synchronously and throw an explicit `TypeError` naming every required field (`config must contain titleServiceBase, playbackServiceBase, ...`).
+* **Tier B — Non-Fatal Background / Telemetry Runtime Validation (`MUST warn + early return`):**
+  * Non-critical background actions (e.g., watch-history progress ticks, presence pings, analytics beacons) **MUST** validate every required payload field (`!payload.videoId`, `!Number.isFinite(payload.checkpoint)`), log `console.warn(new TypeError(...))` including the serialized payload, and return cleanly so malformed telemetry **never** crashes playback or UI navigation.
+* **Linear Guard Clauses (`MUST`):**
+  * Entrypoints, controllers, hooks, and watchers **MUST** use flat early-return guard clauses (`max nesting depth <= 2`).
+* **Transport-Aware Lifecycle & Idempotency Guards (`MUST`):**
+  * Page-unload teardown requests (`beforeunload` / `unload`) **MUST** use unload-safe browser primitives (`fetch` with keepalive / `sendBeacon`, not `axios`) with an inline comment explaining why, guarded by an idempotency boolean (`let clearRequestSent = false`) and paired with symmetric `removeEventListener` cleanup.
+
+### 8.3 Five-Tier Structured Client Error Taxonomy (`MUST`)
+Raw untyped `throw new Error('Something failed')` is **PROHIBITED** in production client paths. Surfaced errors **MUST** be classified across five orthogonal enums inside a dedicated `ErrorManager` slice:
+
+1. **Category (`ErrorCategories`):** `API`, `APPLICATION_CRASH`, `ERROR_SCREEN`, `NETWORK`, `ADS`, `VIDEO_PLAYER`, `DEEPLINK`, `VOICE_SEARCH`.
+2. **Service Code (`ErrorCodesService`):** Short 2–4 char deterministic service code (`AS`, `BS`, `CDS`, `HS`, `WHS`, `WLS`, `GE`) surfaced on user error screens for instant support triage.
+3. **Application Error Code (`AppErrorCodes`):** Enumerated technical failure code (`LOAD_ERROR`, `PLAY_STREAM_ERROR`, `CONTENT_ID_MISSING`, `ADS_BLOCKED_OR_FAILED`).
+4. **Business Restriction Code (`BusinessRestrictionErrorCodes`):** Explicitly separated `BEX-*` taxonomy (`BEX-MATURED-CONTENT`, `BEX-PREMIUM-REQUIRED`, `BEX-GEO-LOCATION`, `BEX-STREAM-LIMIT-REACHED`, `BEX-COMING-SOON-CONTENT`). **Business restrictions MUST NOT trigger technical P0/crash alerts.**
+5. **Route Prefix Map (`ErrorPrefixes` + `ROUTE_CATEGORIES`):** Maps active route (`/video` → `PL`, `/detail` → `CD`, `/watchlist` → `WL`) automatically onto error codes.
+
+### 8.4 Self-Healing Boundaries, Corruption Quarantine & Partial-Failure Fan-Out (`MUST`)
+1. **Self-Healing Data Boundaries:**
+   * Route all external, persisted, or user-authored graph/document/DTO data through a single normalization boundary (`addMissingPropsToNode`, `normalizeCatalogItem`).
+   * Heal missing structural invariants with safe typed defaults so downstream renderers never crash.
+   * Emit an explicit diagnostic `Error` log (never swallow silently) and surface non-blocking feedback when user-authored state is repaired.
+2. **Defensive Corruption Quarantine (`markCorruptVideos`):**
+   * Mark and filter malformed entries in multi-item upstream payloads (video source lists, catalog rails) rather than throwing on the first bad item.
+   * Emit a loud structured diagnostic error (`ALL VIDEOS CORRUPTED ERROR: ...`) only when zero healthy candidates remain.
+3. **Partial-Failure-Tolerant Batch Fan-Out:**
+   * Inside `Promise.all(items.map(...))` fan-outs (multi-token updates, SNS/Stream batches), wrap each item in an isolated `try/catch` so one failure never aborts healthy siblings.
+   * Log full structured upstream context (`error.response?.data`) per failed item.
+   * Collect errors into an `errors[]` array and rethrow `errors[0]` only after the batch settles (or skip per-record in idempotent stream workers).
+
+---
