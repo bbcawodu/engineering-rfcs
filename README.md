@@ -22,7 +22,7 @@
 | RFC | Title | Status | Enforcement Mechanism |
 | :-: | :--- | :---: | :--- |
 | **[RFC-001](./rfcs/rfc-001/README.md)** | Full-Stack Engineering Coding Style, Abstraction Boundaries, Semantic Readability, Invariant Governance & Merge-Gate Testing *(Hub + 5 Chapters)* | `Active (v2.4)` | `lint-rfc001.ts` AST linter, `audit_rfc.py`, `audit_doc_hero.py`, `check-coverage-gate.ts`, `.github/rulesets/main-branch-protection.json` |
-| **[RFC-002](./rfcs/rfc-002/README.md)** | Build-Once Runtime Base-Path, Subpath Edge Routing, Preview SEO Isolation & Packaged Smart TV Delivery | `Active (v1.1)` | `@build-once-spa/{runtime-base-path,vite,cdk-spa-preview,deploy-cli,npm-publisher}` + CloudFront JS 2.0 + `X-Robots-Tag` + local edge simulator |
+| **[RFC-002](./rfcs/rfc-002/README.md)** | Build-Once Runtime Base-Path, Subpath Edge Routing, Preview SEO Isolation, Injectable Registries & Packaged Smart TV Delivery | `Active (v1.2)` | `@build-once-spa/{runtime-base-path,vite,cdk-spa-preview,deploy-cli,npm-publisher}` + CloudFront JS 2.0 + `X-Robots-Tag` + `CodeArtifactRegistryConstruct` + local edge simulator |
 | **[RFC-003](./rfcs/rfc-003/README.md)** | Zero-Trust Client Auth, Least-Privilege Serverless IAM, Key Rotation & Denial-of-Wallet Boundaries | `Active (v1.1)` | AWS CDK IAM/concurrency/DLQ assertion tests (`0` wildcard `*` policies, `dynamodb:LeadingKeys`, split KMS keys, `kid` JWKS rotation, OIDC Permission Boundary) |
 
 ---
@@ -32,7 +32,7 @@
 ```mermaid
 flowchart TD
     RFC1["RFC-001: Coding Style, Readability & Invariants (v2.4)"] --> GATE["Automated CI & GitHub Main Rulesets"]
-    RFC2["RFC-002: Build-Once SPA, Preview SEO & TV Delivery (v1.1)"] --> GATE
+    RFC2["RFC-002: Build-Once SPA, Preview SEO, Registries & TV Delivery (v1.2)"] --> GATE
     RFC3["RFC-003: Zero-Trust Auth, IAM & Cost Caps (v1.1)"] --> GATE
     GATE --> R1["Delivery Platform & Tooling"]
     GATE --> R2["Modular Client Components"]
@@ -49,6 +49,7 @@ flowchart TD
 3. **Amended (Design-Shift Trigger):** Versioned (`v2.0` → `v2.1` → `v2.2` → `v2.3` → `v2.4`) whenever a **significant shift in design thinking** is detected—such as reframing procedural rules into mechanical invariants, tightening boundary contracts, or weakening overly rigid `MUST` rules into `SHOULD` heuristics. Every amendment ships with:
    - The **Problem & Shift Delta** (what changed and why),
    - **Hard Invariants (`MUST`) vs. Soft Heuristics (`SHOULD`)** (preventing Goodhart's Law / proxy gaming),
-   - **Updated Mechanical Verifier + AI Tooling Sync** (so both CI and AI coding agents enforce the new invariant immediately), and
+   - **4-Pillar Invariant Synchronization (IaC + RFC + Repo Changes + AI Tooling):** Synchronize CDK/CI workflows, normative RFC clauses, granular repo changes, and local/portable AI tooling + mechanical auditors so invariants never strand in chat or docs alone, and
    - **Explicit Supersession / Sunset Criteria** (how obsolete invariants are retired without ossifying the architecture).
 4. **Granular, Controllable Repo Sync:** Dependent repositories adopt RFC version deltas in **small, opt-in, per-invariant slices** (one repo and one invariant family at a time, gated by targeted automated tests) rather than unreviewable big-bang sweeps across every codebase simultaneously.
+5. **High-Leverage Human Judgment & Validation Gates (`SHOULD`):** Reserve explicit human review and live validation for irreversible or architecture-shaping boundaries (public Git pushes, remote npm publishes, live AWS deploys, RFC predicate-tier changes, IAM/security contracts, and visual/UX sign-off), while delegating repetitive mechanical checks to AST, CDK, coverage, and CI automation.

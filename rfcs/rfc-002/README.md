@@ -4,7 +4,7 @@
 
 **Standardizes single-artifact promotion across root domains, ephemeral PR subpaths, canary channels, and packaged `file://` Smart TV WebViews.**
 
-![RFC-002](https://img.shields.io/badge/RFC--002-v1.1%20Active-0ea5e9.svg)
+![RFC-002](https://img.shields.io/badge/RFC--002-v1.2%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Twelve-Factor](https://img.shields.io/badge/Standard-Twelve--Factor%20V-22c55e.svg)
 
@@ -20,6 +20,7 @@
 2. **Preload Scanner Race on Dynamic Subpaths:** Injecting `<base href>` after HTML parsing starts lets the browser preload scanner fire `<script src="./entry.js">` against the wrong root path.
 3. **Cache Poisoning & Missing Asset Masking:** Rewriting nonexistent `.js`/`.css` requests to `index.html` hides broken chunk deploys behind `200 text/html` responses; long-caching `index.html` strands users on stale bundles.
 4. **Smart TV Packaged App & Legacy Engine Drift:** Samsung Tizen (`.wgt`) and LG webOS (`.ipk`) run over `file://` or `widget://` protocols on legacy Chromium 53–70 engines lacking `globalThis` and ES2022 syntax.
+5. **Unpublished-Package CI Breaks & Clean-Checkout Drift:** Referencing unpublished internal packages (`^0.1.0`) in downstream CI causes `E404`, running `typecheck` on a clean monorepo checkout before workspace `.d.ts` emit triggers `TS2307`, and `../<sibling-repo>/...` script paths fail on standalone CI runners.
 
 ---
 
@@ -46,6 +47,21 @@ Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in stric
 - **Preview SEO Isolation (`MUST`):** Every `/previews/*` response (both `200` preview mounts and `403` gated denials) **MUST** emit `X-Robots-Tag: noindex, nofollow` so ephemeral staging/PR builds are never indexed by search engines.
 - **Ephemeral Preview Billing Hygiene (`SHOULD` — Tier 2 Soft Heuristic):** S3 artifact buckets hosting `/previews/*` **SHOULD** enforce automated S3 Lifecycle expiration (`14–30` days) and PR-close prefix cleanup so forgotten preview artifacts never accumulate unbounded storage bills.
 
+### 2.4 Injectable Package Registry & Topological Publish-Before-Consume (`MUST` / `SHOULD`)
+- **Self-Contained Clean-Checkout Typecheck (`MUST` — Tier 1):** Monorepo root `typecheck` scripts **MUST** emit internal workspace `.d.ts` declarations (`build:packages`) prior to downstream workspace typechecking so clean CI checkouts never fail with `TS2307`.
+- **Zero Sibling-Repo CI Paths (`MUST` — Tier 1):** Downstream repositories **MUST NOT** depend on `../<sibling-repo>/...` paths in CI scripts; shared governance CLIs (`check-quality`, `lint`, `coverage-gate`) **MUST** be shipped inside published Layer 0 packages (`@build-once-spa/deploy-cli`).
+- **Iterative Topological Publish-Before-Consume Rollout (`SHOULD` — Tier 2 Soft Heuristic):** Roll out internal npm packages strictly in topological dependency order—**Layer 0** (`@build-once-spa/*` platform & CLIs) → publish & CI-verify → **Layer 1** (`@openclient/*` / shared libraries) → publish & CI-verify → **Layer 2** (consumer apps)—so downstream CI never references unpublished versions.
+- **Injectable Registry Tiers (`SHOULD` — Tier 2 Soft Heuristic):** Support three registry tiers through a single `--registry` / `NPM_REGISTRY_URL` boundary:
+  1. **Local dev/CI dry-run:** Local Verdaccio (`$0`, zero network).
+  2. **Public OSS portfolio:** **npmjs.org** with GitHub Actions OIDC Trusted Publishing (`id-token: write`, `--provenance`, `$0`, zero `.npmrc` friction for consumers).
+  3. **Private enterprise / IaC-managed:** **AWS CodeArtifact** provisioned via CDK (`CodeArtifactRegistryConstruct`: domain, repository, `public:npmjs` upstream proxy, scoped least-privilege IAM read/publish policies, zero wildcard `*` ARNs).
+
+| Failure Mode (Before) | Invariant-Driven End State (After) |
+| :--- | :--- |
+| Clean CI `typecheck` fails (`TS2307`) because gitignored `dist/*.d.ts` files do not exist yet | Root `typecheck` emits workspace packages first (`build:packages`), deterministic on fresh clones |
+| Downstream repos call `node ../build-once-spa-platform/tools/...` and break in standalone CI | Governance CLIs (`check-quality`, `lint`, `coverage-gate`) ship inside `@build-once-spa/deploy-cli` |
+| Downstream repos pin `^0.1.0` before upstream packages exist on the registry (`E404`) | Topological Layer 0 → 1 → 2 publish-and-verify rollout against npmjs OIDC or CodeArtifact IaC |
+
 ---
 
 ## 3. Delivery Flow
@@ -68,3 +84,4 @@ flowchart LR
 - [ ] Bare subpath normalization, deep-link refresh, missing static asset `404`, and `version.json` SHA matching pass via live edge verification.
 - [ ] Preview gating, `X-Robots-Tag: noindex, nofollow` preview SEO isolation, S3 preview lifecycle expiration, and canary cache-key isolation verified against both CloudFront CDK assertions and a local edge simulator.
 - [ ] Packaged `file://` fallback and ES2017 `./legacy` emit verified in CI.
+- [ ] Clean-checkout `typecheck` (with wiped `packages/*/dist`), zero `../` sibling CI script paths, and topological registry publish dry-run / OIDC provenance verified in CI.
