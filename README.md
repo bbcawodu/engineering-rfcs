@@ -4,16 +4,25 @@
 
 **Binding, problem-first architectural standards governing coding style, build-once multi-surface delivery, and zero-trust serverless IAM across the OpenClient ecosystem.**
 
-![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
-![Active RFCs: 3](https://img.shields.io/badge/Active%20RFCs-3-22c55e.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#active-rfc-index)
+[![Active RFCs: 3](https://img.shields.io/badge/Active%20RFCs-3-22c55e.svg)](#active-rfc-index)
 
-[<kbd>&nbsp;RFC-001: Coding Style & Testing&nbsp;</kbd>](./rfcs/rfc-001/README.md) [<kbd>&nbsp;RFC-002: Build-Once SPA & Smart TV Delivery&nbsp;</kbd>](./rfcs/rfc-002/README.md) [<kbd>&nbsp;RFC-003: Zero-Trust Auth & Serverless IAM&nbsp;</kbd>](./rfcs/rfc-003/README.md)
+[<kbd>&nbsp;RFC-001: Style & Testing&nbsp;</kbd>](./rfcs/rfc-001/README.md) [<kbd>&nbsp;RFC-002: Build-Once SPA&nbsp;</kbd>](./rfcs/rfc-002/README.md) [<kbd>&nbsp;RFC-003: Zero-Trust IAM&nbsp;</kbd>](./rfcs/rfc-003/README.md) [<kbd>&nbsp;Security Policy&nbsp;</kbd>](./SECURITY.md) [<kbd>&nbsp;Contributing&nbsp;</kbd>](./CONTRIBUTING.md)
 
 </div>
 
 > [!TIP]
 > Every RFC follows a **hub-and-spoke, problem-first** structure: concrete operational failures and costs first, mapped 1-to-1 to normative `RFC 2119` invariants, automated CI/AST gates, and binary checklists.
+
+<details>
+<summary><b>Table of Contents</b></summary>
+
+- [Active RFC Index](#active-rfc-index)
+- [Governance Architecture](#governance-architecture)
+- [RFC Lifecycle, Design-Shift Ratchet & Granular Repo Sync](#rfc-lifecycle-design-shift-ratchet--granular-repo-sync)
+
+</details>
 
 ---
 
