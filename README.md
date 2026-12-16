@@ -23,7 +23,7 @@
 | :-: | :--- | :---: | :--- |
 | **[RFC-001](./rfcs/rfc-001/README.md)** | Full-Stack Engineering Coding Style, Abstraction Boundaries, Semantic Readability, Invariant Governance & Merge-Gate Testing *(Hub + 5 Chapters)* | `Active (v2.4)` | `lint-rfc001.ts` AST linter, `audit_rfc.py`, `audit_doc_hero.py`, `check-coverage-gate.ts`, `.github/rulesets/main-branch-protection.json` |
 | **[RFC-002](./rfcs/rfc-002/README.md)** | Build-Once Runtime Base-Path, Subpath Edge Routing, Preview SEO Isolation, Injectable Registries & Packaged Smart TV Delivery | `Active (v1.2)` | `@build-once-spa/{runtime-base-path,vite,cdk-spa-preview,deploy-cli,npm-publisher}` + CloudFront JS 2.0 + `X-Robots-Tag` + `CodeArtifactRegistryConstruct` + local edge simulator |
-| **[RFC-003](./rfcs/rfc-003/README.md)** | Zero-Trust Client Auth, Least-Privilege Serverless IAM, Key Rotation & Denial-of-Wallet Boundaries | `Active (v1.1)` | AWS CDK IAM/concurrency/DLQ assertion tests (`0` wildcard `*` policies, `dynamodb:LeadingKeys`, split KMS keys, `kid` JWKS rotation, OIDC Permission Boundary) |
+| **[RFC-003](./rfcs/rfc-003/README.md)** | Zero-Trust Client Auth, Least-Privilege Serverless IAM, Partner Fan-Out, Checksum Sync & Denial-of-Wallet Boundaries | `Active (v1.2)` | AWS CDK IAM/concurrency/DLQ assertion tests (`0` wildcard `*` policies, `dynamodb:LeadingKeys`, split KMS keys, `kid` JWKS rotation, 3-bucket partner fan-out, `410 Gone` channel pruning, OIDC Permission Boundary) |
 
 ---
 
@@ -33,7 +33,7 @@
 flowchart TD
     RFC1["RFC-001: Coding Style, Readability & Invariants (v2.4)"] --> GATE["Automated CI & GitHub Main Rulesets"]
     RFC2["RFC-002: Build-Once SPA, Preview SEO, Registries & TV Delivery (v1.2)"] --> GATE
-    RFC3["RFC-003: Zero-Trust Auth, IAM & Cost Caps (v1.1)"] --> GATE
+    RFC3["RFC-003: Zero-Trust Auth, IAM, Fan-Out & Sync (v1.2)"] --> GATE
     GATE --> R1["Delivery Platform & Tooling"]
     GATE --> R2["Modular Client Components"]
     GATE --> R3["Multi-Target Media Composer"]

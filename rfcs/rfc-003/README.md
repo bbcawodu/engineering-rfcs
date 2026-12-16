@@ -4,7 +4,7 @@
 
 **Defines the server-only security boundary for Smart TV/console activation, OAuth 2.1 replay protection, DynamoDB concurrency leases, KMS edge signing, and AWS IAM blast-radius isolation.**
 
-![RFC-003](https://img.shields.io/badge/RFC--003-v1.1%20Active-0ea5e9.svg)
+![RFC-003](https://img.shields.io/badge/RFC--003-v1.2%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Security](https://img.shields.io/badge/IAM-Zero%20Wildcards-FF9900.svg)
 
@@ -20,6 +20,7 @@
 2. **Bypassable Client Entitlements & Stream Limits:** Client-side paywall, maturity, geo, and concurrent-stream gates are trivially defeated in browser DevTools.
 3. **Signing Key Exposure & Over-Privileged Serverless IAM:** Storing JWT/CloudFront private keys in Lambda env vars and attaching wildcard `dynamodb:*` / `Resource: "*"` IAM policies turns one handler bug into full account compromise.
 4. **Hot-Path Partner Token Decay & Audit Leaks:** Refreshing external partner OAuth tokens during playback adds tail latency; naive logs leak tokens and PII.
+5. **Cascading Partner Fan-Out Failures, Stale Pub/Sub Sockets & Orphaned PR Stacks:** Fanning out partner mutations across multiple linked accounts fails healthy siblings when one token is revoked; naive WebSocket broadcasts accumulate dead `410 Gone` DynamoDB rows and overwrite concurrent edits; un-ordered PR stack teardown leaves behind replicated edge/billing leaks.
 
 ---
 
@@ -49,6 +50,11 @@
 - Refresh workers **MUST NOT** retry `429` rate limits, **MUST** enforce `maxRefreshRetries`, and **MUST** auto-remediate corrupt tokens (`invalid_grant` / retry exhaustion) by deleting the stored record.
 - Structured security audit logs **MUST** recursively redact tokens, secrets, cookies, passwords, and ciphertexts.
 
+### 2.5 Multi-Account Partner Fan-Out, Checksum-Guarded Sync & Ephemeral Teardown (`MUST` / `SHOULD`)
+- **Fault-Isolated Multi-Account Fan-Out (`MUST`):** When fanning out outbound partner API mutations (e.g. rich presence or multi-account webhooks) across multiple linked accounts for a single user, services **MUST** isolate per-account execution (`Promise.allSettled`), classify upstream failures into three strict buckets (**transient bounded retry**, **insufficient-scope fail-fast** preserving the stored credential for re-consent, and **corrupt/revoked credential self-healing delete**), and return a structured partial-failure summary so one revoked account never blocks healthy siblings.
+- **Checksum-Guarded Optimistic Sync & Self-Pruning Pub/Sub Broadcast (`MUST`):** Serverless state-sync and WebSocket channel broadcast services **MUST** verify deterministic canonical checksums before applying mutations (rejecting drift with `409 Conflict`), isolate subscription rows inside a dedicated `dynamodb:LeadingKeys` partition (`CHANNEL#*`), and auto-delete stale subscribers returning `410 Gone` during fan-out delivery.
+- **Ordered Ephemeral PR Teardown (`SHOULD` — Tier 2 Soft Heuristic):** Ephemeral per-PR serverless environments **SHOULD** wire a `pull_request: [closed]` GitHub OIDC teardown workflow that detaches replicated edge/distribution dependencies in reverse order before stack deletion, backed by S3 Lifecycle expiry so zero orphaned PR resources leak cloud spend.
+
 ---
 
 ## 3. IAM Isolation Verification
@@ -57,10 +63,12 @@
 flowchart LR
     AUTH["DeviceAuthRole (DEVICE# / TOKEN# + kms:Sign)"] --> DDB["DynamoDB Single-Table (LeadingKeys ABAC)"]
     LEASE["PlaybackLeaseRole (LEASE# + kms:Sign)"] --> DDB
+    OTT["OttEdgeRole (OTT_CATALOG# / OTT_USER# + kms:Sign)"] --> DDB
     VAULT["OAuthVaultRole (VAULT# + kms:Encrypt)"] --> DDB
     WORKER["OAuthRefreshWorkerRole (VAULT# + kms:Encrypt/Decrypt)"] --> DDB
     AUTH --> KMS1["SigningKey (P-256)"]
     LEASE --> KMS1
+    OTT --> KMS1
     VAULT --> KMS2["VaultEncryptionKey (Symmetric Rotated)"]
     WORKER --> KMS2
 ```
@@ -70,4 +78,4 @@ flowchart LR
 ## 4. Verification Checklist
 
 - [ ] Synthesized CloudFormation passes automated `aws-cdk-lib/assertions` checking zero `*` actions/resources, `dynamodb:LeadingKeys` partition locks, split KMS permissions, OIDC Permission Boundary attachment, API throttling / DLQ / Lambda bounds, and zero idle NAT Gateways.
-- [ ] Unit and dual-mode wire integration tests verify RFC 8628, OAuth 2.1 replay family revocation, `kid` multi-key JWKS rotation, `<= 900s` JWT TTL enforcement, `BEX-*` gates, proactive vault encryption/remediation, OpenAPI route parity, and recursive audit redaction.
+- [ ] Unit and dual-mode wire integration tests verify RFC 8628, OAuth 2.1 replay family revocation, `kid` multi-key JWKS rotation, `<= 900s` JWT TTL enforcement, `BEX-*` gates, proactive vault encryption/remediation, 3-bucket partner fan-out isolation, checksum-guarded sync with `410 Gone` subscriber pruning, OpenAPI route parity, and recursive audit redaction.
