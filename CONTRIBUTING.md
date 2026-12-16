@@ -1,15 +1,68 @@
 <div align="center">
 
-# Contributing to OpenClient Engineering RFCs
+# Contributing to Engineering RFCs
 
-**Problem-first RFC 2119 specification authoring, predicate-tier discipline & 4-pillar synchronization guidelines**
+**Problem-first RFC 2119 specification authoring, predicate-tier discipline, 4-pillar synchronization, and downstream npm/AWS rollout governance.**
 
-[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](./README.md) [<kbd>&nbsp;RFC-001&nbsp;</kbd>](./rfcs/rfc-001/README.md) [<kbd>&nbsp;RFC-002&nbsp;</kbd>](./rfcs/rfc-002/README.md) [<kbd>&nbsp;RFC-003&nbsp;</kbd>](./rfcs/rfc-003/README.md) [<kbd>&nbsp;Security Policy&nbsp;</kbd>](./SECURITY.md) [<kbd>&nbsp;Code of Conduct&nbsp;</kbd>](./CODE_OF_CONDUCT.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![RFC-001 v2.5](https://img.shields.io/badge/RFC--001-v2.5-0ea5e9.svg)](./rfcs/rfc-001/README.md)
+[![RFC-002 v1.5](https://img.shields.io/badge/RFC--002-v1.5-6366f1.svg)](./rfcs/rfc-002/README.md)
+[![RFC-003 v1.5](https://img.shields.io/badge/RFC--003-v1.5-10b981.svg)](./rfcs/rfc-003/README.md)
+
+**Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md) &nbsp;·&nbsp; [**🤝 Code of Conduct →**](./CODE_OF_CONDUCT.md)
 
 </div>
 
 ---
 
-1. Frame every RFC change **problem-first**: enumerate the concrete failure mode or cost before proposing an invariant.
-2. Classify every new predicate explicitly as **Tier 1 (`MUST`)**, **Tier 2 (`SHOULD`)**, or **Tier 3 (`MAY`)** — never escalate soft heuristics into hard build failures without mechanical justification.
-3. Verify hero layout, `<kbd>` tab links, and Mermaid syntax before opening a PR.
+## Key Terms (Formal & Plain Language)
+
+- **RFC 2119 Predicate Tiers (`MUST` / `SHOULD` / `MAY`):** Normative requirement levels—**Tier 1 (`MUST`)** is mechanically enforced in CI/linters/IAM tests; **Tier 2 (`SHOULD`)** is a strong engineering default with documented escape paths; **Tier 3 (`MAY`)** is optional guidance.
+- **4-Pillar Synchronization:** Aligning a true invariant shift across all four layers—**RFC Spec**, **AWS CDK IaC Assertions**, **Published npm Repositories**, and **Automated Lint/Audit Tooling**—rather than letting docs drift from code.
+- **Granular RFC Sync:** Rolling out a new RFC rule to downstream repositories via small, opt-in, test-backed PRs rather than risky big-bang rewrites.
+- **Filesystem-to-Package Bijection:** Mirroring published `@scope/*` npm packages 1:1 on disk under `packages/<pkg>/` so repository navigation directly matches published package boundaries.
+
+---
+
+## 1. Ecosystem Ownership & Downstream Repositories
+
+This personal specification repository (`https://github.com/bbcawodu/engineering-rfcs`) is intentionally decoupled from any single GitHub organization so both engineering orgs share one canonical standard:
+
+- **Layer 0 Platform (`@build-once-spa/*`):** https://github.com/build-once-spa/Build-Once-SPA-Platform
+- **Layer 1 Shared Components (`@openwebclient/*`):** https://github.com/openwebclient/openwebclient
+- **Layer 2 Media Composer:** https://github.com/openwebclient/best-media-software-system-ever
+- **Layer 2 Security Plane (AWS Serverless IAM & OTT Edge):** https://github.com/openwebclient/openclient-security-plane
+
+For repository-specific **npm publishing (`npmjs.org` Org `NPM_TOKEN`)** and **AWS CDK onboarding** steps, see each downstream repository's `CONTRIBUTING.md`.
+
+---
+
+## 2. Specification Authoring Standards
+
+1. **Problem-First Framing:** Always enumerate the concrete failure mode, security risk, or maintenance cost *before* proposing a rule or invariant.
+2. **Explicit Predicate Classification:** Tag every new requirement as **Tier 1 (`MUST`)**, **Tier 2 (`SHOULD`)**, or **Tier 3 (`MAY`)**. Never elevate a subjective heuristic to Tier 1 without a deterministic mechanical check (AST rule, TypeScript compiler option, coverage floor, or CDK IAM assertion).
+3. **Plain-Language Jargon Definitions:** Pair specialized terms (*zero-trust*, *`LeadingKeys` ABAC*, *single-flight refresh*, *denial-of-wallet*, *Sigstore provenance*) with a concise plain-language meaning at first occurrence or in a Key Terms block.
+4. **Copy-Paste Friendly Formatting:** Never place URLs, CLI commands, token/secret names, or form field values inside Markdown tables; use clean bullet lists or fenced code blocks on their own lines.
+5. **High-Contrast Hero Anchors:** Every multi-section hub or chapter must open with a centered `<div align="center">` hero containing Shields.io badges and bold clickable `**Jump to:**` anchors (`→` / `↗`), using relative sibling links (`./file.md`) for internal docs.
+
+---
+
+## 3. Propagating True Invariant Shifts (npm Publishing & AWS IaC)
+
+Only trigger a full **4-Pillar Sync** when a real contract, IAM boundary, or package-hygiene invariant changes (skip ceremony for typos or clarifications):
+
+1. **Land the RFC update** here in `bbcawodu/engineering-rfcs` and bump the document version header (`v2.5`, `v1.5`, etc.).
+2. **Enforce in Layer 0 (`build-once-spa/Build-Once-SPA-Platform`):** Add the AST check to `@build-once-spa/deploy-cli` or IAM assertion to `@build-once-spa/cdk-spa-preview`, bump package versions, and merge to `main` so `publish-packages.yml` publishes to `npmjs.org` automatically via Org `NPM_TOKEN`.
+3. **Roll out to Layer 1 (`openwebclient/openwebclient`):** Adopt the updated `@build-once-spa/*` tooling, apply the refactor, bump `@openwebclient/*` + `shared-browser-client-components`, and merge to `main` for automated topological `npmjs.org` publishing.
+4. **Roll out to Layer 2 (`best-media-software-system-ever` & `openclient-security-plane`):** Sync to the newly published `npmjs.org` versions, update AWS CDK stacks (`npx aws-cdk diff` + `npm run test:cdk`), and verify zero-cost local + wire checks pass.
+
+---
+
+## 4. Verification & Pull Request Checklist
+
+Before opening a PR against `engineering-rfcs`:
+
+- Verify every relative link resolves cleanly in GitHub and VS Code Markdown Preview.
+- Validate all Mermaid diagrams (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram`, `classDiagram`) render with quoted special-character labels and zero HTML tags.
+- Confirm zero secrets, private paths, or former-employer proprietary strings appear anywhere in the diff.
+- Update version headers and cross-links across `README.md`, `rfcs/rfc-001/`, `rfcs/rfc-002/`, and `rfcs/rfc-003/`.
