@@ -82,6 +82,13 @@ Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in stric
 | **Preview Gating & SEO Isolation** | CloudFront viewer-request cookie + `X-Robots-Tag: noindex` | IAP / Edge Auth + custom response header | Cloudflare Access / Worker header injection | HTTP Basic / middleware + `X-Robots-Tag: noindex` |
 | **Artifact Registry** | AWS CodeArtifact (`CodeArtifactRegistryConstruct`) | GCP Artifact Registry (npm) | Public npmjs OIDC / Private registry | Public npmjs OIDC / GitHub Packages |
 
+- **Injectable Static Host Stamping (`SHOULD`):** Delegate platform-specific base-path `<meta>` injection and SPA fallback artifacts (`404.html` + `.nojekyll` on GitHub Pages, `_redirects` on Cloudflare Pages/Netlify, edge-routed `index.html` on S3/CloudFront) to a single platform CLI (`npx build-once-spa stamp-static --dist dist --platform <id> --base-path <path>`) rather than duplicating inline shell/Node snippets across CI workflows.
+
+### 2.6 Constrained-Device UI Memory Reclamation & Bounded Telemetry (`SHOULD` — Tier 2 Soft Heuristic)
+- **Viewport Reclamation for Heavy Surfaces (`SHOULD`):** Media-heavy UI components (`SbcResponsiveImage`, `SbcCarousel`, `SbcRecyclerRail`) **SHOULD** coordinate through a single shared `IntersectionObserver` (`createViewportReclaimer`) with a hysteresis overscan band (`rootMargin: '320px 0px'`), eviction cooldown (`>= 1000ms` cancelling on scroll reversal), locked container dimensions (`min-height` / `aspect-ratio` + CSS `content-visibility: auto`) for `0.00` CLS, and a **focus-pin invariant** (`isPinned`) so active D-pad/keyboard focus is never evicted.
+- **Universal Deterministic Teardown (`MUST`):** Every Custom Element inheriting `BaseElement` **MUST** abort pending signals, run registered cleanups, disconnect observers, stop `<video>`/`<audio>` decoders, and clear `<img>` `src`/`srcset` on `disconnectedCallback()`, exposing live residency counters (`getComponentMemoryStats`) for diagnostics.
+- **Bounded Telemetry Ring Buffers (`SHOULD`):** Client operational telemetry (`createOpsSignalsClient`, `createTelemetryPipeline`) **SHOULD** enforce hard queue ceilings (`maxQueueSize`), strip PII, target neutral ad-blocker-safe endpoints (`/v1/ops/signals`), and flush via `navigator.sendBeacon` on `pagehide` so long offline sessions never leak JS heap memory.
+
 ---
 
 ## 3. Delivery Flow
