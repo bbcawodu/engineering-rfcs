@@ -8,7 +8,7 @@
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-Executive%20Spine-22c55e.svg)
 
-[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001 Overview&nbsp;</kbd>](./README.md) [<kbd>&nbsp;01 Architecture&nbsp;</kbd>](./01-architecture-and-isolation.md) [<kbd>&nbsp;02 DI & Backend&nbsp;</kbd>](./02-backend-middleware-di.md) [<kbd>&nbsp;03 Readability&nbsp;</kbd>](./03-readability-and-conventions.md) [<kbd>&nbsp;04 Testing & Gates&nbsp;</kbd>](./04-testing-and-merge-gates.md) [<kbd>&nbsp;05 Checklist&nbsp;</kbd>](./05-checklist-and-anti-patterns.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 Overview →**](./README.md) &nbsp;·&nbsp; [**01 Architecture →**](./01-architecture-and-isolation.md) &nbsp;·&nbsp; [**02 DI & Backend →**](./02-backend-middleware-di.md) &nbsp;·&nbsp; [**03 Readability →**](./03-readability-and-conventions.md) &nbsp;·&nbsp; [**04 Testing & Gates →**](./04-testing-and-merge-gates.md) &nbsp;·&nbsp; [**05 Checklist →**](./05-checklist-and-anti-patterns.md)
 
 </div>
 
@@ -20,7 +20,17 @@
 | **Author** | Bradley Awodu |
 | **Status** | Active Specification (`v2.4`) |
 | **Scope** | All client applications, shared component/plugin libraries, platform SDKs, build/deploy tooling, and API/event-driven serverless backend services |
-| **Normative Language** | `MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHOULD`, `MAY`, and `OPTIONAL` follow [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119). |
+| **Normative Language** | `MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHOULD`, `MAY`, and `OPTIONAL` follow [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119) *(plain language: **`MUST`** = hard rule enforced by CI/reviews; **`SHOULD`** = strong default with documented exceptions; **`MAY`** = optional)*. |
+
+### Key Terms (Formal & Plain-Language Guide)
+
+| Term | Formal Definition | Plain-Language Meaning |
+| :--- | :--- | :--- |
+| **Normative Requirement** | Binding requirement level defined by IETF RFC 2119 (`MUST` vs. `SHOULD`). | `MUST` means CI rejects violations; `SHOULD` means do this by default unless you have a good reason not to. |
+| **Zero-Platform-Awareness** | Architectural isolation restricting OS, browser, and OEM vendor APIs to dedicated boundary adapters. | UI components never ask "am I on Samsung TV or Chrome?"—they only read simple capability flags. |
+| **Dependency Injection (DI)** | Passing external dependencies (backends, loggers, clocks) into factories via typed interfaces rather than hardcoding imports. | Swap a commercial streaming API for a local Jellyfin server or an in-memory test double without editing UI code. |
+| **Atomic Selector (`select*`)** | Pure read-only accessor function decoupling callers from internal store nesting. | Components ask for `selectActiveProfile(state)` instead of digging through `state.a.b.c`, so refactors do not break views. |
+| **Semantic Readability (§7.5)** | Separating guard, setup, compute, and commit phases visually and documenting exported contracts with intent-level JSDoc. | Break functions into clear visual paragraphs with short "why" comments on shared types so reviewers scan fast. |
 
 ### Specification Chapters
 

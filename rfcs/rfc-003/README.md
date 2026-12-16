@@ -4,11 +4,11 @@
 
 **Defines the server-only security boundary for Smart TV/console activation, OAuth 2.1 replay protection, DynamoDB concurrency leases, KMS edge signing, and AWS IAM blast-radius isolation.**
 
-![RFC-003](https://img.shields.io/badge/RFC--003-v1.2%20Active-0ea5e9.svg)
+![RFC-003](https://img.shields.io/badge/RFC--003-v1.3%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Security](https://img.shields.io/badge/IAM-Zero%20Wildcards-FF9900.svg)
 
-[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001&nbsp;</kbd>](../rfc-001/README.md) [<kbd>&nbsp;RFC-002&nbsp;</kbd>](../rfc-002/README.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](../rfc-002/README.md)
 
 </div>
 
@@ -16,11 +16,21 @@
 
 ## 1. Problems Solved (BLUF)
 
+> **Key Terms (Formal & Plain Language):**
+> - **Zero-Trust Security:** A security model that assumes no implicit trust in any client device, browser, or network, requiring explicit cryptographic authentication and authorization on every request — *in plain English, never trust the browser or TV; verify every single call on the server before returning data or streams.*
+> - **Normative (`MUST` / `SHOULD`):** Formal IETF RFC 2119 requirement levels — *in plain English, `MUST` is a non-negotiable rule checked by CI tests, and `SHOULD` is a strong default you can override with justification.*
+> - **Least-Privilege IAM & `LeadingKeys` ABAC:** Attribute-Based Access Control scoping each AWS Lambda's IAM role to exact DynamoDB key prefixes and API actions — *in plain English, every backend function only holds the key to its own locked drawer, so a bug in one function cannot read another function's data.*
+> - **RFC 8628 Device Authorization & OAuth 2.1 Replay Revocation:** Standardized second-screen code login paired with single-use rotating refresh tokens tracked by `familyId` — *in plain English, sign in on TV using a 6-character code/QR on your phone, and if a thief ever replays an old refresh token, the server instantly revokes the entire session.*
+> - **KMS Asymmetric Signing & Envelope Encryption:** Signing JWTs inside AWS Key Management Service hardware (`kms:Sign`) and encrypting stored partner tokens with a separate rotated symmetric key — *in plain English, private signing keys never exist in app memory, and stored third-party tokens stay unreadable even if someone dumps the database.*
+> - **Single-Flight Refresh:** Deduplicating simultaneous `401` token refreshes behind one shared in-flight Promise — *in plain English, if 5 API calls expire at the same instant, refresh the token once and replay all 5 instead of hammering the auth server 5 times.*
+> - **Denial-of-Wallet:** Abuse or runaway retry loops driving unbounded serverless billing — *in plain English, capping timeouts, concurrency, and retries so a bug or attacker cannot run up a surprise AWS bill.*
+
 1. **Untrusted 10-Foot Devices & Refresh-Token Hijacking:** Smart TVs and consoles cannot hold OAuth secrets safely, and password entry via D-pad fails UX and security bars. Static refresh tokens allow silent session theft.
 2. **Bypassable Client Entitlements & Stream Limits:** Client-side paywall, maturity, geo, and concurrent-stream gates are trivially defeated in browser DevTools.
 3. **Signing Key Exposure & Over-Privileged Serverless IAM:** Storing JWT/CloudFront private keys in Lambda env vars and attaching wildcard `dynamodb:*` / `Resource: "*"` IAM policies turns one handler bug into full account compromise.
 4. **Hot-Path Partner Token Decay & Audit Leaks:** Refreshing external partner OAuth tokens during playback adds tail latency; naive logs leak tokens and PII.
 5. **Cascading Partner Fan-Out Failures, Stale Pub/Sub Sockets & Orphaned PR Stacks:** Fanning out partner mutations across multiple linked accounts fails healthy siblings when one token is revoked; naive WebSocket broadcasts accumulate dead `410 Gone` DynamoDB rows and overwrite concurrent edits; un-ordered PR stack teardown leaves behind replicated edge/billing leaks.
+6. **Unstandardized Client API Consumption & Fragile Auth Recovery:** Direct `fetch` calls in views, ad-hoc token prop-drilling, mixed `async/await` + `.then()/.catch()`, swallowed generic errors, and naive `401` catch blocks that wipe user sessions during transient `5xx`/`429` backend outages cause silent lockouts, untriageable UI errors, and hung TV/browser requests.
 
 ---
 
@@ -55,6 +65,14 @@
 - **Checksum-Guarded Optimistic Sync & Self-Pruning Pub/Sub Broadcast (`MUST`):** Serverless state-sync and WebSocket channel broadcast services **MUST** verify deterministic canonical checksums before applying mutations (rejecting drift with `409 Conflict`), isolate subscription rows inside a dedicated `dynamodb:LeadingKeys` partition (`CHANNEL#*`), and auto-delete stale subscribers returning `410 Gone` during fan-out delivery.
 - **Ordered Ephemeral PR Teardown (`SHOULD` — Tier 2 Soft Heuristic):** Ephemeral per-PR serverless environments **SHOULD** wire a `pull_request: [closed]` GitHub OIDC teardown workflow that detaches replicated edge/distribution dependencies in reverse order before stack deletion, backed by S3 Lifecycle expiry so zero orphaned PR resources leak cloud spend.
 
+### 2.6 Standardized Client-Side API Consumption, Session Hygiene & OpenAPI Parity (`MUST` / `SHOULD`)
+- **Centralized DI Transport & Zero Raw `fetch` in UI (`MUST`):** UI components and views **MUST NOT** call raw `fetch` directly, mutate ad-hoc `window.*` user globals, or pass raw bearer tokens through component props/arguments. All HTTP requests **MUST** traverse a centralized typed DI HTTP client reading auth headers from scoped session state/selectors and enforcing explicit request cancellation/timeout bounds (`AbortSignal` + `timeoutMs`).
+- **Domain-Distinguishable Errors with Preserved `cause` (`MUST`):** Client API transports and domain adapters **MUST** throw structured, domain-distinguishable errors (`HttpApiError` carrying `domain`, `status`, `code`, `retryable`, and preserved `cause`) so UI error screens display stable diagnostic error codes and log each terminal failure once without duplicate console noise.
+- **Terminal `4xx` vs. Transient `5xx`/`429` Auth-Failure Isolation (`MUST`):** Single-flight `401` token refresh **MUST** classify refresh failures using both root `error.status` and `error.cause?.status`: only terminal `4xx` responses (`status >= 400 && status < 500 && status !== 408 && status !== 429`) clear local session credentials and trigger `onSessionExpired`. Transient `5xx`, `429`, or network outages **MUST** preserve the user's session so temporary backend blips never force mass sign-outs.
+- **Revoke-Before-Delete & Explicit Stage Origin Allowlists (`MUST`):** Sign-out and third-party account unlink flows **MUST** call upstream revocation before clearing local session/token records (and backend multi-token unlink flows **MUST** only delete tokens whose upstream revocation succeeded or returned already-revoked); backend CORS configs **MUST** specify explicit per-stage origin allowlists (zero credentialed `*` wildcards).
+- **Pure `async/await` & Required vs. Degraded Parallelism (`SHOULD` — Tier 2 Soft Heuristic):** Client services and state thunks **SHOULD** avoid mixing `async/await` with `.then()/.catch()`, use `Promise.all` for required parallel fetches, and use `Promise.allSettled` with structured `warn` logging for non-critical enrichments (playheads, skip cues, badges) so optional endpoint failures degrade gracefully without crashing primary screens.
+- **OpenAPI 3.1 Contract Parity & Surfaced Docs (`MUST`):** Every HTTP backend service **MUST** maintain an authoritative OpenAPI 3.1 (`*.yaml`) spec verified by automated route-parity tests and surfaced directly in the repository `README.md` with plain-English flow explanations and interactive Swagger/Redoc links.
+
 ---
 
 ## 3. IAM Isolation Verification
@@ -78,4 +96,4 @@ flowchart LR
 ## 4. Verification Checklist
 
 - [ ] Synthesized CloudFormation passes automated `aws-cdk-lib/assertions` checking zero `*` actions/resources, `dynamodb:LeadingKeys` partition locks, split KMS permissions, OIDC Permission Boundary attachment, API throttling / DLQ / Lambda bounds, and zero idle NAT Gateways.
-- [ ] Unit and dual-mode wire integration tests verify RFC 8628, OAuth 2.1 replay family revocation, `kid` multi-key JWKS rotation, `<= 900s` JWT TTL enforcement, `BEX-*` gates, proactive vault encryption/remediation, 3-bucket partner fan-out isolation, checksum-guarded sync with `410 Gone` subscriber pruning, OpenAPI route parity, and recursive audit redaction.
+- [ ] Unit and dual-mode wire integration tests verify RFC 8628, OAuth 2.1 replay family revocation, `kid` multi-key JWKS rotation, `<= 900s` JWT TTL enforcement, `BEX-*` gates, proactive vault encryption/remediation, 3-bucket partner fan-out isolation, checksum-guarded sync with `410 Gone` subscriber pruning, standardized client `HttpApiError` (`cause` + `AbortSignal`/`timeoutMs` + terminal-4xx vs transient-5xx/429 session isolation), OpenAPI 3.1 route parity, and recursive audit redaction.

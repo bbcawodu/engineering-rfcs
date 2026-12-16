@@ -8,13 +8,19 @@
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Twelve-Factor](https://img.shields.io/badge/Standard-Twelve--Factor%20V-22c55e.svg)
 
-[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001&nbsp;</kbd>](../rfc-001/README.md) [<kbd>&nbsp;RFC-003&nbsp;</kbd>](../rfc-003/README.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003: Zero-Trust IAM & APIs →**](../rfc-003/README.md)
 
 </div>
 
 ---
 
 ## 1. Problems Solved (BLUF)
+
+> **Key Terms (Formal & Plain Language):**
+> - **Normative (`MUST` / `SHOULD`):** Formal IETF RFC 2119 requirement levels — *in plain English, `MUST` is a hard rule enforced by automated tests, and `SHOULD` is a strong default you only skip with a documented reason.*
+> - **Build-Once Artifact Promotion (Twelve-Factor Factor V):** Compiling one immutable release bundle per commit SHA and configuring environments at runtime — *in plain English, build the app once and promote that exact tested bundle from PR preview → staging → production instead of rebuilding per environment.*
+> - **Preload Scanner Race:** The browser's speculative HTML parser fetching scripts/styles before a late-running `<base href>` script executes — *in plain English, if the URL prefix is set too late, the browser looks for JS files in the wrong folder and renders a blank page.*
+> - **Topological Publish-Before-Consume:** Publishing internal packages strictly from base libraries upward (Layer 0 → Layer 1 → Layer 2) — *in plain English, publish foundational packages first so downstream repos never fail `npm ci` trying to download versions that do not exist yet.*
 
 1. **Compile-Time Path Lock-In:** Baking `PUBLIC_URL` or Vite `base` at build time forces separate artifacts per environment (`dev`, `stg`, `prd`, PR previews), invalidating QA sign-off and breaking [Twelve-Factor Factor V](https://12factor.net/build-release-run).
 2. **Preload Scanner Race on Dynamic Subpaths:** Injecting `<base href>` after HTML parsing starts lets the browser preload scanner fire `<script src="./entry.js">` against the wrong root path.
@@ -30,7 +36,7 @@
 Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in strict priority order:
 1. Explicit programmatic override
 2. `window.__BUILD_ONCE_BASE_PATH__`
-3. `<meta name="build-once-base-path" content="...">`
+3. `<meta name="app-base-path" content="...">` (must appear in `<head>` before the inline bootstrap `<script>`)
 4. Matched URL mount patterns (`/previews/pr-<n>`, `/releases/<id>`)
 5. Root fallback `'/'`
 

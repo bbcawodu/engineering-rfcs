@@ -8,12 +8,12 @@
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#active-rfc-index)
 [![Active RFCs: 3](https://img.shields.io/badge/Active%20RFCs-3-22c55e.svg)](#active-rfc-index)
 
-[<kbd>&nbsp;RFC-001: Style & Testing&nbsp;</kbd>](./rfcs/rfc-001/README.md) [<kbd>&nbsp;RFC-002: Build-Once SPA&nbsp;</kbd>](./rfcs/rfc-002/README.md) [<kbd>&nbsp;RFC-003: Zero-Trust IAM&nbsp;</kbd>](./rfcs/rfc-003/README.md) [<kbd>&nbsp;Security Policy&nbsp;</kbd>](./SECURITY.md) [<kbd>&nbsp;Contributing&nbsp;</kbd>](./CONTRIBUTING.md)
+**Jump to:** &nbsp; [**📐 RFC-001: Style & Testing →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003: Zero-Trust IAM & APIs →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md) &nbsp;·&nbsp; [**🤝 Contributing →**](./CONTRIBUTING.md)
 
 </div>
 
 > [!TIP]
-> Every RFC follows a **hub-and-spoke, problem-first** structure: concrete operational failures and costs first, mapped 1-to-1 to normative `RFC 2119` invariants, automated CI/AST gates, and binary checklists.
+> Every RFC follows a **hub-and-spoke, problem-first** structure: concrete operational failures and costs first, mapped 1-to-1 to **normative (`RFC 2119`)** invariants *(formal: binding specification requirement levels; plain language: `MUST` = non-negotiable rule enforced by CI, `SHOULD` = strong default you can override with justification)*, automated CI/AST gates, and binary checklists. Each RFC pairs formal engineering terms with plain-language definitions on first occurrence.
 
 <details>
 <summary><b>Table of Contents</b></summary>
@@ -32,7 +32,7 @@
 | :-: | :--- | :---: | :--- |
 | **[RFC-001](./rfcs/rfc-001/README.md)** | Full-Stack Engineering Coding Style, Abstraction Boundaries, Semantic Readability, Invariant Governance & Merge-Gate Testing *(Hub + 5 Chapters)* | `Active (v2.4)` | `lint-rfc001.ts` AST linter, `audit_rfc.py`, `audit_doc_hero.py`, `check-coverage-gate.ts`, `.github/rulesets/main-branch-protection.json` |
 | **[RFC-002](./rfcs/rfc-002/README.md)** | Build-Once Runtime Base-Path, Subpath Edge Routing, Preview SEO Isolation, Injectable Registries & Packaged Smart TV Delivery | `Active (v1.2)` | `@build-once-spa/{runtime-base-path,vite,cdk-spa-preview,deploy-cli,npm-publisher}` + CloudFront JS 2.0 + `X-Robots-Tag` + `CodeArtifactRegistryConstruct` + local edge simulator |
-| **[RFC-003](./rfcs/rfc-003/README.md)** | Zero-Trust Client Auth, Least-Privilege Serverless IAM, Partner Fan-Out, Checksum Sync & Denial-of-Wallet Boundaries | `Active (v1.2)` | AWS CDK IAM/concurrency/DLQ assertion tests (`0` wildcard `*` policies, `dynamodb:LeadingKeys`, split KMS keys, `kid` JWKS rotation, 3-bucket partner fan-out, `410 Gone` channel pruning, OIDC Permission Boundary) |
+| **[RFC-003](./rfcs/rfc-003/README.md)** | Zero-Trust Client Auth, Client API Consumption Standards, Least-Privilege Serverless IAM, Partner Fan-Out & Denial-of-Wallet Boundaries | `Active (v1.3)` | AWS CDK IAM/concurrency/DLQ assertions (`0` wildcard `*`, `dynamodb:LeadingKeys`, split KMS keys, `kid` JWKS rotation), standardized `HttpApiError` + terminal-4xx session isolation, 3-bucket partner fan-out, `410 Gone` pruning, OpenAPI 3.1 parity, OIDC Permission Boundary |
 
 ---
 
@@ -42,7 +42,7 @@
 flowchart TD
     RFC1["RFC-001: Coding Style, Readability & Invariants (v2.4)"] --> GATE["Automated CI & GitHub Main Rulesets"]
     RFC2["RFC-002: Build-Once SPA, Preview SEO, Registries & TV Delivery (v1.2)"] --> GATE
-    RFC3["RFC-003: Zero-Trust Auth, IAM, Fan-Out & Sync (v1.2)"] --> GATE
+    RFC3["RFC-003: Zero-Trust Auth, Client API Standards & IAM (v1.3)"] --> GATE
     GATE --> R1["Delivery Platform & Tooling"]
     GATE --> R2["Modular Client Components"]
     GATE --> R3["Multi-Target Media Composer"]
