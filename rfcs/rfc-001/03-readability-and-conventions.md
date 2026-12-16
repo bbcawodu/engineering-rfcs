@@ -20,9 +20,9 @@
 
 Full domain slices and backend services **SHOULD** follow the canonical directory layouts below; small single-purpose packages **MAY** flatten unused subdirectories provided layer isolation, explicit barrel `index.ts` exports, and zero junk-drawer `*Utils` monoliths (**`MUST`**) are preserved.
 
-#### Nested `package.json` & Domain Documentation Boundary (`MUST` / `SHOULD`)
-* **True Publishable Package Roots (`MUST`):** Place a standalone `package.json`, `README.md`, and `DEMO.md` **only** at real workspace/publish package boundaries (e.g., monorepo `packages/<pkg>/`) or generate them deterministically from a single package-spec manifest into `dist-packages/<pkg>/` at build time.
-* **Internal Multi-Package Source Domains (`MUST NOT` duplicate `package.json` / `SHOULD` add domain `README.md`):** Do **not** place hand-maintained `package.json` files inside internal `src/<domain>/` directories when a build manifest splits that domain into multiple granular packages (prevents dual-source drift and Node ESM boundary conflicts). Instead, complex multi-package source domains (`>= 2` emitted packages or `> 5` subdirs) **SHOULD** include a concise, single-screen `src/<domain>/README.md` mapping subdirs → published packages, install/publish commands, targeted tests, and links to the canonical root `DEMO.md`.
+#### Nested `package.json`, Filesystem-to-Package Bijection & Domain Documentation Boundary (`MUST` / `SHOULD`)
+* **Filesystem-to-Package Bijection (`SHOULD` — Tier 2 Soft Heuristic; `MUST` for Multi-Package npm Repos):** Multi-package repositories publishing granular npm packages **MUST** mirror their exact published package graph directly on the filesystem via real npm workspaces (`packages/<pkg-dir>/package.json` + `packages/<pkg-dir>/src/`) rather than projecting virtual packages from a flat `src/` tree via build-time file-slicing or regex import-rewriting scripts. Every file path (e.g., `packages/ui-catalog/src/account/SbcAuthGate.ts`) then immediately declares its owning atomic package (`@openwebclient/ui-catalog`), enables native TypeScript dependency-boundary enforcement, and eliminates brittle source-map rewriting.
+* **True Publishable Package Roots (`MUST`):** Place a standalone `package.json`, `tsconfig.json`, and `README.md` at each workspace package root under `packages/<pkg>/`, and keep root `src/` (if retained for umbrella backward compatibility) strictly as thin re-export barrels.
 
 #### A. Client Vertical-Slice / Feature Package Topology
 ```text
