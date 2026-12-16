@@ -4,11 +4,11 @@
 
 **Section 6 — Client safe-default capability contracts, legacy TV safety, and serverless Middleware-DI pipelines.**
 
-![RFC-001 v2.4](https://img.shields.io/badge/RFC--001-v2.4%20Active-0ea5e9.svg)
+![RFC-001 v2.5](https://img.shields.io/badge/RFC--001-v2.5%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-02%20DI%20%26%20Backend-22c55e.svg)
 
-[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001 Overview&nbsp;</kbd>](./README.md) [<kbd>&nbsp;01 Architecture&nbsp;</kbd>](./01-architecture-and-isolation.md) [<kbd>&nbsp;02 DI & Backend&nbsp;</kbd>](./02-backend-middleware-di.md) [<kbd>&nbsp;03 Readability&nbsp;</kbd>](./03-readability-and-conventions.md) [<kbd>&nbsp;04 Testing & Gates&nbsp;</kbd>](./04-testing-and-merge-gates.md) [<kbd>&nbsp;05 Checklist&nbsp;</kbd>](./05-checklist-and-anti-patterns.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 Overview →**](./README.md) &nbsp;·&nbsp; [**01 Architecture →**](./01-architecture-and-isolation.md) &nbsp;·&nbsp; [**02 DI & Backend →**](./02-backend-middleware-di.md) &nbsp;·&nbsp; [**03 Readability →**](./03-readability-and-conventions.md) &nbsp;·&nbsp; [**04 Testing & Gates →**](./04-testing-and-merge-gates.md) &nbsp;·&nbsp; [**05 Checklist →**](./05-checklist-and-anti-patterns.md)
 
 </div>
 
@@ -93,6 +93,8 @@ Code targeting Smart TVs, consoles, or embedded browsers:
 * **MUST NOT** call modern host APIs (`window.crypto.randomUUID`, `globalThis`, vendor globals `window.tizen`/`window.webOS`/`window.VIZIO`/`window.Hisense`) without presence guards and graceful fallbacks.
 * **MUST** wrap external script loaders and optional platform side effects in isolated `try/catch` blocks that log warnings and degrade safely to the default context.
 * **MUST NOT** rely solely on raw `{ once: true }` DOM event-listener options on legacy Smart TV WebViews without explicit teardown/removal emulation, and **MUST** isolate multi-controller gamepad/input state per `gamepad.index` with deadzone/repeat gating.
+* **Legacy-Safe `Error.cause` Assignment (`MUST` — Tier 1):** Browser and legacy-compatible `Error` subclasses (`HttpApiError`) **MUST** assign `this.cause = cause` explicitly as an instance property rather than relying solely on ES2022 `super(message, { cause })`, which older ES2017 Smart TV WebViews silently drop.
+* **Bi-Directional (RTL) Layout & Viewport-Clamped Overlays (`SHOULD` — Tier 2):** Interactive UI controls (seekbars, progress overlays, content rating badges, menus) **SHOULD** use CSS logical properties (`inset-inline-start`, `inset-inline-end`, `border-inline-start`), respect `dir="rtl"` in horizontal scrubbing/navigation math, clamp floating previews within viewport bounds, and declare explicit foreground/background contrast pairs across orientation and theme transitions.
 
 ### 6.6 Backend Middleware-Injected Service Architecture (`MUST`)
 
@@ -115,7 +117,7 @@ flowchart LR
 2. **Immutable Middleware Dependency Injection (`src/middleware/injectDependencies.ts` + `src/services/index.ts`) (`MUST`):**
    * Services are wired ONCE in a typed `createServices(config): Promise<Services>` factory using explicit constructor injection (`new RichPresenceService(config, tableName, authService)`), typed by `src/types/dependencies.ts`.
    * The `injectDependencies` middleware attaches dependencies immutably (`return next({ ...event, dependencies })`).
-   * **Prohibited Anti-Pattern (`MUST NOT`):** Repeatedly instantiating `new SomeService(process.env.X, ...)` inside individual controller functions—this couples handlers directly to environment variables and blocks clean unit testing.
+   * **Prohibited Anti-Pattern (`MUST NOT`):** Repeatedly instantiating `new SomeService(process.env.X, ...)` or reading `process.env.*` directly inside `controllers/`—this couples handlers directly to environment variables, breaks unit test isolation, and is mechanically rejected by the RFC-001 AST linter.
 3. **Thin Controllers & Standardized Envelopes (`src/controllers/`) (`MUST`):**
    * Controllers perform **only three operations**:
      1. Parse and validate inputs with immediate early-return `createFailedResponse("Invalid Request", "<exact field message>", 400)`.
@@ -129,5 +131,6 @@ flowchart LR
 5. **Event-Driven Serverless Pipelines & Storage Conventions (`SHOULD`):**
    * Use single-table composite sort keys (`sk = "${prefix}-${upstreamService}-${id}"`) with explicit consistency flags (`ConsistentRead: true`, `ScanIndexForward: true`) annotated with concise *why* comments (`// wait for writes to complete before reading`).
    * For expiring external credentials, prefer **proactive TTL-driven background refresh** (`ttl = now + expiresIn - REFRESH_BUFFER`) emitting DynamoDB Stream → SNS → async refresh worker rather than blocking hot user requests.
+   * **In-Memory Streaming Archive & Asset MIME Safety (`SHOULD` — Tier 2):** Serverless asset/package ingestion handlers **SHOULD** decompress bounded archives in memory (avoiding `/tmp` exhaustion), skip non-file directory entries and reject path traversal (`..`), assign explicit MIME types, and classify text (`utf8` for `.js`, `.json`, `.html`, `.css`, `.svg`) vs. binary encodings deterministically.
 
 ---

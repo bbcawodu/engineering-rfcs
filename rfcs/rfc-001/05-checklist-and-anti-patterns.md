@@ -4,11 +4,11 @@
 
 **Sections 12 and 13 — Concrete Before/After refactors and binary PR/AI review checklist.**
 
-![RFC-001 v2.4](https://img.shields.io/badge/RFC--001-v2.4%20Active-0ea5e9.svg)
+![RFC-001 v2.5](https://img.shields.io/badge/RFC--001-v2.5%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-05%20Checklist-22c55e.svg)
 
-[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001 Overview&nbsp;</kbd>](./README.md) [<kbd>&nbsp;01 Architecture&nbsp;</kbd>](./01-architecture-and-isolation.md) [<kbd>&nbsp;02 DI & Backend&nbsp;</kbd>](./02-backend-middleware-di.md) [<kbd>&nbsp;03 Readability&nbsp;</kbd>](./03-readability-and-conventions.md) [<kbd>&nbsp;04 Testing & Gates&nbsp;</kbd>](./04-testing-and-merge-gates.md) [<kbd>&nbsp;05 Checklist&nbsp;</kbd>](./05-checklist-and-anti-patterns.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 Overview →**](./README.md) &nbsp;·&nbsp; [**01 Architecture →**](./01-architecture-and-isolation.md) &nbsp;·&nbsp; [**02 DI & Backend →**](./02-backend-middleware-di.md) &nbsp;·&nbsp; [**03 Readability →**](./03-readability-and-conventions.md) &nbsp;·&nbsp; [**04 Testing & Gates →**](./04-testing-and-merge-gates.md) &nbsp;·&nbsp; [**05 Checklist →**](./05-checklist-and-anti-patterns.md)
 
 </div>
 
@@ -75,10 +75,10 @@ Use this binary checklist in every PR review, refactor plan, or AI agent prompt 
 
 ### Backend Middleware DI, Services & Pipelines
 - [ ] Routers compose pure middleware chains (`gateway → initConfig → injectDependencies → controller`) with zero business logic.
-- [ ] Services are created once in `createServices(config)` with constructor-injected collaborators and passed immutably via `event.dependencies`—zero inline `new Service(process.env...)` in controllers.
+- [ ] Services are created once in `createServices(config)` with constructor-injected collaborators and passed immutably via `event.dependencies`—zero inline `new Service(process.env...)` or direct `process.env.*` reads in `controllers/`.
 - [ ] Controllers validate inputs with early-return `createFailedResponse`, call one service method, map known errors to standardized `{ code, type, message, data? }` envelopes, and rethrow unknown 5xx errors.
-- [ ] Retries enforce `maxTrys`/`tryCount` ceilings, never retry `429` or corrupt credentials, and auto-remediate corrupt/exhausted tokens; batch `Promise.all` fan-outs isolate per-item errors.
-- [ ] Legacy TV/console code never relies solely on raw `{ once: true }` listeners without explicit teardown and isolates multi-controller input by `gamepad.index` (§6.5).
+- [ ] Retries enforce `maxTrys`/`tryCount` ceilings, never retry `429` or corrupt credentials, and auto-remediate corrupt/exhausted tokens; batch `Promise.all` fan-outs isolate per-item errors; bounded archive ingestion decompresses in memory with file-only filtering and explicit MIME/encoding classification (§6.6).
+- [ ] Legacy TV/console code never relies solely on raw `{ once: true }` listeners without explicit teardown, isolates multi-controller input by `gamepad.index`, assigns `this.cause` explicitly on `Error` subclasses (never relying solely on ES2022 `super(msg, { cause })`), and uses RTL-safe CSS logical properties + viewport-clamped overlays (§6.5).
 - [ ] External/cross-repo HTTP services maintain a contract-first `open-api.yaml` verified by an automated route-parity test (§6.6); event-driven storage defines composite sort keys and documented consistency/TTL semantics.
 
 ### Granularity, Topology, Naming & Control Flow
@@ -86,8 +86,8 @@ Use this binary checklist in every PR review, refactor plan, or AI agent prompt 
 - [ ] No junk-drawer `*Utils` files combining multiple signal sources (`deviceDetection/{index,userAgent,deviceAPI}`).
 - [ ] Symmetrical domain accessors use parametric factories with greppable comments above computed keys.
 - [ ] Every capability context spreads `...initialState.<context>` first with safe no-op defaults; all consumers read state via atomic `select*` selectors.
-- [ ] Startup/factory boundaries throw `TypeError` on missing config; background telemetry actions warn + early-return; unload handlers use unload-safe transports with idempotency guards.
-- [ ] Async values preserve tri-state semantics (`undefined` vs. `null` vs. resolved); client errors use the 5-tier `ErrorManager` taxonomy; external data self-heals and quarantines corrupt entries.
+- [ ] Startup/factory boundaries throw `TypeError` on missing config; background telemetry/enrichment actions warn (`console.warn`, never `console.error`) + early-return; expected business gates log at `info`; zero silent empty `catch {}` blocks exist in non-test production code (§8.2).
+- [ ] Async values preserve tri-state semantics (`undefined` vs. `null` vs. resolved); client errors use the 5-tier `ErrorManager` taxonomy; external data guards iterables before looping, renders empty collections cleanly, heals missing required node properties centrally at ingestion, and quarantines corrupt entries (§8.4).
 - [ ] Zero compile-time base-path/env lock-in; dynamic assets/entry scripts route through the build-once runtime resolver; bootstrap executes as linear gated stages.
 - [ ] Non-test modules target `<= 150 LOC` (`SHOULD`, cohesion review trigger) and stay `<= 250 LOC` (`MUST`, hard anti-monolith ceiling) with at most one exported class per file (§5.1).
 - [ ] Cross-package imports use bare package specifiers, intra-slice imports use relative paths, deep cross-slice imports (`>= 3` hops) prefer standard `#*` subpath imports, and published libraries never emit `tsconfig.json` `paths` aliases (§7.6).
@@ -98,7 +98,7 @@ Use this binary checklist in every PR review, refactor plan, or AI agent prompt 
 - [ ] 1:1 co-located `__tests__/` exist on client slices and mirrored `__tests__/unit/` + `__mocks__/` on backend services, using `sut` and deterministic `beforeEach` resets.
 - [ ] Shared domain mocks use `mockFactory<T>(defaults)(overrides)` inside `__fixtures__/`; factory tests assert every omitted required config key throws `TypeError`.
 - [ ] Tests follow expressive behavioral grammar (`describe -> it('should ... when ...')`, one scenario per `it`, zero coverage theater), cover all four behavioral quadrants, and span Unit + Integration/CDK-IAM + Headless E2E tiers.
-- [ ] CI enforces scoped coverage safety floors (`lines >= 80%`, `branches >= 75%`, `functions >= 80%`), strict TS, RFC-001 AST lint, PR quality contract, and secret/publish-safety scans, backed by `main` branch protection rulesets rejecting non-compliant PRs.
+- [ ] CI enforces explicit reviewable coverage safety floors (`lines >= 80%`, `branches >= 75%`, `functions >= 80%`, zero `autoUpdate: true` drift), anti-snapshot-bloat behavioral specs, strict TS, RFC-001 v2.5 AST lint (`0` empty catches, `0` controller `process.env`), `.nvmrc` toolchain pinning, PR quality contract, and secret/publish-safety scans, backed by `main` branch protection rulesets rejecting non-compliant PRs.
 - [ ] Client changes are verified on a live deployed preview (or full edge-parity server) across happy and sad paths, satisfying all sections of the PR Quality Contract.
 
 ### Invariant Governance, Efficiency Heuristics & Granular Repo Sync (`§14.1`)

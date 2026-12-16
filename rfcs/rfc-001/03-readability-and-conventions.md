@@ -4,11 +4,11 @@
 
 **Sections 7 and 8 — Canonical slice layouts, causal statement order, contract JSDoc, tri-state async, and 5-tier error taxonomy.**
 
-![RFC-001 v2.4](https://img.shields.io/badge/RFC--001-v2.4%20Active-0ea5e9.svg)
+![RFC-001 v2.5](https://img.shields.io/badge/RFC--001-v2.5%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-03%20Readability-22c55e.svg)
 
-[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001 Overview&nbsp;</kbd>](./README.md) [<kbd>&nbsp;01 Architecture&nbsp;</kbd>](./01-architecture-and-isolation.md) [<kbd>&nbsp;02 DI & Backend&nbsp;</kbd>](./02-backend-middleware-di.md) [<kbd>&nbsp;03 Readability&nbsp;</kbd>](./03-readability-and-conventions.md) [<kbd>&nbsp;04 Testing & Gates&nbsp;</kbd>](./04-testing-and-merge-gates.md) [<kbd>&nbsp;05 Checklist&nbsp;</kbd>](./05-checklist-and-anti-patterns.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 Overview →**](./README.md) &nbsp;·&nbsp; [**01 Architecture →**](./01-architecture-and-isolation.md) &nbsp;·&nbsp; [**02 DI & Backend →**](./02-backend-middleware-di.md) &nbsp;·&nbsp; [**03 Readability →**](./03-readability-and-conventions.md) &nbsp;·&nbsp; [**04 Testing & Gates →**](./04-testing-and-merge-gates.md) &nbsp;·&nbsp; [**05 Checklist →**](./05-checklist-and-anti-patterns.md)
 
 </div>
 
@@ -234,7 +234,10 @@ Async data and entitlement states **MUST** distinguish three semantically differ
 * **Tier A — Fatal Startup / Factory Validation (`MUST throw TypeError`):**
   * Plugin factories (`VideoPlayerCatalog(context, config)`, `RichPresence(context, config)`), store initializers, and service constructors **MUST** validate required configuration synchronously and throw an explicit `TypeError` naming every required field (`config must contain titleServiceBase, playbackServiceBase, ...`).
 * **Tier B — Non-Fatal Background / Telemetry Runtime Validation (`MUST warn + early return`):**
-  * Non-critical background actions (e.g., watch-history progress ticks, presence pings, analytics beacons) **MUST** validate every required payload field (`!payload.videoId`, `!Number.isFinite(payload.checkpoint)`), log `console.warn(new TypeError(...))` including the serialized payload, and return cleanly so malformed telemetry **never** crashes playback or UI navigation.
+  * Non-critical background actions (e.g., watch-history progress ticks, skip cues, presence pings, analytics beacons) **MUST** validate every required payload field (`!payload.videoId`, `!Number.isFinite(payload.checkpoint)`), log `console.warn(...)` (never `console.error`), and return cleanly so malformed telemetry **never** crashes playback or pollutes technical error alerts.
+* **Log-Level Severity Separation (`SHOULD` — Tier 2):** Reserve `error`-level logging strictly for unrecoverable technical crashes and P0 faults; emit optional/degraded enrichment failures (skip cues, watch history, presence) at `warn`, and expected business restriction gates (paywall, maturity, geo-lock) at `info`.
+* **Zero Silent Empty `catch {}` Blocks (`MUST NOT` — Tier 1):** Non-test production code **MUST NOT** contain empty `catch {}` blocks that silently swallow failures. Every `catch` block must either recover with an explicit return/fallback, log at the appropriate severity, rethrow a typed domain error, or document why ignoring is provably safe.
+* **Strict Equality (`MUST` — Tier 1):** Prefer strict equality (`===` / `!==`) over loose coercive equality (`==` / `!=`).
 * **Linear Guard Clauses (`SHOULD` / `MUST`):**
   * Entrypoints, controllers, hooks, and watchers **SHOULD** use flat early-return guard clauses (`max nesting depth <= 2`) and **MUST NOT** exceed nesting depth `3` (avoiding artificial micro-helper extraction for legitimate `for → if → try` loops).
 * **Transport-Aware Lifecycle & Idempotency Guards (`MUST`):**
@@ -250,14 +253,17 @@ Raw untyped `throw new Error('Something failed')` is **PROHIBITED** in productio
 5. **Route Prefix Map (`ErrorPrefixes` + `ROUTE_CATEGORIES`):** Maps active route (`/video` → `PL`, `/detail` → `CD`, `/watchlist` → `WL`) automatically onto error codes.
 
 ### 8.4 Self-Healing Boundaries, Corruption Quarantine & Partial-Failure Fan-Out (`MUST`)
-1. **Self-Healing Data Boundaries:**
-   * Route all external, persisted, or user-authored graph/document/DTO data through a single normalization boundary (`addMissingPropsToNode`, `normalizeCatalogItem`).
+1. **Self-Healing Data Boundaries & Central Node Hydration:**
+   * Route all external, persisted, or user-authored graph/document/DTO data through a single normalization boundary (`addMissingPropsToNode`, `normalizeCatalogItem`) **regardless of entry path** (creation, paste, hydration, or remote sync) so required defaults are guaranteed present before rendering.
    * Heal missing structural invariants with safe typed defaults so downstream renderers never crash.
-   * Emit an explicit diagnostic `Error` log (never swallow silently) and surface non-blocking feedback when user-authored state is repaired.
-2. **Defensive Corruption Quarantine (`markCorruptVideos`):**
+   * Emit an explicit diagnostic log (never swallow silently) and surface non-blocking feedback when user-authored state is repaired.
+2. **Iterable & Empty-Collection Boundary Safety (`MUST` — Tier 1):**
+   * Guard untrusted external or stream-unmarshalled payloads before iteration (`Array.isArray(items)` or `Symbol.iterator in Object(items)`).
+   * Every screen or rail consumer (home feeds, continue watching, watchlists) **MUST** treat empty or absent collections (`[]` / `undefined`) as valid first-class states without blocking initial mount.
+3. **Defensive Corruption Quarantine (`markCorruptVideos`):**
    * Mark and filter malformed entries in multi-item upstream payloads (video source lists, catalog rails) rather than throwing on the first bad item.
    * Emit a loud structured diagnostic error (`ALL VIDEOS CORRUPTED ERROR: ...`) only when zero healthy candidates remain.
-3. **Partial-Failure-Tolerant Batch Fan-Out:**
+4. **Partial-Failure-Tolerant Batch Fan-Out:**
    * Inside `Promise.all(items.map(...))` fan-outs (multi-token updates, SNS/Stream batches), wrap each item in an isolated `try/catch` so one failure never aborts healthy siblings.
    * Log full structured upstream context (`error.response?.data`) per failed item.
    * Collect errors into an `errors[]` array and rethrow `errors[0]` only after the batch settles (or skip per-record in idempotent stream workers).

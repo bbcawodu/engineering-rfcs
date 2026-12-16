@@ -4,11 +4,11 @@
 
 **Sections 4, 5, and 9 — Zero-Platform-Awareness, plugin decoupling, 4-tier granularity, and runtime environment independence.**
 
-![RFC-001 v2.4](https://img.shields.io/badge/RFC--001-v2.4%20Active-0ea5e9.svg)
+![RFC-001 v2.5](https://img.shields.io/badge/RFC--001-v2.5%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-01%20Architecture-22c55e.svg)
 
-[<kbd>&nbsp;RFC Hub&nbsp;</kbd>](../../README.md) [<kbd>&nbsp;RFC-001 Overview&nbsp;</kbd>](./README.md) [<kbd>&nbsp;01 Architecture&nbsp;</kbd>](./01-architecture-and-isolation.md) [<kbd>&nbsp;02 DI & Backend&nbsp;</kbd>](./02-backend-middleware-di.md) [<kbd>&nbsp;03 Readability&nbsp;</kbd>](./03-readability-and-conventions.md) [<kbd>&nbsp;04 Testing & Gates&nbsp;</kbd>](./04-testing-and-merge-gates.md) [<kbd>&nbsp;05 Checklist&nbsp;</kbd>](./05-checklist-and-anti-patterns.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 Overview →**](./README.md) &nbsp;·&nbsp; [**01 Architecture →**](./01-architecture-and-isolation.md) &nbsp;·&nbsp; [**02 DI & Backend →**](./02-backend-middleware-di.md) &nbsp;·&nbsp; [**03 Readability →**](./03-readability-and-conventions.md) &nbsp;·&nbsp; [**04 Testing & Gates →**](./04-testing-and-merge-gates.md) &nbsp;·&nbsp; [**05 Checklist →**](./05-checklist-and-anti-patterns.md)
 
 </div>
 
@@ -181,5 +181,8 @@ When identical domain accessors or transformations repeat across symmetrical sta
      4. Device/Platform capability detection & vendor script loading (`InitDeviceInfo`),
      5. Device-dependent modules (`Analytics`, `NetworkDetector`, `SystemUI`, `AppRouter`, `OnScreenKeyboard`) (`InitDeviceInfoDependentModules`).
    * No downstream stage **MAY** mount before its upstream readiness predicate is satisfied.
+4. **Intra-App SPA Navigation vs. Cross-App Hard Navigation & Visibility Lifecycle (`SHOULD` — Tier 2 Soft Heuristic):**
+   * Intra-app route transitions **SHOULD** use client-side SPA/hash routing to avoid full-document reload latency and state loss on Smart TVs; hard document navigation (`window.location.assign` / `replace`) **SHOULD** be reserved strictly for cross-app or cross-origin exits.
+   * App resume and `visibilitychange` lifecycle hooks **MUST** guard fallback redirects safely with idempotent teardown so backgrounding/resuming a TV app never traps users in navigation loops.
 
 ---

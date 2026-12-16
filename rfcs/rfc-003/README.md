@@ -4,7 +4,7 @@
 
 **Defines the server-only security boundary for Smart TV/console activation, OAuth 2.1 replay protection, DynamoDB concurrency leases, KMS edge signing, and AWS IAM blast-radius isolation.**
 
-![RFC-003](https://img.shields.io/badge/RFC--003-v1.4%20Active-0ea5e9.svg)
+![RFC-003](https://img.shields.io/badge/RFC--003-v1.5%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Security](https://img.shields.io/badge/IAM-Zero%20Wildcards-FF9900.svg)
 
@@ -67,7 +67,8 @@
 
 ### 2.6 Standardized Client-Side API Consumption, Session Hygiene & OpenAPI Parity (`MUST` / `SHOULD`)
 - **Centralized DI Transport & Zero Raw `fetch` in UI (`MUST`):** UI components and views **MUST NOT** call raw `fetch` directly, mutate ad-hoc `window.*` user globals, or pass raw bearer tokens through component props/arguments. All HTTP requests **MUST** traverse a centralized typed DI HTTP client reading auth headers from scoped session state/selectors and enforcing explicit request cancellation/timeout bounds (`AbortSignal` + `timeoutMs`).
-- **Domain-Distinguishable Errors with Preserved `cause` (`MUST`):** Client API transports and domain adapters **MUST** throw structured, domain-distinguishable errors (`HttpApiError` carrying `domain`, `status`, `code`, `retryable`, and preserved `cause`) so UI error screens display stable diagnostic error codes and log each terminal failure once without duplicate console noise.
+- **Domain-Distinguishable Errors with Legacy-Safe Preserved `cause` (`MUST`):** Client API transports and domain adapters **MUST** throw structured, domain-distinguishable errors (`HttpApiError` carrying `domain`, `status`, `code`, `retryable`, and explicit instance-assigned `this.cause` so ES2017 Smart TV WebViews never drop root causes when `super(message, { cause })` is unsupported) so UI error screens display stable diagnostic error codes and log each terminal failure once without duplicate console noise.
+- **Log-Level Severity Separation (`SHOULD` — Tier 2 Soft Heuristic):** Log non-critical background enrichment/telemetry failures (watch-history ticks, skip cues, presence) at `warn` and expected business restriction gates (`BEX-*`) at `info`—reserving `error` strictly for genuine technical failures and unrecoverable crashes.
 - **Terminal `4xx` vs. Transient `5xx`/`429` Auth-Failure Isolation (`MUST`):** Single-flight `401` token refresh **MUST** classify refresh failures using both root `error.status` and `error.cause?.status`: only terminal `4xx` responses (`status >= 400 && status < 500 && status !== 408 && status !== 429`) clear local session credentials and trigger `onSessionExpired`. Transient `5xx`, `429`, or network outages **MUST** preserve the user's session so temporary backend blips never force mass sign-outs.
 - **Revoke-Before-Delete & Explicit Stage Origin Allowlists (`MUST`):** Sign-out and third-party account unlink flows **MUST** call upstream revocation before clearing local session/token records (and backend multi-token unlink flows **MUST** only delete tokens whose upstream revocation succeeded or returned already-revoked); backend CORS configs **MUST** specify explicit per-stage origin allowlists (zero credentialed `*` wildcards).
 - **Pure `async/await` & Required vs. Degraded Parallelism (`SHOULD` — Tier 2 Soft Heuristic):** Client services and state thunks **SHOULD** avoid mixing `async/await` with `.then()/.catch()`, use `Promise.all` for required parallel fetches, and use `Promise.allSettled` with structured `warn` logging for non-critical enrichments (playheads, skip cues, badges) so optional endpoint failures degrade gracefully without crashing primary screens.

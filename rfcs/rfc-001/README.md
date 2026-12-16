@@ -2,9 +2,9 @@
 
 # RFC-001: Full-Stack Engineering Coding Style, Abstraction Boundaries & Modularity Specification
 
-**Executive Spine (v2.4) — Problem-first full-stack engineering standard for client libraries, app composers, build tooling, and AWS serverless services.**
+**Executive Spine (v2.5) — Problem-first full-stack engineering standard for client libraries, app composers, build tooling, and AWS serverless services.**
 
-![RFC-001 v2.4](https://img.shields.io/badge/RFC--001-v2.4%20Active-0ea5e9.svg)
+![RFC-001 v2.5](https://img.shields.io/badge/RFC--001-v2.5%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-Executive%20Spine-22c55e.svg)
 
@@ -18,7 +18,7 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-001` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v2.4`) |
+| **Status** | Active Specification (`v2.5`) |
 | **Scope** | All client applications, shared component/plugin libraries, platform SDKs, build/deploy tooling, and API/event-driven serverless backend services |
 | **Normative Language** | `MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHOULD`, `MAY`, and `OPTIONAL` follow [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119) *(plain language: **`MUST`** = hard rule enforced by CI/reviews; **`SHOULD`** = strong default with documented exceptions; **`MAY`** = optional)*. |
 
@@ -31,6 +31,7 @@
 | **Dependency Injection (DI)** | Passing external dependencies (backends, loggers, clocks) into factories via typed interfaces rather than hardcoding imports. | Swap a commercial streaming API for a local Jellyfin server or an in-memory test double without editing UI code. |
 | **Atomic Selector (`select*`)** | Pure read-only accessor function decoupling callers from internal store nesting. | Components ask for `selectActiveProfile(state)` instead of digging through `state.a.b.c`, so refactors do not break views. |
 | **Semantic Readability (§7.5)** | Separating guard, setup, compute, and commit phases visually and documenting exported contracts with intent-level JSDoc. | Break functions into clear visual paragraphs with short "why" comments on shared types so reviewers scan fast. |
+| **Post-Departure Mechanical Guardrails (§14.1)** | Promoting architecture boundaries from tribal reviewer memory into blocking CI AST checks so standards survive engineer rotation. | If a rule only lives in one person's head, it erodes the week they switch teams—encode it into the linter instead. |
 
 ### Specification Chapters
 
@@ -182,7 +183,7 @@ Adopt **Option 1 (Layered Capability-Contract, Plugin-Registry & Middleware-DI A
 
 ---
 
-### 14.1 Active Amendment (`v2.4`): Invariant-Based Governance, Predicate Calibration & Granular Repo Sync
+### 14.1 Active Amendment (`v2.5`): Invariant-Based Governance, Predicate Calibration, Post-Departure Guardrails & Granular Repo Sync
 
 > **Problem Statement:** Teams and AI agents frequently uncover major architectural insights during implementation or incident triage (e.g., shifting from ad-hoc procedural checklists to enforceable invariants, or discovering that a rigid numeric metric like LOC/coverage/folder layout is causing proxy gaming). Without an explicit **Design-Shift Protocol** and **Granular Repo Sync**, insights stay trapped in chat history or trigger chaotic big-bang refactors.
 
@@ -191,8 +192,8 @@ To capture the safety benefits of invariant-based systems while neutralizing **G
 
 | Tier | Normative Keyword | Purpose & Characteristics | Examples |
 | :--- | :---: | :--- | :--- |
-| **Tier 1 — Hard Structural Invariant** | `MUST` / `MUST NOT` | Binary, zero-ambiguity safety, isolation, or contract property whose violation causes silent data/security/contract bugs; enforced mechanically in CI with near-zero false positives (`< 1%`). | Zero `: any`; zero wildcard `*` IAM policies; zero `navigator.userAgent` outside `platform/`; OpenAPI route parity on external HTTP services; legacy TV explicit event teardown & `gamepad.index` isolation; valid `<kbd>` doc hero tabs & relative links; Link-Content Correspondence on live claims; `<= 250 LOC` anti-monolith ceiling. |
-| **Tier 2 — Soft Design Heuristic** | `SHOULD` | Cohesion, readability, or continuous-efficiency trigger meant to prompt iterative review—never gamed mechanically at the expense of correctness or safety. | `<= 150 LOC` soft modularity guideline; canonical 18-folder tree for full slices; `max nesting depth <= 2` (`<= 3` hard ceiling); 1:1 test file mirror; scoped coverage on thin CLI/CDK layers; **iterative & periodic token-efficiency and cloud/API billing-usage optimization reviews**. |
+| **Tier 1 — Hard Structural Invariant** | `MUST` / `MUST NOT` | Binary, zero-ambiguity safety, isolation, or contract property whose violation causes silent data/security/contract bugs; enforced mechanically in CI with near-zero false positives (`< 1%`). | Zero `: any`; zero silent empty `catch {}`; zero `process.env.*` inside `controllers/`; explicit `this.cause` on browser/legacy `Error` subclasses; iterable/empty-collection boundary guards; zero wildcard `*` IAM policies; zero `navigator.userAgent` outside `platform/`; zero `autoUpdate: true` coverage drift; OpenAPI route parity; legacy TV explicit event teardown & `gamepad.index` isolation; valid hero navigation anchors & relative links; `<= 250 LOC` anti-monolith ceiling. |
+| **Tier 2 — Soft Design Heuristic** | `SHOULD` | Cohesion, readability, or continuous-efficiency trigger meant to prompt iterative review—never gamed mechanically at the expense of correctness or safety. | `<= 150 LOC` soft modularity guideline; canonical 18-folder tree for full slices; `max nesting depth <= 2` (`<= 3` hard ceiling); log-level severity separation (`warn` for optional enrichments, `info` for expected business gates, `error` for technical crashes); RTL logical CSS & viewport-clamped overlays; intra-app SPA vs. cross-app hard navigation; `.nvmrc` toolchain pinning; anti-snapshot-bloat behavioral specs; iterative token-efficiency and cloud/API billing optimization reviews. |
 | **Tier 3 — Provisional / Sunsettable Rule** | `MAY` / `EXPERIMENTAL` | Used during `0 → 1` prototyping; **MUST NOT** block unrelated merges until the domain boundary stabilizes (`>= 2` concrete consumers or `>= 1` production cycle). | Experimental adapter conventions or early prototype folder layouts. |
 
 #### B. Iterative & Periodic Efficiency Heuristics (`SHOULD` — Tier 2)

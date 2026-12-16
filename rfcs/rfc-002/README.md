@@ -4,7 +4,7 @@
 
 **Standardizes single-artifact promotion across root domains, ephemeral PR subpaths, canary channels, and packaged `file://` Smart TV WebViews.**
 
-![RFC-002](https://img.shields.io/badge/RFC--002-v1.4%20Active-0ea5e9.svg)
+![RFC-002](https://img.shields.io/badge/RFC--002-v1.5%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Twelve-Factor](https://img.shields.io/badge/Standard-Twelve--Factor%20V-22c55e.svg)
 
@@ -44,6 +44,7 @@ Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in stric
 - Packaged protocols (`file:`, `widget:`, `tizen:`, `webos:`, `capacitor:`) **MUST** resolve relative static assets via `./` and route redirects via `#/` hash URLs.
 - Open redirects (`//evil.example`, `javascript:`) **MUST** be sanitized at the redirect resolver boundary.
 - Runtime base-path libraries **MUST** ship an ES2017 `./legacy` export that does not assume `globalThis`.
+- Intra-app transitions **SHOULD** use SPA/hash navigation (reserving hard document reloads strictly for cross-app/cross-origin exits) with idempotent `visibilitychange` resume teardown.
 
 ### 2.3 Edge Routing & Split-Cache Invariants (`MUST`)
 - Bare subpath mounts (`/previews/pr-142`) **MUST** return `302` to trailing-slash canonical mounts (`/previews/pr-142/`).
@@ -55,6 +56,7 @@ Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in stric
 - **Ephemeral Preview Billing Hygiene (`SHOULD` — Tier 2 Soft Heuristic):** S3 artifact buckets hosting `/previews/*` **SHOULD** enforce automated S3 Lifecycle expiration (`14–30` days) and PR-close prefix cleanup so forgotten preview artifacts never accumulate unbounded storage bills.
 
 ### 2.4 Injectable Package Registry & Topological Publish-Before-Consume (`MUST` / `SHOULD`)
+- **Toolchain Version Determinism (`SHOULD` — Tier 2 Soft Heuristic):** Every Node/TypeScript repository **SHOULD** pin its exact runtime baseline via a root `.nvmrc` aligned with `package.json` `"engines"` across local dev and CI workflows to eliminate cross-machine `package-lock.json` churn.
 - **Self-Contained Clean-Checkout Typecheck (`MUST` — Tier 1):** Monorepo root `typecheck` scripts **MUST** emit internal workspace `.d.ts` declarations (`build:packages`) prior to downstream workspace typechecking so clean CI checkouts never fail with `TS2307`.
 - **Zero Sibling-Repo CI Paths (`MUST` — Tier 1):** Downstream repositories **MUST NOT** depend on `../<sibling-repo>/...` paths in CI scripts; shared governance CLIs (`check-quality`, `lint`, `coverage-gate`) **MUST** be shipped inside published Layer 0 packages (`@build-once-spa/deploy-cli`).
 - **Package Inspectability & Source Navigation (`MUST` / `SHOULD`):**
@@ -88,6 +90,7 @@ Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in stric
 - **Viewport Reclamation for Heavy Surfaces (`SHOULD`):** Media-heavy UI components (`SbcResponsiveImage`, `SbcCarousel`, `SbcRecyclerRail`) **SHOULD** coordinate through a single shared `IntersectionObserver` (`createViewportReclaimer`) with a hysteresis overscan band (`rootMargin: '320px 0px'`), eviction cooldown (`>= 1000ms` cancelling on scroll reversal), locked container dimensions (`min-height` / `aspect-ratio` + CSS `content-visibility: auto`) for `0.00` CLS, and a **focus-pin invariant** (`isPinned`) so active D-pad/keyboard focus is never evicted.
 - **Universal Deterministic Teardown (`MUST`):** Every Custom Element inheriting `BaseElement` **MUST** abort pending signals, run registered cleanups, disconnect observers, stop `<video>`/`<audio>` decoders, and clear `<img>` `src`/`srcset` on `disconnectedCallback()`, exposing live residency counters (`getComponentMemoryStats`) for diagnostics.
 - **Bounded Telemetry Ring Buffers (`SHOULD`):** Client operational telemetry (`createOpsSignalsClient`, `createTelemetryPipeline`) **SHOULD** enforce hard queue ceilings (`maxQueueSize`), strip PII, target neutral ad-blocker-safe endpoints (`/v1/ops/signals`), and flush via `navigator.sendBeacon` on `pagehide` so long offline sessions never leak JS heap memory.
+- **RTL Logical Layout & Viewport-Clamped Overlays (`SHOULD`):** Interactive player overlays, rating badges, and scrub previews **SHOULD** use CSS logical properties (`inset-inline-start`, `inset-inline-end`, `border-inline-start`) and viewport-clamped bounds (`max-width: calc(100% - ...)`) so RTL locales and narrow/rotated screens never invert or clip controls.
 
 ---
 
