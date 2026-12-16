@@ -31,7 +31,7 @@
 | RFC | Title | Status | Enforcement Mechanism |
 | :-: | :--- | :---: | :--- |
 | **[RFC-001](./rfcs/rfc-001/README.md)** | Full-Stack Engineering Coding Style, Abstraction Boundaries, Semantic Readability, Invariant Governance & Merge-Gate Testing *(Hub + 5 Chapters)* | `Active (v2.4)` | `lint-rfc001.ts` AST linter, `audit_rfc.py`, `audit_doc_hero.py`, `check-coverage-gate.ts`, `.github/rulesets/main-branch-protection.json` |
-| **[RFC-002](./rfcs/rfc-002/README.md)** | Cloud-Agnostic Build-Once Runtime Base-Path, Subpath Edge Routing, Preview SEO Isolation, Injectable Registries & Smart TV Delivery | `Active (v1.3)` | `@build-once-spa/{runtime-base-path,vite,cdk-spa-preview,deploy-cli,npm-publisher}` + portable `SpaHostingSpec` (AWS CDK / GCP / Cloudflare / Heroku / GitHub Pages) + `X-Robots-Tag` + local edge simulator |
+| **[RFC-002](./rfcs/rfc-002/README.md)** | Cloud-Agnostic Build-Once Runtime Base-Path, Subpath Edge Routing, Preview SEO Isolation, Inspectable npm Packages & Smart TV Delivery | `Active (v1.4)` | `@build-once-spa/{runtime-base-path,vite,cdk-spa-preview,deploy-cli,npm-publisher}` + portable `SpaHostingSpec` + `.d.ts.map`/`src/` tarball inspectability + `X-Robots-Tag` + local edge simulator |
 | **[RFC-003](./rfcs/rfc-003/README.md)** | Cloud-Agnostic Zero-Trust Auth, Client API Consumption Standards, Least-Privilege IAM, Partner Fan-Out & Denial-of-Wallet Boundaries | `Active (v1.4)` | Vendor-neutral `CloudSecurityPlaneSpec` ports + AWS CDK IAM/DLQ assertions (`0` wildcard `*`, `dynamodb:LeadingKeys`, split KMS keys, `kid` JWKS rotation), `HttpApiError` + terminal-4xx session isolation, OpenAPI 3.1 parity, OIDC Permission Boundary |
 
 ---
@@ -41,7 +41,7 @@
 ```mermaid
 flowchart TD
     RFC1["RFC-001: Coding Style, Readability & Invariants (v2.4)"] --> GATE["Automated CI & GitHub Main Rulesets"]
-    RFC2["RFC-002: Cloud-Agnostic Build-Once SPA & Registries (v1.3)"] --> GATE
+    RFC2["RFC-002: Cloud-Agnostic Build-Once SPA & Inspectable Packages (v1.4)"] --> GATE
     RFC3["RFC-003: Cloud-Agnostic Zero-Trust Auth, APIs & IAM (v1.4)"] --> GATE
     GATE --> R1["Delivery Platform & Tooling"]
     GATE --> R2["Modular Client Components"]

@@ -4,7 +4,7 @@
 
 **Standardizes single-artifact promotion across root domains, ephemeral PR subpaths, canary channels, and packaged `file://` Smart TV WebViews.**
 
-![RFC-002](https://img.shields.io/badge/RFC--002-v1.3%20Active-0ea5e9.svg)
+![RFC-002](https://img.shields.io/badge/RFC--002-v1.4%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Twelve-Factor](https://img.shields.io/badge/Standard-Twelve--Factor%20V-22c55e.svg)
 
@@ -51,11 +51,15 @@ Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in stric
 - Hashed assets **MUST** carry `Cache-Control: public, max-age=31536000, immutable`; HTML entrypoints and `version.json` **MUST** use short revalidated caching (`max-age=300` or `no-store` when preview-gated).
 - Preview-token gating **MUST** respond `403` (`Cache-Control: no-store`) to unauthenticated `/previews/*` requests, exchange valid `?preview_token=...` for an `HttpOnly; Secure; SameSite=Lax` cookie, and `302` with the token stripped from the URL.
 - **Preview SEO Isolation (`MUST`):** Every `/previews/*` response (both `200` preview mounts and `403` gated denials) **MUST** emit `X-Robots-Tag: noindex, nofollow` so ephemeral staging/PR builds are never indexed by search engines.
+- **Ad-Blocker-Resilient Browser Asset Bundling (`MUST`):** Browser SPA releases **MUST** bundle ES modules into neutral asset filenames (e.g., `browserEntry.js`, `assets/workbench-app.js`) so EasyList / EasyPrivacy filters never block static imports containing `/analytics.js`, `/ads/*`, `/vast*`, or `/telemetry*`, and optional boot scripts (`shaka-player`, runtime config) **MUST** attach `onerror` fallbacks so the SPA never white-screens.
 - **Ephemeral Preview Billing Hygiene (`SHOULD` — Tier 2 Soft Heuristic):** S3 artifact buckets hosting `/previews/*` **SHOULD** enforce automated S3 Lifecycle expiration (`14–30` days) and PR-close prefix cleanup so forgotten preview artifacts never accumulate unbounded storage bills.
 
 ### 2.4 Injectable Package Registry & Topological Publish-Before-Consume (`MUST` / `SHOULD`)
 - **Self-Contained Clean-Checkout Typecheck (`MUST` — Tier 1):** Monorepo root `typecheck` scripts **MUST** emit internal workspace `.d.ts` declarations (`build:packages`) prior to downstream workspace typechecking so clean CI checkouts never fail with `TS2307`.
 - **Zero Sibling-Repo CI Paths (`MUST` — Tier 1):** Downstream repositories **MUST NOT** depend on `../<sibling-repo>/...` paths in CI scripts; shared governance CLIs (`check-quality`, `lint`, `coverage-gate`) **MUST** be shipped inside published Layer 0 packages (`@build-once-spa/deploy-cli`).
+- **Package Inspectability & Source Navigation (`MUST` / `SHOULD`):**
+  - Every publishable TypeScript npm package emitting `"declarationMap": true` **MUST** include `.d.ts.map`, `.js.map`, matching `"src"` TypeScript files in `"files"`, and `"repository": { "type": "git", "url": "...", "directory": "..." }` so IDE **Go to Definition (`F12`)** from any `node_modules` install resolves directly to exact `.ts` source lines rather than compiled `.d.ts` stubs.
+  - Multi-package repositories **SHOULD** declare an `"@openclient/source"` export condition on package `"exports"` entries and provide a package-impact CLI (`npm run graph:impact -- <file-or-pkg>`) + multi-root `.code-workspace` so engineers immediately see package ownership and downstream blast radius.
 - **Iterative Topological Publish-Before-Consume Rollout (`SHOULD` — Tier 2 Soft Heuristic):** Roll out internal npm packages strictly in topological dependency order—**Layer 0** (`@build-once-spa/*` platform & CLIs) → publish & CI-verify → **Layer 1** (`@openclient/*` / shared libraries) → publish & CI-verify → **Layer 2** (consumer apps)—so downstream CI never references unpublished versions.
 - **Injectable Registry Tiers (`SHOULD` — Tier 2 Soft Heuristic):** Support three registry tiers through a single `--registry` / `NPM_REGISTRY_URL` boundary:
   1. **Local dev/CI dry-run:** Local Verdaccio (`$0`, zero network).
