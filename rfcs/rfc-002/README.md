@@ -4,7 +4,7 @@
 
 **Standardizes single-artifact promotion across root domains, ephemeral PR subpaths, canary channels, and packaged `file://` Smart TV WebViews.**
 
-![RFC-002](https://img.shields.io/badge/RFC--002-v1.2%20Active-0ea5e9.svg)
+![RFC-002](https://img.shields.io/badge/RFC--002-v1.3%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Twelve-Factor](https://img.shields.io/badge/Standard-Twelve--Factor%20V-22c55e.svg)
 
@@ -67,6 +67,16 @@ Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in stric
 | Clean CI `typecheck` fails (`TS2307`) because gitignored `dist/*.d.ts` files do not exist yet | Root `typecheck` emits workspace packages first (`build:packages`), deterministic on fresh clones |
 | Downstream repos call `node ../build-once-spa-platform/tools/...` and break in standalone CI | Governance CLIs (`check-quality`, `lint`, `coverage-gate`) ship inside `@build-once-spa/deploy-cli` |
 | Downstream repos pin `^0.1.0` before upstream packages exist on the registry (`E404`) | Topological Layer 0 → 1 → 2 publish-and-verify rollout against npmjs OIDC or CodeArtifact IaC |
+
+### 2.5 Cloud-Agnostic Delivery Contract & Multi-Cloud Provider Mapping (`SHOULD` — Tier 2 Soft Heuristic)
+- **Vendor-Neutral Host Contracts (`SHOULD`):** Model static SPA hosting, edge routing, cache policies, and artifact lifecycle expiry via portable TypeScript contracts (`SpaHostingSpec` + `CloudLifecycleSpec`) so application code, CLIs, and smoke tests never couple to a single cloud vendor. Bind each target cloud through a thin native IaC/deploy adapter rather than a leaky lowest-common-denominator wrapper.
+
+| Portable Capability | AWS Adapter (Reference CDK) | GCP Adapter | Cloudflare Adapter | Heroku / Fly.io / GitHub Pages |
+| :--- | :--- | :--- | :--- | :--- |
+| **Private Artifact Store** | S3 Bucket (`BLOCK_ALL` + lifecycle expiry) | Cloud Storage Bucket (Uniform access + lifecycle) | R2 / Pages Asset Store | GitHub Pages artifact / Container image + S3/R2 |
+| **Subpath Edge Router & Cache** | CloudFront OAC + CloudFront JS 2.0 | Cloud CDN + URL Map / Load Balancer | Cloudflare Workers / Pages `_redirects` | Caddy / Nginx static router / `404.html` SPA fallback |
+| **Preview Gating & SEO Isolation** | CloudFront viewer-request cookie + `X-Robots-Tag: noindex` | IAP / Edge Auth + custom response header | Cloudflare Access / Worker header injection | HTTP Basic / middleware + `X-Robots-Tag: noindex` |
+| **Artifact Registry** | AWS CodeArtifact (`CodeArtifactRegistryConstruct`) | GCP Artifact Registry (npm) | Public npmjs OIDC / Private registry | Public npmjs OIDC / GitHub Packages |
 
 ---
 

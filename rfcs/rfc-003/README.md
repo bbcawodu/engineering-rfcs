@@ -4,7 +4,7 @@
 
 **Defines the server-only security boundary for Smart TV/console activation, OAuth 2.1 replay protection, DynamoDB concurrency leases, KMS edge signing, and AWS IAM blast-radius isolation.**
 
-![RFC-003](https://img.shields.io/badge/RFC--003-v1.3%20Active-0ea5e9.svg)
+![RFC-003](https://img.shields.io/badge/RFC--003-v1.4%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Security](https://img.shields.io/badge/IAM-Zero%20Wildcards-FF9900.svg)
 
@@ -72,6 +72,18 @@
 - **Revoke-Before-Delete & Explicit Stage Origin Allowlists (`MUST`):** Sign-out and third-party account unlink flows **MUST** call upstream revocation before clearing local session/token records (and backend multi-token unlink flows **MUST** only delete tokens whose upstream revocation succeeded or returned already-revoked); backend CORS configs **MUST** specify explicit per-stage origin allowlists (zero credentialed `*` wildcards).
 - **Pure `async/await` & Required vs. Degraded Parallelism (`SHOULD` — Tier 2 Soft Heuristic):** Client services and state thunks **SHOULD** avoid mixing `async/await` with `.then()/.catch()`, use `Promise.all` for required parallel fetches, and use `Promise.allSettled` with structured `warn` logging for non-critical enrichments (playheads, skip cues, badges) so optional endpoint failures degrade gracefully without crashing primary screens.
 - **OpenAPI 3.1 Contract Parity & Surfaced Docs (`MUST`):** Every HTTP backend service **MUST** maintain an authoritative OpenAPI 3.1 (`*.yaml`) spec verified by automated route-parity tests and surfaced directly in the repository `README.md` with plain-English flow explanations and interactive Swagger/Redoc links.
+
+### 2.7 Cloud-Agnostic Control-Plane Ports & Multi-Cloud Security Mapping (`SHOULD` — Tier 2 Soft Heuristic)
+- **Hexagonal Cloud Ports + Thin Native IaC Adapters (`SHOULD`):** Domain security services (RFC 8628 device auth, OAuth 2.1 rotation, stream leases, partner vault, OTT edge API) **MUST** consume vendor-neutral TypeScript ports (`KeyValueStore`, `AsymmetricSigner`, `EnvelopeCipher`, `EventPublisher`, `CloudSecurityPlaneSpec`) so the entire business & security core runs unchanged across AWS, GCP, Heroku, Cloudflare, or local Node.js. Keep IAM, KMS, and OIDC wiring in thin native provider IaC modules so cloud-specific least-privilege controls are never diluted into lowest-common-denominator wildcards.
+
+| Portable Control-Plane Port | AWS Adapter (Reference CDK) | GCP Adapter | Heroku / Fly.io / Self-Hosted Adapter |
+| :--- | :--- | :--- | :--- |
+| **TTL Key-Value Store (`KeyValueStore`)** | DynamoDB Single-Table + `LeadingKeys` ABAC + TTL | Firestore / Memorystore + IAM / security rules | PostgreSQL / Redis with TTL + per-role DB schemas |
+| **Asymmetric Signer (`AsymmetricSigner`)** | AWS KMS `ECC_NIST_P256` (`kms:Sign` only) | GCP Cloud KMS Asymmetric Sign (`EC_SIGN_P256`) | HashiCorp Vault Transit Engine / HSM |
+| **Vault Cipher (`EnvelopeCipher`)** | Separate rotated AWS KMS Symmetric Key | Separate rotated GCP Cloud KMS Symmetric Key | Vault Transit / KMS-backed envelope key |
+| **Async Event Bus + DLQ (`EventPublisher`)** | DynamoDB Stream → SNS → SQS DLQ | Eventarc / Cloud Pub/Sub + Dead-Letter Topic | Redis Streams / BullMQ / RabbitMQ + DLQ |
+| **Compute & API Edge** | API Gateway HTTP API v2 + ARM64 Lambda | Cloud Run / Cloud Functions + API Gateway | Heroku Web Dyno / Fly.io Machine + TLS proxy |
+| **CI Deploy Identity** | GitHub OIDC + IAM Permission Boundary | Workload Identity Federation (WIF) | Short-lived OIDC / scoped deploy token |
 
 ---
 
