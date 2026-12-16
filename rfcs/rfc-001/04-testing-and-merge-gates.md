@@ -4,7 +4,7 @@
 
 **Section 10 — Expressive behavioral specs, 4-quadrant matrix, 3-tier pyramid, coverage safety floors, and GitHub rulesets.**
 
-![RFC-001 v2.5](https://img.shields.io/badge/RFC--001-v2.5%20Active-0ea5e9.svg)
+![RFC-001 v2.6](https://img.shields.io/badge/RFC--001-v2.6%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04%20Testing%20%26%20Gates-22c55e.svg)
 
@@ -63,7 +63,7 @@ Every production repository **MUST** implement all applicable tiers of the **Thr
 * **Automated Merge Rejection (`MUST`):** Public Pull Requests and merges to `main` **MUST** be blocked automatically by CI workflows and GitHub Repository Rulesets unless **every** gate passes:
   1. **Scoped Coverage Safety Floor & Anti-Auto-Drift (`MUST` Core / `SHOULD` Declarative Glue):** Core domain, runtime, and security modules **MUST** meet minimum coverage floors (**`lines >= 80%`, `branches >= 75%`, `functions >= 80%`**) enforced mechanically by CI (`test:coverage:gate`) as a regression safety net—**never** as a vanity metric divorced from §10.1 behavioral assertions. Coverage thresholds **MUST** remain explicit reviewable constants (`autoUpdate: true` auto-mutation is **PROHIBITED**). Thin CLI wrappers and declarative IaC/CDK stacks **SHOULD** prioritize structural CDK/IAM assertions over line-coverage percentages.
   2. **All Three Test Tiers Green (`MUST`):** Unit, Wire/Contract Integration + CDK/IAM Assertions, and Headless Browser E2E pass with `0` skipped failures.
-  3. **Static, Spec & Post-Departure Guardrail Compliance (`MUST`):** Strict TypeScript (`0` errors, `0` escape hatches), RFC-001 v2.5 AST lint (`0` findings—including `0` empty `catch {}` blocks, `0` `process.env.*` reads in `controllers/`, and `0` platform leaks outside `platform/` so standards survive team transitions), PR Quality Contract (`check-quality`), doc hero/relative-link verification (`audit_doc_hero.py`), and secret/PII/path publish-safety scan (`0` hits).
+  3. **Static, Spec & Post-Departure Guardrail Compliance (`MUST`):** Strict TypeScript (`0` errors, `0` escape hatches), RFC-001 v2.6 AST lint (`0` findings—including `0` empty `catch {}` blocks, `0` `process.env.*` reads in `controllers/`, and `0` platform leaks outside `platform/` so standards survive team transitions), PR Quality Contract (`check-quality`), doc hero/relative-link verification (`audit_doc_hero.py`), and secret/PII/path publish-safety scan (`0` hits).
   4. **Branch Protection Ruleset on `main` (`MUST`):** Require pull request before merging, require up-to-date branch status checks, require conversation resolution, and block force-pushes and branch deletion. Multi-engineer repositories **MUST** require independent Major + Minor reviewer approvals (dismissing stale approvals on new pushes); solo-maintained OSS repositories **SHOULD** enforce automated CI gates + PR review history without deadlocking the sole maintainer.
 * **Deployed-Preview Sign-Off:**
   * Local unit tests are necessary but **NOT sufficient** for merge sign-off on client apps.
@@ -75,5 +75,26 @@ Every production repository **MUST** implement all applicable tiers of the **Thr
     * **Minor Reviewer:** Verifies readability, RFC-001 spec compliance, and behavioral test quality.
   * **Testing Instructions:** Step-by-step Happy Path and Sad Path verification steps with the live preview URL.
   * **Operational Readiness Checklist:** Rollback trigger, monitoring/error codes, backward compatibility, and release notes/changeset.
+
+### 10.5 Executable RFC Compliance & Sync Governance (`MUST` / `SHOULD`)
+
+#### Plain-Language Key Terms
+* **Executable RFC / Policy-as-Code:** Pairing human-readable RFC prose with a versioned machine-readable rule manifest (`rules/rfc-manifest.json`) so CI automatically scores pull requests against the specification without duplicating rules in every repository.
+* **Changeset Scoping:** Evaluating only files added or modified in a pull request (`git diff --name-only <base>...HEAD`) so legacy untouched files do not drown out PR feedback.
+* **Stochastic Variance:** Non-deterministic output swings from LLM reviewers (where the exact same PR diff can score `88/100` on one run and `79/100` on the next).
+* **SARIF (Static Analysis Results Interchange Format):** Standard JSON report format rendered by GitHub as inline warning/error annotations directly on PR diff lines.
+
+#### Enumerated Failure Modes & Gotchas (Problem-First)
+Connecting downstream CI pipelines directly to a central RFC repository introduces four predictable failure modes if left unguarded:
+1. **FM-1 — Floating Upstream Drift (Simultaneous Cross-Repo CI Outage):** Pointing hard-fail PR gates at a floating branch (`main`) causes a single new RFC rule commit to simultaneously fail unrelated open PRs across every downstream repository.
+2. **FM-2 — Non-Deterministic LLM Merge Gates:** Allowing probabilistic LLM scores to hard-fail merges causes flaky CI rejections, hallucinated line numbers, and developer distrust/bypassing.
+3. **FM-3 — Untouched-File Noise & Prompt/Token Bloat:** Running full-repo scans or dumping 40 KB of raw Markdown RFCs on every PR creates high noise, slow CI runs, and truncated semantic reviews.
+4. **FM-4 — Hardcoded Spec Vendor Lock-In & Remote Fetch Outages:** Hardcoding one organization's RFC repository into shared CLI packages prevents reuse by other teams, while uncached remote fetches break local development when offline or rate-limited.
+
+#### Normative Executable-RFC Invariants
+* **Pinned-Ref Hard-Fail Invariant (`MUST` — mitigates FM-1):** Hard-fail CI merge gates **MUST** pin an immutable RFC release tag or commit SHA (e.g., `--ref v2.6`). Evaluating a floating branch (`main` / `master`) **MUST** run in advisory `--warn-only` mode (unless explicitly overridden for temporary migration testing) so upstream edits never break unrelated PRs mid-flight.
+* **Deterministic Gate Boundary (`MUST` — mitigates FM-2):** Every Tier 1 (`MUST`) hard-fail rule and numeric fail threshold (`--fail-under`) **MUST** be computed strictly by deterministic engines (TypeScript AST checks, declarative regex/pattern rules, file-metric ceilings, dependency-graph assertions). Optional LLM semantic rubric passes (`--ai-advisory`) **MUST** remain strictly advisory/non-blocking and fail-open on missing tokens or upstream API errors.
+* **Changeset & Glob Scoping (`MUST` — mitigates FM-3):** PR compliance scoring **MUST** scope evaluation to files changed in the PR diff (`git diff --name-only <base>...HEAD`, with explicit `--all` opt-in for scheduled full-repo audits) and filter rules by each rule's `appliesTo` / `exclude` globs.
+* **Injectable Spec Source & Offline Resilience (`MUST` / `SHOULD` — mitigates FM-4):** Compliance CLIs **MUST** accept an injectable RFC manifest source (`--rfc-source <path-or-url>` or `--rfc-repo <owner/repo> --ref <tag>`, with environment-variable overrides) rather than hardcoding a single organization, using a documented default only when omitted. Runners **SHOULD** fall back cleanly to a bundled manifest snapshot when offline (with `--strict-remote` available in CI) and emit actionable reports containing exact `file:line`, RFC section link, `why`, and copy-paste remediation suggestions in Markdown PR comment and SARIF formats.
 
 ---

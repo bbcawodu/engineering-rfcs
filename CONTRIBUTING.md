@@ -5,11 +5,11 @@
 **Problem-first RFC 2119 specification authoring, predicate-tier discipline, 4-pillar synchronization, and downstream npm/AWS rollout governance.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![RFC-001 v2.5](https://img.shields.io/badge/RFC--001-v2.5-0ea5e9.svg)](./rfcs/rfc-001/README.md)
+[![RFC-001 v2.6](https://img.shields.io/badge/RFC--001-v2.6-0ea5e9.svg)](./rfcs/rfc-001/README.md)
 [![RFC-002 v1.5](https://img.shields.io/badge/RFC--002-v1.5-6366f1.svg)](./rfcs/rfc-002/README.md)
 [![RFC-003 v1.5](https://img.shields.io/badge/RFC--003-v1.5-10b981.svg)](./rfcs/rfc-003/README.md)
 
-**Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md) &nbsp;·&nbsp; [**🤝 Code of Conduct →**](./CODE_OF_CONDUCT.md)
+**Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md) &nbsp;·&nbsp; [**🤝 Code of Conduct →**](./CODE_OF_CONDUCT.md)
 
 </div>
 
@@ -51,7 +51,8 @@ For repository-specific **npm publishing (`npmjs.org` Org `NPM_TOKEN`)** and **A
 
 Only trigger a full **4-Pillar Sync** when a real contract, IAM boundary, or package-hygiene invariant changes (skip ceremony for typos or clarifications):
 
-1. **Land the RFC update** here in `bbcawodu/engineering-rfcs` and bump the document version header (`v2.5`, `v1.5`, etc.).
+1. **Land the RFC update** here in `bbcawodu/engineering-rfcs`, update [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) with any new deterministic pattern/metric/AST rules or advisory rubrics, bump the document version header (`v2.6`), and push an immutable Git tag (`git tag v2.6 && git push origin v2.6`).
+   - **Pinning rule (`RFC-001 §10.5`):** Downstream hard-fail CI merge gates pin immutable tags (`--ref v2.6`) so upstream edits never break unrelated PRs mid-flight; floating `main` is strictly `--warn-only`.
 2. **Enforce in Layer 0 (`build-once-spa/Build-Once-SPA-Platform`):** Add the AST check to `@build-once-spa/deploy-cli` or IAM assertion to `@build-once-spa/cdk-spa-preview`, bump package versions, and merge to `main` so `publish-packages.yml` publishes to `npmjs.org` automatically via Org `NPM_TOKEN`.
 3. **Roll out to Layer 1 (`openwebclient/openwebclient`):** Adopt the updated `@build-once-spa/*` tooling, apply the refactor, bump `@openwebclient/*` + `shared-browser-client-components`, and merge to `main` for automated topological `npmjs.org` publishing.
 4. **Roll out to Layer 2 (`best-media-software-system-ever` & `openclient-security-plane`):** Sync to the newly published `npmjs.org` versions, update AWS CDK stacks (`npx aws-cdk diff` + `npm run test:cdk`), and verify zero-cost local + wire checks pass.

@@ -2,9 +2,9 @@
 
 # RFC-001: Full-Stack Engineering Coding Style, Abstraction Boundaries & Modularity Specification
 
-**Executive Spine (v2.5) — Problem-first full-stack engineering standard for client libraries, app composers, build tooling, and AWS serverless services.**
+**Executive Spine (v2.6) — Problem-first full-stack engineering standard for client libraries, app composers, build tooling, and AWS serverless services.**
 
-![RFC-001 v2.5](https://img.shields.io/badge/RFC--001-v2.5%20Active-0ea5e9.svg)
+![RFC-001 v2.6](https://img.shields.io/badge/RFC--001-v2.6%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-Executive%20Spine-22c55e.svg)
 
@@ -18,7 +18,7 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-001` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v2.5`) |
+| **Status** | Active Specification (`v2.6`) |
 | **Scope** | All client applications, shared component/plugin libraries, platform SDKs, build/deploy tooling, and API/event-driven serverless backend services |
 | **Normative Language** | `MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHOULD`, `MAY`, and `OPTIONAL` follow [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119) *(plain language: **`MUST`** = hard rule enforced by CI/reviews; **`SHOULD`** = strong default with documented exceptions; **`MAY`** = optional)*. |
 
@@ -40,7 +40,7 @@
 | **[01 — Architecture & Layer Isolation](./01-architecture-and-isolation.md)** | §4, §5, §9 | Zero-Platform-Awareness Law, unidirectional tiers, EventBus + plugin lifecycle, 4-tier granularity (`<= 150 LOC` soft target / `<= 250 LOC` hard ceiling), build-once runtime & staged bootstrap gates |
 | **[02 — DI, Capability Contracts & Backend](./02-backend-middleware-di.md)** | §6 | Safe-default `DeviceContext`, declarative `VideoCapabilityProfile`, DI `MediaBackendContract`, legacy TV safety, serverless `Router -> Middleware DI -> Controller -> Service` |
 | **[03 — Readability, Topologies & Control Flow](./03-readability-and-conventions.md)** | §7, §8 | Canonical client/backend folders, naming grammar, atomic `select*`, **§7.5 semantic paragraphing & contract JSDoc**, **§7.6 import specifier policy**, tri-state async, 5-tier `BEX-*` errors |
-| **[04 — Semantic Testing & Merge Gates](./04-testing-and-merge-gates.md)** | §10 | Expressive `describe -> it("should ... when ...")` grammar, anti-coverage-theater, `mockFactory<T>`, 3-tier pyramid, **80/75/80 coverage floors & PR/`main` rulesets** |
+| **[04 — Semantic Testing & Merge Gates](./04-testing-and-merge-gates.md)** | §10 | Expressive `describe -> it("should ... when ...")` grammar, anti-coverage-theater, `mockFactory<T>`, 3-tier pyramid, **80/75/80 coverage floors, PR/`main` rulesets & §10.5 Executable RFC Sync invariants** |
 | **[05 — Anti-Patterns & Binary Checklist](./05-checklist-and-anti-patterns.md)** | §12, §13 | Concrete Before/After refactors & binary PR/AI compliance checklist |
 
 ---
