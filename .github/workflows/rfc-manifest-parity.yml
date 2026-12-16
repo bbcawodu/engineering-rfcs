@@ -1,0 +1,34 @@
+name: RFC-to-Manifest Parity Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  manifest-parity:
+    name: Enforce RFC-to-Manifest Mapping (RFC-001 §10.5 FM-5)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.18.0'
+
+      - name: Verify every active RFC and normative PR diff maps to rules/rfc-manifest.json
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            node scripts/verify-manifest-parity.mjs --base "origin/${{ github.base_ref }}"
+          else
+            node scripts/verify-manifest-parity.mjs
+          fi

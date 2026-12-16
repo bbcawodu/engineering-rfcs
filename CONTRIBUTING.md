@@ -61,8 +61,13 @@ Only trigger a full **4-Pillar Sync** when a real contract, IAM boundary, or pac
 
 ## 4. Verification & Pull Request Checklist
 
-Before opening a PR against `engineering-rfcs`:
+Before opening a PR against `engineering-rfcs`, run the automated **Spec-to-Manifest Parity Gate** (`RFC-001 §10.5 FM-5`):
 
+```bash
+node scripts/verify-manifest-parity.mjs
+```
+
+- **No Shelfware RFCs (`FM-5`):** Every active `rfcs/rfc-NNN/` directory **MUST** map at least one rule into [`rules/rfc-manifest.json`](./rules/rfc-manifest.json). PRs adding normative `MUST`/`SHOULD` prose without updating `rules/rfc-manifest.json` fail `.github/workflows/rfc-manifest-parity.yml` unless explicitly justified with `[manifest-exempt: <reason>]` in the PR description.
 - Verify every relative link resolves cleanly in GitHub and VS Code Markdown Preview.
 - Validate all Mermaid diagrams (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram`, `classDiagram`) render with quoted special-character labels and zero HTML tags.
 - Confirm zero secrets, private paths, or former-employer proprietary strings appear anywhere in the diff.
