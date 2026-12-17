@@ -32,6 +32,20 @@
 5. **Cascading Partner Fan-Out Failures, Stale Pub/Sub Sockets & Orphaned PR Stacks:** Fanning out partner mutations across multiple linked accounts fails healthy siblings when one token is revoked; naive WebSocket broadcasts accumulate dead `410 Gone` DynamoDB rows and overwrite concurrent edits; un-ordered PR stack teardown leaves behind replicated edge/billing leaks.
 6. **Unstandardized Client API Consumption & Fragile Auth Recovery:** Direct `fetch` calls in views, ad-hoc token prop-drilling, mixed `async/await` + `.then()/.catch()`, swallowed generic errors, and naive `401` catch blocks that wipe user sessions during transient `5xx`/`429` backend outages cause silent lockouts, untriageable UI errors, and hung TV/browser requests.
 
+### 1.2 Quantitative Cost, Engineering-Time & Comparative Adoption Analysis (`SHOULD` — [RFC-001 Section 10.7](../rfc-001/04-testing-and-merge-gates.md#107-quantitative-cost-engineering-time--comparative-adoption-analysis-should--tier-2-soft-heuristic))
+
+*Baseline assumptions: 10–15 engineer streaming/SaaS org, conservative `$125/hr` blended backend/security rate, AWS `us-east-1` on-demand serverless pricing (zero idle NAT Gateways, DynamoDB `PAY_PER_REQUEST`).*
+
+| Security / Operational Dimension | Status Quo (Shared IAM, Static Keys, Idle VPCs) | With `RFC-003` (Zero-Trust Serverless & `LeadingKeys` ABAC) | Conservative Annual Delta |
+| :--- | :--- | :--- | :--- |
+| **Idle Auth/VPC Infra Floor** | Always-on auth instances + 2-AZ NAT Gateways (`~$150–$450/mo` idle floor) | ARM64 Node.js 24 Lambda + HTTP API v2 + DynamoDB TTL (`~$1–$8/mo` low-traffic floor; `$0` NAT) | **`~$1.8K–$5.3K/yr`** baseline infra savings per env |
+| **IAM Audit & Blast-Radius Remediation** | Manual IAM review + ad-hoc fixes (`~16–24 Senior/SecOps hrs/mo`) | Automated CDK IAM assertions + `LeadingKeys` ABAC + `0` IAM Access Analyzer findings | **`192–288 eng-hrs/yr`** (`~$24K–$36K/yr`) + cross-tenant breach containment |
+| **Static Key Rotation & Credential Leaks** | Quarterly `AKIA*` key rotation + incident scramble (`~8–16 eng-hrs/quarter`) | AWS IAM Identity Center SSO (humans) + GitHub OIDC Permission Boundary (CI) | **`32–64 eng-hrs/yr`** + **0** long-lived static secrets |
+| **Transient `5xx`/`429` Auth Outage Support Load** | Naive `401` catch wipes sessions -> mass Smart TV re-logins & support tickets | Single-flight refresh isolating terminal `4xx` from transient `5xx`/`429` | **Eliminates mass-logout cascades** during brief upstream blips |
+| **Upfront Adoption Investment** | `$0` immediate change | `~3–5 eng-days` to wire isolated roles, KMS keys, and CDK assertions | Payback in **< 1 quarter** (instant on first prevented breach/outage) |
+
+> **Where *Not* to Adopt (Explicit Trade-Off):** Internal-only single-user prototypes with no external tenants, no regulated data, and no production SLA do not need split KMS keys or DynamoDB `LeadingKeys` ABAC until promoted beyond local dev.
+
 ---
 
 ## 2. Normative Security & IAM Invariants (`MUST`)

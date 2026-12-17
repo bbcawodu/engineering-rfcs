@@ -28,6 +28,19 @@
 4. **Smart TV Packaged App & Legacy Engine Drift:** Samsung Tizen (`.wgt`) and LG webOS (`.ipk`) run over `file://` or `widget://` protocols on legacy Chromium 53–70 engines lacking `globalThis` and ES2022 syntax.
 5. **Unpublished-Package CI Breaks & Clean-Checkout Drift:** Referencing unpublished internal packages (`^0.1.0`) in downstream CI causes `E404`, running `typecheck` on a clean monorepo checkout before workspace `.d.ts` emit triggers `TS2307`, and `../<sibling-repo>/...` script paths fail on standalone CI runners.
 
+### 1.2 Quantitative Cost, Engineering-Time & Comparative Adoption Analysis (`SHOULD` — [RFC-001 Section 10.7](../rfc-001/04-testing-and-merge-gates.md#107-quantitative-cost-engineering-time--comparative-adoption-analysis-should--tier-2-soft-heuristic))
+
+*Baseline assumptions: 12-engineer frontend/platform team, conservative `$100/hr` blended engineering rate, 4 target environments/enclaves (`dev`, `PR previews`, `staging/regulated`, `prod`), 8–10 releases/month.*
+
+| Pain Point / Dimension | Status Quo (Per-Env Rebuilds + Enterprise PaaS) | With `RFC-002` (Build-Once S3 OAC + CloudFront JS 2.0) | Conservative Annual Delta |
+| :--- | :--- | :--- | :--- |
+| **Per-Environment & Air-Gap Rebuilds** | `4×` CI rebuilds + repeated QA/ATO hash re-verification (`~35–45 eng-hrs/mo`) | `1` SHA-256 verified artifact adapting base-path at runtime (`0` rebuilds) | **`420–540 eng-hrs/yr`** (`~$42K–$54K/yr`) reclaimed |
+| **Enterprise PaaS + HIPAA/GovCloud Hosting** | `$30K–$54K/yr` SaaS seat/BAA markups or `$2K–$4K/mo` idle staging/NAT Gateways | Private S3 OAC + CloudFront JS 2.0 + 14d preview expiry (`0` NAT Gateways) | **`$30K–$50K/yr`** direct infra/SaaS savings (`$0.05–$1.50/mo` static floor) |
+| **Shared Staging Queue & PR Review Bottlenecks** | Engineers wait in shared staging queues (`~40–55 eng-hrs/mo` blocked) | Instant gated `/previews/pr-<n>/` subpaths on 1 shared CDN | **`480–660 eng-hrs/yr`** (`~$48K–$66K/yr`) velocity recovered |
+| **Upfront Adoption Investment** | `$0` immediate change | `~2–4 eng-days` to wire `@build-once-spa/*` adapter + CDK construct | Payback in **< 1 month** |
+
+> **Where *Not* to Adopt (Explicit Trade-Off):** If your application is a single-tenant marketing site deployed to one fixed root domain with zero PR preview gating, zero subpath mounts, and zero regulated residency constraints, standard static hosting without runtime base-path resolution is simpler.
+
 ---
 
 ## 2. Normative Requirements (`MUST` / `SHOULD`)

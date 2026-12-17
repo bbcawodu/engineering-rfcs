@@ -40,7 +40,7 @@
 | **[Chapter 01 — Architecture & Layer Isolation](./01-architecture-and-isolation.md)** | Sections 4, 5 & 9 *(Isolation, Granularity & Build-Once)* | Zero-Platform-Awareness Law, unidirectional tiers, EventBus + plugin lifecycle, 4-tier granularity (`<= 150 LOC` soft target / `<= 250 LOC` hard ceiling), build-once runtime & staged bootstrap gates |
 | **[Chapter 02 — DI, Capability Contracts & Backend](./02-backend-middleware-di.md)** | Section 6 *(Dependency Injection & Serverless Services)* | Safe-default `DeviceContext`, declarative `VideoCapabilityProfile`, DI `MediaBackendContract`, legacy TV safety, serverless `Router -> Middleware DI -> Controller -> Service` |
 | **[Chapter 03 — Readability, Topologies & Control Flow](./03-readability-and-conventions.md)** | Sections 7 & 8 *(Folders, Naming, Readability & Defensive Flow)* | Canonical client/backend folders, naming grammar, atomic `select*`, **Section 7.5 semantic paragraphing & contract JSDoc**, **Section 7.6 import specifier policy**, tri-state async, 5-tier `BEX-*` errors |
-| **[Chapter 04 — Semantic Testing & Merge Gates](./04-testing-and-merge-gates.md)** | Section 10 *(Tests, Coverage Floors, CI Sync & Cold-Start UX)* | Expressive `describe -> it("should ... when ...")` grammar, anti-coverage-theater, `mockFactory<T>`, 3-tier pyramid, **80/75/80 coverage floors, Section 10.5 Executable RFC Sync & Section 10.6 Cold-Start UX** |
+| **[Chapter 04 — Semantic Testing & Merge Gates](./04-testing-and-merge-gates.md)** | Section 10 *(Tests, Coverage Floors, CI Sync, Cold-Start UX & Quantitative Adoption)* | Expressive `describe -> it("should ... when ...")` grammar, anti-coverage-theater, `mockFactory<T>`, 3-tier pyramid, **80/75/80 coverage floors, Section 10.5 Executable RFC Sync, Section 10.6 Cold-Start UX & Section 10.7 Quantitative Adoption Analysis** |
 | **[Chapter 05 — Anti-Patterns & Binary Checklist](./05-checklist-and-anti-patterns.md)** | Sections 12 & 13 *(Before/After Refactors & PR Sign-Off)* | Concrete Before/After refactors & binary PR/AI compliance checklist |
 
 ---
@@ -100,6 +100,17 @@ Assuming a 10–15 engineer client/backend org (~`$150/hr` fully loaded):
   * **`$0` new third-party licensing** (100% standard language primitives, zero heavyweight DI container runtime bloat).
 * **Payback Period:**
   * Eliminating even **1.5 hrs/wk** of review/debugging friction across 10 engineers recovers **`~750 hrs/yr` (`~$112K/yr`)**, paying back initial slice scaffolding within **< 1 sprint**.
+
+#### Comparative Summary (Status Quo vs. RFC-001 Adoption)
+
+| Dimension (Assumes 10–15 Eng Org · `$150/hr` Loaded) | Status Quo (Ad-Hoc Style & Tribal Review) | With `RFC-001` (Executable Guardrails & Boundaries) | Conservative Annual Delta |
+| :--- | :--- | :--- | :--- |
+| **Platform / Coupling Regressions (`G1`, `G3`)** | `2–4 hrs/eng/wk` untangling vendor branches (`~1,000–2,000 hrs/yr`) | Isolated capability contracts & event-bus plugins | **`~$150K–$300K/yr`** eng time avoided |
+| **PR Style Churn & Brittle Mocks (`G2`, `G5`, `G8`)** | `1–2 hrs/eng/wk` manual style nitpicks & mock repairs (`~500–1,000 hrs/yr`) | Deterministic `rfc-score` CI gate + typed `mockFactory<T>` | **`~$75K–$150K/yr`** eng time reclaimed |
+| **New OEM / Backend Provider Onboarding** | `2–4 weeks` cross-cutting edits across core controllers | `2–4 days` additive boundary adapter | **4×–6× faster** surface expansion |
+| **Direct Tooling / Licensing OpEx** | `$0` baseline | `$0` (native Node/TS + open-source CLI) | **`$0/yr` licensing** · Payback **< 1 sprint** |
+
+> **Where *Not* to Adopt (Explicit Trade-Off):** Skip full `RFC-001` scaffolding for disposable 48-hour hackathon prototypes or single-file throwaway scripts where lifetime is `< 2 weeks` (use Tier 3 Provisional freedom until the codebase graduates to shared ownership).
 
 ---
 
