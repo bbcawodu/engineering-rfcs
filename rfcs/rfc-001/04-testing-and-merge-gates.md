@@ -130,6 +130,17 @@ Making quantitative ROI a hard-fail CI `MUST` creates a destructive failure mode
 3. **Operational & Blast-Radius Delta:** Contrast concrete engineering metrics (e.g., rebuild count `4× → 1×`, IAM wildcard permissions `N → 0`, memory reclamation `0.00 CLS`, deploy time).
 4. **Explicit Assumptions & Non-Goals (Intellectual Honesty Clause):** State every baseline assumption explicitly (team size, release frequency, AWS pricing tier, hourly rate, or benchmark input size), express estimates as **conservative ranges**, explicitly call out **adoption costs and where *not* to adopt**, and label unmeasured cells `Est. Pending Benchmark` rather than fabricating precision.
 
+#### Deep Structural & Systems-Impact Metrics Over Surface Activity Proxies (`SHOULD`)
+When evaluating engineering impact, codebase health, team performance, or architectural proposals, **never lead with raw commit counts or lines of code (LOC)** — surface activity proxies reward boilerplate and penalize simplification. Default instead to **six deep structural signals**:
+1. **Architectural Fan-Out & Leverage:** Downstream apps, packages, platforms, or teams unblocked by a shared abstraction or capability contract.
+2. **Complexity Reduction & Deletion Ratio:** Duplicated code eliminated, net-simplification commits, and coupling edges removed (`del / churn`).
+3. **Core Bus-Factor Ownership & Cross-Layer Breadth:** Share of load-bearing changes spanning architecture, CI/CD, IaC, playback/data core, observability, and security boundaries versus leaf edits.
+4. **Reliability, Incident MTTR & Quality Hardening:** Error-free launch rates, mean time to mitigation under production incidents, and ratio of work hardening automated tests, type safety, and CI gates.
+5. **Schedule Realism & Early Risk Surfacing:** Explicit estimation rigor and architectural risk disclosure compared against unvetted commitments.
+6. **Workload Equity & Crunch Concentration:** Distribution of after-hours, weekend, and on-call burden across an organization.
+
+Treat raw commits and LOC strictly as secondary audit footnotes corroborating deeper structural impact.
+
 #### Pedagogical Applications (Study Guides, `DEMO.md` & Interactive Consoles)
 Quantitative comparative analysis is equally powerful as a **teaching tool** because concrete numerical contrasts turn abstract theory into falsifiable mental models:
 * **CS & Algorithmic Study Guides:** Pair asymptotic notation with concrete realistic-scale comparisons (e.g., at `n = 100,000`, `O(n²)` requires `~10¹⁰` operations / seconds vs. `O(n log n)` at `~1.7 × 10⁶` operations / milliseconds) so learners grasp *why* complexity classes dictate real-world feasibility.
