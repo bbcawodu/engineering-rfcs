@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "version": "v2.7",
+  "version": "v2.8",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.6, RFC-002 v1.5, and RFC-003 v1.5 compliance rules synced into downstream CI pipelines via @build-once-spa/deploy-cli.",
+  "description": "Machine-readable RFC-001 v2.6, RFC-002 v1.5, RFC-003 v1.5, and RFC-004 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
