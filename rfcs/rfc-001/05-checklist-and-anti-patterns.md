@@ -104,6 +104,9 @@ Use this binary checklist in every PR review, refactor plan, or AI agent prompt 
 ### Invariant Governance, Efficiency Heuristics & Granular Repo Sync (`§14.1`)
 - [ ] Every newly introduced rule explicitly declares whether it is a **Hard Structural Invariant (`MUST`, mechanically verified)**, a **Soft Heuristic (`SHOULD`, cohesion/efficiency review trigger)**, or **Provisional** (preventing Goodhart's Law and premature `0 → 1` lock-in).
 - [ ] Repo docs pass automated hero-tab and relative-link checks (`audit_doc_hero.py`); live external claims satisfy Link-Content Correspondence (`audit_external_links.py`).
+- [ ] Interactive demos, `DEMO.md` walkthroughs, and pedagogical boundary docs satisfy the **Overview-to-Isolation Boundary Proof Minimum Bar (`SHOULD`)**: Sky-High Control-Plane Baseline → Per-Site/Group/Role Isolation Projection (Allowed vs. Blocked) → Active Adversarial Boundary Probe with exact policy/condition trace → Plain-Language Blast-Radius Contrast.
+- [ ] Deployable SPAs and live demos pass an automated headless-browser subpath routing & hydration E2E gate (`0` unexpected asset `404`s, real URL routing, deep-subpath reload recovery).
+- [ ] User-facing apps and consoles satisfy the **4-Level Cold-Start Walk-In UX Standard (`§10.6 SHOULD`)**: non-empty initial state, 30-second guided path, plain-language jargon definitions, Before-vs-After contrast, falsifiable feedback/audit trace, and human 30-second cold-stranger walkthrough before release.
 - [ ] Token-efficiency and cloud/API billing optimization are reviewed iteratively at milestone/release intervals (`SHOULD` — Tier 2 Soft Heuristic) without weakening Tier 1 invariants.
 - [ ] RFC updates are rolled out to applicable repos via **controllable, granular per-invariant slices** backed by automated verification—never destructive big-bang sweeps.
 
