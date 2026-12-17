@@ -1,6 +1,6 @@
 <div align="center">
 
-# AGENTS.md — OpenClient Engineering RFCs
+# AGENTS.md — Engineering RFCs
 
 **AI agent operating contract for authoring, amending, and synchronizing RFC-001 (v2.5), RFC-002 (v1.5), and RFC-003 (v1.5).**
 

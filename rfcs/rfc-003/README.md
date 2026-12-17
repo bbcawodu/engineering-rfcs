@@ -115,7 +115,7 @@ flowchart LR
 
 ## Where to Go Next
 
-- **Status:** **End of RFC-003 (Specification 3 of 3 complete) — you now have the entire OpenClient Engineering RFC suite.**
+- **Status:** **End of RFC-003 (Specification 3 of 3 complete) — you now have the entire Engineering RFC suite.**
 - **What to Do Next:**
   - Reviewing a PR? Jump directly to the [**Binary PR Compliance Checklist (RFC-001 Chapter 05) →**](../rfc-001/05-checklist-and-anti-patterns.md#13-enforcement--compliance-audit-checklist)
   - Running automated CI scoring? Inspect the [**Executable Rule Manifest (`rules/rfc-manifest.json`) →**](../../rules/rfc-manifest.json)

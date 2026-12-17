@@ -1,8 +1,8 @@
 <div align="center">
 
-# OpenClient Engineering RFCs
+# Engineering RFCs
 
-**Binding, problem-first architectural standards governing coding style, build-once multi-surface delivery, and zero-trust serverless IAM across the OpenClient ecosystem.**
+**Personal, org-agnostic, problem-first architectural standards authored by Bradley Awodu — governing coding style, build-once multi-surface delivery, and zero-trust serverless IAM across any organization or repository.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#active-rfc-index)

@@ -2,7 +2,7 @@
 
 # Security Policy
 
-**OpenClient Engineering RFCs — Security specification governance & responsible reporting**
+**Engineering RFCs — Security specification governance & responsible reporting**
 
 [<kbd>&nbsp;RFC Hub&nbsp;</kbd>](./README.md) [<kbd>&nbsp;RFC-001&nbsp;</kbd>](./rfcs/rfc-001/README.md) [<kbd>&nbsp;RFC-002&nbsp;</kbd>](./rfcs/rfc-002/README.md) [<kbd>&nbsp;RFC-003&nbsp;</kbd>](./rfcs/rfc-003/README.md) [<kbd>&nbsp;Contributing&nbsp;</kbd>](./CONTRIBUTING.md) [<kbd>&nbsp;Code of Conduct&nbsp;</kbd>](./CODE_OF_CONDUCT.md)
 
