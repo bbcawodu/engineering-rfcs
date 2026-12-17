@@ -328,6 +328,21 @@
       "fixSuggestion": "Use adaptive top/rail/bottom navigation, full-bleed multi-stop hero scrims, neutral #0b0c10 surfaces with one accent color, monochrome SVG icons, and progressive disclosure."
     },
     {
+      "id": "RFC-001-PR-TICKET-SYNC",
+      "rfc": "RFC-001",
+      "section": "§10.4",
+      "title": "Git-Driven PR-to-Ticket Sync, Atomic Sub-Issues & Parameterized Governance (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.7/rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must",
+      "tier": "SHOULD",
+      "weight": 4,
+      "appliesTo": [".github/workflows/**/*.yml", "build-once-spa.config.ts", "package.json"],
+      "exclude": [],
+      "engine": "semantic",
+      "rubric": "Verify that repository CI workflows delegate PR template/title/ticket-linkage and publish-safety checks to parameterized shared governance (@build-once-spa/governance + build-once-spa.config.ts or package.json#buildOnceSpa) rather than copy-pasting inline YAML scripts, honor zero-friction escape hatches (chore:no-ticket, hotfix, dependencies), and use native sub-issues + automated parent rollup instead of manual Epic checklists.",
+      "why": "Manual Kanban updates and copy-pasted per-repo CI scripts cause PR-to-ticket drift and high cross-repo maintenance overhead as an organization scales.",
+      "fixSuggestion": "Adopt @build-once-spa/governance with build-once-spa.config.ts and thin reusable workflow callers enforcing check-pr (with chore:no-ticket exemption), sync-parent-issue, and weekly audit-ticket-drift."
+    },
+    {
       "id": "RFC-002-CLOUD-AGNOSTIC-BOUNDARY",
       "rfc": "RFC-002",
       "section": "§3",
