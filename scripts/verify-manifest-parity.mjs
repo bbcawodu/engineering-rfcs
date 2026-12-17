@@ -6,7 +6,7 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const MANIFEST_PATH = path.join(ROOT, 'rules', 'rfc-manifest.json');
 const RFCS_DIR = path.join(ROOT, 'rfcs');
-const VALID_ENGINES = new Set(['ast', 'file-metric', 'pattern', 'semantic']);
+const VALID_ENGINES = new Set(['ast', 'file-metric', 'pattern', 'graph', 'semantic']);
 const VALID_TIERS = new Set(['MUST', 'SHOULD', 'MAY']);
 
 function parseBaseRef(argv) {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "version": "v2.6",
+  "version": "v2.7",
   "name": "OpenClient Engineering RFC Executable Manifest",
   "description": "Machine-readable RFC-001 v2.6, RFC-002 v1.5, and RFC-003 v1.5 compliance rules synced into downstream CI pipelines via @build-once-spa/deploy-cli.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
@@ -236,6 +236,21 @@
       "pattern": "super\\s*\\([^;\\n]*\\{\\s*cause\\b",
       "why": "Legacy Smart TV engines (ES2017/ES2019) ignore the second `{ cause }` argument to `Error()`, silently dropping root-cause diagnostics.",
       "fixSuggestion": "Call `super(message)` and explicitly assign `this.cause = options?.cause;`."
+    },
+    {
+      "id": "RFC-001-NO-CYCLES",
+      "rfc": "RFC-001",
+      "section": "§5.2",
+      "title": "Enforce strictly acyclic workspace package and module dependency graphs (DAG)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.7/rfcs/rfc-001/01-architecture-and-isolation.md",
+      "tier": "MUST",
+      "weight": 15,
+      "appliesTo": ["**/*.ts", "packages/*/package.json"],
+      "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**"],
+      "engine": "graph",
+      "graphRule": "no-cycles",
+      "why": "Circular dependencies between packages or modules break topological npm publishing, cause undefined runtime exports, and tangle architectural layers.",
+      "fixSuggestion": "Extract shared types or pure helpers into a lower-layer package/module so all imports flow strictly downward in a DAG."
     },
     {
       "id": "RFC-001-PROBLEM-FIRST-DOCS",
