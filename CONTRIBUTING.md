@@ -8,8 +8,9 @@
 [![RFC-001 v2.6](https://img.shields.io/badge/RFC--001-v2.6-0ea5e9.svg)](./rfcs/rfc-001/README.md)
 [![RFC-002 v1.5](https://img.shields.io/badge/RFC--002-v1.5-6366f1.svg)](./rfcs/rfc-002/README.md)
 [![RFC-003 v1.5](https://img.shields.io/badge/RFC--003-v1.5-10b981.svg)](./rfcs/rfc-003/README.md)
+[![RFC-004 v1.0](https://img.shields.io/badge/RFC--004-v1.0%20AI%20Policy-f59e0b.svg)](./rfcs/rfc-004/README.md)
 
-**Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md) &nbsp;·&nbsp; [**🤝 Code of Conduct →**](./CODE_OF_CONDUCT.md)
+**Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md)
 
 </div>
 
@@ -72,4 +73,10 @@ node scripts/verify-manifest-parity.mjs
 - Verify every relative link resolves cleanly in GitHub and VS Code Markdown Preview.
 - Validate all Mermaid diagrams (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram`, `classDiagram`) render with quoted special-character labels and zero HTML tags.
 - Confirm zero secrets, private paths, or former-employer proprietary strings appear anywhere in the diff.
-- Update version headers and cross-links across `README.md`, `rfcs/rfc-001/`, `rfcs/rfc-002/`, and `rfcs/rfc-003/`.
+## 5. AI-Assisted Contributions (`RFC-004`)
+
+AI coding assistants are welcome when governed by [**RFC-004 — AI Usage, Agentic Governance & Verification Invariants**](./rfcs/rfc-004/README.md):
+- **Human Ownership (`MUST`):** You are responsible for reviewing every AI-generated line, running verification commands *after* your final edit, and ensuring zero fabricated URLs, benchmarks, or placeholder stubs (`TODO: implement`).
+- **Privacy & IP Boundary (`MUST`):** Never paste secrets, `.env` files, PII, or proprietary former-employer code into prompts or commits.
+- **Deterministic Merge Gates (`MUST`):** All blocking CI gates remain deterministic (`verify-manifest-parity.mjs`, `lint`, `rfc-score`); any AI reviewer stays strictly advisory.
+- **Single-Source Agent Contract (`SHOULD`):** Follow the repository root [`AGENTS.md`](./AGENTS.md) and keep diffs focused on one atomic issue without drive-by rewrites.

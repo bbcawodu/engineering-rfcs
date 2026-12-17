@@ -6,9 +6,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#active-rfc-index)
-[![Active RFCs: 3](https://img.shields.io/badge/Active%20RFCs-3-22c55e.svg)](#active-rfc-index)
+[![Active RFCs: 4](https://img.shields.io/badge/Active%20RFCs-4-22c55e.svg)](#active-rfc-index)
 
-**Jump to:** &nbsp; [**📐 RFC-001: Style & Testing →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003: Zero-Trust IAM & APIs →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md) &nbsp;·&nbsp; [**🤝 Contributing →**](./CONTRIBUTING.md)
+**Jump to:** &nbsp; [**📐 RFC-001: Style & Testing →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003: Zero-Trust IAM & APIs →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🤖 RFC-004: AI Governance →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](./CONTRIBUTING.md)
 
 </div>
 
@@ -33,6 +33,7 @@
 | **[RFC-001](./rfcs/rfc-001/README.md)** | Full-Stack Engineering Coding Style, Abstraction Boundaries, Semantic Readability, Invariant Governance & Executable Merge-Gate Testing *(Hub + 5 Chapters)* | `Active (v2.6)` | [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) synced by `@build-once-spa/deploy-cli` (`rfc-score` pinned to tag + `lint`), `audit_rfc.py`, `audit_doc_hero.py`, `check-coverage-gate.ts`, `.github/rulesets/main-branch-protection.json` |
 | **[RFC-002](./rfcs/rfc-002/README.md)** | Cloud-Agnostic Build-Once Runtime Base-Path, Subpath Edge Routing, Preview SEO Isolation, Toolchain Pinning, Inspectable npm Packages & Smart TV Delivery | `Active (v1.5)` | `@build-once-spa/{runtime-base-path,vite,cdk-spa-preview,deploy-cli,npm-publisher}` + `.nvmrc` pinning + portable `SpaHostingSpec` + `.d.ts.map`/`src/` tarball inspectability + RTL/viewport-clamped overlays + `X-Robots-Tag` + local edge simulator |
 | **[RFC-003](./rfcs/rfc-003/README.md)** | Cloud-Agnostic Zero-Trust Auth, Client API Consumption Standards, Least-Privilege IAM, Partner Fan-Out & Denial-of-Wallet Boundaries | `Active (v1.5)` | Vendor-neutral `CloudSecurityPlaneSpec` ports + AWS CDK IAM/DLQ assertions (`0` wildcard `*`, `dynamodb:LeadingKeys`, split KMS keys, `kid` JWKS rotation), ES2017-safe `HttpApiError.cause` + terminal-4xx session isolation + log-severity separation, OpenAPI 3.1 parity, OIDC Permission Boundary |
+| **[RFC-004](./rfcs/rfc-004/README.md)** | AI Usage, Agentic Governance, Contribution Guidelines & Verification Invariants | `Active (v1.0)` | [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) (`RFC-004-NO-PLACEHOLDER-STUBS`, privacy/no-fabrication, accountability/anti-slop) + `@build-once-spa/governance` (`lint`, `check-pr`) + repo `AGENTS.md` + `CONTRIBUTING.md` AI policy |
 
 ---
 
@@ -43,6 +44,7 @@ flowchart TD
     RFC1["RFC-001: Coding Style, Readability & Executable Gates (v2.6)"] --> GATE["Automated CI, rfc-score Sync & Main Rulesets"]
     RFC2["RFC-002: Cloud-Agnostic Build-Once SPA & Inspectable Packages (v1.5)"] --> GATE
     RFC3["RFC-003: Cloud-Agnostic Zero-Trust Auth, APIs & IAM (v1.5)"] --> GATE
+    RFC4["RFC-004: AI Usage, Agentic Governance & Verification (v1.0)"] --> GATE
     GATE --> R1["Delivery Platform & Tooling"]
     GATE --> R2["Modular Client Components"]
     GATE --> R3["Multi-Target Media Composer"]
@@ -67,9 +69,10 @@ flowchart TD
 
 ## Where to Go Next
 
-- **Status:** You are at the **Engineering RFC Hub** (starting point for all 3 active specifications).
+- **Status:** You are at the **Engineering RFC Hub** (starting point for all 4 active specifications).
 - **Recommended Reading Order:**
   1. [**Start with RFC-001: Style, Architecture & Testing (Hub + 5 Chapters) →**](./rfcs/rfc-001/README.md)
   2. [**Then RFC-002: Build-Once Multi-Surface SPA Delivery →**](./rfcs/rfc-002/README.md)
   3. [**Then RFC-003: Zero-Trust Auth, Client APIs & Serverless IAM →**](./rfcs/rfc-003/README.md)
+  4. [**Then RFC-004: AI Usage, Agentic Governance & Verification Invariants →**](./rfcs/rfc-004/README.md)
 - **Need to enforce these in CI right away?** Inspect the machine-readable [**Executable Rule Manifest (`rules/rfc-manifest.json`) →**](./rules/rfc-manifest.json) or read [**CONTRIBUTING.md →**](./CONTRIBUTING.md).

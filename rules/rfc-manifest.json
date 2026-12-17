@@ -386,6 +386,51 @@
       "rubric": "Check that browser/domain code interacts with vendor-neutral capability contracts or injected base URLs rather than hardcoding AWS-specific hostnames or SDK internals.",
       "why": "Hardcoding single-cloud endpoints into app code breaks portability across AWS, Cloudflare, GitHub Pages, and self-hosted deployments.",
       "fixSuggestion": "Accept the endpoint or capability adapter via dependency injection or runtime configuration."
+    },
+    {
+      "id": "RFC-004-NO-PLACEHOLDER-STUBS",
+      "rfc": "RFC-004",
+      "section": "§3.6",
+      "title": "Forbid unimplemented AI placeholder stubs in production source files",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.8/rfcs/rfc-004/README.md#36-zero-placeholder-stubs-in-production-code-must",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": ["src/**/*.ts", "packages/*/src/**/*.ts", "examples/*/src/**/*.ts"],
+      "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**", "**/*.test.ts"],
+      "engine": "pattern",
+      "pattern": "(?:TODO\\s*:\\s*(?:implement|fill\\s+in|placeholder|add\\s+implementation)|throw\\s+new\\s+Error\\s*\\(\\s*['\"]Not\\s+implemented)",
+      "why": "AI coding assistants frequently emit unimplemented stub comments or Not-implemented throws that silently pass typechecking and fail at runtime.",
+      "fixSuggestion": "Implement the full behavior with unit tests before committing, or delete the dead stub."
+    },
+    {
+      "id": "RFC-004-PRIVACY-AND-NO-FABRICATION",
+      "rfc": "RFC-004",
+      "section": "§3.2",
+      "title": "Enforce AI data privacy, zero secret/IP leakage, and zero fabricated evidence (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.8/rfcs/rfc-004/README.md#32-data-privacy-secret--ip-isolation-boundary-must",
+      "tier": "MUST",
+      "weight": 15,
+      "appliesTo": ["**/*.ts", "**/*.md", ".github/workflows/**/*.yml"],
+      "exclude": ["**/*.d.ts"],
+      "engine": "semantic",
+      "rubric": "Verify that AI-assisted diffs contain zero leaked credentials, .env secrets, hardcoded local workstation paths, proprietary former-employer identifiers, fabricated URLs/benchmarks, or unverified UI wizard labels.",
+      "why": "Ungoverned AI prompts and outputs can leak private data or hallucinate false metrics/UI instructions, creating legal, security, and trust failures.",
+      "fixSuggestion": "Run publish-safety scanning, verify every cited URL/UI label/benchmark against live sources, and keep private documents outside Git."
+    },
+    {
+      "id": "RFC-004-AI-ACCOUNTABILITY-AND-VERIFICATION",
+      "rfc": "RFC-004",
+      "section": "§4.1",
+      "title": "Human accountability, post-edit verification evidence, and anti-slop PR hygiene (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.8/rfcs/rfc-004/README.md#4-tier-2-soft-heuristics-should--strong-defaults",
+      "tier": "SHOULD",
+      "weight": 4,
+      "appliesTo": ["**/*.ts", "**/*.md", "AGENTS.md", "CONTRIBUTING.md", ".github/PULL_REQUEST_TEMPLATE.md"],
+      "exclude": ["**/*.d.ts"],
+      "engine": "semantic",
+      "rubric": "Verify that AI-assisted PRs remain narrowly scoped to one atomic issue (zero unrequested drive-by rewrites or tautological comments), include concrete post-edit test/build verification evidence, preserve human approval on irreversible boundaries, and keep repo AGENTS.md and CONTRIBUTING.md aligned with RFC-004.",
+      "why": "Unreviewed AI-generated bloat inflates human review cost 2x-4x and lets subtle architectural regressions slip into main.",
+      "fixSuggestion": "Trim unrelated diff churn, verify tests after the final edit, confirm human comprehension of every line, and check the PR template AI verification box."
     }
   ]
 }
