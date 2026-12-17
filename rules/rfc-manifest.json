@@ -301,16 +301,16 @@
       "id": "RFC-001-QUANTITATIVE-ADOPTION-CASE",
       "rfc": "RFC-001",
       "section": "§10.7",
-      "title": "Quantitative Cost, Engineering-Time & Comparative Adoption Analysis (Advisory)",
+      "title": "Quantitative Cost, Engineering-Time & Deep Structural Impact Metrics (Advisory)",
       "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.7/rfcs/rfc-001/04-testing-and-merge-gates.md#107-quantitative-cost-engineering-time--comparative-adoption-analysis-should--tier-2-soft-heuristic",
       "tier": "SHOULD",
       "weight": 4,
       "appliesTo": ["rfcs/**/*.md", "**/README.md", "**/DEMO.md", "docs/**/*.md"],
       "exclude": [],
       "engine": "semantic",
-      "rubric": "For adoption-facing RFCs, architecture proposals, platform READMEs, DEMO.md walkthroughs, and technical study guides, verify a Before-vs-After comparative analysis (including explicit trade-offs / where not to adopt) paired with assumption-stated quantitative measurements—dollar ($/mo, $/yr) and engineering-time (eng-hrs/mo, eng-hrs/yr) deltas for adoption decisions, plus concrete operational/pedagogical contrasts (ops/latency at realistic input sizes, RAM footprint, blast radius) in demos and guides—using conservative ranges and never fabricating ungrounded numbers.",
-      "why": "Qualitative technical arguments stall in architecture review; explicit assumption-stated cost, engineering-time, and trade-off comparisons make adoption decisions immediately defensible.",
-      "fixSuggestion": "Add a concise Before-vs-After comparative table with stated baseline assumptions (team size, blended hourly rate, cloud tier), conservative dollar/hour deltas, and a 'Where Not to Adopt' trade-off note."
+      "rubric": "For adoption-facing RFCs, architecture proposals, platform READMEs, DEMO.md walkthroughs, engineering evaluations, and technical study guides, verify a Before-vs-After comparative analysis (including explicit trade-offs / where not to adopt) paired with assumption-stated quantitative measurements—dollar ($/mo, $/yr) and engineering-time (eng-hrs/mo, eng-hrs/yr) deltas for adoption decisions, deep structural signals (architectural fan-out, complexity deletion ratio, core bus-factor ownership across layers, incident MTTR & reliability, test/CI hardening, schedule risk surfacing, and crunch concentration) instead of raw commit/LOC proxies for engineering impact, plus concrete operational/pedagogical contrasts in demos and guides—using conservative ranges and never fabricating ungrounded numbers.",
+      "why": "Qualitative technical arguments and surface commit/LOC vanity metrics obscure real engineering leverage; assumption-stated cost, engineering-time, and deep structural metrics make adoption and impact evaluations immediately defensible.",
+      "fixSuggestion": "Add a concise Before-vs-After comparative table with stated baseline assumptions (team size, blended hourly rate, cloud tier), deep structural impact metrics (relegating raw commits/LOC to secondary footnotes), conservative dollar/hour deltas, and a 'Where Not to Adopt' trade-off note."
     },
     {
       "id": "RFC-001-UI-CRAFT-POLISH",
