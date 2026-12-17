@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "version": "v2.8",
+  "version": "v2.9",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.6, RFC-002 v1.5, RFC-003 v1.5, and RFC-004 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
+  "description": "Machine-readable RFC-001 v2.9, RFC-002 v1.5, RFC-003 v1.5, and RFC-004 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -371,6 +371,36 @@
       "rubric": "When a PR modifies toolchain versions (.nvmrc), registry publishing, cross-org CI authentication/secrets, cloud IaC bootstrap, or device packaging, verify it defaults to scalable short-lived identities (OIDC or single multi-org GitHub App with Organization Actions Secrets rather than per-repo PAT sprawl) and updates the canonical tech stack onboarding guide, CONTRIBUTING.md/README.md, and AGENTS.md in the same rollout.",
       "why": "Outdated onboarding docs and manual per-repo PAT loops waste days during contributor onboarding and cause recurring expired-token CI outages.",
       "fixSuggestion": "Prefer OIDC or GitHub App org-level secrets (GOV_APP_ID + GOV_APP_PRIVATE_KEY) and update docs/TECH_STACK_ONBOARDING.md plus downstream onboarding links alongside stack changes."
+    },
+    {
+      "id": "RFC-001-EXPLICIT-DATA-CONTRACTS",
+      "rfc": "RFC-001",
+      "section": "§10.10",
+      "title": "Explicit Configuration & Data Contracts for Configurable Packages and CLIs (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.9/rfcs/rfc-001/04-testing-and-merge-gates.md#1010-explicit-data-contracts-for-configurable-abstractions-should--tier-2-soft-heuristic-must-for-published-clis--configs",
+      "tier": "SHOULD",
+      "weight": 4,
+      "appliesTo": ["**/README.md", "packages/*/src/**/*.ts", "src/config/**/*.ts", "build-once-spa.config.ts"],
+      "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**"],
+      "engine": "semantic",
+      "rubric": "When adding or modifying a configurable package, CLI, preset, runtime payload, or IaC construct, verify its README.md (or hero-linked contract doc) ships a source-verified Configuration & Data Contract covering: (1) complete field/flag schema table (exact name, TypeScript type, default, valid enum/range, and merge behavior replace vs. deduplicated union), (2) deterministic resolution precedence order, (3) explicit preset expansion matrix with zero black-box presets, (4) CLI flags, environment variables, and failure/exit codes, and (5) exported adapter and programmatic interface contracts.",
+      "why": "Shipping configurable abstractions with only a single usage snippet hides defaults, merge behavior, and failure modes, forcing consumers and AI agents to inspect internal source files and causing silent misconfiguration.",
+      "fixSuggestion": "Add a source-verified Configuration & Data Contract section to the package README.md documenting schema fields, defaults, merge rules, resolution precedence, preset expansions, CLI flags/env vars/exit codes, and exported interfaces."
+    },
+    {
+      "id": "RFC-001-ECOSYSTEM-PROPAGATION-MATRIX",
+      "rfc": "RFC-001",
+      "section": "§10.11",
+      "title": "6-Class Ecosystem Propagation Matrix for Non-Trivial Changesets (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.9/rfcs/rfc-001/04-testing-and-merge-gates.md#1011-six-class-ecosystem-propagation-matrix-should--tier-2-soft-heuristic",
+      "tier": "SHOULD",
+      "weight": 4,
+      "appliesTo": ["rfcs/**/*.md", "packages/*/src/**/*.ts", "src/**/*.ts", ".github/workflows/**/*.yml", "AGENTS.md", "**/README.md"],
+      "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**"],
+      "engine": "semantic",
+      "rubric": "For non-trivial changesets (explicitly skipping isolated leaf refactors and single-file typos), verify propagation across affected surfaces for all 6 classes: (1) Breaking Contracts/Schemas -> consumers, OpenAPI/data-contract docs & wire tests; (2) New Configurable Abstractions/Capabilities -> README Data Contracts, live demos/portfolio & onboarding; (3) UX/Visual/Accessibility Shifts -> shared UI kit, all portfolio-featured demos & preview screenshots; (4) Architecture/Governance/Security Invariants -> engineering-rfcs, governance tooling, CI workflows & AGENTS.md; (5) Distribution/Packaging/Runtime Boundaries -> release workflows, onboarding docs & live version.json checks; (6) Recurring Error Classes (3-Strike) -> automated regression gate & RFC/AI invariant.",
+      "why": "Limiting cross-repo propagation strictly to breaking API changes lets UX shifts, new capabilities, packaging boundaries, governance rules, and recurring error classes silently drift across docs, demos, portfolio, and downstream consumers.",
+      "fixSuggestion": "Classify the changeset against the 6 Propagating Changeset Classes (RFC-001 Section 10.11) and propagate updates across affected docs, demos, portfolio cards, RFCs, CI workflows, or downstream consumers."
     },
     {
       "id": "RFC-002-CLOUD-AGNOSTIC-BOUNDARY",
