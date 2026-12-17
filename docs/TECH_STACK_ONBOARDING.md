@@ -139,22 +139,16 @@ Instead, `@build-once-spa/governance` (`>= 0.1.1`) uses **one least-privilege Gi
    - **Where can this GitHub App be installed?:** Select **Any account** so the same App can be installed on your personal account AND all GitHub organizations (`build-once-spa`, `openwebclient`).
 3. Click **Create GitHub App**, note the **App ID** on **General**, then open the left sidebar **Credentials** → **Key pairs** → click **New key** (downloads a `.pem` file directly to disk — zero clipboard risk).
 4. Open the App's **Install App** tab and install it on every target account/org (`bbcawodu`, `build-once-spa`, `openwebclient`).
-5. Upload `GOV_APP_ID` and `GOV_APP_PRIVATE_KEY` **once per Organization** (plus any personal user-account repos):
+5. Provision `GOV_APP_ID` and `GOV_APP_PRIVATE_KEY` **once per Organization** (plus any personal user-account repos) using the built-in, parameterized `@build-once-spa/governance` CLI (which cryptographically validates your `.pem` key via RS256 signing before uploading via stdin):
 
 ```bash
-APP_ID="<YOUR_GITHUB_APP_ID>"
-PEM_FILE="<PATH_TO_DOWNLOADED_PRIVATE_KEY.pem>"
-
-for org in build-once-spa openwebclient; do
-  printf '%s' "$APP_ID" | gh secret set GOV_APP_ID --org "$org" --visibility all
-  gh secret set GOV_APP_PRIVATE_KEY --org "$org" --visibility all < "$PEM_FILE"
-done
-
-for repo in bbcawodu/portfolio bbcawodu/engineering-rfcs; do
-  printf '%s' "$APP_ID" | gh secret set GOV_APP_ID --repo "$repo"
-  gh secret set GOV_APP_PRIVATE_KEY --repo "$repo" < "$PEM_FILE"
-done
+npx @build-once-spa/governance setup-app-secrets \
+  --app-id <YOUR_GITHUB_APP_ID> \
+  --orgs build-once-spa,openwebclient \
+  --repos bbcawodu/portfolio,bbcawodu/engineering-rfcs
 ```
+
+*(Pass `--pem <path>` if your `.pem` is outside `~/Downloads/`, or `--dry-run` to validate first without uploading. Inside `Build-Once-SPA-Platform`, `npm run gov:setup-app -- --app-id <ID>` invokes the same command with workspace defaults.)*
 
 ### Standard Contributor PR & Ticket Sync Flow
 1. Create or pick an atomic issue in the repository where the code lives (attached as a native Sub-Issue under any cross-repo Epic).
