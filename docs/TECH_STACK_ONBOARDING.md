@@ -202,8 +202,9 @@ npm run test:cdk
 
 ## 6. Layer 5 — AI Agent Context & Living Freshness Protocol
 
-### Layered AI Operating Contract
-- **Repository-Scoped (`AGENTS.md` + `rules/rfc-manifest.json`):** Travels with every Git checkout so any AI assistant (CLI, IDE, CI review bot) enforces the same problem-first, strict-TS, zero-wildcard-IAM, and ticket-sync standards automatically.
+### Layered AI Operating Contract (`RFC-004`)
+- **Normative Specification ([`RFC-004`](../rfcs/rfc-004/README.md)):** Defines Tier 1 (`MUST`) evidence-first verification, secret/IP privacy boundaries, human accountability on irreversible boundaries, deterministic-only CI gates (`FM-2`), zero fabrication, and zero production placeholder stubs, alongside Tier 2 (`SHOULD`) PR disclosure, single-source `AGENTS.md`, anti-slop diff budgets, and token efficiency.
+- **Repository-Scoped (`AGENTS.md` + `rules/rfc-manifest.json`):** Travels with every Git checkout so any AI assistant (CLI, IDE, CI review bot) enforces the same standards automatically.
 - **Cross-Surface Portable Profile:** Keep personal/portable AI assistant profiles secret-free and distilled (`<= 1 page`), referencing public standards without leaking local filesystem paths or private credentials.
 
 ### Mandatory Living Freshness Update Triggers (`RFC-001 Section 10.9`)
