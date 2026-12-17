@@ -48,9 +48,12 @@
 
 ### 2.3 Per-Function Least-Privilege IAM & OIDC Boundaries (`MUST`)
 - Every Lambda function **MUST** own an isolated IAM role with **zero** wildcard actions (`*` / `service:*`) and **zero** wildcard resources (`*`).
-- DynamoDB single-table access **MUST** be restricted via `ForAllValues:StringLike` on `dynamodb:LeadingKeys` (`DEVICE#*`/`TOKEN#*` vs. `LEASE#*` vs. `VAULT#*`).
+- DynamoDB single-table access **MUST** be restricted via `ForAllValues:StringLike` on `dynamodb:LeadingKeys` (`DEVICE#*`/`TOKEN#*` vs. `LEASE#*` vs. `VAULT#*`) paired with `Null: { "dynamodb:LeadingKeys": "false" }` so missing-key requests never evaluate vacuously true.
+- Serverless Lambda runtimes **MUST** track active LTS releases (**Node.js 24 `NODEJS_24_X`** or newer) and migrate proactively before AWS deprecation windows.
 - Asymmetric signing KMS keys (`SIGN_VERIFY`) and symmetric vault encryption KMS keys (`ENCRYPT_DECRYPT`, automatic key rotation enabled) **MUST** be separate keys with non-overlapping IAM grants.
-- CI/CD deployments **MUST** authenticate via **GitHub Actions OIDC** locked to `repo:<org>/<repo>:ref:refs/heads/<branch>` and constrained by an explicit **IAM Permission Boundary** (zero static AWS access keys).
+- **Org-Scale Credential Onboarding (`MUST`):**
+  - **Human Engineers & Admins:** Authenticate exclusively via **AWS IAM Identity Center (AWS SSO)** (`aws configure sso` / `aws sso login --sso-session <org>`) mapped to least-privilege Permission Sets (`PlatformAdmins`, `Developers`, `ReadOnlyAuditors`) — **never** use the AWS Root user (`arn:aws:iam::<acct>:root`) for CLI/CDK operations and **never** create long-term `AKIA*` IAM User access keys.
+  - **CI/CD Deployments:** Authenticate exclusively via **OIDC Federation** (`token.actions.githubusercontent.com`) locked to `repo:<org>/<repo>:ref:refs/heads/<branch>` and constrained by an explicit **IAM Permission Boundary** (zero static AWS access keys stored in CI secrets).
 - **Denial-of-Wallet & Billing Blast-Radius Bounds (`MUST` / `SHOULD`):**
   - Public auth/lease Lambda endpoints and async Stream/SNS workers **MUST** enforce explicit timeout/memory bounds, API throttling or concurrency caps, and a dead-letter queue (DLQ) on async refresh consumers so retry storms or abuse cannot trigger runaway billing loops.
   - Serverless stacks **SHOULD** (Tier 2 Soft Heuristic) avoid idle NAT Gateways, use DynamoDB `PAY_PER_REQUEST` with TTL item pruning, and undergo periodic billing-usage optimization reviews.
