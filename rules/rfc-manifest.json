@@ -343,6 +343,21 @@
       "fixSuggestion": "Adopt @build-once-spa/governance with build-once-spa.config.ts and thin reusable workflow callers enforcing check-pr (with chore:no-ticket exemption), sync-parent-issue, and weekly audit-ticket-drift."
     },
     {
+      "id": "RFC-001-ERROR-CLASS-ESCALATION",
+      "rfc": "RFC-001",
+      "section": "§14.1",
+      "title": "3-Strike Error-Class Escalation & Structural Anti-Recurrence (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.7/rfcs/rfc-001/README.md#c-design-shift-detection--automatic-amendment-triggers",
+      "tier": "SHOULD",
+      "weight": 4,
+      "appliesTo": ["rfcs/**/*.md", ".github/workflows/**/*.yml", "scripts/**/*.ts", "src/**/*.ts"],
+      "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**"],
+      "engine": "semantic",
+      "rubric": "When a PR fixes a recurring defect class (>= 2-3 occurrences such as stale derived metadata/artifacts, wrapper SHA drift, broken subpath assets, or manual checklist drift), verify the fix escalates beyond a one-off instance patch toward single-source derivation, automated sync/CI enforcement, or shared reusable tooling rather than repeating manual edits.",
+      "why": "Repeated point patches treat symptoms while leaving the underlying manual duplication or missing gate intact, guaranteeing future regressions.",
+      "fixSuggestion": "Derive the artifact from a single source of truth, wire automated CI/AST validation or cross-repo dispatch, or extract the invariant into a shared governance/platform package."
+    },
+    {
       "id": "RFC-002-CLOUD-AGNOSTIC-BOUNDARY",
       "rfc": "RFC-002",
       "section": "§3",

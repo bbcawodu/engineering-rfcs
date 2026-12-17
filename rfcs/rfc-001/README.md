@@ -217,7 +217,10 @@ Both **AI/workflow token efficiency** and **cloud/API billing optimization** are
 #### C. Design-Shift Detection & Automatic Amendment Triggers
 An engineer or AI agent **SHOULD** immediately draft an **RFC amendment + tooling/auditor update + illustrative doc example** whenever **any** of the following four triggers occur:
 1. **Procedural → Invariant Paradigm Shift:** A recurring failure mode previously handled by *"remember to check X"* is reframed into a falsifiable invariant with a mechanical check.
-2. **Cross-System Failure Pattern (`>= 2` Occurrences):** The same defect class (e.g., broken/mismatched external links, stale hero tabs, unisolated device globals, leaky IAM boundaries) surfaces across two or more modules, guides, or repositories.
+2. **3-Strike Error-Class Escalation (`>= 2–3` Occurrences — `SHOULD`):** Whenever the same defect *class* (e.g., stale derived artifacts/versions, PR-to-ticket drift, broken/mismatched external links, unisolated device globals, leaky IAM boundaries) recurs across modules, pipelines, or repositories:
+   * **Strike 1:** Fix the instance and add a targeted regression test.
+   * **Strike 2:** Audit sibling surfaces/repos for the same defect class and document the pattern.
+   * **Strike 3:** Stop shipping one-off point patches — step up an abstraction layer and **eliminate the error class structurally** (derive from a single source of truth, automate sync/CI/AST enforcement, or extract reusable shared tooling) and codify the guardrail into the RFC + manifest.
 3. **Proxy Gaming or False-Positive Drift:** An existing hard rule begins producing false positives (`> 5%`) or perverse incentives (Goodhart's Law), requiring recalibration from `MUST` → `SHOULD` or replacement with a sharper semantic check.
 4. **Constraint Expiration (Invariant Sunset):** The underlying runtime, platform, or vendor limitation that justified an invariant disappears, requiring explicit deprecation so the codebase does not ossify.
 
