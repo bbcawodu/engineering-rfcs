@@ -116,3 +116,10 @@ flowchart LR
 - [ ] Preview gating, `X-Robots-Tag: noindex, nofollow` preview SEO isolation, S3 preview lifecycle expiration, and canary cache-key isolation verified against both CloudFront CDK assertions and a local edge simulator.
 - [ ] Packaged `file://` fallback and ES2017 `./legacy` emit verified in CI.
 - [ ] Clean-checkout `typecheck` (with wiped `packages/*/dist`), zero `../` sibling CI script paths, and topological registry publish dry-run / OIDC provenance verified in CI.
+
+---
+
+## Where to Go Next
+
+- **Status:** **End of RFC-002 (Specification 2 of 3 complete)** — you now have the full build-once SPA runtime, subpath edge routing, preview gating, and topological npm publishing standard.
+- **Navigation:** [**← Previous: RFC-001 — Coding Style & Testing**](../rfc-001/README.md) &nbsp;·&nbsp; [**Next Specification: RFC-003 — Zero-Trust Auth, Client APIs & Serverless IAM →**](../rfc-003/README.md) &nbsp;·&nbsp; [**🏠 All Engineering RFCs →**](../../README.md)

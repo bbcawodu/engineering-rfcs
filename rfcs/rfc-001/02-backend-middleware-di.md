@@ -134,3 +134,8 @@ flowchart LR
    * **In-Memory Streaming Archive & Asset MIME Safety (`SHOULD` — Tier 2):** Serverless asset/package ingestion handlers **SHOULD** decompress bounded archives in memory (avoiding `/tmp` exhaustion), skip non-file directory entries and reject path traversal (`..`), assign explicit MIME types, and classify text (`utf8` for `.js`, `.json`, `.html`, `.css`, `.svg`) vs. binary encodings deterministically.
 
 ---
+
+## Where to Go Next
+
+- **Progress:** **Chapter 2 of 5 complete** (Client Capability Contracts, Legacy Runtime Safety & Backend Middleware DI).
+- **Navigation:** [**← Previous: Chapter 01 — Architecture & Isolation**](./01-architecture-and-isolation.md) &nbsp;·&nbsp; [**Next: Chapter 03 — Readability, Topologies & Control Flow →**](./03-readability-and-conventions.md) &nbsp;·&nbsp; [**🏠 RFC-001 Overview →**](./README.md)

@@ -110,3 +110,13 @@ flowchart LR
 
 - [ ] Synthesized CloudFormation passes automated `aws-cdk-lib/assertions` checking zero `*` actions/resources, `dynamodb:LeadingKeys` partition locks, split KMS permissions, OIDC Permission Boundary attachment, API throttling / DLQ / Lambda bounds, and zero idle NAT Gateways.
 - [ ] Unit and dual-mode wire integration tests verify RFC 8628, OAuth 2.1 replay family revocation, `kid` multi-key JWKS rotation, `<= 900s` JWT TTL enforcement, `BEX-*` gates, proactive vault encryption/remediation, 3-bucket partner fan-out isolation, checksum-guarded sync with `410 Gone` subscriber pruning, standardized client `HttpApiError` (`cause` + `AbortSignal`/`timeoutMs` + terminal-4xx vs transient-5xx/429 session isolation), OpenAPI 3.1 route parity, and recursive audit redaction.
+
+---
+
+## Where to Go Next
+
+- **Status:** **End of RFC-003 (Specification 3 of 3 complete) — you now have the entire OpenClient Engineering RFC suite.**
+- **What to Do Next:**
+  - Reviewing a PR? Jump directly to the [**Binary PR Compliance Checklist (RFC-001 Chapter 05) →**](../rfc-001/05-checklist-and-anti-patterns.md#13-enforcement--compliance-audit-checklist)
+  - Running automated CI scoring? Inspect the [**Executable Rule Manifest (`rules/rfc-manifest.json`) →**](../../rules/rfc-manifest.json)
+- **Navigation:** [**← Previous: RFC-002 — Build-Once SPA Delivery**](../rfc-002/README.md) &nbsp;·&nbsp; [**🏠 Back to Engineering RFC Hub →**](../../README.md)

@@ -1,6 +1,6 @@
 <div align="center">
 
-# RFC-001 / 03: Topologies, Naming, Semantic Readability (§7.5) & Defensive Control Flow
+# RFC-001 / Chapter 03: Topologies, Naming, Semantic Readability (Section 7.5) & Defensive Control Flow
 
 **Sections 7 and 8 — Canonical slice layouts, causal statement order, contract JSDoc, tri-state async, and 5-tier error taxonomy.**
 
@@ -269,3 +269,8 @@ Raw untyped `throw new Error('Something failed')` is **PROHIBITED** in productio
    * Collect errors into an `errors[]` array and rethrow `errors[0]` only after the batch settles (or skip per-record in idempotent stream workers).
 
 ---
+
+## Where to Go Next
+
+- **Progress:** **Chapter 3 of 5 complete** (Canonical Topologies, Naming, Semantic Readability & Defensive Control Flow).
+- **Navigation:** [**← Previous: Chapter 02 — DI & Backend**](./02-backend-middleware-di.md) &nbsp;·&nbsp; [**Next: Chapter 04 — Semantic Testing, Merge Gates & Cold-Start UX →**](./04-testing-and-merge-gates.md) &nbsp;·&nbsp; [**🏠 RFC-001 Overview →**](./README.md)

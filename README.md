@@ -62,3 +62,14 @@ flowchart TD
    - **Explicit Supersession / Sunset Criteria** (how obsolete invariants are retired without ossifying the architecture).
 4. **Granular, Controllable Repo Sync:** Dependent repositories adopt RFC version deltas in **small, opt-in, per-invariant slices** (one repo and one invariant family at a time, gated by targeted automated tests) rather than unreviewable big-bang sweeps across every codebase simultaneously.
 5. **High-Leverage Human Judgment & Validation Gates (`SHOULD`):** Reserve explicit human review and live validation for irreversible or architecture-shaping boundaries (public Git pushes, remote npm publishes, live AWS deploys, RFC predicate-tier changes, IAM/security contracts, and visual/UX sign-off), while delegating repetitive mechanical checks to AST, CDK, coverage, and CI automation.
+
+---
+
+## Where to Go Next
+
+- **Status:** You are at the **Engineering RFC Hub** (starting point for all 3 active specifications).
+- **Recommended Reading Order:**
+  1. [**Start with RFC-001: Style, Architecture & Testing (Hub + 5 Chapters) →**](./rfcs/rfc-001/README.md)
+  2. [**Then RFC-002: Build-Once Multi-Surface SPA Delivery →**](./rfcs/rfc-002/README.md)
+  3. [**Then RFC-003: Zero-Trust Auth, Client APIs & Serverless IAM →**](./rfcs/rfc-003/README.md)
+- **Need to enforce these in CI right away?** Inspect the machine-readable [**Executable Rule Manifest (`rules/rfc-manifest.json`) →**](./rules/rfc-manifest.json) or read [**CONTRIBUTING.md →**](./CONTRIBUTING.md).

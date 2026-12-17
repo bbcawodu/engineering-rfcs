@@ -122,7 +122,7 @@ Line count is a **cohesion heuristic**, not an end in itself. Artificial micro-s
 
 * **Soft Target (`<= 150 LOC`, `SHOULD`):** Healthy default budget for a single-responsibility module. Crossing `150 LOC` triggers an explicit cohesion check during review (*"Does this file hold two independent axes of variation or two test boundaries?"*)—not an automatic CI failure.
 * **Hard Ceiling (`<= 250 LOC`, `MUST`):** Non-test modules **MUST NOT** exceed `250 LOC` unless explicitly exempted for generated schemas or static lookup tables. Cohesive single-responsibility modules (e.g., an AWS CDK stack, protocol state machine, or parser) **MAY** occupy `151–250 LOC` when splitting would sever tightly coupled invariants.
-* **Non-Negotiable Structural Invariants (`MUST`):** Regardless of line count, every module **MUST** enforce at most one exported class per file, zero junk-drawer `*Utils` monoliths, unidirectional tier imports (§4.2), and §7.5 semantic paragraphing.
+* **Non-Negotiable Structural Invariants (`MUST`):** Regardless of line count, every module **MUST** enforce at most one exported class per file, zero junk-drawer `*Utils` monoliths, unidirectional tier imports ([Section 4.2 — Unidirectional Dependency Rule](#42-unidirectional-dependency-rule-must)), and semantic paragraphing ([Chapter 03: Section 7.5 — Semantic Readability](./03-readability-and-conventions.md#75-semantic-readability-statement-ordering--object-contract-documentation-must--should)).
 
 | Tier | Module Archetype | Soft Target (`SHOULD`) | Hard Ceiling (`MUST`) | Responsibility Rule | Testability Requirement |
 | :--- | :--- | :---: | :---: | :--- | :--- |
@@ -186,3 +186,8 @@ When identical domain accessors or transformations repeat across symmetrical sta
    * App resume and `visibilitychange` lifecycle hooks **MUST** guard fallback redirects safely with idempotent teardown so backgrounding/resuming a TV app never traps users in navigation loops.
 
 ---
+
+## Where to Go Next
+
+- **Progress:** **Chapter 1 of 5 complete** (Isolation, Granularity & Build-Once Runtime).
+- **Navigation:** [**← Back to RFC-001 Overview**](./README.md) &nbsp;·&nbsp; [**Next: Chapter 02 — DI, Capability Contracts & Backend →**](./02-backend-middleware-di.md) &nbsp;·&nbsp; [**Skip to PR Checklist (Ch. 05) →**](./05-checklist-and-anti-patterns.md)

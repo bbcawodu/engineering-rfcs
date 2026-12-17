@@ -293,7 +293,7 @@
       "appliesTo": ["examples/**/*.ts", "src/views/**/*.ts", "packages/ui-kit/**/*.ts"],
       "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**"],
       "engine": "semantic",
-      "rubric": "Verify that cold walk-in users (developer, product, and end-user perspectives) encounter a populated initial state, a 30-second guided starting path, plain-language definitions for jargon, unmistakable active state affordances, Before-vs-After contrast, and immediate cause-and-effect proof feedback—preferring reusable @openwebclient/ui-kit cold-start primitives where applicable.",
+      "rubric": "Verify that cold walk-in users (developer, product, and end-user perspectives) encounter a populated initial state, a 30-second guided starting path, plain-language definitions for jargon, self-explanatory clickable Section N — Topic links (no bare opaque §N shorthand), clear Where-to-Go-Next completion footers at the end of docs/chapters, unmistakable active state affordances, Before-vs-After contrast, and immediate cause-and-effect proof feedback—preferring reusable @openwebclient/ui-kit cold-start primitives where applicable.",
       "why": "Author-centric interfaces hide system value behind unexplained controls or blank states, causing cold visitors to bounce before experiencing the architecture.",
       "fixSuggestion": "Use <sbc-cold-start-banner>, <sbc-before-after-card>, and <sbc-audit-trace-panel> (or equivalent structured overview/contrast/trace patterns) with populated synthetic defaults."
     },
