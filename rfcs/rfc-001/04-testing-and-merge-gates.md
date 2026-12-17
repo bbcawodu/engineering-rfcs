@@ -17,7 +17,8 @@
 ## 10. Testing, Fixtures & Code Review Discipline
 
 ### 10.1 Co-Located Unit Tests, `sut` Convention & Expressive Behavioral Grammar (`MUST` / `SHOULD`)
-* **Client slices:** Every exported behavioral unit or domain contract (T1–T4) **MUST** be covered by unit tests (co-located 1:1 file mirroring under `<module>/__tests__/<name>.test.*` **SHOULD** be used where cohesive; trivial barrels and static constants **MUST NOT** spawn vacuous test files). Top-level `tests/` is reserved for cross-package wire/contract integration, CDK/IAM assertion, and headless browser E2E suites.
+* **Client slices:** Every exported behavioral unit or domain contract (T1–T4) **MUST** be covered by unit tests (co-located 1:1 file mirroring under `<module>/__tests__/<name>.test.ts` **SHOULD** be used where cohesive; trivial barrels and static constants **MUST NOT** spawn vacuous test files). Top-level `tests/` is reserved for cross-package wire/contract integration, CDK/IAM assertion, and headless browser E2E suites.
+* **Uniform Strict `.test.ts` Suites (`SHOULD`):** Repositories targeting Node `>= 22.18` **SHOULD** author all unit, integration, CDK, and E2E test suites uniformly in strict `.test.ts` (erasable TypeScript syntax executed natively by `node --test --test-reporter=spec`) and typecheck them via a dedicated `tsconfig.test.json` (`"noEmit": true`) wired into `npm run typecheck`—keeping production `tsconfig.json` and published `dist/` outputs strictly free of test files while ensuring test mocks and assertions can never silently drift from source types.
 * **Backend services:** Mirror `src/{controllers,services,utils}` 1:1 under `src/__tests__/unit/` alongside shared SDK mocks in `src/__mocks__/` (`aws-sdk`, `axios`).
 * **Expressive Behavioral Spec Grammar (`MUST`):** Structure every test suite so its output reads like an executable domain specification:
   * Nest `describe('<ModuleOrService>')` → `describe('<methodOrWorkflow>')` → `it('should <observable outcome> when <precondition / boundary>')`.
@@ -113,7 +114,7 @@ Author-centric apps assume the viewer already shares the engineer's mental model
    * **Developer Perspective (Falsifiability):** Expose the live contract, policy rule, or network/crypto proof next to the control, and allow clicking directly on blocked/adversarial cases to verify enforcement.
    * **Product Perspective (30-Second Time-to-First-Value):** Lead with a guided 3-step starting path, sensible pre-populated synthetic data, and an explicit *Status Quo vs. With This System* blast-radius or cost contrast.
    * **End-User Perspective (Zero-Friction Affordance):** Pair technical jargon with concise plain-English definitions at first occurrence, replace opaque bare section symbols (`§4`, `§7.5`) with plain-English clickable `Section N — Topic` links, highlight active states unambiguously, show immediate cause-and-effect feedback beside every action, close every doc/chapter with a **"Where to Go Next"** completion & navigation footer, and verify every manual cloud/web UI onboarding step against live official docs (listing each screen, required field, email/MFA pause, and success cue explicitly rather than fabricating or compressing wizard flows).
-4. **Level 4 — Human 30-Second Cold-Stranger Sign-Off (Non-Mechanized Boundary):** Never mechanize subjective visual taste into brittle lint checks; reserve visual hierarchy, aesthetic polish, and "does a cold stranger understand and get value within 30 seconds?" for a fast human walkthrough gate before public release.
+4. **Level 4 — Human 30-Second Cold-Stranger Sign-Off & Milestone Perception Audit (Non-Mechanized Boundary):** Never mechanize subjective visual taste into brittle lint checks; reserve visual hierarchy, aesthetic polish, and "does a cold stranger understand and get value within 30 seconds?" for a fast human walkthrough gate before public release. At milestone/release boundaries (or when inspecting a live rendered build), proactively step back from code and evaluate the live output against top-tier category peers (e.g., Netflix/Apple TV+ for media, Linear/Stripe for developer tools) for deep perception or polish gaps, surfacing findings concisely for the user to approve before overhauling taste.
 
 ### 10.7 Quantitative Cost, Engineering-Time & Comparative Adoption Analysis (`SHOULD` — Tier 2 Soft Heuristic)
 
@@ -135,9 +136,21 @@ Quantitative comparative analysis is equally powerful as a **teaching tool** bec
 * **Interactive Demos & `DEMO.md` Walkthroughs:** Contrast naive vs. enforced architectures with unmistakable numeric proof (e.g., `4×` rebuilds / `$35K–$63K/yr` vs. `1` SHA / `$0.05–$1.50/mo`; `100%` cross-tenant exposure on one missing `WHERE` filter vs. `0%` cross-tenant access under `dynamodb:LeadingKeys`; `480 MB` TV DOM bloat vs. `<= 95 MB` steady state with `0.00 CLS`).
 * **Closing the Intuition-to-Articulation Gap:** Training engineers and AI agents to consistently connect *mechanism → comparative baseline → concrete delta* ensures technical rigor translates directly into executive, product, and learner clarity.
 
+### 10.8 Cinema-Grade UI Craft, Adaptive Navigation & Visual Polish (`SHOULD` — Tier 2 Soft Heuristic)
+
+#### Problem Statement
+Mechanically passing apps (`0` console errors, `0` asset 404s, high unit-test coverage) still read like "developer prototypes" when desktop web views keep permanent sidebars expanded, wrap heroes inside bordered gradient cards, expose dev/build telemetry on the consumer home screen, use emojis instead of crisp vector icons, or rely on flat neon CSS gradients instead of real imagery.
+
+#### Concrete Visual Craft Standards (Applicable to Client Apps, Portfolios & Interactive Demos)
+1. **Device-Adaptive Navigation Chrome:** Use a translucent floating **Top Bar** on Desktop Web (`backdrop-filter: blur(16px)` turning solid on scroll) so content spans 100% width; use a slim **`64px` collapsed icon rail** expanding smoothly on D-pad left focus on Smart TV (10-foot); use a clean bottom tab bar + slide-out drawer on Mobile.
+2. **Full-Bleed Cinematic Heroes & Optional Video Previews:** Start hero surfaces edge-to-edge behind the top bar with smooth multi-stop vignette scrims melting into the first content row; support optional muted autoplay or intent-delayed (`~400ms`) hover `<video>` previews with a corner Mute/Unmute toggle—automatically gated off under `prefers-reduced-motion` and constrained Smart TV capability profiles.
+3. **Neutral Canvas, Single Accent & Hairline Rim Discipline:** Ground media and technical UIs on calm neutral near-black (`#0b0c10` / `#141414`) or crisp light editorial surfaces using **one** restrained brand accent for primary CTAs and progress bars, hairline `rgba(255,255,255,0.08)` inner card rims, and **zero** thick glowing borders on resting cards.
+4. **Real Imagery & Zero-Emoji Product Chrome:** Prefer crisp real raster artwork/screenshots (`16:9` landscape & `2:3` poster discipline with bottom legibility scrims) over flat neon CSS placeholder boxes, and use uniform `1.75px`-stroke monochrome SVGs across all navigation and media controls (zero raw emojis in primary chrome).
+5. **Progressive Disclosure & Hardware-Accelerated `0.00 CLS` Motion:** Hide developer telemetry (`sha-*`, bandwidth/device debug pills, DevTools toggles) behind `Shift+D` or a Profile/Settings menu; hide rail chevrons and card quick-actions until hover/focus; animate exclusively via GPU-composited `transform`/`opacity` (`220ms cubic-bezier(0.22, 1, 0.36, 1)`) with `:focus-visible`-only focus rings and real multi-viewport Chromium visual verification (`1440×900`, `1280×720`, `390×844`).
+
 ---
 
 ## Where to Go Next
 
-- **Progress:** **Chapter 4 of 5 complete** (Testing Pyramid, Merge Gates, Executable RFC Sync, Cold-Start UX & Quantitative Adoption Analysis).
+- **Progress:** **Chapter 4 of 5 complete** (Testing Pyramid, Merge Gates, Executable RFC Sync, Cold-Start UX, Quantitative Analysis & UI Craft).
 - **Navigation:** [**← Previous: Chapter 03 — Readability & Control Flow**](./03-readability-and-conventions.md) &nbsp;·&nbsp; [**Next: Chapter 05 — Anti-Patterns & Binary PR Checklist (Final Chapter) →**](./05-checklist-and-anti-patterns.md) &nbsp;·&nbsp; [**🏠 RFC-001 Overview →**](./README.md)

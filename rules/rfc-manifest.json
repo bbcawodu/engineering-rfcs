@@ -313,6 +313,21 @@
       "fixSuggestion": "Add a concise Before-vs-After comparative table with stated baseline assumptions (team size, blended hourly rate, cloud tier), conservative dollar/hour deltas, and a 'Where Not to Adopt' trade-off note."
     },
     {
+      "id": "RFC-001-UI-CRAFT-POLISH",
+      "rfc": "RFC-001",
+      "section": "§10.8",
+      "title": "Cinema-Grade UI Craft, Adaptive Navigation & Visual Polish (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.7/rfcs/rfc-001/04-testing-and-merge-gates.md#108-cinema-grade-ui-craft-adaptive-navigation--visual-polish-should--tier-2-soft-heuristic",
+      "tier": "SHOULD",
+      "weight": 4,
+      "appliesTo": ["examples/**/*.ts", "src/views/**/*.ts", "src/styles/**/*.ts", "packages/ui-*/src/**/*.ts"],
+      "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**"],
+      "engine": "semantic",
+      "rubric": "Verify client UI surfaces follow adaptive navigation chrome (floating top bar on Desktop Web, collapsed rail on TV, bottom bar + drawer on Mobile), neutral dark/editorial palette with a single restrained brand accent, hairline inner card rims, real artwork over flat neon CSS placeholders, monochrome SVG chrome (zero raw emojis in primary nav), DevTools/telemetry tucked behind Shift+D or Profile menus, and GPU-composited 0.00 CLS hover/focus motion.",
+      "why": "Mechanically passing apps still read as prototypes when desktop sidebars stay permanently expanded, heroes are boxed in neon borders, or developer telemetry clutters the consumer home viewport.",
+      "fixSuggestion": "Use adaptive top/rail/bottom navigation, full-bleed multi-stop hero scrims, neutral #0b0c10 surfaces with one accent color, monochrome SVG icons, and progressive disclosure."
+    },
+    {
       "id": "RFC-002-CLOUD-AGNOSTIC-BOUNDARY",
       "rfc": "RFC-002",
       "section": "§3",
