@@ -115,9 +115,29 @@ Author-centric apps assume the viewer already shares the engineer's mental model
    * **End-User Perspective (Zero-Friction Affordance):** Pair technical jargon with concise plain-English definitions at first occurrence, replace opaque bare section symbols (`§4`, `§7.5`) with plain-English clickable `Section N — Topic` links, highlight active states unambiguously, show immediate cause-and-effect feedback beside every action, close every doc/chapter with a **"Where to Go Next"** completion & navigation footer, and verify every manual cloud/web UI onboarding step against live official docs (listing each screen, required field, email/MFA pause, and success cue explicitly rather than fabricating or compressing wizard flows).
 4. **Level 4 — Human 30-Second Cold-Stranger Sign-Off (Non-Mechanized Boundary):** Never mechanize subjective visual taste into brittle lint checks; reserve visual hierarchy, aesthetic polish, and "does a cold stranger understand and get value within 30 seconds?" for a fast human walkthrough gate before public release.
 
+### 10.7 Quantitative Cost, Engineering-Time & Comparative Adoption Analysis (`SHOULD` — Tier 2 Soft Heuristic)
+
+#### Problem Statement
+Engineering RFCs and platform proposals that describe technical elegance without quantifying **dollars saved**, **engineering hours reclaimed**, and **status-quo trade-offs** routinely stall in architecture review or fail to win executive/team adoption—even when the design is technically superior.
+
+#### Why Tier 2 `SHOULD` (and Not Tier 1 Hard-Fail `MUST`)
+Making quantitative ROI a hard-fail CI `MUST` creates a destructive failure mode (**"ROI Theater"**): authors of pure protocol fixes, low-level bug specs, or early R&D spikes invent ungrounded dollar figures just to pass a linter, which destroys Principal-level credibility. Keeping this invariant **Tier 2 `SHOULD`** makes it the strong default for every adoption-facing RFC, architecture proposal, migration plan, and platform `README.md`, while preserving intellectual honesty where real baselines do not yet exist.
+
+#### Required Comparative Dimensions (Whenever Proposing Adoption or Migration)
+1. **Direct Infrastructure & SaaS Cost (`$/mo` & `$/yr`):** Compare status-quo recurring cloud/vendor spend (e.g., Enterprise PaaS seat markups, HIPAA BAA add-ons, idle NAT Gateways, redundant CI build minutes) against the proposed steady-state cost floor.
+2. **Engineering Time & Velocity (`eng-hrs/mo` & `eng-hrs/yr`):** Quantify recurring toil avoided (e.g., per-environment rebuilds, manual PR compliance review, incident MTTR, onboarding friction) using a conservative, explicitly stated blended hourly baseline (e.g., `$100/hr`–`$150/hr`).
+3. **Operational & Blast-Radius Delta:** Contrast concrete engineering metrics (e.g., rebuild count `4× → 1×`, IAM wildcard permissions `N → 0`, memory reclamation `0.00 CLS`, deploy time).
+4. **Explicit Assumptions & Non-Goals (Intellectual Honesty Clause):** State every baseline assumption explicitly (team size, release frequency, AWS pricing tier, hourly rate, or benchmark input size), express estimates as **conservative ranges**, explicitly call out **adoption costs and where *not* to adopt**, and label unmeasured cells `Est. Pending Benchmark` rather than fabricating precision.
+
+#### Pedagogical Applications (Study Guides, `DEMO.md` & Interactive Consoles)
+Quantitative comparative analysis is equally powerful as a **teaching tool** because concrete numerical contrasts turn abstract theory into falsifiable mental models:
+* **CS & Algorithmic Study Guides:** Pair asymptotic notation with concrete realistic-scale comparisons (e.g., at `n = 100,000`, `O(n²)` requires `~10¹⁰` operations / seconds vs. `O(n log n)` at `~1.7 × 10⁶` operations / milliseconds) so learners grasp *why* complexity classes dictate real-world feasibility.
+* **Interactive Demos & `DEMO.md` Walkthroughs:** Contrast naive vs. enforced architectures with unmistakable numeric proof (e.g., `4×` rebuilds / `$35K–$63K/yr` vs. `1` SHA / `$0.05–$1.50/mo`; `100%` cross-tenant exposure on one missing `WHERE` filter vs. `0%` cross-tenant access under `dynamodb:LeadingKeys`; `480 MB` TV DOM bloat vs. `<= 95 MB` steady state with `0.00 CLS`).
+* **Closing the Intuition-to-Articulation Gap:** Training engineers and AI agents to consistently connect *mechanism → comparative baseline → concrete delta* ensures technical rigor translates directly into executive, product, and learner clarity.
+
 ---
 
 ## Where to Go Next
 
-- **Progress:** **Chapter 4 of 5 complete** (Testing Pyramid, Merge Gates, Executable RFC Sync & Cold-Start UX).
+- **Progress:** **Chapter 4 of 5 complete** (Testing Pyramid, Merge Gates, Executable RFC Sync, Cold-Start UX & Quantitative Adoption Analysis).
 - **Navigation:** [**← Previous: Chapter 03 — Readability & Control Flow**](./03-readability-and-conventions.md) &nbsp;·&nbsp; [**Next: Chapter 05 — Anti-Patterns & Binary PR Checklist (Final Chapter) →**](./05-checklist-and-anti-patterns.md) &nbsp;·&nbsp; [**🏠 RFC-001 Overview →**](./README.md)
