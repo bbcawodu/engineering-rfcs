@@ -137,7 +137,7 @@ Instead, `@build-once-spa/governance` (`>= 0.1.1`) uses **one least-privilege Gi
    - **Webhook:** Uncheck **Active** (not needed—Actions triggers workflows directly).
    - **Repository permissions:** **Issues → Read and write** and **Pull requests → Read-only** (leave Contents/Actions/Admin set to **No access**).
    - **Where can this GitHub App be installed?:** Select **Any account** so the same App can be installed on your personal account AND all GitHub organizations (`build-once-spa`, `openwebclient`).
-3. Click **Create GitHub App**, note the **App ID**, then scroll to **Private keys** → **Generate a private key** (downloads a `.pem` file directly to disk — zero clipboard risk).
+3. Click **Create GitHub App**, note the **App ID** on **General**, then open the left sidebar **Credentials** → **Key pairs** → click **New key** (downloads a `.pem` file directly to disk — zero clipboard risk).
 4. Open the App's **Install App** tab and install it on every target account/org (`bbcawodu`, `build-once-spa`, `openwebclient`).
 5. Upload `GOV_APP_ID` and `GOV_APP_PRIVATE_KEY` **once per Organization** (plus any personal user-account repos):
 
