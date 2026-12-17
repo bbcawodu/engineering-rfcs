@@ -2,14 +2,27 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.8](https://img.shields.io/badge/Manifest-v2.8%20(28%20Rules)-22c55e.svg)](#v28--ai-governance-rfc-004-living-onboarding-polish-parity--3-strike-escalation)
+[![Latest Manifest: v2.9](https://img.shields.io/badge/Manifest-v2.9%20(30%20Rules)-22c55e.svg)](#v29--explicit-data-contracts-section-1010--6-class-ecosystem-propagation-matrix-section-1011)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.9` — Explicit Data Contracts (`Section 10.10`) & 6-Class Ecosystem Propagation Matrix (`Section 10.11`)
+
+**Manifest:** `30` executable rules mapped across `4` active RFC specifications (`RFC-001`..`RFC-004`), verified by `scripts/verify-manifest-parity.mjs`.
+
+- **Added `RFC-001 Section 10.10` — Explicit Data Contracts for Configurable Abstractions (`SHOULD`; `MUST` for Published CLIs & Configs):**
+  - Requires source-verified 5-part Configuration & Data Contracts in package `README.md` files (complete option/schema table with types, defaults, constraints & merge behavior; deterministic resolution precedence order; explicit preset expansion matrix; CLI flags, env vars & exit codes; exported adapter & programmatic interfaces).
+  - Mapped `RFC-001-EXPLICIT-DATA-CONTRACTS` into `rules/rfc-manifest.json`.
+- **Added `RFC-001 Section 10.11` — Six-Class Ecosystem Propagation Matrix (`SHOULD`):**
+  - Expands cross-surface propagation beyond breaking API changes to all six propagating changeset classes (Breaking Contracts, New Configurable Capabilities, UX/Visual Shifts, Architecture/Governance/Security Invariants, Distribution/Packaging Boundaries, Recurring 3-Strike Error Classes) with an explicit anti-ceremony exemption for isolated leaf refactors and typos.
+  - Mapped `RFC-001-ECOSYSTEM-PROPAGATION-MATRIX` into `rules/rfc-manifest.json`.
 
 ---
 

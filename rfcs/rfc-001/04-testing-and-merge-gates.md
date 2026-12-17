@@ -4,7 +4,7 @@
 
 **Section 10 — Expressive behavioral specs, 4-quadrant matrix, 3-tier pyramid, coverage safety floors, and GitHub rulesets.**
 
-![RFC-001 v2.6](https://img.shields.io/badge/RFC--001-v2.6%20Active-0ea5e9.svg)
+![RFC-001 v2.9](https://img.shields.io/badge/RFC--001-v2.9%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04%20Testing%20%26%20Gates-22c55e.svg)
 
@@ -176,9 +176,49 @@ Even well-tested multi-repository ecosystems stall new contributors and create r
 2. **Scalable Identity & Secret Architecture Default (`SHOULD`):** Default to short-lived federated or app-scoped identities—**GitHub Actions OIDC** for AWS/npm and a **single least-privilege multi-org GitHub App** stored in Organization Actions Secrets (`GOV_APP_ID` + `GOV_APP_PRIVATE_KEY`) minting 1-hour per-owner installation tokens—rather than `O(N)` per-repo personal access tokens (`PAT`s) or static IAM user keys. Never instruct contributors to juggle one-time secrets through clipboard-overwriting copy-paste loops.
 3. **Living Setup Freshness Trigger (`SHOULD`):** Whenever a PR changes toolchain minimums (`.nvmrc`), registry publishing, cross-org CI auth/secrets, cloud bootstrap/IAM boundaries, or device packaging commands, update the canonical onboarding guide, affected repo `CONTRIBUTING.md`/`README.md`, and AI operating contracts (`AGENTS.md`) in the same rollout so onboarding stays accurate continuously.
 
+### 10.10 Explicit Data Contracts for Configurable Abstractions (`SHOULD` — Tier 2 Soft Heuristic; `MUST` for Published CLIs & Configs)
+
+#### Problem Statement
+Configurable packages, CLIs, presets, runtime payloads, and Infrastructure-as-Code (IaC) constructs frequently ship with only a single happy-path usage snippet in their `README.md`. Without an explicit **Configuration & Data Contract** *(plain language: the complete reference of every knob, default value, override rule, and error code)*, downstream engineers and AI agents cannot discover supported fields, merge behavior, or failure modes without reading internal `src/` files—causing silent misconfiguration, broken upgrades, and stalled adoption.
+
+#### Required 5-Part Configuration & Data Contract Standard
+Whenever authoring or updating any configurable package, CLI, plugin, runtime configuration payload, or IaC construct (`MUST` for published CLIs and config-driven packages; `SHOULD` for internal libraries), document the complete, source-verified **Configuration & Data Contract** directly in the package's `README.md` (or a hero-linked contract reference):
+
+1. **Complete Option & Schema Table:** Enumerate every field or option with its exact name, TypeScript type, default value, valid enum/range or constraints, and explicit **merge behavior** *(whether a child override **replaces** the parent value or performs a **deduplicated union**)*—never hide optional fields behind `...`.
+2. **Deterministic Resolution Precedence Order:** Declare the exact override hierarchy from highest to lowest priority (for example: `CLI flags > environment variables > .ts / .mjs / .json config file > package.json key > extends > presets > built-in defaults`).
+3. **Explicit Preset Expansion Matrix (Zero Black-Box Presets):** For every named preset (e.g., `strict`, `oss`, `tv-legacy`), publish a table showing the exact resolved values it expands into so consumers never have to guess what a preset enables or overrides.
+4. **CLI Flags, Environment Variables & Failure/Exit Codes:** Document every subcommand's flags, defaults, required arguments, supported environment variables, and deterministic exit or failure codes.
+5. **Exported Adapter & Programmatic API Contracts:** List every exported TypeScript interface, adapter port (e.g., `IssueTrackerAdapter`, `MediaBackendContract`, `OpenClientRuntimeConfig`), and error semantics so IDE autocomplete and documentation stay in lockstep.
+
+| Dimension | Status Quo (Single Usage Snippet) | With Section 10.10 Data Contract |
+| :--- | :--- | :--- |
+| **Option Discovery** | Consumers grep `src/` to find undocumented fields and defaults (`15–45 min/integration`) | Source-verified schema table answers field, type, default, and merge rules in `< 2 min` |
+| **Preset & Override Safety** | Black-box presets and ambiguous merge semantics cause silent config overwrites | Explicit precedence order + preset expansion table eliminate guesswork |
+| **AI & Human Parity** | Agents hallucinate nonexistent flags or wrong env var names | Machine-readable contract in `README.md` keeps human & AI usage aligned with `src/` |
+
+### 10.11 Six-Class Ecosystem Propagation Matrix (`SHOULD` — Tier 2 Soft Heuristic)
+
+#### Problem Statement
+Teams commonly trigger cross-repo follow-ups *only* for breaking API changes. As a result, non-breaking but high-impact shifts—such as visual craft upgrades, newly shipped configurable capabilities, runtime/packaging boundary updates, governance rule additions, and recurring error-class fixes—silently rot across docs, interactive demos, portfolio showcases, RFCs, AI operating rules, and downstream consumers.
+
+#### The 6 Propagating Changeset Classes
+Evaluate every non-trivial change against the six classes below and propagate updates across all affected surfaces in the same rollout wave (or tracked atomic sub-issues):
+
+| # | Propagating Changeset Class | Examples | Required Downstream Surfaces |
+| :-: | :--- | :--- | :--- |
+| **1** | **Breaking Contracts / Schemas** | API endpoints, TypeScript types, CLI flags, env vars, IaC outputs | Downstream consumers, OpenAPI & Section 10.10 data-contract docs, wire/contract tests |
+| **2** | **New Configurable Abstractions / Capabilities** | New packages, CLIs, presets, deploy modes, runtime config options | Full `README.md` Data Contract tables ([Section 10.10](#1010-explicit-data-contracts-for-configurable-abstractions-should--tier-2-soft-heuristic-must-for-published-clis--configs)), live demos/portfolio, onboarding docs |
+| **3** | **UX / Visual Craft / Accessibility Shifts** | Design tokens, nav chrome, tactile polish, TV/mobile layout invariants | Shared UI kit, **all** portfolio-featured apps & demos ([Section 10.8](#108-cinema-grade-ui-craft-adaptive-navigation--visual-polish-should--tier-2-soft-heuristic)), refreshed preview screenshots |
+| **4** | **Architecture / Governance / Security Invariants** | RFC clauses, IAM/auth policies, CI merge gates, AI governance rules | `engineering-rfcs` + `rules/rfc-manifest.json`, `@build-once-spa/governance`, repo CI workflows, `AGENTS.md` / portable AI context |
+| **5** | **Distribution / Packaging / Runtime Boundaries** | `.nvmrc`, Smart TV `.wgt`/`.ipk`, drop-in `.zip`, Docker, npm exports, canonical URLs | Release workflows, [`TECH_STACK_ONBOARDING.md`](../../docs/TECH_STACK_ONBOARDING.md) ([Section 10.9](#109-full-tech-stack-onboarding-scalable-identity-defaults--living-setup-freshness-should--tier-2-soft-heuristic)), live `version.json` SHA checks |
+| **6** | **Recurring Error Classes (3-Strike Escalation)** | `>= 2–3` occurrences of the same defect class across modules or repos | Automated regression/CI/AST gate + RFC/manifest/AI invariant ([Section 14.1 C](./README.md#c-design-shift-detection--automatic-amendment-triggers)) |
+
+#### Explicit Anti-Ceremony Exemption (`SHOULD`)
+To prevent process overhead and ceremony creep, **explicitly skip cross-surface propagation** for isolated leaf refactors, internal variable renames, comment clarifications, or single-file typos that do not alter external contracts, capabilities, UX, governance, packaging, or recurring defect classes.
+
 ---
 
 ## Where to Go Next
 
-- **Progress:** **Chapter 4 of 5 complete** (Testing Pyramid, Merge Gates, Executable RFC Sync, Cold-Start UX, Quantitative Analysis, UI Craft & Full-Stack Onboarding).
+- **Progress:** **Chapter 4 of 5 complete** (Testing Pyramid, Merge Gates, Executable RFC Sync, Cold-Start UX, Quantitative Analysis, UI Craft, Full-Stack Onboarding, Explicit Data Contracts & 6-Class Ecosystem Propagation Matrix).
 - **Navigation:** [**← Previous: Chapter 03 — Readability & Control Flow**](./03-readability-and-conventions.md) &nbsp;·&nbsp; [**Next: Chapter 05 — Anti-Patterns & Binary PR Checklist (Final Chapter) →**](./05-checklist-and-anti-patterns.md) &nbsp;·&nbsp; [**🧰 Full Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🏠 RFC-001 Overview →**](./README.md)
