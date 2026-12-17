@@ -8,7 +8,7 @@
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#active-rfc-index)
 [![Active RFCs: 3](https://img.shields.io/badge/Active%20RFCs-3-22c55e.svg)](#active-rfc-index)
 
-**Jump to:** &nbsp; [**📐 RFC-001: Style & Testing →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003: Zero-Trust IAM & APIs →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md) &nbsp;·&nbsp; [**🤝 Contributing →**](./CONTRIBUTING.md)
+**Jump to:** &nbsp; [**📐 RFC-001: Style & Testing →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003: Zero-Trust IAM & APIs →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md) &nbsp;·&nbsp; [**🤝 Contributing →**](./CONTRIBUTING.md)
 
 </div>
 

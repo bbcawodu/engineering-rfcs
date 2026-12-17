@@ -9,7 +9,7 @@
 [![RFC-002 v1.5](https://img.shields.io/badge/RFC--002-v1.5-6366f1.svg)](./rfcs/rfc-002/README.md)
 [![RFC-003 v1.5](https://img.shields.io/badge/RFC--003-v1.5-10b981.svg)](./rfcs/rfc-003/README.md)
 
-**Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md) &nbsp;·&nbsp; [**🤝 Code of Conduct →**](./CODE_OF_CONDUCT.md)
+**Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md) &nbsp;·&nbsp; [**🤝 Code of Conduct →**](./CODE_OF_CONDUCT.md)
 
 </div>
 
@@ -32,8 +32,9 @@ This personal specification repository (`https://github.com/bbcawodu/engineering
 - **Layer 1 Shared Components (`@openwebclient/*`):** https://github.com/openwebclient/openwebclient
 - **Layer 2 Media Composer:** https://github.com/openwebclient/best-media-software-system-ever
 - **Layer 2 Security Plane (AWS Serverless IAM & OTT Edge):** https://github.com/openwebclient/openclient-security-plane
+- **Portfolio & Canonical Mirror:** https://github.com/bbcawodu/portfolio
 
-For repository-specific **npm publishing (`npmjs.org` Org `NPM_TOKEN`)** and **AWS CDK onboarding** steps, see each downstream repository's `CONTRIBUTING.md`.
+For complete end-to-end setup across Node `>= 22.18` (`.nvmrc`), `gh` CLI, Verdaccio/`npmjs.org` publishing, **single multi-org GitHub App governance (`GOV_APP_ID` + `GOV_APP_PRIVATE_KEY` Organization Actions Secrets)**, AWS IAM Identity Center/OIDC + CDK, Smart TV OEM packaging, and Chromium E2E, start with the canonical [**Full Tech Stack Onboarding Guide →**](./docs/TECH_STACK_ONBOARDING.md). Keep it synchronized whenever stack prerequisites or auth mechanisms evolve (`RFC-001 Section 10.9`).
 
 ---
 

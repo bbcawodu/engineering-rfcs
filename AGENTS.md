@@ -2,9 +2,9 @@
 
 # AGENTS.md — Engineering RFCs
 
-**AI agent operating contract for authoring, amending, and synchronizing RFC-001 (v2.5), RFC-002 (v1.5), and RFC-003 (v1.5).**
+**AI agent operating contract for authoring, amending, and synchronizing RFC-001 (v2.6), RFC-002 (v1.5), and RFC-003 (v1.5).**
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**📐 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003 →**](./rfcs/rfc-003/README.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**📐 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003 →**](./rfcs/rfc-003/README.md)
 
 </div>
 
@@ -17,4 +17,5 @@
 3. **Plain-Language Jargon, Self-Explanatory Links, UI Craft & Zero Dead-End Footers (`SHOULD`):** Pair technical/security jargon with concise plain-language definitions on first occurrence, replace bare opaque section shorthand (`§4`, `§7.5`) with plain-English clickable `Section N — Topic` links, end every doc/chapter with a **"Where to Go Next"** footer, and apply `RFC-001 Section 10.8` Cinema-Grade UI Craft + milestone cold-outsider visual benchmark reviews (`Section 10.6 Level 4`) on client apps.
 4. **Verified, Non-Compressed Manual UI / Console Walkthroughs (`MUST`):** When authoring manual cloud/web UI onboarding steps (AWS Console, GitHub Settings, npmjs tokens), never guess or fabricate UI button labels or radio options from memory — verify current live official docs first and list every screen, required field, email/MFA pause, and success cue explicitly.
 5. **4-Pillar Invariant Sync, Ticket Sync, Downstream Surface Freshness & 3-Strike Escalation:** Promote true invariant or contract shifts across RFCs, IaC/CI gates, applicable repositories (in small, opt-in per-invariant slices), and AI tooling (`AGENTS.md`, AST linters) — never leave invariants stranded in prose alone. When the same defect class recurs 2–3 times (e.g., stale derived artifacts, SHA drift, unlinked tickets), escalate structurally via single-source derivation, automated sync, or CI/AST enforcement rather than shipping another point patch (`RFC-001 Section 14.1 C`). Link every contributor PR to its atomic native sub-issue (`Closes #<N>`) or apply `chore:no-ticket`/`hotfix`, and keep the personal portfolio, all live demos/workbenches, screenshots, `README.md`, and `DEMO.md` synchronized and visually verified.
-6. **Public Hygiene (`MUST`):** Use relative links (`./file.md`), centered `<div align="center">` heroes with `**Jump to:**` anchors, zero hardcoded local paths, zero secrets, and zero proprietary former-employer identifiers.
+6. **Scalable Identity Defaults & Full Tech Stack Onboarding Freshness (`SHOULD` — RFC-001 Section 10.9):** Default to short-lived federated/app-scoped credentials (AWS/npm OIDC and single multi-org GitHub App Organization Actions Secrets `GOV_APP_ID` + `GOV_APP_PRIVATE_KEY`) over per-repo PAT rotation. Whenever runtime versions (`.nvmrc`), registry publishing, CI auth/secrets, cloud bootstrap, or target-device packaging change, update [`docs/TECH_STACK_ONBOARDING.md`](./docs/TECH_STACK_ONBOARDING.md), downstream `CONTRIBUTING.md`/`README.md` pointers, and `AGENTS.md` in the same rollout.
+7. **Public Hygiene (`MUST`):** Use relative links (`./file.md`), centered `<div align="center">` heroes with `**Jump to:**` anchors, zero hardcoded local paths, zero secrets, and zero proprietary former-employer identifiers.
