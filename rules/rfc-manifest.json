@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "version": "v2.9",
+  "version": "v2.10",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.9, RFC-002 v1.5, RFC-003 v1.5, and RFC-004 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
+  "description": "Machine-readable RFC-001 v2.9, RFC-002 v1.5, RFC-003 v1.6, and RFC-004 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -416,6 +416,36 @@
       "rubric": "Check that browser/domain code interacts with vendor-neutral capability contracts or injected base URLs rather than hardcoding AWS-specific hostnames or SDK internals.",
       "why": "Hardcoding single-cloud endpoints into app code breaks portability across AWS, Cloudflare, GitHub Pages, and self-hosted deployments.",
       "fixSuggestion": "Accept the endpoint or capability adapter via dependency injection or runtime configuration."
+    },
+    {
+      "id": "RFC-003-DEVICE-LAB-STORAGE-AND-LIFECYCLE",
+      "rfc": "RFC-003",
+      "section": "§2.8",
+      "title": "Device-Lab Storage Boot Guard, Visibility Suspend/Resume, Bounded EME Teardown & Native Player Fault Isolation (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.10/rfcs/rfc-003/README.md#28-device-lab--hardware-certification-hardening-invariants-must--should",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": ["src/**/*.ts", "packages/*/src/**/*.ts", "examples/*/src/**/*.ts"],
+      "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**", "**/*.test.ts"],
+      "engine": "semantic",
+      "rubric": "Verify that browser and Smart TV client code enforces RFC-003 Section 2.8 Tier 1 hardware-hardening invariants: (1) localStorage/sessionStorage access is wrapped in try/catch with a write/delete canary probe and in-memory fallback; (2) Samsung Tizen builds register hardware playback keys via tizen.tvinputdevice.registerKeyBatch and map Tizen 10009/10182/413 and webOS 461/413 while global D-pad handlers ignore event.isComposing and active text-editing controls (INPUT, TEXTAREA, SELECT, contentEditable); (3) root-screen Back opens a focus-trapped Exit Confirmation modal with explicit Confirm/Cancel actions rather than exiting silently; (4) visibilitychange/pagehide pause active decoders, call avplay.suspend()/restore() on Tizen, flush telemetry beacons, and restore D-pad focus on resume; (5) EME MediaKeySession.close() and video.setMediaKeys(null) race against a <= 1500ms timeout via Promise.allSettled; and (6) native player calls (avplay.stop()/close()) guard against INVALID_STATE exceptions and reset handle state on prepareAsync rejection.",
+      "why": "Unguarded Web Storage, unregistered TV remote media keys, silent root-Back exits, unpaused background decoders, hung EME/CDM teardown promises, and unhandled native AVPlay INVALID_STATE transitions cause white-screen crashes, hardware DRM QuotaExceededError lockouts, and 1-2 week Samsung Seller Office / LG Seller Lounge certification rejections.",
+      "fixSuggestion": "Wrap Web Storage with a try/catch write/delete canary and in-memory fallback, register Tizen playback keys with IME/input guards, wire a focus-trapped root-Back Exit Confirmation modal, bind visibilitychange/pagehide decoder suspend + beacon flush + focus recovery, bound EME teardown with <= 1500ms Promise.allSettled timeouts, and guard native avplay state transitions."
+    },
+    {
+      "id": "RFC-003-DEVICE-LAB-MEDIA-AND-INPUT",
+      "rfc": "RFC-003",
+      "section": "§2.8",
+      "title": "Device-Lab Autoplay Handling, MSE Gap-Jump/Stall Guards, Legacy-Safe Scroll/Focus & One-Shot Auto-Skip (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.10/rfcs/rfc-003/README.md#28-device-lab--hardware-certification-hardening-invariants-must--should",
+      "tier": "SHOULD",
+      "weight": 4,
+      "appliesTo": ["src/**/*.ts", "packages/*/src/**/*.ts", "examples/*/src/**/*.ts"],
+      "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**", "**/*.test.ts"],
+      "engine": "semantic",
+      "rubric": "Verify that streaming playback and spatial-navigation code applies RFC-003 Section 2.8 Tier 2 hardware-hardening defaults: (1) video.play() NotAllowedError rejections emit a structured autoplay-blocked signal or execute an explicit muted-autoplay retry rather than being silently swallowed; (2) MSE buffer gap-jump recovery enforces a per-window maximum jump cap paired with a hardware-decoder stall watchdog; (3) scrollIntoView options are guarded in try/catch with behavior:'smooth' disabled on constrained TV profiles and a deterministic recoverFocus() helper exposed for post-overlay focus recovery; and (4) intro/outro MediaSegment auto-skip tracks skipped segment IDs per playback session so manual user rewinds are never trapped in an infinite skip loop.",
+      "why": "Swallowed autoplay rejections, unbounded MSE seek-thrash loops, mid-animation smooth-scroll focus drift on legacy TV WebViews, and re-triggering intro auto-skips break 10-foot playback usability and trigger OEM QA failures.",
+      "fixSuggestion": "Emit structured autoplay-blocked signals or explicit muted retries on NotAllowedError, cap MSE gap jumps per time window alongside a decoder stall watchdog, guard scrollIntoView options with smooth-scroll disabled on constrained TVs + recoverFocus(), and record skipped MediaSegment IDs in a per-session Set."
     },
     {
       "id": "RFC-004-NO-PLACEHOLDER-STUBS",

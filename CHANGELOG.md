@@ -2,14 +2,25 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.9](https://img.shields.io/badge/Manifest-v2.9%20(30%20Rules)-22c55e.svg)](#v29--explicit-data-contracts-section-1010--6-class-ecosystem-propagation-matrix-section-1011)
+[![Latest Manifest: v2.10](https://img.shields.io/badge/Manifest-v2.10%20(32%20Rules)-22c55e.svg)](#v210--device-lab--hardware-certification-hardening-invariants-rfc-003-section-28)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.10` — Device-Lab & Hardware Certification Hardening Invariants (`RFC-003 Section 2.8`)
+
+**Manifest:** `32` executable rules mapped across `4` active RFC specifications (`RFC-001`..`RFC-004`), verified by `scripts/verify-manifest-parity.mjs`.
+
+- **Added `RFC-003` (`v1.6`) `Section 2.8` — Device-Lab & Hardware Certification Hardening Invariants (`MUST` / `SHOULD`):**
+  - Codifies 10 clean-room hardware-proven invariants grounded in public OEM store certification standards (Samsung Tizen Seller Office, LG webOS Seller Lounge), W3C EME/MSE/Page Visibility specifications, and Safari/iOS WebKit runtime constraints, paired with a Before-vs-After OEM certification rejection-risk analysis.
+  - **Tier 1 (`MUST`) — Mapped as `RFC-003-DEVICE-LAB-STORAGE-AND-LIFECYCLE` (`weight: 10`):** Canary-guarded Web Storage boot fallback (`try/catch` + in-memory map), Tizen `registerKeyBatch` hardware playback key registration & IME/input-safe D-pad guards, focus-trapped root-Back Exit Confirmation modal contract, `visibilitychange`/`pagehide` decoder suspend/resume + telemetry beacon flush + focus restoration, `<= 1500ms` bounded `Promise.allSettled` EME/CDM teardown, and `INVALID_STATE`-isolated native `avplay` state-machine cleanup.
+  - **Tier 2 (`SHOULD`) — Mapped as `RFC-003-DEVICE-LAB-MEDIA-AND-INPUT` (`weight: 4`):** Explicit `video.play()` `NotAllowedError` autoplay policy handling, per-window capped MSE gap-jump recovery + hardware-decoder stall watchdog, legacy-TV safe `scrollIntoView` (non-smooth on constrained TVs) + `recoverFocus()`, and one-shot per-session `MediaSegment` intro/outro auto-skip.
 
 ---
 

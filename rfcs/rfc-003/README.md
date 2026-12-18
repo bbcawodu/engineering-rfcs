@@ -4,11 +4,11 @@
 
 **Defines the server-only security boundary for Smart TV/console activation, OAuth 2.1 replay protection, DynamoDB concurrency leases, KMS edge signing, and AWS IAM blast-radius isolation.**
 
-![RFC-003](https://img.shields.io/badge/RFC--003-v1.5%20Active-0ea5e9.svg)
+![RFC-003](https://img.shields.io/badge/RFC--003-v1.6%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Security](https://img.shields.io/badge/IAM-Zero%20Wildcards-FF9900.svg)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](../rfc-002/README.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](../rfc-002/README.md) &nbsp;·&nbsp; [**📺 Device-Lab Hardening →**](#28-device-lab--hardware-certification-hardening-invariants-must--should) &nbsp;·&nbsp; [**🤖 RFC-004: AI Governance →**](../rfc-004/README.md)
 
 </div>
 
@@ -24,6 +24,10 @@
 > - **KMS Asymmetric Signing & Envelope Encryption:** Signing JWTs inside AWS Key Management Service hardware (`kms:Sign`) and encrypting stored partner tokens with a separate rotated symmetric key — *in plain English, private signing keys never exist in app memory, and stored third-party tokens stay unreadable even if someone dumps the database.*
 > - **Single-Flight Refresh:** Deduplicating simultaneous `401` token refreshes behind one shared in-flight Promise — *in plain English, if 5 API calls expire at the same instant, refresh the token once and replay all 5 instead of hammering the auth server 5 times.*
 > - **Denial-of-Wallet:** Abuse or runaway retry loops driving unbounded serverless billing — *in plain English, capping timeouts, concurrency, and retries so a bug or attacker cannot run up a surprise AWS bill.*
+> - **EME / CDM / TEE (`Encrypted Media Extensions` / `Content Decryption Module` / `Trusted Execution Environment`):** W3C browser DRM APIs backed by hardware-isolated decryption slots on Smart TV SoCs — *in plain English, the TV chip's secure vault that decrypts licensed video; each TV only has a small fixed number of vault slots, so failing to close one locks out later playback.*
+> - **MSE (`Media Source Extensions`):** W3C JavaScript API for feeding segmented audio/video buffers into `<video>` — *in plain English, how streaming apps feed video chunks into browser memory; timeline gaps can freeze hardware decoders if gap-jump recovery loops infinitely.*
+> - **CJK IME (`Input Method Editor`):** Operating-system text composition layer for multi-keystroke scripts (Chinese, Japanese, Korean), indicated by `KeyboardEvent.isComposing` — *in plain English, when a user is mid-composition typing characters, global remote or keyboard shortcuts must stay out of the way.*
+> - **OEM Store Certification (Samsung Tizen Seller Office / LG webOS Seller Lounge):** Mandatory real-hardware QA gates enforced by Smart TV manufacturers prior to store publication — *in plain English, strict TV checklists verifying remote media keys, Back-button exit dialogs, background suspend/resume, and clean media teardown; failing a single check delays store release by 1–2 weeks.*
 
 1. **Untrusted 10-Foot Devices & Refresh-Token Hijacking:** Smart TVs and consoles cannot hold OAuth secrets safely, and password entry via D-pad fails UX and security bars. Static refresh tokens allow silent session theft.
 2. **Bypassable Client Entitlements & Stream Limits:** Client-side paywall, maturity, geo, and concurrent-stream gates are trivially defeated in browser DevTools.
@@ -31,6 +35,7 @@
 4. **Hot-Path Partner Token Decay & Audit Leaks:** Refreshing external partner OAuth tokens during playback adds tail latency; naive logs leak tokens and PII.
 5. **Cascading Partner Fan-Out Failures, Stale Pub/Sub Sockets & Orphaned PR Stacks:** Fanning out partner mutations across multiple linked accounts fails healthy siblings when one token is revoked; naive WebSocket broadcasts accumulate dead `410 Gone` DynamoDB rows and overwrite concurrent edits; un-ordered PR stack teardown leaves behind replicated edge/billing leaks.
 6. **Unstandardized Client API Consumption & Fragile Auth Recovery:** Direct `fetch` calls in views, ad-hoc token prop-drilling, mixed `async/await` + `.then()/.catch()`, swallowed generic errors, and naive `401` catch blocks that wipe user sessions during transient `5xx`/`429` backend outages cause silent lockouts, untriageable UI errors, and hung TV/browser requests.
+7. **Smart TV Hardware Certification Rejections & WebView Runtime Traps:** Desktop Chrome testing masks real hardware failure classes on Samsung Tizen, LG webOS, and Safari/iOS WebViews—including synchronous `SecurityError` crashes on bare `localStorage` access, unregistered TV remote playback keys, silent root-Back exits that fail OEM store QA, unpaused decoders leaking across `visibilitychange` suspends, hung EME/CDM teardown promises exhausting hardware DRM slots (`QuotaExceededError`), silent `NotAllowedError` autoplay rejections, infinite MSE gap-jump loops, smooth-scroll focus drift, repeating intro auto-skips, and unhandled native `avplay` `INVALID_STATE` exceptions.
 
 ### 1.2 Quantitative Cost, Engineering-Time & Comparative Adoption Analysis (`SHOULD` — [RFC-001 Section 10.7](../rfc-001/04-testing-and-merge-gates.md#107-quantitative-cost-engineering-time--comparative-adoption-analysis-should--tier-2-soft-heuristic))
 
@@ -103,6 +108,48 @@
 | **Compute & API Edge** | API Gateway HTTP API v2 + ARM64 Lambda | Cloud Run / Cloud Functions + API Gateway | Heroku Web Dyno / Fly.io Machine + TLS proxy |
 | **CI Deploy Identity** | GitHub OIDC + IAM Permission Boundary | Workload Identity Federation (WIF) | Short-lived OIDC / scoped deploy token |
 
+### 2.8 Device-Lab & Hardware Certification Hardening Invariants (`MUST` / `SHOULD`)
+
+#### Problem Statement: Why Desktop QA Fails Smart TV & WebView Hardware
+Web applications that pass desktop Chromium CI routinely fail real Smart TV device-lab testing and OEM store certification (**Samsung Tizen Seller Office**, **LG webOS Seller Lounge**) as well as locked-down **Safari/iOS WebKit** environments. Unlike desktop browsers with abundant RAM and permissive APIs, TV WebViews enforce mandatory remote-key registration, strict root-Back exit confirmation dialogs, explicit hardware-decoder suspend/resume on OS overlay transitions, scarce hardware TEE/CDM decryption slots, and stateful native player lifecycles (`webapis.avplay`). Discovering these defects during OEM store submission triggers costly 1–2 week reject-fix-resubmit cycles and blocks multi-platform launches.
+
+#### Before-vs-After OEM Certification Rejection Risk Analysis (`SHOULD` — [RFC-001 Section 10.7](../rfc-001/04-testing-and-merge-gates.md#107-quantitative-cost-engineering-time--comparative-adoption-analysis-should--tier-2-soft-heuristic))
+
+*Baseline assumptions: 6–10 engineer multi-surface streaming client team shipping quarterly releases across Samsung Tizen, LG webOS, and Safari/iOS WebKit; conservative `$125/hr` blended client/QA engineering rate; 1–2 week OEM review turnaround per Samsung Seller Office / LG Seller Lounge rejection cycle.*
+
+| Device-Lab / Certification Dimension | Status Quo (Desktop-First Assumptions) | With `RFC-003 Section 2.8` Hardware-Hardening Invariants | Conservative Per-Cycle & Annual Delta |
+| :--- | :--- | :--- | :--- |
+| **OEM Store Certification Rejection Loops** | 1–2 rejections per TV release (missing Back exit modal, unregistered media keys, background audio leak) -> `1–2 wks` calendar delay + `~24–40 eng-hrs` triage/resubmission per cycle | Deterministic boot, input, root-Back exit modal, and `visibilitychange` lifecycle contracts verified before submission | **`~96–160 eng-hrs/yr`** (`~$12K–$20K/yr`) + **4–8 weeks/yr** calendar launch time saved |
+| **Hardware DRM / CDM Slot Exhaustion (`QuotaExceededError`)** | Unbounded `MediaKeySession.close()` hangs on TV TEE teardown -> wedged playback requiring full TV power cycle | Bounded `<= 1500ms` `Promise.allSettled` EME teardown + `video.setMediaKeys(null)` detachment | **Eliminates post-exit DRM lockouts** and high-severity TV support escalations |
+| **Private Safari / Locked WebView Boot Crashes** | Bare `localStorage.getItem()` throws synchronous `SecurityError` before first paint -> white screen | Canary-probed `try/catch` Web Storage wrapper with deterministic in-memory fallback | **0 storage-boot white screens** across private Safari & sandboxed WebViews |
+| **10-Foot Playback & Focus Regressions** | Silent `NotAllowedError` autoplay stalls, infinite MSE gap-jump loops, smooth-scroll focus drift, repeating intro skips, `avplay` `INVALID_STATE` crashes | Explicit autoplay telemetry/recovery, capped gap-jump + stall watchdog, non-smooth TV scroll + `recoverFocus()`, one-shot skip ledger, guarded `avplay` state machine | **`~32–56 eng-hrs/yr`** (`~$4K–$7K/yr`) saved in device-lab repro & hotfix cycles |
+| **Upfront Adoption Investment** | `$0` immediate change | `~2–4 eng-days` to codify shared storage, input, visibility, EME teardown, and player-guard primitives | Payback on the **very first avoided OEM rejection cycle** |
+
+> **Where *Not* to Adopt (Explicit Trade-Off):** Purely server-rendered internal admin tools or desktop-only CLIs that never ship to Smart TV stores, mobile WebViews, or EME/MSE media surfaces do not need Tizen `avplay`, TV remote key registration, or EME teardown wrappers—though the Safe Web Storage Boot Guard (#1) remains good defensive practice for any browser client.
+
+#### Ten Clean-Room Hardware-Proven Invariants
+
+1. **Safe Web Storage Boot Guard (`MUST`):**
+   All reads and writes to `localStorage` and `sessionStorage` **MUST** be wrapped in `try/catch` behind a write/delete canary probe (`setItem` + `removeItem`) that falls back transparently to a process-scoped in-memory `Map` when browser storage throws `SecurityError` or `QuotaExceededError`. *Plain-language why:* Private-browsing Safari, third-party iframes, and restricted Smart TV WebViews can throw synchronous exceptions the moment code touches `window.localStorage`, causing an unrecoverable white screen before the app boots.
+2. **Hardware Media-Key Registration & IME-Safe Input Guards (`MUST`):**
+   Samsung Tizen builds **MUST** register hardware remote playback keys at boot via `tizen.tvinputdevice.registerKeyBatch` (`MediaPlay`, `MediaPause`, `MediaPlayPause`, `MediaStop`, `MediaRewind`, `MediaFastForward`) and map platform return/exit/stop keycodes (`10009` Tizen Return, `10182` Tizen Exit, `413` MediaStop; `461` LG webOS Back, `413` Stop). Global D-pad and shortcut `keydown` listeners **MUST** return early whenever `event.isComposing === true` (active CJK IME composition) or when `document.activeElement` is a text-editing control (`INPUT`, `TEXTAREA`, `SELECT`, or `isContentEditable`). *Plain-language why:* Tizen swallows dedicated remote transport keys until explicitly registered, and global D-pad traps break on-screen keyboards and CJK text entry if they hijack active typing sessions.
+3. **Root-Back Exit Confirmation Contract (`MUST`):**
+   Pressing the Back key (`10009` on Tizen, `461` on webOS, or `Escape` on 10-foot keyboard profiles) while on the application's root screen **MUST** open a focus-trapped Exit Confirmation modal with explicit **Confirm** (invoking the platform exit call, e.g., `tizen.application.getCurrentApplication().exit()` or `window.close()`) and **Cancel** (closing the dialog and restoring prior focus) actions. Applications **MUST NOT** exit silently on a single Back press or leave D-pad focus stranded outside the modal. *Plain-language why:* Both Samsung Tizen Seller Office and LG webOS Seller Lounge mandate an explicit exit confirmation dialog on the root screen and reject builds that terminate abruptly or trap focus.
+4. **App Visibility Suspend/Resume Lifecycle (`MUST`):**
+   Client runtimes **MUST** subscribe to W3C Page Visibility (`visibilitychange`) and `pagehide` events to pause active HTML5/MSE decoders, invoke native `webapis.avplay.suspend()` on hide and `webapis.avplay.restore()` on resume when running Samsung Tizen AVPlay, flush pending telemetry beacons (`navigator.sendBeacon` or bounded keepalive transport), and restore D-pad focus cleanly when returning from TV home menus, screensavers, or system overlays. *Plain-language why:* Leaving hardware audio/video decoders active when the user switches to a TV system menu violates OEM certification rules, leaks background audio, and frequently leaves focus lost upon return.
+5. **Bounded EME/CDM Session Teardown (`MUST`):**
+   Closing W3C EME `MediaKeySession` handles (`session.close()`) and detaching `video.setMediaKeys(null)` during stream exit or error cleanup **MUST** race each step against a bounded timeout (`<= 1500ms`) coordinated through `Promise.allSettled`. *Plain-language why:* Hardware TEE/CDM firmware on older Smart TVs can hang `session.close()` indefinitely during network or decoder faults; an unbounded `await` deadlocks navigation teardown and leaks finite hardware CDM slots until subsequent streams fail with `QuotaExceededError`.
+6. **Explicit Autoplay Policy Handling (`SHOULD` — Tier 2 Soft Heuristic):**
+   Calling `video.play()` **SHOULD** handle returned promise rejections explicitly: when a `NotAllowedError` occurs (Safari/iOS WebKit, Chromium, or embedded TV autoplay restrictions), the player **SHOULD** emit a structured `autoplay-blocked` diagnostic signal and either present an explicit user-gesture play affordance or execute a deterministic muted-autoplay retry rather than silently swallowing the rejection. *Plain-language why:* Swallowing `NotAllowedError` leaves viewers staring at a frozen poster frame with no play prompt and zero telemetry explaining why playback never started.
+7. **Bounded Gap-Jump Loop Guard & Decoder Stall Watchdog (`SHOULD` — Tier 2 Soft Heuristic):**
+   MSE buffer gap-jump recovery **SHOULD** enforce a strict per-window maximum jump cap (for example, `<= 3` jumps within a rolling `10s` window) before escalating to a stream-error recovery path, paired with a hardware-decoder stall watchdog that monitors `currentTime` progress while `readyState >= HAVE_CURRENT_DATA` and emits a structured stall/recovery signal when hardware decoding freezes. *Plain-language why:* Corrupted segments or timestamp discontinuities can trap naive gap-jumpers in an infinite seek-thrash loop, while TV hardware decoders occasionally freeze silently without firing HTML5 `stalled` or `error` events.
+8. **Legacy-TV Safe `scrollIntoView` & Focus Recovery (`SHOULD` — Tier 2 Soft Heuristic):**
+   Spatial-navigation scroll helpers **SHOULD** wrap `element.scrollIntoView(options)` in `try/catch` (falling back to boolean/manual `scrollTop` positioning for older TV WebViews that reject options dictionaries), disable `behavior: 'smooth'` on constrained TV device profiles, and expose a deterministic `recoverFocus()` entrypoint for reclaiming focus after modal, toast, or OS overlay dismissal. *Plain-language why:* Smooth scrolling animates asynchronously while rapid D-pad key repeats query `getBoundingClientRect()`, causing spatial focus to drift onto off-screen cards or drop to `document.body`.
+9. **One-Shot MediaSegment Auto-Skip (`SHOULD` — Tier 2 Soft Heuristic):**
+   Automated intro, recap, or credits auto-skip logic **SHOULD** record every already-skipped `MediaSegment` identifier inside a per-playback-session `Set` and skip each segment at most once per session. *Plain-language why:* Without a per-session skipped-segment ledger, a viewer who intentionally rewinds back into an intro or recap is immediately bounced forward again in an inescapable auto-skip loop.
+10. **Native Player State-Machine Fault Isolation (`MUST`):**
+    Integrations wrapping stateful native Smart TV media players (such as Samsung Tizen `webapis.avplay`) **MUST** guard `stop()`, `close()`, `suspend()`, and `restore()` against `INVALID_STATE` exceptions across valid state transitions (`NONE`, `IDLE`, `READY`, `PLAYING`, `PAUSED`) and deterministically reset internal handle state whenever `prepareAsync` rejects. *Plain-language why:* Native TV player APIs throw fatal `INVALID_STATE` errors if `stop()` or `close()` runs after an aborted `prepareAsync`, leaving the hardware playback pipeline wedged for every subsequent video until the app restarts.
+
 ---
 
 ## 3. IAM Isolation Verification
@@ -127,13 +174,15 @@ flowchart LR
 
 - [ ] Synthesized CloudFormation passes automated `aws-cdk-lib/assertions` checking zero `*` actions/resources, `dynamodb:LeadingKeys` partition locks, split KMS permissions, OIDC Permission Boundary attachment, API throttling / DLQ / Lambda bounds, and zero idle NAT Gateways.
 - [ ] Unit and dual-mode wire integration tests verify RFC 8628, OAuth 2.1 replay family revocation, `kid` multi-key JWKS rotation, `<= 900s` JWT TTL enforcement, `BEX-*` gates, proactive vault encryption/remediation, 3-bucket partner fan-out isolation, checksum-guarded sync with `410 Gone` subscriber pruning, standardized client `HttpApiError` (`cause` + `AbortSignal`/`timeoutMs` + terminal-4xx vs transient-5xx/429 session isolation), OpenAPI 3.1 route parity, and recursive audit redaction.
+- [ ] Device-lab and client unit/E2E tests verify Section 2.8 hardware-hardening invariants: canary-guarded Web Storage fallback, Tizen `registerKeyBatch` + IME/input-safe D-pad guards, focus-trapped root-Back Exit Confirmation modal, `visibilitychange`/`pagehide` suspend/resume + beacon flush, `<= 1500ms` bounded `Promise.allSettled` EME teardown, explicit `NotAllowedError` autoplay handling, capped MSE gap-jump + decoder stall watchdog, legacy-safe `scrollIntoView` + `recoverFocus()`, one-shot `MediaSegment` auto-skip ledger, and `INVALID_STATE`-isolated native `avplay` cleanup.
 
 ---
 
 ## Where to Go Next
 
-- **Status:** **End of RFC-003 (Specification 3 of 3 complete) — you now have the entire Engineering RFC suite.**
+- **Status:** **End of RFC-003 (Specification 3 of 4 complete) — proceed to RFC-004 for AI Usage & Agentic Governance.**
 - **What to Do Next:**
+  - Continuing the specification suite? Read [**RFC-004 — AI Usage, Agentic Governance & Verification Invariants →**](../rfc-004/README.md)
   - Reviewing a PR? Jump directly to the [**Binary PR Compliance Checklist (RFC-001 Chapter 05) →**](../rfc-001/05-checklist-and-anti-patterns.md#13-enforcement--compliance-audit-checklist)
   - Running automated CI scoring? Inspect the [**Executable Rule Manifest (`rules/rfc-manifest.json`) →**](../../rules/rfc-manifest.json)
-- **Navigation:** [**← Previous: RFC-002 — Build-Once SPA Delivery**](../rfc-002/README.md) &nbsp;·&nbsp; [**🏠 Back to Engineering RFC Hub →**](../../README.md)
+- **Navigation:** [**← Previous: RFC-002 — Build-Once SPA Delivery**](../rfc-002/README.md) &nbsp;·&nbsp; [**Next: RFC-004 — AI Governance →**](../rfc-004/README.md) &nbsp;·&nbsp; [**🏠 Back to Engineering RFC Hub →**](../../README.md)
