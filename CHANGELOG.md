@@ -2,14 +2,25 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.14](https://img.shields.io/badge/Manifest-v2.14%20(38%20Rules)-22c55e.svg)](#v214--deterministic-5-state-ticket-delivery-lifecycle-fsm--closed-loop-ai-supervision-rfc-001-v211--rfc-004-v11)
+[![Latest Manifest: v2.15](https://img.shields.io/badge/Manifest-v2.15%20(39%20Rules)-22c55e.svg)](#v215--language-agnostic-strongly-typed-first-code-scripts--automation-rfc-001-v212)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.15` — Language-Agnostic Strongly-Typed-First Code, Scripts & Automation (`RFC-001` v2.12)
+
+**Manifest:** `39` executable rules mapped across `5` active RFC specifications (`RFC-001`..`RFC-005`), verified by `scripts/verify-manifest-parity.mjs`.
+
+- **Added `RFC-001` (`v2.12`) `Section 7.7` — Language-Agnostic Strongly-Typed-First Code, Scripts & Automation (`SHOULD`):**
+  - Codifies defaulting to statically/strongly typed languages and strict-typed modes across all ecosystems wherever practical: strict erasable `.ts` on Node `>= 22.18` (limiting `.js`/`.mjs`/`.cjs` strictly to `bin/` shims or non-`.ts` third-party configs), full PEP 484/604 annotated Python (`from __future__ import annotations`, `dataclass`/`TypedDict`/`Protocol`, `mypy --strict`/`pyright`), and typed TypeScript/Python/Go/Rust CLIs over untyped Bash/zsh once logic exceeds `~30` lines or performs JSON parsing, branching, retries, or network API calls.
+  - **Tier 2 (`SHOULD`) Rule Mapped in `rules/rfc-manifest.json`:** Added `RFC-001-STRONGLY-TYPED-FIRST` (`weight: 5`, `section: "§7.7"`).
+- **Synchronized Ecosystem Governance Docs:** Updated `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `docs/TECH_STACK_ONBOARDING.md`, `rfcs/rfc-001/README.md`, `rfcs/rfc-001/03-readability-and-conventions.md`, and `rfcs/rfc-001/05-checklist-and-anti-patterns.md` to `v2.15` (`39` rules).
 
 ---
 

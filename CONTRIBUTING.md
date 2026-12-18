@@ -5,12 +5,12 @@
 **Problem-first RFC 2119 specification authoring, predicate-tier discipline, 4-pillar synchronization, and downstream npm/AWS rollout governance.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![RFC-001 v2.11](https://img.shields.io/badge/RFC--001-v2.11-0ea5e9.svg)](./rfcs/rfc-001/README.md)
+[![RFC-001 v2.12](https://img.shields.io/badge/RFC--001-v2.12-0ea5e9.svg)](./rfcs/rfc-001/README.md)
 [![RFC-002 v1.5](https://img.shields.io/badge/RFC--002-v1.5-6366f1.svg)](./rfcs/rfc-002/README.md)
 [![RFC-003 v1.7](https://img.shields.io/badge/RFC--003-v1.7-10b981.svg)](./rfcs/rfc-003/README.md)
 [![RFC-004 v1.1](https://img.shields.io/badge/RFC--004-v1.1%20AI%20Policy-f59e0b.svg)](./rfcs/rfc-004/README.md)
 [![RFC-005 v1.0](https://img.shields.io/badge/RFC--005-v1.0%20Thin%20Product%20Spec-22c55e.svg)](./rfcs/rfc-005/README.md)
-[![Manifest: v2.14 (38 Rules)](https://img.shields.io/badge/Manifest-v2.14%20(38%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
+[![Manifest: v2.15 (39 Rules)](https://img.shields.io/badge/Manifest-v2.15%20(39%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
 
 **Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md)
 
@@ -55,8 +55,8 @@ For complete end-to-end setup across Node `>= 22.18` (`.nvmrc`), `gh` CLI, Verda
 
 Only trigger a full **4-Pillar Sync** when a real contract, IAM boundary, or package-hygiene invariant changes (skip ceremony for typos or clarifications):
 
-1. **Land the RFC update** here in `bbcawodu/engineering-rfcs`, update [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) with any new deterministic pattern/metric/AST rules or advisory rubrics, bump the document version header (`v2.14`), and push an immutable Git tag (`git tag v2.14 && git push origin v2.14`).
-   - **Pinning rule (`RFC-001 §10.5`):** Downstream hard-fail CI merge gates pin immutable tags (`--ref v2.14`) so upstream edits never break unrelated PRs mid-flight; floating `main` is strictly `--warn-only`.
+1. **Land the RFC update** here in `bbcawodu/engineering-rfcs`, update [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) with any new deterministic pattern/metric/AST rules or advisory rubrics, bump the document version header (`v2.15`), and push an immutable Git tag (`git tag v2.15 && git push origin v2.15`).
+   - **Pinning rule (`RFC-001 §10.5`):** Downstream hard-fail CI merge gates pin immutable tags (`--ref v2.15`) so upstream edits never break unrelated PRs mid-flight; floating `main` is strictly `--warn-only`.
 2. **Enforce in Layer 0 (`build-once-spa/Build-Once-SPA-Platform`):** Add the AST check to `@build-once-spa/deploy-cli` or IAM assertion to `@build-once-spa/cdk-spa-preview`, bump package versions, and merge to `main` so `publish-packages.yml` publishes to `npmjs.org` automatically via Org `NPM_TOKEN`.
 3. **Roll out to Layer 1 (`openwebclient/openwebclient`):** Adopt the updated `@build-once-spa/*` tooling, apply the refactor, bump `@openwebclient/*` + `shared-browser-client-components`, and merge to `main` for automated topological `npmjs.org` publishing.
 4. **Roll out to Layer 2 (`best-media-software-system-ever`, `openclient-security-plane` & `bbcawodu/portfolio`):** Sync to the newly published `npmjs.org` versions, update AWS CDK stacks (`npx aws-cdk diff` + `npm run test:cdk`), verify zero-cost local + wire checks pass, and confirm the **Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate** ([`RFC-001 Section 10.12`](./rfcs/rfc-001/04-testing-and-merge-gates.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must)) passes on every deployed public origin and transitions linked issues to `delivery:live-verified` via the **Deterministic 5-State Delivery FSM** ([`Section 10.12.5`](./rfcs/rfc-001/04-testing-and-merge-gates.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
@@ -72,6 +72,7 @@ node scripts/verify-manifest-parity.mjs
 ```
 
 - **No Shelfware RFCs (`FM-5`):** Every active `rfcs/rfc-NNN/` directory **MUST** map at least one rule into [`rules/rfc-manifest.json`](./rules/rfc-manifest.json). PRs adding normative `MUST`/`SHOULD` prose without updating `rules/rfc-manifest.json` fail `.github/workflows/rfc-manifest-parity.yml` unless explicitly justified with `[manifest-exempt: <reason>]` in the PR description.
+- **Strongly-Typed-First Code, Scripts & Automation (`SHOULD` — `RFC-001 Section 7.7`):** Default to strongly typed languages and strict modes across all ecosystems—strict erasable `.ts` on Node `>= 22.18` (limiting `.mjs`/`.cjs` to `bin/` shims or non-`.ts` third-party configs), PEP 484/604 strictly annotated Python (`mypy --strict`/`pyright`), and typed CLIs over untyped Bash/zsh once logic exceeds `~30` lines or parses JSON/APIs.
 - Verify every relative link resolves cleanly in GitHub and VS Code Markdown Preview.
 - Validate all Mermaid diagrams (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram`, `classDiagram`) render with quoted special-character labels and zero HTML tags.
 - Confirm zero secrets, private paths, or former-employer proprietary strings appear anywhere in the diff.

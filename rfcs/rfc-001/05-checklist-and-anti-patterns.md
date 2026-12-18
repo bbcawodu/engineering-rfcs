@@ -4,7 +4,7 @@
 
 **Sections 12 and 13 — Concrete Before/After refactors and binary PR/AI review checklist.**
 
-![RFC-001 v2.11](https://img.shields.io/badge/RFC--001-v2.11%20Active-0ea5e9.svg)
+![RFC-001 v2.12](https://img.shields.io/badge/RFC--001-v2.12%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-05%20Checklist-22c55e.svg)
 
@@ -91,6 +91,7 @@ Use this binary checklist in every PR review, refactor plan, or AI agent prompt 
 - [ ] Zero compile-time base-path/env lock-in; dynamic assets/entry scripts route through the build-once runtime resolver; bootstrap executes as linear gated stages.
 - [ ] Non-test modules target `<= 150 LOC` (`SHOULD`, cohesion review trigger) and stay `<= 250 LOC` (`MUST`, hard anti-monolith ceiling) with at most one exported class per file ([Chapter 01: Section 5.1 — Four-Tier Granularity](./01-architecture-and-isolation.md#51-the-four-tier-module-granularity-table--two-threshold-size-policy)).
 - [ ] Cross-package imports use bare package specifiers, intra-slice imports use relative paths, deep cross-slice imports (`>= 3` hops) prefer standard `#*` subpath imports, and published libraries never emit `tsconfig.json` `paths` aliases ([Chapter 03: Section 7.6 — Import Specifier Policy](./03-readability-and-conventions.md#76-module-import-specifier-policy-must--should)).
+- [ ] Code, CLI utilities, CI helpers, IaC, and automation default to **strongly-typed-first** languages and strict modes across all ecosystems: strict erasable `.ts` on Node `>= 22.18` (limiting `.mjs`/`.cjs` to `bin/` shims or non-`.ts` third-party configs), PEP 484/604 strictly typed Python (`mypy --strict`/`pyright`), and typed CLIs instead of untyped Bash/zsh once logic exceeds `~30` lines or parses JSON/APIs ([Chapter 03: Section 7.7 — Strongly-Typed-First](./03-readability-and-conventions.md#77-language-agnostic-strongly-typed-first-code-scripts--automation-should--tier-2-soft-heuristic)).
 - [ ] Exported domain interfaces, object types, and lookup/config object constants carry concise intent-driven JSDoc (zero tautological noise comments); functions place fail-fast guards before allocation and separate logical phases with semantic blank lines ([Chapter 03: Section 7.5 — Semantic Readability](./03-readability-and-conventions.md#75-semantic-readability-statement-ordering--object-contract-documentation-must--should)).
 - [ ] Zero tracked secrets, hardcoded workstation paths, `.DS_Store` files, or proprietary vendor strings in working trees or commit history prior to publishing.
 
