@@ -2,14 +2,30 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.16](https://img.shields.io/badge/Manifest-v2.16%20(41%20Rules)-22c55e.svg)](#v216--deterministic-container-aware-display-matrix--element-level-box-containment-floor-rfc-005-v11)
+[![Latest Manifest: v2.17](https://img.shields.io/badge/Manifest-v2.17%20(42%20Rules)-22c55e.svg)](#v217--universal-cognitive-accessibility-standard--6-role-stakeholder-value-matrix-rfc-005-v12)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.17` — Universal Cognitive Accessibility Standard & 6-Role Stakeholder Value Matrix (`RFC-005` v1.2)
+
+**Manifest:** `42` executable rules mapped across `5` active RFC specifications (`RFC-001`..`RFC-005`), verified by `scripts/verify-manifest-parity.mjs`.
+
+- **Added `RFC-005` (`v1.2`) `Section 2.5` — Universal Cognitive Accessibility & Interactive Guided-Discovery Standard (`SHOULD` — Tier 2 Soft Heuristic):**
+  - Codifies layered cognitive scaffolding with **zero dumbing-down of technical rigor**, pairing two explicit floors:
+    1. **Middle-Schooler UI/UX Intuitiveness Floor (Grade 6–8, Ages 11–14):** Unmistakable single primary starting action above the fold, everyday action verbs on interactive controls paired with optional technical subtitles (never opaque acronym-only buttons), immediate `< 150ms` visual cause-and-effect feedback (`PASS`/`BLOCKED` cues, live animations/charts), and a **1-click dismissible `3–5` step Interactive Guided Walkthrough Quest Bar** (modeled on the Lean *Set Theory Game* and *Tableau* guided tours) that explains *why* in one plain sentence, points to the exact control, and auto-checks off `[✓]` upon real interaction without slowing down experts.
+    2. **High-Schooler Pedagogical Documentation Floor (Grade 9–12, Ages 14–18):** Everyday intuition/analogy *before* formal notation, formulas, or architecture diagrams; plain-English definition at first occurrence of every technical acronym (`ABAC`, `FSM`, `SARIF`, `LRUD`, `Brier Score`, `Columnar TypedArray`); concrete worked examples with tangible numbers; plain-English clickable `Section N — Topic` links (never bare `§`); and crisp *"Where to Go Next"* footers.
+  - Includes a Before-vs-After Quantitative & Qualitative Impact Table (`< 30s` time-to-first-aha vs. `5–15 min` abandoned cold visits; `~25–60 eng-hrs/yr` reduced demo/onboarding walkthrough load) and explicit **`N/A` exemptions** for internal CLI plumbing, pure machine schemas, backend-only microservices, and `< 2 week` prototypes.
+  - **Tier 2 (`SHOULD`) Rule Mapped in `rules/rfc-manifest.json`:** Added `RFC-005-GUIDED-ACCESSIBILITY` (`weight: 5`, `section: "RFC-005 §2.5"`).
+- **Expanded Stakeholder Value Matrix to Full 6-Role Spectrum (`README.md` & `CONTRIBUTING.md`):**
+  - Expanded from 4 roles to all **6 stakeholder perspectives**: `Product Designer`, `Staff / Principal Engineer`, `Engineering Manager / PM`, `VP of Engineering / CTO`, **`Founder / CEO`** (capital efficiency, runway extension, regulated enterprise deal velocity, zero vendor lock-in), and **`Academic / CS Researcher`** (pinned immutable replication tags `--ref v2.17`, deterministic synthetic `__fixtures__/` datasets, controlled Before-vs-After ablations, zero-egress IRB/HIPAA safety, and explicit *Where Not to Adopt* / Threats to Validity).
+- **Synchronized Ecosystem Governance Docs:** Updated `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `docs/TECH_STACK_ONBOARDING.md`, `rfcs/rfc-005/README.md`, `rfcs/rfc-005/01-canonical-product-spec-schema.md`, `rfcs/rfc-005/02-media-and-surface-contracts.md`, and `rfcs/rfc-005/03-ci-cd-architecture-and-contribution-sync.md` to `v2.17` (`42` rules).
 
 ---
 

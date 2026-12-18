@@ -2,9 +2,9 @@
 
 # RFC-005: Opt-In Executable Product & Experience Specification Contract
 
-**Problem-first specification (v1.1) defining a lightweight, opt-in "Thin Product Contract" (`spec/product-spec.json`) plus the org-wide Deterministic Container-Aware Display Matrix and Element-Level Box-Containment Floor — binding critical visual, responsive, interaction/LRUD, business-logic, and diagnostic invariants directly to automated E2E tests without heavy bureaucracy or rigid pixel-diff lock-in.**
+**Problem-first specification (v1.2) defining a lightweight, opt-in "Thin Product Contract" (`spec/product-spec.json`), the org-wide Deterministic Container-Aware Display Matrix and Element-Level Box-Containment Floor, and the Universal Cognitive Accessibility & Interactive Guided-Discovery Standard — binding critical visual, responsive, interaction/LRUD, business-logic, cognitive-clarity, and diagnostic invariants directly to automated E2E tests without heavy bureaucracy or rigid pixel-diff lock-in.**
 
-[![RFC-005 v1.1](https://img.shields.io/badge/RFC--005-v1.1%20Active-0ea5e9.svg)](#1-problem-statement--recurring-ux-escape-modes)
+[![RFC-005 v1.2](https://img.shields.io/badge/RFC--005-v1.2%20Active-0ea5e9.svg)](#1-problem-statement--recurring-ux-escape-modes)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#4-normative-tier-summary-opt-in-posture)
 [![Adoption: Opt-In Thin Contract](https://img.shields.io/badge/Adoption-Opt--In%20Thin%20Contract-22c55e.svg)](#2-architectural-options-cost-vs-benefit--anti-lock-in-guardrails)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
@@ -19,10 +19,10 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-005` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v1.1`) |
-| **Adoption Posture** | **Tier 1 (`MUST`) for User-Facing Frontends** for [Section 2.4 — Display Matrix & Element-Level Box Containment](./02-media-and-surface-contracts.md#24-deterministic-container-aware-display-matrix--element-level-box-containment-floor-must-for-user-facing-frontends); **Opt-In (`SHOULD` — Tier 2)** for `spec/product-spec.json`; **Explicitly Exempt (`N/A`)** for pure utility libraries, CLIs, IaC-only stacks, backend-only microservices, and `< 2 week` prototypes |
-| **Scope** | Critical end-user journeys across Web, Mobile, Tablet, and 10-foot Smart TV/Console client surfaces (video players, catalogs, readers, auth/paywall flows, responsive layout matrices, and flagship live demos) |
-| **Enforcement** | Repo-local `spec/product-spec.json` bound to existing headless E2E tests + [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-005-DISPLAY-MATRIX` & `RFC-005-BOX-CONTAINMENT` Tier 1 `MUST` + `RFC-005-*` advisory rules) + optional PR template checkbox |
+| **Status** | Active Specification (`v1.2`) |
+| **Adoption Posture** | **Tier 1 (`MUST`) for User-Facing Frontends** for [Section 2.4 — Display Matrix & Element-Level Box Containment](./02-media-and-surface-contracts.md#24-deterministic-container-aware-display-matrix--element-level-box-containment-floor-must-for-user-facing-frontends); **Tier 2 (`SHOULD`)** for [Section 2.5 — Universal Cognitive Accessibility & Guided Discovery](./02-media-and-surface-contracts.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic) and opt-in `spec/product-spec.json`; **Explicitly Exempt (`N/A`)** for pure utility libraries, internal CLI plumbing, pure machine schemas, IaC-only stacks, backend-only microservices, and `< 2 week` prototypes |
+| **Scope** | Critical end-user journeys across Web, Mobile, Tablet, and 10-foot Smart TV/Console client surfaces (video players, catalogs, readers, auth/paywall flows, responsive layout matrices, interactive guided walkthroughs, and flagship live demos/docs) |
+| **Enforcement** | Repo-local `spec/product-spec.json` bound to existing headless E2E tests + [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-005-DISPLAY-MATRIX` & `RFC-005-BOX-CONTAINMENT` Tier 1 `MUST` + `RFC-005-GUIDED-ACCESSIBILITY` & `RFC-005-*` advisory rules) + optional PR template checkbox |
 
 ### Key Terms (Formal & Plain-Language Guide)
 
@@ -36,13 +36,14 @@
 | **Single-PR Spec Amendment** | Updating a `SPEC-*` contract, its implementation, and its bound E2E test together in one atomic pull request with normal peer review. | Changing product behavior stays fast—no separate Change Advisory Board or multi-day approval bureaucracy. |
 | **Deterministic Display Matrix** | Pure `(DeviceContext, ContainerDimensions) -> ResolvedDisplayLayout` resolver driven by `ResizeObserver` + CSS `@container` queries across mobile, tablet, desktop, and 10-foot TV/console contexts. | Shrinking or expanding any screen or pane switches navigation, grids, hero density, and diagram orientation smoothly with zero page reload. |
 | **Element-Level Box-Containment Floor** | Automated multi-breakpoint (`390px`/`768px`/`1280px`/`1440px`) E2E gate checking SVG `<text>` inner margins (`>= 4px`), HTML child-to-parent bounding containment, and zero cards stuck at `opacity: 0`. | Catches clipped badges, overflowing diagram labels, and invisible cards that page-level `scrollWidth` checks miss. |
+| **Universal Cognitive Accessibility Floors** | Layered Grade 6–8 UI Intuitiveness (single primary CTA, everyday action verbs + technical subtitles, `< 150ms` visual cause-and-effect, 1-click dismissible `3–5` step Quest Bar) paired with Grade 9–12 Pedagogical Docs (analogy first, acronym definitions, worked numbers, *Where to Go Next* footers). | A bright newcomer grasps the system in `< 30 seconds` without dumbing down formal math, policy traces, or expert workflows. |
 
 ### Specification Chapters (Read in Order: Chapters 1 → 3)
 
 | Chapter | Focus Area | Key Contents |
 | :--- | :--- | :--- |
 | **[Chapter 01 — Canonical Thin Product Contract Schema](./01-canonical-product-spec-schema.md)** | `spec/product-spec.json` Schema & Anti-Lock-In Boundaries | Complete data contract (`SPEC-VIS-*`, `SPEC-INT-*`, `SPEC-BIZ-*`, `SPEC-PERF-*`), In-Scope vs. Out-of-Scope table, optional `docs/PRODUCT_SPEC.md` view, and single-PR change workflow |
-| **[Chapter 02 — Reference Media & Surface Contracts](./02-media-and-surface-contracts.md)** | Reusable Surface Templates & Layout Containment Floor | Cinema Video Player (overlay HUD, fullscreen continuity, auto-hide + caption glide, dual-mode keyboard/LRUD, subtitle diagnostics), Browse/Catalog/Reader/Auth/Paywall, Portfolio Demo parity, and **Section 2.4 — Deterministic Container-Aware Display Matrix & Element-Level Box-Containment Floor (`MUST`)** |
+| **[Chapter 02 — Reference Media & Surface Contracts](./02-media-and-surface-contracts.md)** | Reusable Surface Templates, Layout Containment & Cognitive Clarity | Cinema Video Player (overlay HUD, fullscreen continuity, auto-hide + caption glide, dual-mode keyboard/LRUD, subtitle diagnostics), Browse/Catalog/Reader/Auth/Paywall, Portfolio Demo parity, **Section 2.4 — Deterministic Container-Aware Display Matrix & Element-Level Box-Containment Floor (`MUST`)**, and **Section 2.5 — Universal Cognitive Accessibility & Interactive Guided-Discovery Standard (`SHOULD`)** |
 | **[Chapter 03 — CI/CD, Architecture & Contribution Sync](./03-ci-cd-architecture-and-contribution-sync.md)** | Lightweight Tooling & Governance Integration | Zero-drift E2E test bindings, opt-in CI validation, lightweight PR template checkbox, `CONTRIBUTING.md`, and `RFC-004` + `AGENTS.md` AI guardrails |
 
 ---
@@ -105,6 +106,7 @@ flowchart LR
 | **Tier 2 (`SHOULD`)** | Maintain a lean `spec/product-spec.json` (`5–15` behavioral invariants) for flagship user-facing web/TV applications and showcase demos | User-facing product/app repos only (`N/A` for libraries/CLIs/IaC) | Advisory (`RFC-005-PRODUCT-SPEC-CONTRACT`) |
 | **Tier 1 (`MUST` *if opted in*)** | Keep `spec/product-spec.json` schema-valid, bind every `blocking: true` invariant to a real automated E2E/integration test, and never let AI agents weaken/delete invariants without human approval | Only repositories that opt in by committing `spec/product-spec.json` | Deterministic local/CI binding check + existing E2E suite |
 | **Tier 2 (`SHOULD` *for media players*)** | Enforce integrated in-viewport overlay HUD, fullscreen continuity, dual-mode keyboard/LRUD parity, and 4-state structured subtitle diagnostics (`source-unavailable` vs. `fetch-error`/`parse-error`/`render-error`) | Video/media player surfaces | Advisory (`RFC-005-PLAYER-CONTROLS-INTEGRATED`, `RFC-005-SUBTITLE-DIAGNOSTICS`) + opt-in E2E bindings |
+| **Tier 2 (`SHOULD` *for user-facing UIs & docs*)** | Enforce the **Middle-Schooler UI Intuitiveness Floor** (unmistakable primary CTA, everyday action verbs + optional technical subtitles, `< 150ms` visual feedback, 1-click dismissible `3–5` step Interactive Guided Walkthrough quest bar auto-checking `[✓]` on real interaction) and **High-Schooler Pedagogical Documentation Floor** (analogy first, plain-English acronym definitions, worked numeric examples, `Section N — Topic` links, *Where to Go Next* footers) without dumbing down rigor | User-facing web/TV apps, interactive demos, `DEMO.md`, `README.md`, RFCs & study guides (`N/A` for internal CLI plumbing & pure machine schemas) | Advisory ([`RFC-005-GUIDED-ACCESSIBILITY`](../../rules/rfc-manifest.json)) |
 | **Tier 3 (`MAY`)** | Generate or maintain a concise stakeholder `docs/PRODUCT_SPEC.md` summary alongside `spec/product-spec.json`, or skip `RFC-005` entirely on `< 2 week` prototypes | Optional | None |
 
 ---
