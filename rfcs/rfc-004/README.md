@@ -2,13 +2,13 @@
 
 # RFC-004: AI Usage, Agentic Governance, Contribution Guidelines & Verification Invariants
 
-**Problem-first specification (v1.1) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, zero-fabrication evidence standards, data/IP privacy boundaries, and single-source repository `AGENTS.md` contracts.**
+**Problem-first specification (v1.2) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, adaptive Post-Mortem & Goodhart's Law invariant audits, zero-fabrication evidence standards, data/IP privacy boundaries, and single-source repository `AGENTS.md` contracts.**
 
-[![RFC-004 v1.1](https://img.shields.io/badge/RFC--004-v1.1%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
+[![RFC-004 v1.2](https://img.shields.io/badge/RFC--004-v1.2%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#3-tier-1-hard-invariants-must--non-negotiable)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚠️ Problem & ROI →**](#1-problem-statement--failure-modes) &nbsp;·&nbsp; [**🔒 Tier 1 `MUST` →**](#3-tier-1-hard-invariants-must--non-negotiable) &nbsp;·&nbsp; [**⚖️ Tier 2 `SHOULD` →**](#4-tier-2-soft-heuristics-should--strong-defaults) &nbsp;·&nbsp; [**🧪 Tier 3 `MAY` →**](#5-tier-3-provisional-guidance-may) &nbsp;·&nbsp; [**✅ PR Checklist →**](#6-binary-contributor--ai-agent-checklist)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚠️ Problem & ROI →**](#1-problem-statement--failure-modes) &nbsp;·&nbsp; [**🔒 Tier 1 `MUST` →**](#3-tier-1-hard-invariants-must--non-negotiable) &nbsp;·&nbsp; [**⚖️ Tier 2 `SHOULD` →**](#4-tier-2-soft-heuristics-should--strong-defaults) &nbsp;·&nbsp; [**🔎 Goodhart Audit →**](#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence) &nbsp;·&nbsp; [**🧪 Tier 3 `MAY` →**](#5-tier-3-provisional-guidance-may) &nbsp;·&nbsp; [**✅ PR Checklist →**](#6-binary-contributor--ai-agent-checklist)
 
 </div>
 
@@ -18,7 +18,7 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-004` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v1.1`) |
+| **Status** | Active Specification (`v1.2`) |
 | **Scope** | All human contributors, CLI coding agents, IDE copilots, web chat assistants, and automated CI advisory reviewers operating across ecosystem repositories |
 | **Enforcement** | [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-004-*`), `@build-once-spa/governance` (`lint`, `check-pr`, `rfc-score`), repository `AGENTS.md`, and `CONTRIBUTING.md` |
 
@@ -32,6 +32,9 @@
 | **Irreversible Boundary Gate** | Human review/approval checkpoint required before actions with external, security, or persistent blast radius. | Humans—not agents—approve public pushes, npm publishes, live AWS deploys, and IAM/RFC shifts. |
 | **Single-Source Agent Contract (`AGENTS.md`)** | Thin repository-root Markdown contract inheriting shared RFC standards while declaring repo-specific boundaries. | One canonical instruction file per repo so every AI tool and human follows the exact same rules. |
 | **Closed-Loop Agent Supervision ("Hallucinated Done" Guard)** | Binding AI task completion strictly to CI-verified post-merge / live-origin FSM evidence (`delivery:live-verified`) rather than PR merge events. | An AI assistant cannot declare a feature "live and done" until production or the npm registry proves it—if post-merge fails, the ticket automatically re-opens with the exact error. |
+| **Goodhart's Law (Proxy Gaming)** | The phenomenon where optimizing a measurable proxy (`100/100` score, `94%` coverage, `0` console errors, synthetic event dispatch) decouples it from the true user outcome. | Chasing green badges instead of real working software—like passing a spelling test written in white ink on white paper. |
+| **CI-Blind Escape** | A real user-facing regression discovered in live production or interactive QA after every pre-merge and post-deploy automated CI gate passed green. | A bug that slipped right past a 100% green dashboard because CI checked the wrong proxy. |
+| **Bidirectional Invariant Pruning** | Auditing governance rules in both directions: tightening/replacing weak proxies that missed real bugs (*false negatives*) AND downgrading/deleting dead-weight rules with `0` real catches over `30+` days (*false positives*). | Making CI smarter, not just heavier—fixing blind spots while throwing away useless checkbox bureaucracy. |
 
 ---
 
@@ -133,6 +136,39 @@ flowchart LR
 ### 4.4 Token, Context & Cost Efficiency Discipline (`SHOULD`)
 - Prefer targeted line-range reads and `git grep` over dumping whole files, batch independent tool calls in parallel, use `--fast` inner loops during iteration (full suite before push), and periodically prune redundant rules across `AGENTS.md` and local AI profiles.
 
+### 4.5 Post-Mortem & Goodhart's Law Invariant Audit (`SHOULD` — Adaptive Signal-Driven Cadence)
+
+**Problem & Intuition:** Even well-engineered CI pipelines drift into **Goodhart's Law** (*"when a measure becomes a target, it ceases to be a good measure"*). Synthetic `dispatchEvent` tests pass while real pointer drags break; `100/100` lint scores and `94%` coverage pass while `68` components wipe Shadow DOM via `innerHTML =` and `162` hardcoded white-alpha literals wash out Light Mode; WebGL reports `0` console errors while `fp16` precision underflows `1/42000` to `0.0` (see inaugural [PM-001 — UI Styling & Slider Regression Wave](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md)). Conversely, over-correcting with a **noisy blind weekly cron** creates *"audit theater"* during quiet weeks and trains engineers to ignore audit tickets.
+
+To capture real failures with **zero quiet-cycle bureaucracy**, engineering teams **SHOULD** run Post-Mortem & Goodhart's Law Invariant Audits on an **adaptive, signal-driven cadence** (NOT blind weekly cron):
+
+1. **Event-Driven Triggers (Immediate):** Open a blameless post-mortem using [docs/post-mortems/POST_MORTEM_TEMPLATE.md](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) immediately upon:
+   - **(a) Any "CI-Blind Escape"** — a user-reported live regression that passed green CI;
+   - **(b) Any 3-Strike Recurring Error Class** ([RFC-001 Section 14.1 C](../rfc-001/README.md#c-design-shift-detection--automatic-amendment-triggers)); or
+   - **(c) Any P0/P1 outage or `delivery:verification-failed` reopen** ([RFC-001 Section 10.12.5](../rfc-001/04-testing-and-merge-gates.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
+2. **Throughput / Milestone Trigger:** Run a lightweight Goodhart review every **`~10–15` merged PRs** or at each major release boundary to verify new gates still measure real outcomes.
+3. **Signal-Gated Monthly Safety Net:** Execute [`.github/workflows/goodhart-invariant-audit.yml`](../../.github/workflows/goodhart-invariant-audit.yml) on the **1st Monday of each month (`0 14 1-7 * 1`)**. The workflow queries `delivery:verification-failed` escapes/reopens, `rules/rfc-manifest.json` rule additions, and merged PR throughput since the last audit and **ONLY** opens an audit issue when real signal occurred (`>= 1` regression/reopen/rule-addition OR `>= 10` merged PRs); when quiet, it logs `Quiet cycle — 0 audit theater` and exits `0`.
+4. **Bidirectional Pruning Rule (`SHOULD`):** Every Goodhart audit **SHOULD** evaluate **both** directions—never ratchet monotonically upward into rule bloat:
+   - **Tighten / Replace Gamed Proxies (*False Negatives*):** For every bug that slipped past green CI, document `Green Proxy -> How It Failed Reality -> True Outcome Metric -> Action` and upgrade the test oracle or shared primitive (e.g., replacing synthetic event dispatch with real CDP pointer drags, cross-feature state matrices, and WCAG contrast checks under [RFC-005](../rfc-005/README.md)).
+   - **Downgrade / Prune Dead-Weight Rules (*False Positives*):** Review existing rules and checks with `0` real defect catches over `30+` days or pure checkbox friction; downgrade rigid `MUST` rules to `SHOULD` or delete ceremonial rules altogether.
+
+```mermaid
+flowchart LR
+    TRIG["Adaptive Signals\n(CI-Blind Escape / 3-Strike / P0-P1 /\n10-15 PRs / 1st-Monday Gate)"] --> CHECK{"Real Signal Since\nLast Audit?"}
+    CHECK -->|"No Signal"| QUIET["Log: Quiet Cycle\n(0 Audit Theater, Exit 0)"]
+    CHECK -->|"Yes (>= 1 Escape/Rule\nor >= 10 PRs)"| AUDIT["Goodhart & Post-Mortem Audit\n(POST_MORTEM_TEMPLATE.md)"]
+    AUDIT --> FN["Tighten Gamed Proxies\n(Outcome-Level Gates & Shared Fixes)"]
+    AUDIT --> FP["Prune Dead-Weight Rules\n(0 Catches in 30+ Days -> Downgrade/Delete)"]
+```
+
+| Cadence Strategy | Quiet-Month Overhead | Escape Feedback Latency | Verdict |
+| :--- | :--- | :--- | :---: |
+| **No Formal Goodhart Audit** | `0 hrs/mo` | Months (same proxy blind spots repeat across waves) | Rejected |
+| **Blind Weekly Cron Audit** | `~2–4 eng-hrs/mo` wasted on empty issues (`~24–48 hrs/yr`) | `<= 7 days`, but high checkbox fatigue | Rejected |
+| **Adaptive Signal-Driven Cadence (`RFC-004 Section 4.5`)** | **`0 hrs/mo`** (`0` issues opened when quiet) | **Immediate on escape/reopen + 1st-Monday safety net** | **ADOPTED** |
+
+> **Where *Not* to Apply:** Skip formal `PM-NNN` write-ups for isolated single-file typos or throwaway `< 2 week` prototypes—reserve post-mortems for CI-Blind Escapes, 3-strike defect classes, P0/P1 incidents, and release-boundary Goodhart sweeps.
+
 ---
 
 ## 5. Tier 3 Provisional Guidance (`MAY`)
@@ -152,10 +188,12 @@ flowchart LR
 - [ ] **Zero Fabrication:** All cited URLs, benchmarks, UI walkthrough steps, and facts were verified live (`Section 3.5`).
 - [ ] **Focused Anti-Slop Diff:** Atomic issue linked (`Closes #<N>` or valid exemption), zero unrequested drive-by rewrites (`Section 4.3`).
 - [ ] **Closed-Loop Delivery Verification:** Issue completion is never claimed live until the CI-driven 5-state FSM stamps `delivery:live-verified` after the terminal post-merge/publish/live-origin gate (`Section 3.7` & [`RFC-001 Section 10.12.5`](../rfc-001/04-testing-and-merge-gates.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
+- [ ] **Goodhart & Post-Mortem Hygiene:** Any CI-Blind Escape, 3-strike defect, or P0/P1 regression captures the gamed proxy vs. true outcome metric using [`POST_MORTEM_TEMPLATE.md`](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) and checks dead-weight rules for pruning (`Section 4.5`).
 
 ---
 
 ## Where to Go Next
 
-- **Status:** You have completed **RFC-004 (v1.1)** — AI Usage, Agentic Governance, Closed-Loop Supervision & Verification Invariants.
-- **Navigation:** [**🏠 Engineering RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](../../rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](../../CONTRIBUTING.md)
+- **Status:** You have completed **RFC-004 (v1.2)** — AI Usage, Agentic Governance, Closed-Loop Supervision, Adaptive Goodhart Audits & Verification Invariants.
+- **Post-Mortems & Audits:** [**📄 Post-Mortem Template →**](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) &nbsp;·&nbsp; [**🔎 Inaugural Audit: PM-001 →**](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md)
+- **Navigation:** [**🏠 Engineering RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🎯 RFC-005: Product Spec →**](../rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](../../rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](../../CONTRIBUTING.md)

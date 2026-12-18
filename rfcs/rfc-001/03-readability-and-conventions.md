@@ -4,7 +4,7 @@
 
 **Sections 7 and 8 — Canonical slice layouts, causal statement order, contract JSDoc, tri-state async, and 5-tier error taxonomy.**
 
-![RFC-001 v2.12](https://img.shields.io/badge/RFC--001-v2.12%20Active-0ea5e9.svg)
+![RFC-001 v2.13](https://img.shields.io/badge/RFC--001-v2.13%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-03%20Readability-22c55e.svg)
 
@@ -102,8 +102,21 @@ Architectural boundary symbols (`select*`, `is*`/`getIs*`, `mock*`, `create*` fa
 * Every slice **MUST** expose atomic named selectors (`selectIsTTSEnabled`, `selectVideoCapabilityProfile`, `selectIsFetchDeviceInfoDone`) composed cleanly from root slice selectors.
 * Derived readiness predicates (`status !== Status.IDLE && status !== Status.LOADING`) **MUST** live in `selectors/` (or `getters/`), never duplicated in views.
 
-### 7.4 Deprecation & Evolution Discipline (`SHOULD`)
-* When migrating a contract (e.g., from callback injection to Event-Bus emission), **SHOULD** keep the existing export annotated with `@deprecated` pointing directly to the replacement (`@deprecated Use TTSEvent.emit('speak') instead.`) until all consumers migrate.
+### 7.4 Backwards Compatibility, Additive Evolution & Deprecation Discipline (`SHOULD`)
+
+**Problem & Intuition:** Silent breaking changes across shared packages, design tokens, CLI flags, URL query parameters, or wire envelopes cascade across downstream apps and bookmarks—turning a 10-minute library tweak into hours of multi-repo fire-fighting.
+
+Across **public APIs, npm package exports, CLI flags, CSS custom properties (`var(--token, fallback)`), URL query parameters, config schemas, and wire contracts**, changes **SHOULD** default to **additive backwards compatibility** whenever practical:
+
+1. **Additive-First Default (`SHOULD`):** Prefer adding new optional fields, new exports, new CLI flags, or semantic CSS tokens with safe fallbacks (`var(--sbc-surface-card, #14161f)`) over renaming or deleting existing contracts in place.
+2. **Deprecation Shims Before Removal (`SHOULD`):** When migrating a contract (e.g., callback injection → Event-Bus emission, legacy alias → canonical token/flag), keep the existing export, alias, or parser shim annotated with `@deprecated` pointing directly to the replacement (`@deprecated Use TTSEvent.emit('speak') instead.`) until downstream consumers migrate cleanly.
+3. **Planned Consolidation & Sunset (`Expand → Migrate → Contract`, `SHOULD`):** Every backwards-compatibility shim, dual-accept parser, or temporary alias **SHOULD** ship with an explicit consolidation exit plan (target removal milestone/semver or tracked follow-up cleanup issue, plus a `@deprecated` sunset note) rather than living forever as unowned dead weight. Revisit open shims during [RFC-004 Section 4.5 — Goodhart's Law Invariant Audits](../rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should) and delete them once downstream consumers have migrated so Smart TV gzip budgets and cognitive load never accumulate permanent shim debt.
+4. **Explicit Breaking-Change Protocol (`SHOULD`):** When a breaking change is genuinely justified (security fix, architectural simplification, or executing a planned shim sunset), ship all three together:
+   - **Explicit notice** in the PR summary, `CHANGELOG.md`, and affected package `README.md` Data Contract;
+   - **Migration path / shim** (codemod, dual-accept parser, or clear before/after snippet) where appropriate; and
+   - **SemVer alignment** (major bump `>= 1.0.0`, or explicit minor breaking note on `0.x` packages) propagated across downstream consumers per [Section 10.11 — Six-Class Ecosystem Propagation Matrix](./04-testing-and-merge-gates.md#1011-six-class-ecosystem-propagation-matrix-should--tier-2-soft-heuristic).
+
+> **Where *Not* to Over-Shim:** Private internal module helpers (non-exported), unreleased feature branches, and `< 2 week` throwaway prototypes do **not** require deprecation shims—delete dead internal code cleanly rather than accumulating unnecessary compatibility layers.
 
 ### 7.5 Semantic Readability, Statement Ordering & Object Contract Documentation (`MUST` / `SHOULD`)
 
