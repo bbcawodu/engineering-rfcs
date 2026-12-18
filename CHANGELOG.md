@@ -2,14 +2,25 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.10](https://img.shields.io/badge/Manifest-v2.10%20(32%20Rules)-22c55e.svg)](#v210--device-lab--hardware-certification-hardening-invariants-rfc-003-section-28)
+[![Latest Manifest: v2.11](https://img.shields.io/badge/Manifest-v2.11%20(33%20Rules)-22c55e.svg)](#v211--elite-device-lab-drm-memory--wake-lock-hardening-rfc-003-section-28)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.11` — Elite Device-Lab DRM, Memory & Wake-Lock Hardening (`RFC-003 Section 2.8`)
+
+**Manifest:** `33` executable rules mapped across `4` active RFC specifications (`RFC-001`..`RFC-004`), verified by `scripts/verify-manifest-parity.mjs`.
+
+- **Expanded `RFC-003` (`v1.7`) `Section 2.8` — Device-Lab & Hardware Certification Hardening Invariants (Invariants 11–16):**
+  - Codifies 6 additional clean-room streaming hardware invariants grounded strictly in public projects (`Shaka Player`, `hls.js`, `dash.js`, Apple WebKit FairPlay Streaming, Chromium 53–68 WebViews, W3C Screen Wake Lock).
+  - **Tier 1 (`MUST`) — Added `RFC-003-DEVICE-LAB-MEMORY-AND-DRM` (`weight: 10`):** FairPlay application certificate `6h` bounded TTL with explicit invalidation and single `401`/`403`/`412` CKC auto-rotation retry (#11), HTML5 `TextTrack` disable + cue removal during `BaseElement.teardownMediaElements()` and player teardown (#13), and `createQoeBeaconTransport` `maxQueueSize` (`500`) ring-buffer cap with `droppedCount` accounting (#14).
+  - **Tier 2 (`SHOULD`) — Expanded `RFC-003-DEVICE-LAB-MEDIA-AND-INPUT` (`weight: 4`):** Smart TV cold-boot HTTP `Date` clock-skew detection (`|server - local| > 60s` emitting `drm:clock-skew-detected`, #12), MSE/Shaka low-memory `safeSeekOffset`/`manifest.retryParameters` + `playback:quota-exceeded`/`playback:decode-error` recovery signals (#15), and W3C `navigator.wakeLock` / Tizen `webapis.appcommon.setScreenSaver` acquire, `visibilitychange` re-acquire, and pause/unmount release lifecycle (#16).
 
 ---
 
