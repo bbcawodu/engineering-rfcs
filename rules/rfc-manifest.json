@@ -163,6 +163,21 @@
       "fixSuggestion": "Insert single blank lines between Guard, Setup, Compute, and Return phases and add concise intent-level JSDoc above exported interfaces."
     },
     {
+      "id": "RFC-001-STRONGLY-TYPED-FIRST",
+      "rfc": "RFC-001",
+      "section": "§7.7",
+      "title": "Language-agnostic strongly-typed-first code, scripts, and automation (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.14/rfcs/rfc-001/03-readability-and-conventions.md#77-language-agnostic-strongly-typed-first-code-scripts--automation-should--tier-2-soft-heuristic",
+      "tier": "SHOULD",
+      "weight": 5,
+      "appliesTo": ["scripts/**/*", "src/**/*", "packages/*/src/**/*", "**/*.py", "**/*.sh"],
+      "exclude": ["bin/**", "**/*.config.mjs", "**/*.config.cjs", "**/*.d.ts"],
+      "engine": "semantic",
+      "rubric": "Verify that application code, CLI utilities, CI verification helpers, IaC, and automation default to statically/strongly typed languages and strict-typed modes across all ecosystems: (1) JS/Node uses strict erasable .ts (executed natively via Node >= 22.18 type-stripping with zero build step and checked by npm run typecheck, limiting .js/.mjs/.cjs strictly to unavoidable bin/ entry shims or third-party config loaders that cannot consume .ts); (2) Python uses full PEP 484/604 static type annotations (from __future__ import annotations, explicit parameter/return types, dataclass/TypedDict/Protocol, checked by mypy --strict or pyright); and (3) Shell/Ops automation uses typed TypeScript/Python/Go/Rust CLIs rather than untyped Bash/zsh once logic exceeds simple command chaining (> ~30 lines or any JSON parsing, branching, or network API calls).",
+      "why": "Untyped dynamic scripts (.js/.mjs/.cjs, unannotated Python, complex Bash/zsh) defer contract, schema, and argument bugs to CI or production runtime when strongly typed defaults catch them at compile/typecheck time with zero or minimal friction.",
+      "fixSuggestion": "Use strict erasable .ts on Node >= 22.18 (reserving .mjs/.cjs for bin/ shims and non-TS configs), add full PEP 484/604 type annotations checked by mypy --strict/pyright in Python, and replace >30-line or JSON/API Bash scripts with typed CLIs."
+    },
+    {
       "id": "RFC-001-NO-COVERAGE-AUTOUPDATE",
       "rfc": "RFC-001",
       "section": "§10.4",

@@ -4,7 +4,7 @@
 
 **Sections 7 and 8 — Canonical slice layouts, causal statement order, contract JSDoc, tri-state async, and 5-tier error taxonomy.**
 
-![RFC-001 v2.5](https://img.shields.io/badge/RFC--001-v2.5%20Active-0ea5e9.svg)
+![RFC-001 v2.11](https://img.shields.io/badge/RFC--001-v2.11%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-03%20Readability-22c55e.svg)
 
@@ -216,6 +216,21 @@ Choosing between relative and absolute-style imports depends on the **module bou
 #### Cross-Repo Dependency Ingestion Policy (`SHOULD` — Tier 2 Soft Heuristic)
 * Cross-repo npm dependencies in `package.json` **SHOULD** be declared as **registry semver ranges** (`"^x.y.z"`) ingested via `npm install` against an injectable registry (local Verdaccio for fast incremental development; GitHub Packages, AWS CodeArtifact, Artifactory, or npmjs for CI/production) rather than relative `file:../` symlinks.
 * **Why This Balances Speed & Enterprise Readiness:** Local Verdaccio publishing preserves fast incremental iteration without sacrificing real tarball verification (`"files"` whitelists, `"exports"` maps, compiled `dist/` emit, lockfile integrity hashes, and production parity). Relative `file:` references **MAY** be used only inside single-repo workspace examples or temporary local spikes, never as the resting state of independent consumer repos.
+
+### 7.7 Language-Agnostic Strongly-Typed-First Code, Scripts & Automation (`SHOULD` — Tier 2 Soft Heuristic)
+
+#### Problem Statement
+Authoring application modules, CLI utilities, CI verification helpers, IaC, or release automation in untyped dynamic scripts (`.js`/`.mjs`/`.cjs`, unannotated Python, or complex multi-branch Bash/zsh) bypasses static contract verification—allowing CLI flag typos, schema drift, `undefined`/`None` dereferences, and malformed JSON/API payloads to fail only when CI or production runs, even when modern toolchains support zero- or low-friction strict typing out of the box.
+
+#### Normative Ecosystem Defaults (`SHOULD`)
+Across **all** language ecosystems, **strongly prefer statically/strongly typed languages and strict-typed modes over untyped dynamic scripts** whenever practical with zero or minimal friction:
+
+| Ecosystem | Strongly-Typed-First Default (`SHOULD`) | Narrowly Scoped Exceptions |
+| :--- | :--- | :--- |
+| **JavaScript / Node.js** | Strict erasable TypeScript (`*.ts`, including `scripts/*.ts` run natively on Node `>= 22.18` via built-in type-stripping with zero build step and checked by `npm run typecheck`, zero `: any` / `as any` / `@ts-*` escapes). | Thin `package.json#bin` entry shims where Node's loader requires a JS entrypoint (e.g., `bin/cli.mjs` delegating to compiled `dist/`), or third-party config files whose loader cannot consume `.ts`. |
+| **Python** | Full PEP 484/604 static type annotations (`from __future__ import annotations`, explicit parameter & return types, `dataclass` / `TypedDict` / `Protocol`), checked via `mypy --strict` or `pyright`. | Throwaway interactive notebooks or `< 25` line one-off scratch snippets outside shared repositories. |
+| **Shell / Ops Automation** | Replace untyped Bash/zsh with typed TypeScript, Python (strictly annotated), Go, or Rust CLIs as soon as logic exceeds simple command chaining (`> ~30` lines, or any JSON parsing, branching, retries, or network API calls). | Thin `<= 30`-line wrapper scripts purely chaining CLI invocations or setting environment/PATH plumbing. |
+| **General Cross-Stack Rule** | Whenever a strongly typed option is practical with zero/minimal friction, default to it so contract bugs fail at compile/typecheck time rather than in CI or production. | Legacy runtimes unable to support strict typing (e.g., Node `< 22.18` without a build step) or disposable `< 2 week` spikes. |
 
 ---
 

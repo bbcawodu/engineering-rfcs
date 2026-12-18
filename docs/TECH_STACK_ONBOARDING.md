@@ -64,7 +64,7 @@ flowchart TD
 Install these baseline tools once per developer workstation:
 
 1. **Node.js `>= 22.18` (Pinned via `.nvmrc`):**
-   - Required for native TypeScript type-stripping (`node foo.ts`), built-in `node:test`, and V8 coverage gates with zero `ts-node` or `jest` overhead.
+   - Required for native TypeScript type-stripping (`node scripts/<name>.ts`), built-in `node:test`, and V8 coverage gates with zero `ts-node` or `jest` overhead—follow **Language-Agnostic Strongly-Typed-First** defaults across all stacks (strict erasable `.ts` on Node `>= 22.18` reserving `.mjs`/`.cjs` for `bin/` shims or non-`.ts` configs, PEP 484/604 `mypy --strict`/`pyright` Python, and typed CLIs over `> 30`-line or JSON/API Bash scripts; [`RFC-001 Section 7.7`](../rfcs/rfc-001/03-readability-and-conventions.md#77-language-agnostic-strongly-typed-first-code-scripts--automation-should--tier-2-soft-heuristic)).
    - Verify:
 ```bash
 nvm use || nvm install 22.18

@@ -10,7 +10,7 @@
 [![RFC-003 v1.7](https://img.shields.io/badge/RFC--003-v1.7-10b981.svg)](./rfcs/rfc-003/README.md)
 [![RFC-004 v1.1](https://img.shields.io/badge/RFC--004-v1.1%20AI%20Policy-f59e0b.svg)](./rfcs/rfc-004/README.md)
 [![RFC-005 v1.0](https://img.shields.io/badge/RFC--005-v1.0%20Thin%20Product%20Spec-22c55e.svg)](./rfcs/rfc-005/README.md)
-[![Manifest: v2.14 (38 Rules)](https://img.shields.io/badge/Manifest-v2.14%20(38%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
+[![Manifest: v2.14 (39 Rules)](https://img.shields.io/badge/Manifest-v2.14%20(39%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
 
 **Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md)
 
@@ -72,6 +72,7 @@ node scripts/verify-manifest-parity.mjs
 ```
 
 - **No Shelfware RFCs (`FM-5`):** Every active `rfcs/rfc-NNN/` directory **MUST** map at least one rule into [`rules/rfc-manifest.json`](./rules/rfc-manifest.json). PRs adding normative `MUST`/`SHOULD` prose without updating `rules/rfc-manifest.json` fail `.github/workflows/rfc-manifest-parity.yml` unless explicitly justified with `[manifest-exempt: <reason>]` in the PR description.
+- **Strongly-Typed-First Code, Scripts & Automation (`SHOULD` — `RFC-001 Section 7.7`):** Default to strongly typed languages and strict modes across all ecosystems—strict erasable `.ts` on Node `>= 22.18` (limiting `.mjs`/`.cjs` to `bin/` shims or non-`.ts` third-party configs), PEP 484/604 strictly annotated Python (`mypy --strict`/`pyright`), and typed CLIs over untyped Bash/zsh once logic exceeds `~30` lines or parses JSON/APIs.
 - Verify every relative link resolves cleanly in GitHub and VS Code Markdown Preview.
 - Validate all Mermaid diagrams (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram`, `classDiagram`) render with quoted special-character labels and zero HTML tags.
 - Confirm zero secrets, private paths, or former-employer proprietary strings appear anywhere in the diff.
