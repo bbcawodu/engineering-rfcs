@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "version": "v2.15",
+  "version": "v2.16",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.12, RFC-002 v1.5, RFC-003 v1.7, RFC-004 v1.1 (AI Governance & Closed-Loop Supervision), and RFC-005 v1.0 (Opt-In Thin Product Contract) compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
+  "description": "Machine-readable RFC-001 v2.12, RFC-002 v1.5, RFC-003 v1.7, RFC-004 v1.1 (AI Governance & Closed-Loop Supervision), and RFC-005 v1.1 (Opt-In Thin Product Contract, Deterministic Display Matrix & Element-Level Box-Containment Floor) compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -596,6 +596,36 @@
       "rubric": "Verify subtitle and caption track loaders distinguish expected source-unavailable (info severity, non-alarming UI state) from actionable fetch-error (HTTP/network/CORS), parse-error (malformed VTT/SRT/TTML), and render-error (cue/overlay mount fault) states without silently swallowing exceptions or collapsing actionable failures into a generic off state (SPEC-BIZ-001).",
       "why": "Silent subtitle failures hide real network, parser, and overlay bugs behind an ambiguous off-state while causing false-positive error noise when a title genuinely lacks subtitles.",
       "fixSuggestion": "Emit a typed 4-state diagnostic result (source-unavailable | fetch-error | parse-error | render-error) with appropriate log severity and user-facing status feedback, backed by wire-stubbed E2E tests."
+    },
+    {
+      "id": "RFC-005-DISPLAY-MATRIX",
+      "rfc": "RFC-005",
+      "section": "RFC-005 §2.4",
+      "title": "Deterministic Container-Aware Display Matrix, Toggleable strictBinding Flag, Continuous 0->1 Scale & 10-Foot TV Mapping",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.16/rfcs/rfc-005/02-media-and-surface-contracts.md#24-deterministic-container-aware-display-matrix--element-level-box-containment-floor-must-for-user-facing-frontends",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": ["src/**/*.ts", "packages/ui-*/src/**/*.ts", "examples/*/src/**/*.ts", "tests/e2e/**/*.ts"],
+      "exclude": ["**/*.d.ts", "**/__fixtures__/**"],
+      "engine": "semantic",
+      "rubric": "For user-facing web, mobile, tablet, and Smart TV/console frontends (exempt for pure non-UI libraries, CLIs, IaC, and backend-only services), verify layout resolution is computed deterministically from BOTH DeviceContext (clientClass: tv|console|desktop|tablet|mobile, inputMode: dpad|pointer|touch, reducedMotion, lowMemoryMode) AND live ContainerDimensions (width, height via ResizeObserver + CSS @container) rather than one-shot boot-only checks or brittle raw window.innerWidth checks alone: (1) bidirectional resize transitions smoothly to mobile-compact (<640px: bottom-bar/drawer, 1-col grid, stacked diagrams) and restores desktop-standard (>=1024px) / desktop-wide (>=1440px) with zero page reload and zero oscillation; (2) short viewports (height < 520px) clamp heroDensity to 'compact'; (3) tv/console/dpad contexts resolve tv-10ft (>=1280px, collapsed-rail, >=48px hit targets) or tv-compact (<1280px); (4) exposes a toggleable feature flag displayMatrix.strictBinding (default true) where flipping strictBinding: false (via FeatureFlags, DevTools/UI toggle, setStrictBinding(false), or URL ?layout=<mode> / ?layoutScale=<0..1>) unlocks both discrete overrideMode selection (mobile-compact|tablet-split|desktop-standard|desktop-wide|tv-10ft|tv-compact) and a continuous normalized 0->1 dogfooding scale (overrideScale clamped to [0,1] mapping across [320px, 1920px] by default for DevTools scrubber and continuous-sweep E2E verification) with deterministic precedence (API > URL query > automatic matrix), restoring automatic tracking on strictBinding: true or ?layout=auto; and (5) exposes strictBinding, isOverridden, and overrideSource ('api'|'query'|'none') on ResolvedDisplayLayout plus data-layout-strict and data-layout-override attributes on the container.",
+      "why": "One-shot boot checks and raw window.innerWidth branching break on live window/pane resizes, clip heroes on short screens, leave sub-48px targets on 10-foot TVs, and without a toggleable strictBinding flag and continuous 0->1 dogfooding scale lock QA/designers out of inspecting mid-breakpoint transitions.",
+      "fixSuggestion": "Route layout resolution through a pure (DeviceContext, ContainerDimensions, OverrideOptions?) -> ResolvedDisplayLayout Display Matrix backed by ResizeObserver + @container, expose the toggleable displayMatrix.strictBinding feature flag (default true) with discrete overrideMode and continuous 0->1 overrideScale (?layout / ?layoutScale), and reflect data-layout-strict and data-layout-override on the container."
+    },
+    {
+      "id": "RFC-005-BOX-CONTAINMENT",
+      "rfc": "RFC-005",
+      "section": "RFC-005 §2.4",
+      "title": "Element-Level Box-Containment Floor (Anti-Slop Gate) across Mobile, Tablet & Desktop Breakpoints",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.16/rfcs/rfc-005/02-media-and-surface-contracts.md#24-deterministic-container-aware-display-matrix--element-level-box-containment-floor-must-for-user-facing-frontends",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": ["tests/e2e/**/*.ts", "scripts/**/*smoke*.ts", "scripts/**/*verify*.ts", ".github/workflows/**/*.yml"],
+      "exclude": ["**/*.d.ts"],
+      "engine": "semantic",
+      "rubric": "For user-facing web, mobile, and Smart TV/console frontends (exempt for pure non-UI libraries, CLIs, IaC, and backend-only services), verify that automated E2E and post-deploy live-origin regression suites do NOT rely solely on page-level document.documentElement.scrollWidth <= window.innerWidth, and instead assert element-level box containment across mobile (390px), tablet (768px), and desktop (1280px/1440px) breakpoints (and continuous 0->1 sweeps where supported): (1) 0 SVG <text> elements overflowing or kissing (< 4px inner margin) their enclosing <rect> box; (2) 0 visible HTML interactive controls, cards, pills, or headers escaping their parent bounding box (childRect.right > parentRect.right + 1) or overflowing a non-scrollable container (el.scrollWidth > el.clientWidth + 1); and (3) 0 visible content cards stuck at computed opacity: 0 after route load, resize, or filter switching.",
+      "why": "Viewport-only scrollWidth checks miss clipped badges, overflowing SVG diagram labels, escaping header pills, and cards stuck invisible at opacity: 0 after filter or scroll-reveal transitions.",
+      "fixSuggestion": "Add an automated element-level box-containment sweep to headless E2E and post-deploy regression suites asserting 0 SVG text/rect overflows (< 4px margin), 0 HTML parent-box escapes (> +1px) or non-scrollable overflows, and 0 cards stuck at opacity: 0 across 390px, 768px, and 1280px/1440px breakpoints."
     }
   ]
 }

@@ -240,7 +240,7 @@ Merging a Pull Request **MUST NOT** be treated as *"verified live."* Every deplo
    * **`0` browser `console.error` messages** and **`0` uncaught `pageerror` exceptions**,
    * **`0` HTTP `>= 400` asset or critical API failures** (broken JS chunks, CSS, icons, or config payloads),
    * **Populated, non-empty DOM hydration** (real application content mounted—never stuck on a blank viewport or static boot spinner),
-   * **`0px` horizontal overflow** (`document.documentElement.scrollWidth <= window.innerWidth`) across both Desktop (e.g., `1440×900`) and Mobile (e.g., `390×844`) viewports, and
+   * **`0px` horizontal overflow** (`document.documentElement.scrollWidth <= window.innerWidth`) **paired with the Element-Level Box-Containment Floor** ([RFC-005 Section 2.4](../rfc-005/02-media-and-surface-contracts.md#24-deterministic-container-aware-display-matrix--element-level-box-containment-floor-must-for-user-facing-frontends): `0` SVG `<text>` box overflows/`< 4px` margin kissing, `0` HTML control/card/pill parent-box escapes or non-scrollable overflows, and `0` cards stuck at `opacity: 0`) across Mobile (`390px`), Tablet (`768px`), and Desktop (`1280px`/`1440px`) viewports, and
    * **Critical interactive & API smoke probes** (verifying at least one core user route transition, reload, or opted-in [`RFC-005`](../rfc-005/03-ci-cd-architecture-and-contribution-sync.md#31-zero-drift-e2e-binding--opt-in-ci-gate) `[SPEC-*]` live-origin check) proving end-to-end production health.
 
 ```mermaid

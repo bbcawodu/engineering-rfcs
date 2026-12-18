@@ -2,14 +2,27 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.15](https://img.shields.io/badge/Manifest-v2.15%20(39%20Rules)-22c55e.svg)](#v215--language-agnostic-strongly-typed-first-code-scripts--automation-rfc-001-v212)
+[![Latest Manifest: v2.16](https://img.shields.io/badge/Manifest-v2.16%20(41%20Rules)-22c55e.svg)](#v216--deterministic-container-aware-display-matrix--element-level-box-containment-floor-rfc-005-v11)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.16` — Deterministic Container-Aware Display Matrix & Element-Level Box-Containment Floor (`RFC-005` v1.1)
+
+**Manifest:** `41` executable rules mapped across `5` active RFC specifications (`RFC-001`..`RFC-005`), verified by `scripts/verify-manifest-parity.mjs`.
+
+- **Added `RFC-005` (`v1.1`) `Section 2.4` — Deterministic Container-Aware Display Matrix & Element-Level Box-Containment Floor (`MUST` for User-Facing Frontends):**
+  - Codifies pure dual-input layout resolution `(DeviceContext, ContainerDimensions, OverrideOptions?) -> ResolvedDisplayLayout` backed by `ResizeObserver` + CSS `@container` (replacing one-shot boot checks and raw `window.innerWidth` branching), bidirectional `< 640px` (`mobile-compact`) ↔ `>= 1024px`/`1440px` (`desktop-standard`/`desktop-wide`) restoration with zero reload/oscillation, `height < 520px` `heroDensity: 'compact'` clamping, and `tv`/`console`/`dpad` → `tv-10ft`/`tv-compact` (`collapsed-rail`, `>= 48px` hit targets).
+  - Models the override escape hatch as a **toggleable feature flag** (`displayMatrix.strictBinding`, default `true`) unlocking both discrete `overrideMode` selection and a **continuous `0 → 1` dogfooding scale** (`overrideScale ∈ [0, 1]` mapping across `[320px, 1920px]` by default, plus `?layout=<mode>` / `?layoutScale=<0..1>` URL params and `?layout=auto` restore) with strict 3-tier precedence (`api > query > none`), observable `strictBinding`/`isOverridden`/`overrideSource` fields, and `data-layout-strict`/`data-layout-override` container attributes.
+  - Codifies the **Element-Level Box-Containment Floor (Anti-Slop Gate)** across `390px`, `768px`, and `1280px`/`1440px` (plus continuous `0 → 1` E2E sweeps): `0` SVG `<text>` overflows or `< 4px` inner-margin kissing inside `<rect>`, `0` HTML controls/cards/pills/headers escaping parent bounds (`childRect.right > parentRect.right + 1`) or overflowing non-scrollable containers (`el.scrollWidth > el.clientWidth + 1`), and `0` visible content cards stuck at `opacity: 0` after route load, resize, or filter switching.
+  - **Tier 1 (`MUST`) Rules Mapped in `rules/rfc-manifest.json`:** Added `RFC-005-DISPLAY-MATRIX` (`weight: 10`, `section: "RFC-005 §2.4"`) and `RFC-005-BOX-CONTAINMENT` (`weight: 10`, `section: "RFC-005 §2.4"`).
+- **Synchronized Ecosystem Governance Docs:** Updated `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `docs/TECH_STACK_ONBOARDING.md`, `rfcs/rfc-001/04-testing-and-merge-gates.md`, `rfcs/rfc-005/README.md`, `rfcs/rfc-005/01-canonical-product-spec-schema.md`, `rfcs/rfc-005/02-media-and-surface-contracts.md`, and `rfcs/rfc-005/03-ci-cd-architecture-and-contribution-sync.md` to `v2.16` (`41` rules).
 
 ---
 

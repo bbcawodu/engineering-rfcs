@@ -4,7 +4,7 @@
 
 **Copy-ready behavioral baseline contracts for Cinema Video Players, Browse/Catalog/Reader/Auth/Paywall surfaces, and Portfolio Live Demos — copy only the invariants matching surfaces your app actually ships.**
 
-[![RFC-005 v1.0](https://img.shields.io/badge/RFC--005-v1.0%20Active-0ea5e9.svg)](./README.md)
+[![RFC-005 v1.1](https://img.shields.io/badge/RFC--005-v1.1%20Active-0ea5e9.svg)](./README.md)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](./README.md#4-normative-tier-summary-opt-in-posture)
 [![Chapter](https://img.shields.io/badge/Chapter-02%20Surfaces-22c55e.svg)](#21-cinema-video-player-reference-contract)
 
@@ -79,6 +79,98 @@ Whenever a flagship demo or companion site is featured in a public portfolio ([R
 - **`SPEC-VIS-PORT-001` — Adaptive Viewport Chrome:** Floating top bar on Desktop (`1440×900`), collapsed rail on 10-foot TV (`1280×720`), bottom bar/drawer on Mobile (`390×844`) with zero horizontal overflow.
 - **`SPEC-PERF-PORT-001` — Subpath & Canonical Origin Freshness:** Built `dist/` serves cleanly behind its production subpath prefix with `0` unexpected `404`s and stamps the merged source commit SHA into `version.json`.
 - **`SPEC-INT-PORT-001` — 30-Second Walk-In Value Verification:** A cold visitor can trigger and verify the demo's primary interactive capability within `< 30 seconds` from the initial populated state without external credentials.
+
+---
+
+## 2.4 Deterministic Container-Aware Display Matrix & Element-Level Box-Containment Floor (`MUST` for User-Facing Frontends)
+
+### Problem Statement
+
+Passing a single page-level viewport check (`document.documentElement.scrollWidth <= window.innerWidth`) creates a false sense of security. Four concrete frontend layout and visual-integrity failures routinely escape green CI builds and reach end users:
+
+1. **One-Shot Boot & Raw-Viewport Drift (Resize Amnesia):** Frontends that branch once at boot time or read raw `window.innerWidth` / `navigator.userAgent` directly break whenever a user resizes a browser window, rotates a tablet, enters split-screen multitasking, or embeds a surface inside a narrow container—either clipping desktop columns inside a narrow pane or failing to restore full desktop chrome when expanded back.
+2. **Vertical Viewport Clipping:** Width-only breakpoints ignore short viewports (`height < 520px`, such as landscape phones, docked developer consoles, or split-screen laptops), clipping hero headlines, primary CTAs, and modal footers off-screen.
+3. **10-Foot TV & Console Spatial Mismatch:** Treating Smart TVs and living-room consoles as generic `1280px` desktops leaves sub-`48px` pointer hit targets and unnavigable top bars instead of D-pad-friendly collapsed icon rails.
+4. **Element-Level "Slop" Hidden Under `0px` Page Overflow:** A page can report `0px` horizontal document overflow while individual SVG `<text>` diagram labels overflow or kiss (`< 4px` inner margin) their enclosing `<rect>` containers, HTML buttons/pills/cards/headers silently clip or escape their parent bounding box, or content cards remain permanently stuck at `opacity: 0` after route loads or filter transitions.
+
+### Plain-Language Key Terms
+
+- **Deterministic Display Matrix (`(DeviceContext, ContainerDimensions, OverrideOptions?) -> ResolvedDisplayLayout`):** A pure, side-effect-free layout resolver taking device capabilities, live container width/height, and an optional toggleable `strictBinding` feature flag / override input so identical inputs always produce the exact same navigation chrome, grid density, hit-target floor, and diagram orientation.
+- **Toggleable `strictBinding` Feature Flag (`displayMatrix.strictBinding`):** A runtime boolean switch (default `true`) that locks the UI to live container-driven resolution in production while allowing designers, QA engineers, DevTools, or users to flip `strictBinding: false` (or pass `?layout=<mode>` / `?layoutScale=<0..1>`) to inspect discrete layout modes or scrub continuously across the entire `0 → 1` width range on demand—and flip back to `strictBinding: true` (`?layout=auto`) to immediately restore automatic tracking.
+- **Continuous `0 → 1` Dogfooding Scale (`overrideScale ∈ [0, 1]`):** A normalized scalar mapping smoothly across `[minWidth, maxWidth]` (defaulting to `[320px, 1920px]` via `width = Math.round(320 + clamp01(t) * 1600)`), enabling both real-time DevTools/Workbench scrubber dogfooding and automated continuous-sweep E2E checks across mid-breakpoint transitions.
+- **Bidirectional Resize Invariant:** Shrinking a container below a breakpoint smoothly transitions to compact mobile layout, and growing it back past desktop width deterministically restores desktop layout—with **zero page reload** and **zero layout oscillation**.
+- **Element-Level Box-Containment Floor (Anti-Slop Gate):** Automated headless-browser assertions inspecting individual SVG `<text>`/`<rect>` geometry, HTML child-to-parent bounding rectangles, and post-transition card opacity across mobile, tablet, and desktop widths (and continuous `t ∈ [0, 1]` sweeps)—catching visual clipping that page-level `scrollWidth` misses.
+
+### Normative Deterministic Display Matrix (`MUST` — `RFC-005-DISPLAY-MATRIX`)
+
+Every user-facing web, mobile, and Smart TV/console frontend **MUST** resolve its layout deterministically from **both** `DeviceContext` (populated strictly inside `platform/` per [RFC-001 Section 4.1](../rfc-001/01-architecture-and-isolation.md)) **and** live `ContainerDimensions` measured via `ResizeObserver` + CSS Container Queries (`@container`)—never via one-shot boot-only checks or brittle raw `window.innerWidth` checks alone—while exposing a toggleable `displayMatrix.strictBinding` feature flag with discrete mode and continuous `0 → 1` dogfooding scale overrides:
+
+- **`DeviceContext` Inputs:** `clientClass` (`'tv' | 'console' | 'desktop' | 'tablet' | 'mobile'`), `inputMode` (`'dpad' | 'pointer' | 'touch'`), `reducedMotion` (`boolean`), and `lowMemoryMode` (`boolean`).
+- **`ContainerDimensions` Inputs:** Live container `width` and `height` (`ResizeObserver` coalesced via `requestAnimationFrame` + CSS `@container` queries).
+- **Supported `DisplayLayoutMode` Union:** `'mobile-compact' | 'tablet-split' | 'desktop-standard' | 'desktop-wide' | 'tv-10ft' | 'tv-compact'`.
+
+| Resolved Profile (`DisplayLayoutMode`) | Trigger `(DeviceContext, ContainerDimensions)` | Navigation Chrome | Grid & Diagrams | Min Hit Target | Height Clamp (`height < 520px`) |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **`tv-10ft`** | `clientClass` in `tv \| console` or `inputMode === 'dpad'`, and `width >= 1280px` | `collapsed-rail` (expands on D-pad left focus) | `4–6` cols · `horizontal` diagrams | `>= 48px` | `heroDensity: 'compact'` |
+| **`tv-compact`** | `clientClass` in `tv \| console` or `inputMode === 'dpad'`, and `width < 1280px` | `collapsed-rail` | `3–4` cols · `horizontal` diagrams | `>= 48px` | `heroDensity: 'compact'` |
+| **`mobile-compact`** | Non-TV/console & non-`dpad`, and `width < 640px` | `bottom-bar` + slide-out drawer | `1`-col grid · `stacked` diagrams | `>= 44px` | `heroDensity: 'compact'` |
+| **`tablet-split`** | Non-TV/console & non-`dpad`, and `640px <= width < 1024px` | `top-bar` (or collapsible drawer) | `2`-col grid · `stacked` diagrams | `>= 40px` | `heroDensity: 'compact'` |
+| **`desktop-standard`** | Non-TV/console & non-`dpad`, and `1024px <= width < 1440px` | Floating translucent `top-bar` | `3–4` cols · `horizontal` diagrams | `>= 36px` | `heroDensity: 'compact'` |
+| **`desktop-wide`** | Non-TV/console & non-`dpad`, and `width >= 1440px` | Floating translucent `top-bar` | `4–6` cols · `horizontal` diagrams | `>= 36px` | `heroDensity: 'compact'` |
+
+Six behavioral invariants govern the Display Matrix (**`SPEC-VIS-LAY-001`**):
+
+1. **Pure Dual-Input Resolution (`MUST`):** Layout profile selection **MUST** be a pure function `(DeviceContext, ContainerDimensions, OverrideOptions?) -> ResolvedDisplayLayout` with zero direct `navigator.userAgent` reads or one-shot boot-only locks inside views/components.
+2. **Bidirectional Resize Invariant (`MUST`):** When `strictBinding: true` (default), shrinking an active container below `< 640px` **MUST** transition cleanly to `mobile-compact` (`bottom-bar`/drawer navigation, `1`-column grid, stacked diagrams), and growing the same container back to `>= 1024px` **MUST** deterministically restore `desktop-standard` (or `desktop-wide` at `>= 1440px`) (`top-bar`, multi-column grid, horizontal diagrams) with **zero page reload** and **zero layout oscillation**.
+3. **Height-Aware Clamping (`MUST`):** Any viewport or container with `height < 520px` **MUST** switch `heroDensity: 'compact'` so hero headlines, metadata, and primary CTAs never clip vertically.
+4. **10-Foot TV & Console Mapping (`MUST`):** `tv`, `console`, and `dpad` contexts **MUST** resolve `tv-10ft` (`>= 1280px`, `collapsed-rail`, `>= 48px` hit targets) or `tv-compact` (`< 1280px`, `collapsed-rail`, `>= 48px` hit targets)—never falling back to pointer-only desktop spacing.
+5. **Toggleable `strictBinding` Feature Flag & Explicit Override Escape Hatch (`MUST`):** The Display Matrix **MUST NOT** lock users, designers, or QA into an un-overridable strict binding. Model the escape hatch as a **toggleable feature flag** (`displayMatrix.strictBinding`, default `true`) paired with explicit override inputs following strict **3-tier deterministic precedence**:
+   - **Precedence 1 — Programmatic / UI Runtime Override (`overrideSource: 'api'`):** Toggling `strictBinding: false` (via `FeatureFlags`, DevTools/UI toggle, or `setStrictBinding(false)`) unlocks explicit discrete `overrideMode?: DisplayLayoutMode | null` (`setOverrideMode(mode)`) or continuous `overrideScale?: number | null` (`[0, 1]`) selection.
+   - **Precedence 2 — Optional URL Query Override (`overrideSource: 'query'`):** Passing `?layout=<DisplayLayoutMode>` or `?layoutScale=<0..1>` implicitly unlocks `strictBinding: false` to force a discrete mode or scaled width for QA, design review, or live demos; passing `?layout=auto` (or calling `setStrictBinding(true)` / `setOverrideMode(null)`) immediately restores live automatic container-driven resolution.
+   - **Precedence 3 — Automatic Deterministic Display Matrix (`overrideSource: 'none'`):** Default when `strictBinding: true` or no override is active (`resolveDisplayLayout(deviceContext, containerDimensions)` tracking live `ResizeObserver` dimensions).
+   - **Observable Contract & DOM Reflection (`MUST`):** `ResolvedDisplayLayout` **MUST** expose `strictBinding: boolean`, `isOverridden: boolean`, and `overrideSource: 'api' | 'query' | 'none'`, and the observed container **MUST** reflect `data-layout-strict="true|false"` and `data-layout-override="true|false"` so UI chrome, DevTools, and E2E assertions always know whether layout resolution is automatic or overridden.
+6. **Continuous `0 → 1` Dogfooding Scale (`MUST`):** When `strictBinding: false`, in addition to discrete `overrideMode` selection, the Display Matrix **MUST** accept a **continuous normalized `0 → 1` scale input** (`overrideScale: number` clamped to `[0, 1]`, plus URL query `?layoutScale=<0..1>`) mapping linearly across `[minWidth, maxWidth]` (defaulting to `[320px, 1920px]`, i.e., `width = Math.round(320 + clamp01(t) * 1600)`). This unlocks both **interactive human dogfooding** (scrubbing a `0 → 1` slider in DevTools or Workbench to inspect every pixel width across breakpoint transitions in real time) and **automated continuous-sweep E2E verification** (sampling `t ∈ [0, 1]` across the entire width continuum instead of only two magic viewport widths) so mid-breakpoint text escapes and awkward header wraps are caught immediately.
+
+### Normative Element-Level Box-Containment Floor (`MUST` — `RFC-005-BOX-CONTAINMENT`)
+
+Viewport-level `document.documentElement.scrollWidth <= window.innerWidth` is **not** sufficient to prove visual integrity. Automated headless E2E suites and post-deploy live-origin regression checks (aligned with [RFC-001 Section 10.12](../rfc-001/04-testing-and-merge-gates.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must)) **MUST** enforce the **Element-Level Box-Containment Floor (`SPEC-VIS-BOX-001`)** across **mobile (`390px`)**, **tablet (`768px`)**, and **desktop (`1280px` / `1440px`)** breakpoints:
+
+1. **`0` SVG `<text>` Overflows or Margin Kissing (`MUST`):** Every visible SVG `<text>` label enclosed inside a `<rect>` node **MUST** sit strictly inside its enclosing `<rect>` with at least **`4px` of inner padding** on all sides (`textRect.left >= boxRect.left + 4`, `textRect.right <= boxRect.right - 4`, `textRect.top >= boxRect.top + 4`, `textRect.bottom <= boxRect.bottom - 4`).
+2. **`0` Escaping or Silently Clipped HTML Controls (`MUST`):** Zero visible HTML interactive controls, cards, pills, badges, or headers may escape their parent container bounds (`childRect.right > parentRect.right + 1`) or overflow horizontally inside a non-scrollable container (`el.scrollWidth > el.clientWidth + 1` where computed `overflow-x` is not intentionally `auto` or `scroll`).
+3. **`0` Visible Content Cards Stuck at `opacity: 0` (`MUST`):** After initial route load, viewport resize, or category/search filter switching settles, zero rendered content cards or primary section containers may remain trapped at computed `opacity === 0` (preventing broken scroll-reveal observers or interrupted filter animations).
+
+```mermaid
+flowchart LR
+    DEV["DeviceContext\n(clientClass, inputMode,\nreducedMotion, lowMemory)"] --> MATRIX["Deterministic Display Matrix\nPure Layout Resolver"]
+    DIM["Live ContainerDimensions\n(ResizeObserver + @container\nwidth & height)"] --> MATRIX
+    FLAG["Feature Flag strictBinding\ntrue (default): live container\nfalse: mode or 0->1 scale"] --> MATRIX
+    MATRIX --> TV["tv-10ft / tv-compact\n(collapsed-rail, >=48px targets)"]
+    MATRIX --> MOB["mobile-compact (<640px)\n(bottom-bar, 1-col, stacked)"]
+    MATRIX --> DESK["tablet-split / desktop-standard / desktop-wide\n(top-bar, multi-col, horizontal)"]
+    MATRIX --> HGT["Height Clamp (<520px)\n(heroDensity: compact)"]
+    TV --> GATE["Element-Level Containment Gate\n(390/768/1280/1440px + 0->1 sweep)"]
+    MOB --> GATE
+    DESK --> GATE
+    HGT --> GATE
+    GATE --> FLOOR["0 SVG Text Overflows (<4px pad)\n0 HTML Box Escapes (>+1px)\n0 Cards Stuck at opacity: 0"]
+```
+
+### Quantitative & Qualitative Before-vs-After Impact Analysis
+
+*Baseline assumptions: `3–5` user-facing web/TV apps or interactive showcase demos maintained by a `6–10` engineer frontend team (`$135/hr` blended rate), `~30–40` UI/UX PRs/month across mobile (`390px`), tablet (`768px`), desktop (`1280px`/`1440px`), and Smart TV (`1280×720`) targets, running on existing headless Chromium CI runners (`$0` commercial visual-diff SaaS licensing).*
+
+| Dimension | Status Quo (One-Shot `innerWidth` + Page-Only `scrollWidth`) | With Section 2.4 (Display Matrix + Element-Level Box Containment) | Conservative Annual / Operational Delta |
+| :--- | :--- | :--- | :--- |
+| **Escaped Clipping, SVG Overflow & Stuck-Opacity Defects** | `15–30%` of responsive/diagram PRs leak clipped pills, kissing SVG labels, or `opacity: 0` cards past page-level `scrollWidth` checks | `0%` escaped containment regressions across `390px`, `768px`, `1280px`, and `1440px` breakpoints | **Eliminates silent element-level visual slop** |
+| **Bidirectional Resize & Split-Screen Reliability** | Shrinking/expanding windows leaves stale chrome or clipped heroes until manual page reload | Pure `(DeviceContext, ContainerDimensions)` resolver transitions smoothly down & back up with `0` reloads | **`100%` deterministic live container adaptation** |
+| **Manual Responsive QA & Hotfix Rework** | `~55–120 eng-hrs/yr` (`$7.4K–$16.2K/yr`) spent manually resizing viewports, filing clipping bugs, and hotfixing prod CSS | `~5–10 eng-hrs/yr` maintaining one pure resolver + automated DOM containment assertions | **`~50–110 eng-hrs/yr` (`$6.7K–$14.8K/yr`) reclaimed** |
+| **Product & Visual Craft Perception (Qualitative)** | Clipped header pills, overflowing diagram boxes, and invisible filtered cards make apps feel like brittle prototypes | Crisp geometric containment across every viewport and device class with zero brittle pixel-diff lock-in | **Category-peer visual rigor without pixel noise** |
+| **Incremental CI Compute & Maintenance Cost** | `$0` baseline | `~5–15s/run` inside existing headless Chromium E2E / post-deploy smoke suite (`$0` SaaS fees) | **`$0` SaaS OpEx · Payback `< 2 weeks`** |
+
+> **Explicit Trade-Offs & Where *Not* to Adopt:**
+> - **Exempt Scope (`N/A`):** Pure utility libraries, CLI packages, IaC-only stacks, backend-only microservices, and `< 2 week` throwaway prototypes do **not** implement the Display Matrix or browser containment assertions.
+> - **Intentional Horizontal Scrollers:** Carousels, wide code blocks, and data tables that explicitly declare `overflow-x: auto` or `overflow-x: scroll` are excluded from the non-scrollable `el.scrollWidth > el.clientWidth + 1` check (while their outer container still honors parent bounds).
+> - **Trade-Off:** Requires wrapping diagram/card containers with `ResizeObserver` / CSS `@container` hooks and running one deterministic DOM geometry sweep across `390px`, `768px`, and `1280px`/`1440px` in headless Chromium.
 
 ---
 
