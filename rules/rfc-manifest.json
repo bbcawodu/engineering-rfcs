@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "version": "v2.16",
+  "version": "v2.17",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.12, RFC-002 v1.5, RFC-003 v1.7, RFC-004 v1.1 (AI Governance & Closed-Loop Supervision), and RFC-005 v1.1 (Opt-In Thin Product Contract, Deterministic Display Matrix & Element-Level Box-Containment Floor) compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
+  "description": "Machine-readable RFC-001 v2.12, RFC-002 v1.5, RFC-003 v1.7, RFC-004 v1.1 (AI Governance & Closed-Loop Supervision), and RFC-005 v1.2 (Opt-In Thin Product Contract, Deterministic Display Matrix, Element-Level Box-Containment Floor & Universal Cognitive Accessibility) compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -626,6 +626,21 @@
       "rubric": "For user-facing web, mobile, and Smart TV/console frontends (exempt for pure non-UI libraries, CLIs, IaC, and backend-only services), verify that automated E2E and post-deploy live-origin regression suites do NOT rely solely on page-level document.documentElement.scrollWidth <= window.innerWidth, and instead assert element-level box containment across mobile (390px), tablet (768px), and desktop (1280px/1440px) breakpoints (and continuous 0->1 sweeps where supported): (1) 0 SVG <text> elements overflowing or kissing (< 4px inner margin) their enclosing <rect> box; (2) 0 visible HTML interactive controls, cards, pills, or headers escaping their parent bounding box (childRect.right > parentRect.right + 1) or overflowing a non-scrollable container (el.scrollWidth > el.clientWidth + 1); and (3) 0 visible content cards stuck at computed opacity: 0 after route load, resize, or filter switching.",
       "why": "Viewport-only scrollWidth checks miss clipped badges, overflowing SVG diagram labels, escaping header pills, and cards stuck invisible at opacity: 0 after filter or scroll-reveal transitions.",
       "fixSuggestion": "Add an automated element-level box-containment sweep to headless E2E and post-deploy regression suites asserting 0 SVG text/rect overflows (< 4px margin), 0 HTML parent-box escapes (> +1px) or non-scrollable overflows, and 0 cards stuck at opacity: 0 across 390px, 768px, and 1280px/1440px breakpoints."
+    },
+    {
+      "id": "RFC-005-GUIDED-ACCESSIBILITY",
+      "rfc": "RFC-005",
+      "section": "RFC-005 §2.5",
+      "title": "Universal Cognitive Accessibility & Interactive Guided-Discovery Standard (Middle-Schooler UI Floor + High-Schooler Docs Floor)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.17/rfcs/rfc-005/02-media-and-surface-contracts.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic",
+      "tier": "SHOULD",
+      "weight": 5,
+      "appliesTo": ["examples/**/*.ts", "src/views/**/*.ts", "packages/ui-*/src/**/*.ts", "**/README.md", "**/DEMO.md", "docs/**/*.md", "rfcs/**/*.md"],
+      "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**"],
+      "engine": "semantic",
+      "rubric": "For user-facing web/TV apps, interactive showcase demos, DEMO.md walkthroughs, adoption-facing READMEs, RFCs, and technical study guides (explicitly exempt N/A for internal CLI plumbing, pure machine schemas, backend-only microservices, and <2 week prototypes), verify zero dumbing-down of technical rigor paired with both cognitive accessibility floors from RFC-005 Section 2.5: (1) Middle-Schooler UI/UX Intuitiveness Floor (Grade 6-8): unmistakable single primary starting action above the fold, everyday action verbs on interactive controls paired with optional technical subtitles (never opaque acronym-only buttons), immediate <150ms visual cause-and-effect feedback (PASS/BLOCKED cues, live animations/charts), and a 1-click dismissible 3-5 step Interactive Guided Walkthrough quest bar modeled on the Lean Set Theory Game / Tableau guided tours that explains why in 1 plain sentence, points to the exact control, and auto-checks [✓] upon real interaction without blocking experts; and (2) High-Schooler Pedagogical Documentation Floor (Grade 9-12): everyday intuition/analogy before formal notation/formulas/diagrams, plain-English definition at first occurrence of every technical acronym (e.g., ABAC, FSM, SARIF, LRUD, Brier Score, Columnar TypedArray), concrete worked examples with tangible numbers, clickable plain-English Section N — Topic links (no bare opaque § shorthand), and crisp Where to Go Next footers.",
+      "why": "Author-centric UIs with acronym-only buttons and notation-first docs cause 60-80% of cold walk-in visitors to bounce within 5-15 minutes before experiencing real system value, whereas layered cognitive scaffolding delivers <30s time-to-first-aha without sacrificing formal depth for experts.",
+      "fixSuggestion": "Surface one clear above-the-fold starting CTA with everyday action verbs + optional technical subtitles, add <150ms visual cause-and-effect cues and a 1-click dismissible 3-5 step Interactive Guided Walkthrough quest bar that auto-checks on real interaction, lead docs with everyday analogies + plain-English acronym definitions + worked numeric examples, use clickable Section N — Topic links, and end docs with Where to Go Next footers."
     }
   ]
 }

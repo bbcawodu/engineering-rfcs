@@ -4,7 +4,7 @@
 
 **Binding `spec/product-spec.json` to headless E2E merge gates, thin PR templates, `CONTRIBUTING.md`, and `RFC-004` + `AGENTS.md` AI guardrails — with zero overhead on non-UI repos.**
 
-[![RFC-005 v1.1](https://img.shields.io/badge/RFC--005-v1.1%20Active-0ea5e9.svg)](./README.md)
+[![RFC-005 v1.2](https://img.shields.io/badge/RFC--005-v1.2%20Active-0ea5e9.svg)](./README.md)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](./README.md#4-normative-tier-summary-opt-in-posture)
 [![Chapter](https://img.shields.io/badge/Chapter-03%20CI%20%26%20Sync-22c55e.svg)](#31-zero-drift-e2e-binding--opt-in-ci-gate)
 
@@ -100,6 +100,7 @@ A thin `spec/product-spec.json` provides disproportionate leverage for AI coding
 - [ ] **Thin Scope (`5–15` Invariants):** `spec/product-spec.json` covers only load-bearing user journeys—zero hex colors, font sizes, or brittle pixel-diff locks ([Chapter 01 Section 1.2](./01-canonical-product-spec-schema.md#12-the-four-behavioral-invariant-taxonomies-what-goes-in-vs-what-stays-out)).
 - [ ] **Schema & Binding Integrity:** `spec/product-spec.json` validates against `schemaVersion: "1.0"` and every `blocking: true` invariant points to a real `testFile` containing its `testTag` ([Section 3.1](#31-zero-drift-e2e-binding--opt-in-ci-gate)).
 - [ ] **Deterministic Display Matrix & Element-Level Box-Containment Floor (`MUST` for User-Facing Frontends):** Layout resolves deterministically from `(DeviceContext, ContainerDimensions)` (`ResizeObserver` + `@container`) with bidirectional `< 640px` ↔ `>= 1024px` restore, `height < 520px` compact hero, and `tv-10ft`/`tv-compact` mapping; E2E asserts `0` SVG `<text>` overflows/`< 4px` margin kissing, `0` HTML box escapes, and `0` cards stuck at `opacity: 0` across `390px`, `768px`, and `1280px`/`1440px` ([Chapter 02 Section 2.4](./02-media-and-surface-contracts.md#24-deterministic-container-aware-display-matrix--element-level-box-containment-floor-must-for-user-facing-frontends)).
+- [ ] **Universal Cognitive Accessibility & Guided Discovery (`SHOULD` — User-Facing UIs & Docs):** Single unmistakable above-the-fold primary CTA, everyday action verbs paired with optional technical subtitles, `< 150ms` visual feedback, 1-click dismissible `3–5` step Interactive Guided Walkthrough quest bar auto-checking `[✓]` on real interaction, plus analogy-first docs with acronym definitions, worked numeric examples, `Section N — Topic` links, and *Where to Go Next* footers (`N/A` for internal CLI plumbing & pure machine schemas; [Chapter 02 Section 2.5](./02-media-and-surface-contracts.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)).
 - [ ] **Media Player Guardrails *(if repo ships a video player)*:** Integrated viewport HUD, fullscreen continuity, dual-mode Desktop keyboard + 10-foot LRUD parity, and 4-state structured subtitle diagnostics are covered ([Chapter 02 Section 2.1](./02-media-and-surface-contracts.md#21-cinema-video-player-reference-contract)).
 - [ ] **Post-Edit E2E Proof:** Bound `[SPEC-*]` E2E tests executed and passed *after* the final edit against the built bundle ([RFC-004 Section 3.1](../rfc-004/README.md#31-evidence-first-verification-zero-unverified-claims-must)).
 - [ ] **Post-Deploy Live-Origin Bookend & Delivery FSM *(for deployed SPAs & mirrors)*:** Post-merge `main` CI, `<origin>/version.json` SHA parity polling, deep-link HTML fallback, and live Chromium smoke/overflow + critical `[SPEC-*]` probes pass on the canonical public origin ([RFC-001 Section 10.12](../rfc-001/04-testing-and-merge-gates.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must)) and stamp the linked issue `delivery:live-verified` ([Section 10.12.5](../rfc-001/04-testing-and-merge-gates.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
@@ -110,6 +111,6 @@ A thin `spec/product-spec.json` provides disproportionate leverage for AI coding
 
 ## Where to Go Next
 
-- **Status:** You have completed **Chapter 03 of 03** — you now have the full **RFC-005 (v1.1)** Opt-In Thin Product Contract, Display Matrix & Box-Containment specification.
+- **Status:** You have completed **Chapter 03 of 03** — you now have the full **RFC-005 (v1.2)** Opt-In Thin Product Contract, Display Matrix, Box-Containment & Cognitive Accessibility specification.
 - **Previous:** [**← Chapter 02 — Reference Media & Surface Contracts**](./02-media-and-surface-contracts.md)
 - **Navigation:** [**🏠 Engineering RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-005 Overview →**](./README.md) &nbsp;·&nbsp; [**🤖 RFC-004: AI Governance →**](../rfc-004/README.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](../../rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](../../CONTRIBUTING.md)

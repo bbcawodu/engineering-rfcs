@@ -4,7 +4,7 @@
 
 **Single-source `spec/product-spec.json` data contract, the 4 behavioral invariant taxonomies (`SPEC-VIS`, `SPEC-INT`, `SPEC-BIZ`, `SPEC-PERF`), explicit anti-lock-in boundaries, and the single-PR change workflow.**
 
-[![RFC-005 v1.1](https://img.shields.io/badge/RFC--005-v1.1%20Active-0ea5e9.svg)](./README.md)
+[![RFC-005 v1.2](https://img.shields.io/badge/RFC--005-v1.2%20Active-0ea5e9.svg)](./README.md)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](./README.md#4-normative-tier-summary-opt-in-posture)
 [![Chapter](https://img.shields.io/badge/Chapter-01%20Schema-22c55e.svg)](#11-single-lightweight-artifact-vs-optional-prose-view)
 
