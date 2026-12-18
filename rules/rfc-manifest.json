@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "version": "v2.14",
+  "version": "v2.15",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.11, RFC-002 v1.5, RFC-003 v1.7, RFC-004 v1.1 (AI Governance & Closed-Loop Supervision), and RFC-005 v1.0 (Opt-In Thin Product Contract) compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
+  "description": "Machine-readable RFC-001 v2.12, RFC-002 v1.5, RFC-003 v1.7, RFC-004 v1.1 (AI Governance & Closed-Loop Supervision), and RFC-005 v1.0 (Opt-In Thin Product Contract) compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -167,7 +167,7 @@
       "rfc": "RFC-001",
       "section": "§7.7",
       "title": "Language-agnostic strongly-typed-first code, scripts, and automation (Advisory)",
-      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.14/rfcs/rfc-001/03-readability-and-conventions.md#77-language-agnostic-strongly-typed-first-code-scripts--automation-should--tier-2-soft-heuristic",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.15/rfcs/rfc-001/03-readability-and-conventions.md#77-language-agnostic-strongly-typed-first-code-scripts--automation-should--tier-2-soft-heuristic",
       "tier": "SHOULD",
       "weight": 5,
       "appliesTo": ["scripts/**/*", "src/**/*", "packages/*/src/**/*", "**/*.py", "**/*.sh"],

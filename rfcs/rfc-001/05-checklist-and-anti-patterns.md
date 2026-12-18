@@ -4,7 +4,7 @@
 
 **Sections 12 and 13 — Concrete Before/After refactors and binary PR/AI review checklist.**
 
-![RFC-001 v2.11](https://img.shields.io/badge/RFC--001-v2.11%20Active-0ea5e9.svg)
+![RFC-001 v2.12](https://img.shields.io/badge/RFC--001-v2.12%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-05%20Checklist-22c55e.svg)
 
