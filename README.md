@@ -32,7 +32,7 @@
 | :-: | :--- | :---: | :--- |
 | **[RFC-001](./rfcs/rfc-001/README.md)** | Full-Stack Engineering Coding Style, Abstraction Boundaries, Semantic Readability, Invariant Governance & Executable Merge-Gate Testing *(Hub + 5 Chapters)* | `Active (v2.9)` | [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) synced by `@build-once-spa/deploy-cli` (`rfc-score` pinned to tag + `lint`), `audit_rfc.py`, `audit_doc_hero.py`, `check-coverage-gate.ts`, `.github/rulesets/main-branch-protection.json` |
 | **[RFC-002](./rfcs/rfc-002/README.md)** | Cloud-Agnostic Build-Once Runtime Base-Path, Subpath Edge Routing, Preview SEO Isolation, Toolchain Pinning, Inspectable npm Packages & Smart TV Delivery | `Active (v1.5)` | `@build-once-spa/{runtime-base-path,vite,cdk-spa-preview,deploy-cli,npm-publisher}` + `.nvmrc` pinning + portable `SpaHostingSpec` + `.d.ts.map`/`src/` tarball inspectability + RTL/viewport-clamped overlays + `X-Robots-Tag` + local edge simulator |
-| **[RFC-003](./rfcs/rfc-003/README.md)** | Cloud-Agnostic Zero-Trust Auth, Client API Consumption Standards, Least-Privilege IAM, Partner Fan-Out & Denial-of-Wallet Boundaries | `Active (v1.5)` | Vendor-neutral `CloudSecurityPlaneSpec` ports + AWS CDK IAM/DLQ assertions (`0` wildcard `*`, `dynamodb:LeadingKeys`, split KMS keys, `kid` JWKS rotation), ES2017-safe `HttpApiError.cause` + terminal-4xx session isolation + log-severity separation, OpenAPI 3.1 parity, OIDC Permission Boundary |
+| **[RFC-003](./rfcs/rfc-003/README.md)** | Cloud-Agnostic Zero-Trust Auth, Client API Consumption Standards, Least-Privilege IAM, Partner Fan-Out, Denial-of-Wallet & Device-Lab Hardening Boundaries | `Active (v1.6)` | Vendor-neutral `CloudSecurityPlaneSpec` ports + AWS CDK IAM/DLQ assertions (`0` wildcard `*`, `dynamodb:LeadingKeys`, split KMS keys, `kid` JWKS rotation), ES2017-safe `HttpApiError.cause` + terminal-4xx session isolation + OpenAPI 3.1 parity, OIDC Permission Boundary, and Smart TV / WebView device-lab hardening ([Section 2.8 — Device-Lab Hardening](./rfcs/rfc-003/README.md#28-device-lab--hardware-certification-hardening-invariants-must--should)) |
 | **[RFC-004](./rfcs/rfc-004/README.md)** | AI Usage, Agentic Governance, Contribution Guidelines & Verification Invariants | `Active (v1.0)` | [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) (`RFC-004-NO-PLACEHOLDER-STUBS`, privacy/no-fabrication, accountability/anti-slop) + `@build-once-spa/governance` (`lint`, `check-pr`) + repo `AGENTS.md` + `CONTRIBUTING.md` AI policy |
 
 ---
@@ -43,7 +43,7 @@
 flowchart TD
     RFC1["RFC-001: Coding Style, Readability & Executable Gates (v2.9)"] --> GATE["Automated CI, rfc-score Sync & Main Rulesets"]
     RFC2["RFC-002: Cloud-Agnostic Build-Once SPA & Inspectable Packages (v1.5)"] --> GATE
-    RFC3["RFC-003: Cloud-Agnostic Zero-Trust Auth, APIs & IAM (v1.5)"] --> GATE
+    RFC3["RFC-003: Zero-Trust Auth, APIs, IAM & Device-Lab Hardening (v1.6)"] --> GATE
     RFC4["RFC-004: AI Usage, Agentic Governance & Verification (v1.0)"] --> GATE
     GATE --> R1["Delivery Platform & Tooling"]
     GATE --> R2["Modular Client Components"]
@@ -57,7 +57,7 @@ flowchart TD
 
 1. **Draft:** Problem statement, baseline costs, explicit invariants, and rejected alternatives reviewed before implementation.
 2. **Active:** Backed by automated AST, CDK, coverage, hero-tab, link, or wire-protocol assertions so invariants cannot silently regress.
-3. **Amended (Design-Shift Trigger):** Versioned (`v2.0` → `v2.1` → `v2.2` → `v2.3` → `v2.4` → `v2.5` → `v2.6` → `v2.7` → `v2.8` → `v2.9`) whenever a **significant shift in design thinking** is detected—such as reframing procedural rules into mechanical invariants, tightening boundary contracts, or weakening overly rigid `MUST` rules into `SHOULD` heuristics. Every amendment ships with:
+3. **Amended (Design-Shift Trigger):** Versioned (`v2.0` → `v2.1` → `v2.2` → `v2.3` → `v2.4` → `v2.5` → `v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10`) whenever a **significant shift in design thinking** is detected—such as reframing procedural rules into mechanical invariants, tightening boundary contracts, or weakening overly rigid `MUST` rules into `SHOULD` heuristics. Every amendment ships with:
    - The **Problem & Shift Delta** (what changed and why),
    - **Hard Invariants (`MUST`) vs. Soft Heuristics (`SHOULD`)** (preventing Goodhart's Law / proxy gaming),
    - **4-Pillar Invariant Synchronization (IaC + RFC + Repo Changes + AI Tooling):** Synchronize CDK/CI workflows, normative RFC clauses, granular repo changes, and local/portable AI tooling + mechanical auditors so invariants never strand in chat or docs alone, and
