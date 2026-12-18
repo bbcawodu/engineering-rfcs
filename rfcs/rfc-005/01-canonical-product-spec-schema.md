@@ -58,8 +58,8 @@ In accordance with [RFC-001 Section 10.10 — Explicit Data Contracts](../rfc-00
 
 | Field | TypeScript Type | Required | Default | Constraints & Semantics |
 | :--- | :--- | :---: | :--- | :--- |
-| `id` | `` `SPEC-${'VIS' \| 'INT' \| 'BIZ' \| 'PERF'}-${string}` `` | Yes | — | Unique immutable-per-meaning ID (e.g., `'SPEC-VIS-001'`, `'SPEC-BIZ-SUB-001'`) |
-| `category` | `'visual' \| 'interaction' \| 'business' \| 'performance'` | Yes | — | Must align with ID prefix (`VIS` → `visual`, `INT` → `interaction`, `BIZ` → `business`, `PERF` → `performance`) |
+| `id` | `` `SPEC-${'VIS' \| 'INT' \| 'BIZ' \| 'PERF' \| 'LAY' \| 'MED'}-${string}` `` | Yes | — | Unique immutable-per-meaning ID (e.g., `'SPEC-VIS-001'`, `'SPEC-BIZ-SUB-001'`, `'SPEC-LAY-001'`, `'SPEC-MED-001'`) |
+| `category` | `'visual' \| 'interaction' \| 'business' \| 'performance' \| 'layout' \| 'media'` | Yes | — | Must align with ID prefix (`VIS` → `visual`, `INT` → `interaction`, `BIZ` → `business`, `PERF` → `performance`, `LAY` → `layout`, `MED` → `media`). `'business-logic'` is a **deprecated alias** of `'business'` (accepted until `@build-once-spa/governance` `0.2.0`; use `'business'`). |
 | `title` | `string` | Yes | — | Concise imperative summary (`<= 100` chars) |
 | `contract` | `string` | Yes | — | Single-sentence testable behavioral truth observable by an end user |
 | `surfaces` | `string[]` | No | Inherits root `surfaces` | Optional subset of root `surfaces` when an invariant applies only to specific targets (e.g., `['smart-tv']`) |
