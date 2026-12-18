@@ -2,14 +2,29 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.18](https://img.shields.io/badge/Manifest-v2.18%20(43%20Rules)-22c55e.svg)](#v218--before--after-visual-evidence-on-ui-prs--zero-fouc-first-paint-rfc-005-v13)
+[![Latest Manifest: v2.19](https://img.shields.io/badge/Manifest-v2.19%20(44%20Rules)-22c55e.svg)](#v219--adaptive-post-mortem--goodharts-law-invariant-audit-pm-001-rfc-004-v12)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.19` — Adaptive Post-Mortem & Goodhart's Law Invariant Audit + `PM-001` (`RFC-004` v1.2)
+
+**Manifest:** `44` executable rules mapped across `5` active RFC specifications (`RFC-001`..`RFC-005`), verified by `scripts/verify-manifest-parity.mjs`.
+
+- **Added `RFC-004` (`v1.2`) `Section 4.5` — Post-Mortem & Goodhart's Law Invariant Audit (`SHOULD` — Adaptive Signal-Driven Cadence):**
+  - Replaces noisy blind weekly cron audits with an **adaptive signal-driven cadence**: (1) immediate event triggers on CI-Blind Escapes, 3-strike recurring error classes, or P0/P1/`delivery:verification-failed` reopens; (2) throughput/milestone reviews every `~10–15` merged PRs or major release boundary; and (3) a signal-gated 1st-Monday monthly safety-net workflow (`.github/workflows/goodhart-invariant-audit.yml`) that opens an issue ONLY when real signal (`>= 1` escape/reopen/rule-addition OR `>= 10` merged PRs) occurred and exits `0` silently (`Quiet cycle — 0 audit theater`) when quiet.
+  - Codifies the **Bidirectional Pruning Rule**: every Goodhart audit evaluates both *gamed proxies* (false negatives that missed real bugs) AND *ceremonial/dead-weight rules* (false positives with `0` real catches over `30+` days for downgrade or removal).
+  - **Rule Mapped in `rules/rfc-manifest.json`:** Added `RFC-004-GOODHART-INVARIANT-AUDIT` (`tier: "SHOULD"`, `weight: 4`, `section: "§4.5"`).
+- **Published Reusable Template & Inaugural Post-Mortem:**
+  - Added [`docs/post-mortems/POST_MORTEM_TEMPLATE.md`](./docs/post-mortems/POST_MORTEM_TEMPLATE.md) (Timeline/Detection Latency, 5-Whys, Goodhart's Law Audit Table, 4-Pillar Process Upgrades, and Bidirectional Rule Pruning).
+  - Published [`docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md`](./docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md) dissecting all 5 measured Goodhart traps from the UI/styling regression wave (`dispatchEvent` vs. real pointer drags, TV-locked `0→1` sweep, `68` `innerHTML` wipes & `162` hardcoded white-alpha literals behind a `100/100` RFC score, WebGL `fp16` `1/42000` underflow with `0` console errors, and isolated Tier-1 tests vs. Sculta-inspired 4-Tier Opaque-Box Matrix), linked to `openwebclient#45`–`#49` and `engineering-rfcs#29`.
+- **Cross-Linked Governance Docs:** Updated `rfcs/rfc-004/README.md`, `rfcs/rfc-005/README.md`, `README.md`, `AGENTS.md`, and `CONTRIBUTING.md` to `v2.19` (`44` rules).
 
 ---
 
