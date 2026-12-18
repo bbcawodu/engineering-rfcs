@@ -38,6 +38,7 @@ describe('Cinema Video Player Product Contracts', () => {
 ```
 
 4. **Zero-Friction Failure Output:** When a behavioral regression occurs, CI fails deterministically with the exact `SPEC-*` ID and failing assertion—never a flaky pixel-diff noise failure, and never an opaque AI review guess (honoring [RFC-004 Section 3.4 — Deterministic Hard-Fail CI Gates Only](../rfc-004/README.md#34-deterministic-hard-fail-ci-gates-only-must--fm-2)).
+5. **Live-Origin Enforcement Bookend (`MUST` — Aligned with [RFC-001 Section 10.12 — Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate](../rfc-001/04-testing-and-merge-gates.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must)):** Pre-merge E2E proves the local `dist/` artifact, while `RFC-001 Section 10.12` closes the loop on production infrastructure after merge and deployment. Every opted-in deployed SPA, demo, or cross-repo mirror **MUST** execute the post-merge `main` merge-gate check, poll `<canonical-origin>/version.json` for source SHA parity, verify deep-link HTML fallback responses, and run live headless Chromium smoke/overflow/hydration + critical `[SPEC-*]` probes directly against the deployed public URL before treating a release as verified live.
 
 ```mermaid
 sequenceDiagram
@@ -45,6 +46,7 @@ sequenceDiagram
     participant Spec as spec/product-spec.json
     participant CI as Deterministic CI Gate
     participant E2E as Headless Browser E2E
+    participant Origin as Canonical Live Origin
 
     Dev->>Spec: Edit code + E2E (or update SPEC-* in same PR)
     Dev->>CI: Open Pull Request
@@ -52,7 +54,10 @@ sequenceDiagram
     CI->>Spec: Validate JSON schema + blocking testFile/testTag bindings (<50ms)
     CI->>E2E: Run tagged [SPEC-*] behavioral assertions against built dist/
     alt All blocking SPEC-* pass
-        E2E-->>CI: Green (Visual polish & redesigns stay unblocked)
+        E2E-->>CI: PR Green (Visual polish & redesigns stay unblocked)
+        CI->>Origin: Post-merge main CI + deploy + version.json SHA poll (RFC-001 Section 10.12)
+        CI->>Origin: Deep-link fallback + live Chromium smoke/overflow + [SPEC-*] probes
+        Origin-->>CI: Verified Live
     else Any blocking SPEC-* regresses
         E2E-->>CI: Fail PR with exact SPEC-* ID & plain-language contract
     end
@@ -96,6 +101,7 @@ A thin `spec/product-spec.json` provides disproportionate leverage for AI coding
 - [ ] **Schema & Binding Integrity:** `spec/product-spec.json` validates against `schemaVersion: "1.0"` and every `blocking: true` invariant points to a real `testFile` containing its `testTag` ([Section 3.1](#31-zero-drift-e2e-binding--opt-in-ci-gate)).
 - [ ] **Media Player Guardrails *(if repo ships a video player)*:** Integrated viewport HUD, fullscreen continuity, dual-mode Desktop keyboard + 10-foot LRUD parity, and 4-state structured subtitle diagnostics are covered ([Chapter 02 Section 2.1](./02-media-and-surface-contracts.md#21-cinema-video-player-reference-contract)).
 - [ ] **Post-Edit E2E Proof:** Bound `[SPEC-*]` E2E tests executed and passed *after* the final edit against the built bundle ([RFC-004 Section 3.1](../rfc-004/README.md#31-evidence-first-verification-zero-unverified-claims-must)).
+- [ ] **Post-Deploy Live-Origin Bookend *(for deployed SPAs & mirrors)*:** Post-merge `main` CI, `<origin>/version.json` SHA parity polling, deep-link HTML fallback, and live Chromium smoke/overflow + critical `[SPEC-*]` probes pass on the canonical public origin ([RFC-001 Section 10.12](../rfc-001/04-testing-and-merge-gates.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must)).
 - [ ] **Zero Silent Weakening:** No `SPEC-*` invariant was deleted or downgraded from `blocking: true` without explicit human sign-off ([Section 3.3](#33-synchronizing-with-ai-agent-operating-rules-rfc-004--agentsmd)).
 - [ ] **Single-PR Cleanliness:** Any intentional product contract delta is updated cleanly in the same PR alongside code and tests ([Chapter 01 Section 1.4](./01-canonical-product-spec-schema.md#14-frictionless-single-pr-spec-first-workflow)).
 

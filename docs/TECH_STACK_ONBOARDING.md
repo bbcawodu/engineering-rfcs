@@ -182,7 +182,7 @@ npx aws-cdk bootstrap aws://<ACCOUNT_ID>/<REGION>
 ```bash
 npm run test:cdk
 ```
-4. **Canonical Live-Origin Freshness Check:** After deploying or mirroring any live SPA, verify `<canonical-url>/version.json` reports the exact merged source commit SHA before calling a rollout live.
+4. **Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate ([`RFC-001 Section 10.12`](../rfcs/rfc-001/04-testing-and-merge-gates.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must)):** Never treat *"PR merged"* as *"verified live."* Every deployed SPA, interactive demo, or cross-repo mirror must execute all four automated stages after merge/deploy: (1) post-merge `main` CI merge-gate re-run (catching concurrent-PR coverage or bundle-budget drift), (2) `<canonical-origin>/version.json` source-SHA parity polling with CDN propagation backoff, (3) non-root deep-link HTML fallback verification, and (4) live headless Chromium smoke/regression against the canonical public URL (`0` console/page errors, `0` HTTP `>= 400` assets, populated DOM hydration, `0px` desktop/mobile overflow, and critical interactive/API or opted-in `RFC-005` `[SPEC-*]` probes).
 
 ---
 

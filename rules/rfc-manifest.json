@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "version": "v2.12",
+  "version": "v2.13",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.9, RFC-002 v1.5, RFC-003 v1.7, RFC-004 v1.0, and RFC-005 v1.0 (Opt-In Thin Product Contract) compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
+  "description": "Machine-readable RFC-001 v2.10, RFC-002 v1.5, RFC-003 v1.7, RFC-004 v1.0, and RFC-005 v1.0 (Opt-In Thin Product Contract) compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -401,6 +401,21 @@
       "rubric": "For non-trivial changesets (explicitly skipping isolated leaf refactors and single-file typos), verify propagation across affected surfaces for all 6 classes: (1) Breaking Contracts/Schemas -> consumers, OpenAPI/data-contract docs & wire tests; (2) New Configurable Abstractions/Capabilities -> README Data Contracts, live demos/portfolio & onboarding; (3) UX/Visual/Accessibility Shifts -> shared UI kit, all portfolio-featured demos & preview screenshots; (4) Architecture/Governance/Security Invariants -> engineering-rfcs, governance tooling, CI workflows & AGENTS.md; (5) Distribution/Packaging/Runtime Boundaries -> release workflows, onboarding docs & live version.json checks; (6) Recurring Error Classes (3-Strike) -> automated regression gate & RFC/AI invariant.",
       "why": "Limiting cross-repo propagation strictly to breaking API changes lets UX shifts, new capabilities, packaging boundaries, governance rules, and recurring error classes silently drift across docs, demos, portfolio, and downstream consumers.",
       "fixSuggestion": "Classify the changeset against the 6 Propagating Changeset Classes (RFC-001 Section 10.11) and propagate updates across affected docs, demos, portfolio cards, RFCs, CI workflows, or downstream consumers."
+    },
+    {
+      "id": "RFC-001-POST-DEPLOY-REGRESSION",
+      "rfc": "RFC-001",
+      "section": "§10.12",
+      "title": "Mandatory post-merge main CI gate and post-deploy live-origin regression verification (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.13/rfcs/rfc-001/04-testing-and-merge-gates.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must",
+      "tier": "MUST",
+      "weight": 15,
+      "appliesTo": [".github/workflows/**/*.yml", "scripts/**/*deploy*.ts", "scripts/**/*smoke*.ts", "tests/e2e/**/*.ts"],
+      "exclude": ["**/*.d.ts"],
+      "engine": "semantic",
+      "rubric": "For deployable SPAs, interactive demos, and cross-repo mirrors (pure non-deployed libraries/CLIs/IaC still enforce Stage 1 post-merge main CI), verify that merging a PR is never treated as verified live and that CI enforces all four stages of RFC-001 Section 10.12: (1) post-merge main merge-gate re-execution (catching concurrent-PR coverage or bundle-budget drift), (2) canonical <origin>/version.json source-SHA parity check with bounded CDN propagation retry polling, (3) non-root deep-link HTML fallback verification returning the stamped SPA shell rather than raw host 404s, and (4) live headless Chromium smoke and regression against the deployed public URL asserting 0 console errors, 0 uncaught pageerror exceptions, 0 HTTP >= 400 asset failures, populated non-empty DOM hydration, 0px horizontal overflow across Desktop and Mobile viewports, and critical interactive/API or opted-in RFC-005 [SPEC-*] probes.",
+      "why": "Pre-merge PR checks only test isolated branch builds on localhost; without post-merge main gates and post-deploy live-origin SHA, fallback, and Chromium smoke checks, concurrent-PR coverage/budget drift, stale wrapper mirrors, CDN rewrite 404s, and production-only layout/asset regressions ship undetected.",
+      "fixSuggestion": "Wire a push-to-main merge gate plus a post-deploy workflow that polls <canonical-origin>/version.json until the merged source SHA matches, verifies deep-link HTML fallback, and runs headless Chromium smoke assertions (0 console/page errors, 0 HTTP >= 400 assets, hydrated DOM, 0px desktop/mobile overflow, and critical interactive/API probes)."
     },
     {
       "id": "RFC-002-CLOUD-AGNOSTIC-BOUNDARY",

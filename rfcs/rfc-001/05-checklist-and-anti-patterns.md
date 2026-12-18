@@ -4,7 +4,7 @@
 
 **Sections 12 and 13 — Concrete Before/After refactors and binary PR/AI review checklist.**
 
-![RFC-001 v2.5](https://img.shields.io/badge/RFC--001-v2.5%20Active-0ea5e9.svg)
+![RFC-001 v2.10](https://img.shields.io/badge/RFC--001-v2.10%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-05%20Checklist-22c55e.svg)
 
@@ -100,6 +100,7 @@ Use this binary checklist in every PR review, refactor plan, or AI agent prompt 
 - [ ] Tests follow expressive behavioral grammar (`describe -> it('should ... when ...')`, one scenario per `it`, zero coverage theater), cover all four behavioral quadrants, and span Unit + Integration/CDK-IAM + Headless E2E tiers.
 - [ ] CI enforces explicit reviewable coverage safety floors (`lines >= 80%`, `branches >= 75%`, `functions >= 80%`, zero `autoUpdate: true` drift), anti-snapshot-bloat behavioral specs, strict TS, RFC-001 v2.6 AST lint (`0` empty catches, `0` controller `process.env`), `.nvmrc` toolchain pinning, PR quality contract, and secret/publish-safety scans, backed by `main` branch protection rulesets rejecting non-compliant PRs.
 - [ ] Client changes are verified on a live deployed preview (or full edge-parity server) across happy and sad paths, satisfying all sections of the PR Quality Contract.
+- [ ] Deployable SPAs, demos, and cross-repo mirrors execute the **Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate ([Chapter 04: Section 10.12](./04-testing-and-merge-gates.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must))**: post-merge `main` gate green, `<origin>/version.json` SHA parity polling matched, deep-link HTML fallback verified, and live headless Chromium smoke passed (`0` console/page errors, `0` HTTP `>= 400` assets, hydrated DOM, `0px` desktop/mobile overflow, interactive probes green).
 
 ### Invariant Governance, Efficiency Heuristics & Granular Repo Sync ([Overview Section 14.1](./README.md#141-active-amendment-v25-invariant-based-governance-predicate-calibration-post-departure-guardrails--granular-repo-sync))
 - [ ] Every newly introduced rule explicitly declares whether it is a **Hard Structural Invariant (`MUST`, mechanically verified)**, a **Soft Heuristic (`SHOULD`, cohesion/efficiency review trigger)**, or **Provisional** (preventing Goodhart's Law and premature `0 → 1` lock-in).

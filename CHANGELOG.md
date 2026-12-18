@@ -2,14 +2,28 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.12](https://img.shields.io/badge/Manifest-v2.12%20(36%20Rules)-22c55e.svg)](#v212--opt-in-executable-product--experience-specification-contract-rfc-005-v10)
+[![Latest Manifest: v2.13](https://img.shields.io/badge/Manifest-v2.13%20(37%20Rules)-22c55e.svg)](#v213--mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-rfc-001-v210)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.13` — Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate (`RFC-001` v2.10)
+
+**Manifest:** `37` executable rules mapped across `5` active RFC specifications (`RFC-001`..`RFC-005`), verified by `scripts/verify-manifest-parity.mjs`.
+
+- **Added `RFC-001` (`v2.10`) `Section 10.12` — Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate (`MUST`):**
+  - Codifies the org-wide invariant that merging a PR **MUST NOT** be treated as *"verified live,"* paired with a quantitative Before-vs-After impact table (`> 95%` faster deploy regression detection, `~25–65 eng-hrs/yr` reclaimed across stale-drift and concurrent-PR incidents) and explicit scope exemption for non-deployed libraries/CLIs/IaC (Stages 2–4 exempt; Stage 1 still applies).
+  - Enforces a 4-stage post-merge & post-deploy pipeline for every deployable SPA, interactive demo, and cross-repo mirror: (1) post-merge `main` merge-gate re-execution catching concurrent-PR coverage/bundle-budget drift, (2) canonical `<origin>/version.json` source-SHA parity check with bounded CDN propagation retry polling, (3) non-root deep-link HTML fallback verification, and (4) live headless Chromium smoke & regression against the deployed public URL (`0` console errors, `0` uncaught `pageerror` exceptions, `0` HTTP `>= 400` asset failures, populated non-empty DOM hydration, `0px` horizontal overflow across desktop/mobile viewports, and critical interactive/API smoke probes).
+  - **Tier 1 (`MUST`) Rule Mapped in `rules/rfc-manifest.json`:** Added `RFC-001-POST-DEPLOY-REGRESSION` (`weight: 15`).
+- **Cross-Referenced in `RFC-005` Chapter 03 (`03-ci-cd-architecture-and-contribution-sync.md`):**
+  - Connects `RFC-001 Section 10.12` as the mandatory live-origin enforcement bookend of the Thin Product Contract (`RFC-005`), closing the loop from pre-merge `dist/` `[SPEC-*]` E2E checks to live canonical public-origin verification.
+- **Synchronized Ecosystem Governance Docs:** Updated `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `docs/TECH_STACK_ONBOARDING.md`, `rfcs/rfc-001/README.md`, and `rfcs/rfc-001/05-checklist-and-anti-patterns.md` to `v2.13` (`37` rules).
 
 ---
 

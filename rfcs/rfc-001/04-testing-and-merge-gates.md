@@ -4,7 +4,7 @@
 
 **Section 10 — Expressive behavioral specs, 4-quadrant matrix, 3-tier pyramid, coverage safety floors, and GitHub rulesets.**
 
-![RFC-001 v2.9](https://img.shields.io/badge/RFC--001-v2.9%20Active-0ea5e9.svg)
+![RFC-001 v2.10](https://img.shields.io/badge/RFC--001-v2.10%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04%20Testing%20%26%20Gates-22c55e.svg)
 
@@ -216,9 +216,59 @@ Evaluate every non-trivial change against the six classes below and propagate up
 #### Explicit Anti-Ceremony Exemption (`SHOULD`)
 To prevent process overhead and ceremony creep, **explicitly skip cross-surface propagation** for isolated leaf refactors, internal variable renames, comment clarifications, or single-file typos that do not alter external contracts, capabilities, UX, governance, packaging, or recurring defect classes.
 
+### 10.12 Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate (`MUST`)
+
+#### Problem Statement
+Pre-merge Pull Request checks validate an isolated feature branch against a mocked or localhost build artifact—they **cannot** prove that the merged `main` commit actually landed cleanly on production infrastructure. Treating *"PR merged"* as *"verified live"* produces four recurring production failures:
+1. **Concurrent-PR `main` Drift:** Two PRs that each passed independently against an older `main` base can silently combine to break branch-coverage floors, TypeScript contracts, or bundle-size budgets once merged together.
+2. **Stale Wrapper, Mirror & CDN Propagation Drift:** Cross-repo mirrors, wrapper pages, or aggressive CDN caches silently keep serving an older build SHA even though the source repository's `main` branch merged cleanly.
+3. **Broken Deep-Link HTML Fallbacks:** Missing edge rewrites, `404.html` stamping regressions, or misconfigured subpath prefixes cause hard reloads on nested routes (e.g., `/<app>/watch/<id>`) to return raw CDN `404` pages.
+4. **Live-Origin Runtime & Layout Regressions:** Production-only CSP headers, CORS restrictions, missing runtime env/config stamps, asset `404`s, blank hydration shells, or horizontal viewport overflow slip past localhost checks and degrade real users silently.
+
+#### Plain-Language Key Terms
+* **Canonical Public Origin:** The authoritative public HTTPS URL where end users actually load the deployed application (including any custom domain, subpath mirror, or CDN distribution—never just a staging preview or `localhost`).
+* **CDN Propagation Polling:** Repeatedly checking the live origin with bounded backoff (`60–180s`) after a deploy finishes so edge caches have time to invalidate before declaring a SHA mismatch.
+* **Deep-Link HTML Fallback:** The edge/CDN rewrite rule that serves the SPA's stamped `index.html` shell when a user navigates directly to or hard-reloads a nested application route.
+
+#### Normative Four-Stage Post-Merge & Post-Deploy Contract (`MUST`)
+Merging a Pull Request **MUST NOT** be treated as *"verified live."* Every deployable SPA, interactive demo, or cross-repo mirror **MUST** execute an automated post-merge and post-deploy regression gate covering all four stages below:
+
+1. **Post-Merge `main` Merge-Gate Execution (`MUST`):** Every push/merge to `main` **MUST** re-run the full deterministic CI merge gate (strict typecheck, lint, unit/wire/CDK suites, coverage safety floors, and bundle-size budgets) on the exact resulting `main` commit so concurrent-PR drift or budget creep is caught immediately.
+2. **Canonical `<origin>/version.json` SHA Parity with CDN Propagation Retry Polling (`MUST`):** Immediately after deployment or cross-repo mirror sync completes, an automated post-deploy job **MUST** poll `<canonical-origin>/version.json` with bounded retry/backoff (e.g., `6–12` attempts across `60–180s` to absorb CDN propagation) and assert that the reported source commit SHA matches the merged source repository `main` SHA (`0` stale wrapper or mirror drift).
+3. **Deep-Link HTML Fallback Verification (`MUST`):** The post-deploy workflow **MUST** fetch at least one representative non-root deep-link URL on the canonical public origin and assert a valid HTML SPA shell response (`Content-Type: text/html`, stamped `<meta name="app-base-path">` / root mount container present, and zero raw host `404` error pages).
+4. **Live Headless Chromium Smoke & Regression Against the Deployed Public URL (`MUST`):** Once SHA parity passes, CI **MUST** execute an automated headless Chromium smoke and regression suite directly against the canonical public origin asserting:
+   * **`0` browser `console.error` messages** and **`0` uncaught `pageerror` exceptions**,
+   * **`0` HTTP `>= 400` asset or critical API failures** (broken JS chunks, CSS, icons, or config payloads),
+   * **Populated, non-empty DOM hydration** (real application content mounted—never stuck on a blank viewport or static boot spinner),
+   * **`0px` horizontal overflow** (`document.documentElement.scrollWidth <= window.innerWidth`) across both Desktop (e.g., `1440×900`) and Mobile (e.g., `390×844`) viewports, and
+   * **Critical interactive & API smoke probes** (verifying at least one core user route transition, reload, or opted-in [`RFC-005`](../rfc-005/03-ci-cd-architecture-and-contribution-sync.md#31-zero-drift-e2e-binding--opt-in-ci-gate) `[SPEC-*]` live-origin check) proving end-to-end production health.
+
+```mermaid
+flowchart LR
+    PR["PR Checks Green\n(Local dist/ E2E)"] --> MERGE["Merge to main"]
+    MERGE --> MAINCI["1. Post-Merge main CI\n(Typecheck + Coverage + Budgets)"]
+    MAINCI --> DEPLOY["Deploy / Mirror Sync\nto Canonical Origin"]
+    DEPLOY --> SHA["2. Poll origin/version.json\n(Retry until Source SHA Matches)"]
+    SHA --> DEEP["3. Deep-Link HTML Fallback\n(Nested Route -> Stamped Shell)"]
+    DEEP --> CHROME["4. Live Chromium Regression\n(0 Errors/404s, Hydrated DOM,\n0px Overflow, Interactive Probes)"]
+    CHROME --> LIVE["Verified Live"]
+```
+
+#### Quantitative Before-vs-After Impact Analysis
+*Baseline assumptions: 6–10 engineer org (`$135/hr` blended rate), `3–5` deployed SPAs/mirrors shipping `15–25` production releases/month, `$0` extra third-party SaaS spend (standard GitHub Actions + bundled headless Chromium).*
+
+| Dimension | Status Quo (PR-Green-Only + Manual Spot Check) | With Section 10.12 Post-Merge & Post-Deploy Live Gate | Conservative Annual Delta |
+| :--- | :--- | :--- | :--- |
+| **Time to Detect Live Deploy / CDN Regressions** | `2–48 hours` (discovered by end users or manual clicks) | **`1–4 minutes`** automated post-deploy failure alert | **> 95% faster** incident detection |
+| **Stale Wrapper / Mirror & Deep-Link 404 Incidents** | `4–8 incidents/yr` (`3–6 eng-hrs` triage + hotfix each) | **`0` silent drift releases** (blocked/flagged at deploy SHA poll) | **`~15–40 eng-hrs/yr`** (`~$2K–$5.4K/yr`) reclaimed |
+| **Concurrent-PR `main` Coverage / Budget Drift** | Discovered on the *next* unrelated PR (`30–90 min` context-switch tax × `12–20/yr`) | Caught immediately on the offending `main` merge commit | **`~10–25 eng-hrs/yr`** (`~$1.4K–$3.4K/yr`) reclaimed |
+| **Incremental CI Compute & Maintenance Cost** | `$0` baseline | `~1–2 min/deploy` headless smoke job (`$0–$15/mo` Actions runner minutes) | **`~$0–$180/yr`** compute · Payback **< 1 incident** |
+
+> **Where *Not* to Apply (Explicit Scope Boundary):** Pure non-deployed utility libraries, CLI-only packages, IaC-only construct repositories, and specification-only Markdown repos without a hosted public origin are **exempt** from Stages 2–4 (they still execute Stage 1 post-merge `main` CI verification).
+
 ---
 
 ## Where to Go Next
 
-- **Progress:** **Chapter 4 of 5 complete** (Testing Pyramid, Merge Gates, Executable RFC Sync, Cold-Start UX, Quantitative Analysis, UI Craft, Full-Stack Onboarding, Explicit Data Contracts & 6-Class Ecosystem Propagation Matrix).
+- **Progress:** **Chapter 4 of 5 complete** (Testing Pyramid, Merge Gates, Executable RFC Sync, Cold-Start UX, Quantitative Analysis, UI Craft, Full-Stack Onboarding, Explicit Data Contracts, 6-Class Ecosystem Propagation Matrix & Mandatory Post-Merge / Post-Deploy Live Origin Regression Gates).
 - **Navigation:** [**← Previous: Chapter 03 — Readability & Control Flow**](./03-readability-and-conventions.md) &nbsp;·&nbsp; [**Next: Chapter 05 — Anti-Patterns & Binary PR Checklist (Final Chapter) →**](./05-checklist-and-anti-patterns.md) &nbsp;·&nbsp; [**🧰 Full Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🏠 RFC-001 Overview →**](./README.md)
