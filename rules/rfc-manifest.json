@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "version": "v2.19",
+  "version": "v2.20",
   "name": "Engineering RFC Executable Manifest",
   "description": "Machine-readable RFC-001 v2.13 (including Section 7.4 Backwards Compatibility & Additive Evolution), RFC-002 v1.5, RFC-003 v1.7, RFC-004 v1.2 (AI Governance, Closed-Loop Supervision & Adaptive Post-Mortem / Goodhart's Law Invariant Audit), and RFC-005 v1.3 (Opt-In Thin Product Contract, Deterministic Display Matrix, Element-Level Box-Containment & Zero-FOUC Floor, Universal Cognitive Accessibility & Diff-Scoped UI PR Visual Evidence) compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",

@@ -2,14 +2,23 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.19](https://img.shields.io/badge/Manifest-v2.19%20(45%20Rules)-22c55e.svg)](#v219--adaptive-post-mortem--goodharts-law-invariant-audit-pm-001--additive-backwards-compatibility-rfc-004-v12--rfc-001-v213)
+[![Latest Manifest: v2.20](https://img.shields.io/badge/Manifest-v2.20%20(45%20Rules)-22c55e.svg)](#v220--spec-validator-drift-fix-laymed--reasoned-rfc-allow-suppression-rfc-005--rfc-003-docs)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.20` — Spec Validator Drift Fix (`LAY`/`MED`) & Reasoned `rfc-allow` Suppression (`RFC-005` & `RFC-003` docs)
+
+**Manifest:** `45` rules (unchanged); docs and validator-contract clarification only, driven by the v2.19 full-ecosystem audit.
+
+- **`RFC-005` Chapter 01:** `SPEC-LAY-*` → `layout` and `SPEC-MED-*` → `media` are now first-class invariant families (they were already in use across repos, but the validator rejected them — a Goodhart-style proxy drift). `business-logic` is documented as a **deprecated alias** of `business`, accepted until `@build-once-spa/governance` `0.2.0`.
+- **`RFC-003` Section 2.3:** documents `// rfc-allow <RULE-ID>: <non-empty reason>` — next line only, that rule only, empty reason never suppresses, reviewed in the RFC-004 Section 4.5 Goodhart audit. Replaces obfuscation-to-dodge-a-regex with an explicit, auditable exception.
 
 ---
 
