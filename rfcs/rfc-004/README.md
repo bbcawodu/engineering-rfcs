@@ -2,9 +2,9 @@
 
 # RFC-004: AI Usage, Agentic Governance, Contribution Guidelines & Verification Invariants
 
-**Problem-first specification (v1.2) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, adaptive Post-Mortem & Goodhart's Law invariant audits, zero-fabrication evidence standards, data/IP privacy boundaries, and single-source repository `AGENTS.md` contracts.**
+**Problem-first specification (v1.3) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, adaptive Post-Mortem & Goodhart's Law invariant audits, zero-fabrication evidence standards, data/IP privacy boundaries, single-source generated repository `AGENTS.md` contracts, and model-switch continuity, cost, and multi-agent collaboration (delegated to [RFC-006](../rfc-006/README.md)).**
 
-[![RFC-004 v1.2](https://img.shields.io/badge/RFC--004-v1.2%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
+[![RFC-004 v1.3](https://img.shields.io/badge/RFC--004-v1.3%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#3-tier-1-hard-invariants-must--non-negotiable)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
@@ -18,9 +18,9 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-004` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v1.2`) |
+| **Status** | Active Specification (`v1.3`) |
 | **Scope** | All human contributors, CLI coding agents, IDE copilots, web chat assistants, and automated CI advisory reviewers operating across ecosystem repositories |
-| **Enforcement** | [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-004-*`), `@build-once-spa/governance` (`lint`, `check-pr`, `rfc-score`), repository `AGENTS.md`, and `CONTRIBUTING.md` |
+| **Enforcement** | [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-004-*`), `@build-once-spa/governance` (`lint`, `check-pr`, `rfc-score`, `context`), repository `AGENTS.md`, and `CONTRIBUTING.md`; companion [`RFC-006`](../rfc-006/README.md) |
 
 ### Key Terms (Formal & Plain-Language Guide)
 
@@ -40,14 +40,17 @@
 
 ## 1. Problem Statement & Failure Modes
 
-AI coding assistants dramatically accelerate multi-repository velocity, yet **ungoverned AI usage introduces six concrete, recurring failure modes**:
+AI coding assistants dramatically accelerate multi-repository velocity, yet **ungoverned AI usage introduces nine concrete, recurring failure modes**:
 
 1. **FM-AI-1 — Silent Invariant & Security Erosion:** Without machine-readable guardrails, AI tools default to `: any`, raw `fetch()` in UI views, wildcard IAM (`*`), or stale wrapper deploys.
 2. **FM-AI-2 — Unverified "Looks Green" Claims & Review Fatigue:** Contributors paste unreviewed AI diffs or claim builds/tests pass without post-edit execution, multiplying human review time **2×–4×**.
 3. **FM-AI-3 — Secret, PII & Proprietary IP Exposure:** Pasting `.env` files, private customer/personal records, or proprietary former-employer code into external prompts or commits creates immediate security and legal liability.
 4. **FM-AI-4 — Probabilistic CI Merge Flakiness (`RFC-001 Section 10.5 FM-2`):** Allowing non-deterministic LLM scores to hard-block PRs causes random CI rejections and drives contributors to bypass governance.
-5. **FM-AI-5 — Fragmented AI Context Across Tools:** Local IDE/CLI prompts, repo `AGENTS.md`, and `CONTRIBUTING.md` drift apart, causing different assistants and human contributors to contradict each other.
+5. **FM-AI-5 — Fragmented, Stale AI Context Across Tools:** Local IDE/CLI prompts, repo `AGENTS.md`, and `CONTRIBUTING.md` drift apart, and hand-typed RFC version pins go stale (measured: `4/5` downstream `AGENTS.md` stale), causing different assistants and human contributors to contradict each other. Mitigated by generated single-source adapters with manifest-pinned versions ([RFC-006 Section 1](../rfc-006/01-context-pack-schema.md)).
 6. **FM-AI-6 — Hallucinated Evidence & Placeholder Stubs:** AI assistants fabricate URLs, benchmarks, biographical/product facts, cloud UI labels, or leave `TODO: implement` / `Not implemented` stubs inside production files unless mechanically checked.
+7. **FM-AI-7 — Model-Switch Context Loss & Truncation:** Switching models or compacting a session silently drops always-loaded rules (measured: `38.7%` of a `37,488`-byte rules file cut) and live state (open PRs, branches, decisions, known failures). See [RFC-006 Section 1](../rfc-006/01-context-pack-schema.md), [Section 2](../rfc-006/02-model-switch-protocol.md), and [PM-002](../../docs/post-mortems/PM-002-model-switch-context-loss.md).
+8. **FM-AI-8 — Cost Blowout Beyond Tokens:** Always-loaded prefix × turns × subagents, cache invalidation, rediscovery, idle quota, serial wall-clock, human attention, rework, and CI flakes dominate the model bill. See [RFC-006 Section 3](../rfc-006/03-cost-efficiency-model.md).
+9. **FM-AI-9 — Multi-Agent Collisions & Lost Decisions:** Parallel agents sharing a working tree overwrite each other, and decisions live only in chat. See [RFC-006 Section 4](../rfc-006/04-collaboration-and-personal-development.md).
 
 ---
 
@@ -128,13 +131,13 @@ flowchart LR
 - Every repository's `.github/PULL_REQUEST_TEMPLATE.md` **SHOULD** include a single, zero-friction verification checkbox confirming that any AI-assisted changes were reviewed line-by-line and verified against tests/preview—without forcing verbose prose essays.
 
 ### 4.2 Single-Source Repository Agent Contract (`AGENTS.md`) (`SHOULD`)
-- Every active repository **SHOULD** ship a concise root `AGENTS.md` inheriting global specifications (`RFC-001` through `RFC-004`) while declaring only repo-specific boundaries, test commands, and package invariants—preventing multi-tool rule drift.
+- Every active repository **SHOULD** ship a concise root `AGENTS.md` inheriting global specifications (`RFC-001` through `RFC-006`) while declaring only repo-specific boundaries, test commands, and package invariants—preventing multi-tool rule drift. `AGENTS.md` **SHOULD** be generated from a single source with RFC versions pinned from `rules/rfc-manifest.json` and vendor adapters generated from the same body (see [RFC-006 Section 1](../rfc-006/01-context-pack-schema.md)).
 
 ### 4.3 Diff-Size Budgets & Anti-Slop Review Hygiene (`SHOULD`)
 - Keep AI-assisted PRs tightly scoped to one atomic sub-issue (`Closes #<N>`), respecting `@build-once-spa/governance` diff-size budgets, avoiding unrequested drive-by reformatting of unrelated files, and eliminating tautological comments (`// return result`).
 
 ### 4.4 Token, Context & Cost Efficiency Discipline (`SHOULD`)
-- Prefer targeted line-range reads and `git grep` over dumping whole files, batch independent tool calls in parallel, use `--fast` inner loops during iteration (full suite before push), and periodically prune redundant rules across `AGENTS.md` and local AI profiles.
+- Cost discipline across all 11 dimensions is specified in [RFC-006 Section 3 — AI Cost-Efficiency Model](../rfc-006/03-cost-efficiency-model.md); Tier 1 correctness is never traded for savings.
 
 ### 4.5 Post-Mortem & Goodhart's Law Invariant Audit (`SHOULD` — Adaptive Signal-Driven Cadence)
 
@@ -189,11 +192,13 @@ flowchart LR
 - [ ] **Focused Anti-Slop Diff:** Atomic issue linked (`Closes #<N>` or valid exemption), zero unrequested drive-by rewrites (`Section 4.3`).
 - [ ] **Closed-Loop Delivery Verification:** Issue completion is never claimed live until the CI-driven 5-state FSM stamps `delivery:live-verified` after the terminal post-merge/publish/live-origin gate (`Section 3.7` & [`RFC-001 Section 10.12.5`](../rfc-001/04-testing-and-merge-gates.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
 - [ ] **Goodhart & Post-Mortem Hygiene:** Any CI-Blind Escape, 3-strike defect, or P0/P1 regression captures the gamed proxy vs. true outcome metric using [`POST_MORTEM_TEMPLATE.md`](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) and checks dead-weight rules for pruning (`Section 4.5`).
+- [ ] **Context Continuity:** Always-loaded context is within budget, adapters are generated (not hand-edited) with manifest-pinned RFC versions, and a handoff ledger was refreshed at every model switch, compaction, or handback ([`RFC-006`](../rfc-006/README.md)).
+- [ ] **Collaboration & Cost Hygiene:** Parallel agents used isolated workspaces with a visible claim; milestone AI cost ledger recorded where applicable ([`RFC-006 Sections 3 & 4`](../rfc-006/README.md#3-chapter-map)).
 
 ---
 
 ## Where to Go Next
 
-- **Status:** You have completed **RFC-004 (v1.2)** — AI Usage, Agentic Governance, Closed-Loop Supervision, Adaptive Goodhart Audits & Verification Invariants.
-- **Post-Mortems & Audits:** [**📄 Post-Mortem Template →**](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) &nbsp;·&nbsp; [**🔎 Inaugural Audit: PM-001 →**](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md)
-- **Navigation:** [**🏠 Engineering RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🎯 RFC-005: Product Spec →**](../rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](../../rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](../../CONTRIBUTING.md)
+- **Status:** You have completed **RFC-004 (v1.3)** — AI Usage, Agentic Governance, Closed-Loop Supervision, Adaptive Goodhart Audits & Verification Invariants.
+- **Post-Mortems & Audits:** [**📄 Post-Mortem Template →**](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) &nbsp;·&nbsp; [**🔎 Inaugural Audit: PM-001 →**](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md) &nbsp;·&nbsp; [**🔎 PM-002: Context Loss →**](../../docs/post-mortems/PM-002-model-switch-context-loss.md)
+- **Navigation:** [**🏠 Engineering RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🎯 RFC-005: Product Spec →**](../rfc-005/README.md) &nbsp;·&nbsp; [**🧠 RFC-006: Agentic Context →**](../rfc-006/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](../../rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](../../CONTRIBUTING.md)

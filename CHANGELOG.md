@@ -2,14 +2,27 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.20](https://img.shields.io/badge/Manifest-v2.20%20(45%20Rules)-22c55e.svg)](#v220--spec-validator-drift-fix-laymed--reasoned-rfc-allow-suppression-rfc-005--rfc-003-docs)
+[![Latest Manifest: v2.21](https://img.shields.io/badge/Manifest-v2.21%20(51%20Rules)-22c55e.svg)](#v221--rfc-006-portable-agentic-context--rfc-004-v13)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.21` — RFC-006 Portable Agentic Context & RFC-004 v1.3
+
+**Manifest:** `51` rules (`+6` `SHOULD`, all `RFC-006-*`; `0` `MUST` added). Problem: model switches truncated `38.7%` of a `37,488`-byte rules file, `4/5` downstream `AGENTS.md` pinned stale RFC versions, and session state lived only in chat ([PM-002](./docs/post-mortems/PM-002-model-switch-context-loss.md)).
+
+- **Added [`RFC-006`](./rfcs/rfc-006/README.md) (`v1.0`)** — hub + 4 chapters; scope: project development, personal development, and the agentic workflow:
+  - `RFC-006-CONTEXT-BUDGET`, `RFC-006-SINGLE-SOURCE-ADAPTERS`, `RFC-006-RFC-VERSION-PIN` (Section 1; promotion to `MUST` planned at `v2.22` after ecosystem adoption).
+  - `RFC-006-HANDOFF-LEDGER` (Section 2), `RFC-006-COST-LEDGER` (Section 3, 11 cost dimensions), `RFC-006-COLLAB-CLAIMS` (Section 4).
+- **Amended [`RFC-004`](./rfcs/rfc-004/README.md) (`v1.3`):** added `FM-AI-7` (model-switch context loss), `FM-AI-8` (cost blowout beyond tokens), `FM-AI-9` (multi-agent collisions); amended `FM-AI-5` and Section 4.2 (generated `AGENTS.md` with manifest-pinned versions); Section 4.4 reduced to a pointer to `RFC-006 Section 3`; added checklist items.
+- **Added [`PM-002`](./docs/post-mortems/PM-002-model-switch-context-loss.md)** with the Goodhart table (rule-in-file vs rules-delivered, `AGENTS.md`-exists vs pins-current, summary-carried vs ledger).
+- **Stacked on #32** (`v2.20`); rebase after #32 merges.
 
 ---
 

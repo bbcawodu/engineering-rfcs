@@ -1,0 +1,78 @@
+<div align="center">
+
+# RFC-006 Section 3 — AI Cost-Efficiency Model (11 Dimensions)
+
+**Cost beyond tokens: each dimension has a metric, a way to measure it, and a lever — plus a milestone AI cost ledger. Never trade Tier 1 correctness for savings.**
+
+[![RFC-006 v1.0](https://img.shields.io/badge/RFC--006-v1.0%20Section%203-0ea5e9.svg)](./README.md)
+[![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#33-ai-cost-ledger-should)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
+
+**Jump to:** &nbsp; [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**📊 11 Dimensions →**](#31-the-eleven-cost-dimensions) &nbsp;·&nbsp; [**🎚️ Levers →**](#32-levers) &nbsp;·&nbsp; [**🧾 Cost Ledger →**](#33-ai-cost-ledger-should) &nbsp;·&nbsp; [**🤝 Section 4 →**](./04-collaboration-and-personal-development.md)
+
+</div>
+
+---
+
+## Problem First
+
+**G6:** one conversation spawned `70` subagents, each reloading the always-loaded context; the prefix is paid *per turn × per subagent*. Token price is only one of eleven costs. Rework from regressions (the [PM-001](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md) wave) and human attention are usually larger than the model bill.
+
+*Everyday intuition:* the price of a taxi ride is not the fare alone; it is also the wait, the wrong turns, and the time you spend explaining the address.
+
+---
+
+## 3.1 The Eleven Cost Dimensions
+
+| # | Dimension | Metric | How to Measure | Lever |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | **Always-loaded prefix** | L0 bytes × turns × subagents | `context check --report` (bytes/4 = *estimate* tokens) | Keep L0 `<= 16,384` B; modules on demand |
+| 2 | **Prompt-cache invalidation** | Cache-hit rate after L0 edits | Provider usage report; count L0 edits per week | Stable L0 prefix; volatile state only in L4 |
+| 3 | **Rediscovery tokens** | Tokens/min spent re-learning env facts | Count repeated probes (`which rg`, version checks) per session | L3 environment module with `verifiedAt` |
+| 4 | **Quota / rate-limit idle time** | Minutes blocked on quota | Session log timestamps | Quota-pool awareness; route to another pool |
+| 5 | **Serial wall-clock** | Elapsed time of independent calls run serially | Compare serial vs batched tool-call timelines | Parallel batching of independent calls |
+| 6 | **Subagent fan-out** | Subagents spawned × brief size | Count subagent launches; avg brief bytes | Minimal self-contained briefs; do small tasks directly |
+| 7 | **Role-tier mismatch** | Share of mechanical work done by the planner tier | Tag tasks planner / executor / mechanical | Role-tier routing |
+| 8 | **Human attention** | Handbacks, re-explanations, re-reviews per milestone | Count handbacks not tied to a real decision | Handback only on real decisions |
+| 9 | **Rework from regressions** | Fix-up PRs / reopened issues per merged PR | `delivery:verification-failed` count | Regression prevention > rework ([`RFC-004 Section 4.5`](../rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)) |
+| 10 | **CI reruns & flakes** | Reruns per merged PR | CI run history | Flake quarantine with tracked issue |
+| 11 | **Compaction rework** | Facts re-derived after a compaction | Ledger diff vs post-compaction questions | Refresh ledger before compaction ([Section 2](./02-model-switch-protocol.md)) |
+
+## 3.2 Levers
+
+- **Stable L0 prefix** for cache hits; never put timestamps, PR numbers, or session state in L0.
+- **On-demand modules** indexed by a one-line `description`.
+- **Parallel batching** of independent tool calls.
+- **Role-tier routing:** *planner* (architecture, ambiguity), *executor* (well-specified edits), *mechanical* (formatting, greps, bulk renames).
+- **Subagent discipline:** minimal self-contained briefs; execute small tasks directly instead of delegating.
+- **Quota-pool awareness:** know which model pools share quota.
+- **Handback only on real decisions** (irreversible, ambiguous, or policy changes).
+- **Regression prevention over rework;** quarantine flaky CI with a tracked issue rather than rerunning blindly.
+
+> **Invariant:** never trade Tier 1 correctness (post-edit verification, privacy, human gates, deterministic CI) for savings. A cheaper run that skips verification is a cost increase.
+
+## 3.3 AI Cost Ledger (`SHOULD`)
+
+At each milestone (see the `~10–15` PR cadence in `RFC-004 Section 4.5`), record a short **AI cost ledger**: for each of the 11 dimensions the observed metric or `Est. Pending Benchmark`, the lever applied, and the next adjustment. Store it with the post-mortem or release notes.
+
+| Rule ID | Tier | Check |
+| :--- | :---: | :--- |
+| `RFC-006-COST-LEDGER` | `SHOULD` | Milestone ledger lists the 11 dimensions with measured or `Est. Pending Benchmark` values |
+
+## 3.4 Before vs After (Assumptions: solo Principal + agents, `$135/hr`)
+
+| Item | Before | After (target; `Est. Pending Benchmark`) |
+| :--- | :--- | :--- |
+| L0 bytes loaded per subagent | `37,488` | `<= 16,384` (`>= 56%` fewer) |
+| Handbacks not tied to a decision | untracked | counted and reduced |
+| Human attention at `$135/hr` | each avoidable handback `~5–10 min` (`$11–$23`) assumed | tracked per milestone |
+
+> **Where *Not* to Adopt:** one-off sessions with no subagents; formal ledgers are overhead below `~10` PRs.
+
+---
+
+## Where to Go Next
+
+- **Status:** You have completed **RFC-006 Section 3**.
+- **Next:** [**Section 4 — Collaboration & Personal Development →**](./04-collaboration-and-personal-development.md)
+- **Navigation:** [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**🤖 RFC-004 →**](../rfc-004/README.md)
