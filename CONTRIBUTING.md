@@ -9,8 +9,9 @@
 [![RFC-002 v1.5](https://img.shields.io/badge/RFC--002-v1.5-6366f1.svg)](./rfcs/rfc-002/README.md)
 [![RFC-003 v1.5](https://img.shields.io/badge/RFC--003-v1.5-10b981.svg)](./rfcs/rfc-003/README.md)
 [![RFC-004 v1.0](https://img.shields.io/badge/RFC--004-v1.0%20AI%20Policy-f59e0b.svg)](./rfcs/rfc-004/README.md)
+[![RFC-005 v1.0](https://img.shields.io/badge/RFC--005-v1.0%20Thin%20Product%20Spec-22c55e.svg)](./rfcs/rfc-005/README.md)
 
-**Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md)
+**Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md)
 
 </div>
 
@@ -80,3 +81,10 @@ AI coding assistants are welcome when governed by [**RFC-004 — AI Usage, Agent
 - **Privacy & IP Boundary (`MUST`):** Never paste secrets, `.env` files, PII, or proprietary former-employer code into prompts or commits.
 - **Deterministic Merge Gates (`MUST`):** All blocking CI gates remain deterministic (`verify-manifest-parity.mjs`, `lint`, `rfc-score`); any AI reviewer stays strictly advisory.
 - **Single-Source Agent Contract (`SHOULD`):** Follow the repository root [`AGENTS.md`](./AGENTS.md) and keep diffs focused on one atomic issue without drive-by rewrites.
+
+## 6. Opt-In Product & Experience Contracts (`RFC-005`)
+
+User-facing product and application repositories may opt into [**RFC-005 — Opt-In Executable Product & Experience Specification Contract**](./rfcs/rfc-005/README.md) by adding a lean `spec/product-spec.json` (`5–15` behavioral `SPEC-VIS`/`INT`/`BIZ`/`PERF` invariants bound directly to headless E2E tests):
+- **Strictly Opt-In (`N/A` for Non-UI Repos):** Pure utility libraries, CLIs, IaC stacks, and specification-only repos do **not** create `spec/product-spec.json`.
+- **Behavioral, Never Pixel-Diff Lock-In:** Keep visual styling free to iterate; assert structural reachability, fullscreen continuity, dual-mode keyboard/LRUD parity, and structured diagnostics (`source-unavailable` vs. `fetch-error`/`parse-error`/`render-error`).
+- **Single-PR Amendments:** Update `spec/product-spec.json`, code, and bound E2E tests together in one PR; never weaken or delete an invariant solely to bypass a failing test without explicit human review.
