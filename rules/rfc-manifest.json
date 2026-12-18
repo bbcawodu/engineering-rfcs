@@ -418,6 +418,21 @@
       "fixSuggestion": "Wire a push-to-main merge gate plus a post-deploy workflow that polls <canonical-origin>/version.json until the merged source SHA matches, verifies deep-link HTML fallback, and runs headless Chromium smoke assertions (0 console/page errors, 0 HTTP >= 400 assets, hydrated DOM, 0px desktop/mobile overflow, and critical interactive/API probes)."
     },
     {
+      "id": "RFC-001-DELIVERY-LIFECYCLE-FSM",
+      "rfc": "RFC-001",
+      "section": "§10.12.5",
+      "title": "Deterministic 5-state CI-driven ticket delivery lifecycle FSM (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.13/rfcs/rfc-001/04-testing-and-merge-gates.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": [".github/workflows/**/*.yml", "packages/governance/src/**/*.ts", "build-once-spa.config.ts"],
+      "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**"],
+      "engine": "semantic",
+      "rubric": "Verify that CI ticket-sync workflows and governance tooling enforce the RFC-001 Section 10.12.5 5-state delivery lifecycle FSM with strictly 1 mutually exclusive delivery:* label per issue (delivery:in-progress, delivery:merged-pending-prod, delivery:verification-failed, delivery:remediating, delivery:live-verified): atomically stripping all other delivery:* labels on every transition, 100% CI event-driven with zero manual Kanban dragging, automatically re-opening #N with failing run URL + failure class whenever any post-merge/publish/live-origin or scheduled canary gate fails, transitioning to delivery:remediating on fix PR open, and stamping delivery:live-verified (plus auto-closing if reopened and recording verified live URL or package version + commit SHA) only when the repo-appropriate terminal gate passes (post-deploy-regression for SPAs/mirrors, publish-packages for npm packages/CLIs, main merge gate for pure docs/RFCs/non-deployed repos).",
+      "why": "Native Closes #N marks issues Done on merge before post-merge CI, publishing, or live-origin verification succeed, hiding broken releases inside closed tickets while manual board dragging drifts.",
+      "fixSuggestion": "Wire CI event-driven delivery:* state transitions via @build-once-spa/governance that enforce single-label mutual exclusion, auto-reopen #N on post-merge failure with run URL + failure class, and stamp delivery:live-verified with verified live URL/package version + commit SHA only after the terminal gate succeeds."
+    },
+    {
       "id": "RFC-002-CLOUD-AGNOSTIC-BOUNDARY",
       "rfc": "RFC-002",
       "section": "§3",

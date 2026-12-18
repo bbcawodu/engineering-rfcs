@@ -254,6 +254,41 @@ flowchart LR
     CHROME --> LIVE["Verified Live"]
 ```
 
+#### 10.12.5 Deterministic 5-State Ticket Delivery Lifecycle FSM (`MUST`)
+Native `Closes #N` closes an issue the instant a PR merges to `main`, falsely signaling *"Done / Live"* before post-merge `main` CI, package publishing, CDN propagation, or live-origin regression actually succeed—while manual Kanban dragging inevitably drifts. Every tracked issue **MUST** progress through a deterministic, CI-driven **5-state finite-state machine (FSM)** represented by strictly **one** active `delivery:*` label per issue:
+
+| State Label | Trigger / Semantics | Automated Issue & Timeline Action |
+| :--- | :--- | :--- |
+| **`delivery:in-progress`** | Initial feature PR opened linking `#N`. | Strip any prior `delivery:*` label; apply `delivery:in-progress`. |
+| **`delivery:merged-pending-prod`** | PR merged to `main`; awaiting post-merge `main` CI, package publish / static deploy, and live-origin regression. Code is merged, **NOT** yet live in prod. | Strip prior `delivery:*` label; apply `delivery:merged-pending-prod`. |
+| **`delivery:verification-failed`** | Deterministically entered whenever **any** post-merge gate fails (`main` merge gate, npm publish, `<origin>/version.json` SHA mismatch, deep-link fallback failure, or live headless-browser regression—including scheduled/canary live regressions). | Strip prior `delivery:*` label; apply `delivery:verification-failed`; **automatically re-open `#N`** (if GitHub auto-closed it via `Closes #N`); post exact failing run URL + failure class. |
+| **`delivery:remediating`** | Automatically entered when a fix PR is opened referencing a `delivery:verification-failed` issue, signaling active correction. | Strip `delivery:verification-failed`; apply `delivery:remediating`. Merging the fix PR transitions back to `delivery:merged-pending-prod`. |
+| **`delivery:live-verified`** | Terminal **Live-in-Prod** state, stamped **only** when the repository's terminal gate passes:<br>• **Deployable SPAs / Mirrors:** `post-deploy-regression` passes on the canonical live URL (`version.json` SHA match + deep-link fallback + `0` console/page/404 errors + `0px` overflow + critical probes).<br>• **Publishable Packages / CLIs:** `publish-packages` succeeds on the target npm registry.<br>• **Pure Docs / RFCs / Non-Deployed Repos:** `main` merge gate passes (prevents deadlocks). | Strip prior `delivery:*` label; apply `delivery:live-verified`; **auto-close `#N`** (if reopened during remediation); record verified live URL or package version + source commit SHA on the issue timeline. |
+
+```mermaid
+stateDiagram-v2
+    state "delivery:in-progress" as InProgress
+    state "delivery:merged-pending-prod" as MergedPendingProd
+    state "delivery:verification-failed" as VerificationFailed
+    state "delivery:remediating" as Remediating
+    state "delivery:live-verified" as LiveVerified
+
+    [*] --> InProgress: PR opened linking issue
+    InProgress --> MergedPendingProd: PR merged to main
+    MergedPendingProd --> LiveVerified: Terminal gate passed
+    MergedPendingProd --> VerificationFailed: Post-merge or live gate failed - auto-reopen
+    VerificationFailed --> Remediating: Fix PR opened referencing issue
+    Remediating --> MergedPendingProd: Fix PR merged to main
+    LiveVerified --> VerificationFailed: Scheduled canary live regression - auto-reopen
+    LiveVerified --> [*]
+```
+
+##### Four Structural Determinism Invariants (`MUST`)
+1. **Single-State Mutual Exclusion (`MUST`):** An issue **MUST** carry at most **one** active `delivery:*` label at any instant; every FSM transition atomically strips all other `delivery:*` labels so conflicting states (`delivery:merged-pending-prod` + `delivery:live-verified`) are impossible.
+2. **Zero Manual Dragging (`MUST`):** Delivery state transitions **MUST** be 100% CI event-driven (GitHub Actions workflows / `@build-once-spa/governance`), eliminating human Kanban drift.
+3. **Auto-Reopen on Post-Merge Failure (`MUST`):** Entering `delivery:verification-failed` **MUST** automatically re-open `#N` if `Closes #N` closed it on merge, ensuring broken deployments never hide inside closed tickets.
+4. **Immutable Timeline Audit Trail (`MUST`):** Every failure and terminal-verification transition **MUST** record verifiable machine evidence on the issue timeline (exact failing workflow run URL + failure class on `delivery:verification-failed`; verified canonical live URL or published npm package version + source commit SHA on `delivery:live-verified`).
+
 #### Quantitative Before-vs-After Impact Analysis
 *Baseline assumptions: 6–10 engineer org (`$135/hr` blended rate), `3–5` deployed SPAs/mirrors shipping `15–25` production releases/month, `$0` extra third-party SaaS spend (standard GitHub Actions + bundled headless Chromium).*
 
