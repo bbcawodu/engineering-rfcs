@@ -4,7 +4,7 @@
 
 **Copy-ready behavioral baseline contracts for Cinema Video Players, Browse/Catalog/Reader/Auth/Paywall surfaces, and Portfolio Live Demos — copy only the invariants matching surfaces your app actually ships.**
 
-[![RFC-005 v1.2](https://img.shields.io/badge/RFC--005-v1.2%20Active-0ea5e9.svg)](./README.md)
+[![RFC-005 v1.3](https://img.shields.io/badge/RFC--005-v1.3%20Active-0ea5e9.svg)](./README.md)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](./README.md#4-normative-tier-summary-opt-in-posture)
 [![Chapter](https://img.shields.io/badge/Chapter-02%20Surfaces-22c55e.svg)](#21-cinema-video-player-reference-contract)
 
@@ -92,6 +92,7 @@ Passing a single page-level viewport check (`document.documentElement.scrollWidt
 2. **Vertical Viewport Clipping:** Width-only breakpoints ignore short viewports (`height < 520px`, such as landscape phones, docked developer consoles, or split-screen laptops), clipping hero headlines, primary CTAs, and modal footers off-screen.
 3. **10-Foot TV & Console Spatial Mismatch:** Treating Smart TVs and living-room consoles as generic `1280px` desktops leaves sub-`48px` pointer hit targets and unnavigable top bars instead of D-pad-friendly collapsed icon rails.
 4. **Element-Level "Slop" Hidden Under `0px` Page Overflow:** A page can report `0px` horizontal document overflow while individual SVG `<text>` diagram labels overflow or kiss (`< 4px` inner margin) their enclosing `<rect>` containers, HTML buttons/pills/cards/headers silently clip or escape their parent bounding box, or content cards remain permanently stuck at `opacity: 0` after route loads or filter transitions.
+5. **Flash of Unstyled Content (FOUC) on First Paint:** Deferring base theme styling until JavaScript executes—or mounting critical stylesheets late in `<body>`—flashes a harsh white or unstyled Times New Roman frame on cold loads before hydration completes, breaking perceived polish before the user even interacts.
 
 ### Plain-Language Key Terms
 
@@ -100,6 +101,7 @@ Passing a single page-level viewport check (`document.documentElement.scrollWidt
 - **Continuous `0 → 1` Dogfooding Scale (`overrideScale ∈ [0, 1]`):** A normalized scalar mapping smoothly across `[minWidth, maxWidth]` (defaulting to `[320px, 1920px]` via `width = Math.round(320 + clamp01(t) * 1600)`), enabling both real-time DevTools/Workbench scrubber dogfooding and automated continuous-sweep E2E checks across mid-breakpoint transitions.
 - **Bidirectional Resize Invariant:** Shrinking a container below a breakpoint smoothly transitions to compact mobile layout, and growing it back past desktop width deterministically restores desktop layout—with **zero page reload** and **zero layout oscillation**.
 - **Element-Level Box-Containment Floor (Anti-Slop Gate):** Automated headless-browser assertions inspecting individual SVG `<text>`/`<rect>` geometry, HTML child-to-parent bounding rectangles, and post-transition card opacity across mobile, tablet, and desktop widths (and continuous `t ∈ [0, 1]` sweeps)—catching visual clipping that page-level `scrollWidth` misses.
+- **Zero-FOUC First Paint (`FOUC` — Flash of Unstyled Content):** Rendering the initial painted frame already styled in the app's target theme background, typography, and layout shell—using render-blocking inline critical theme CSS in `<head>` plus head-mounted stylesheets—so zero white or unstyled Times New Roman frames ever flash even before JavaScript boots.
 
 ### Normative Deterministic Display Matrix (`MUST` — `RFC-005-DISPLAY-MATRIX`)
 
@@ -138,6 +140,7 @@ Viewport-level `document.documentElement.scrollWidth <= window.innerWidth` is **
 1. **`0` SVG `<text>` Overflows or Margin Kissing (`MUST`):** Every visible SVG `<text>` label enclosed inside a `<rect>` node **MUST** sit strictly inside its enclosing `<rect>` with at least **`4px` of inner padding** on all sides (`textRect.left >= boxRect.left + 4`, `textRect.right <= boxRect.right - 4`, `textRect.top >= boxRect.top + 4`, `textRect.bottom <= boxRect.bottom - 4`).
 2. **`0` Escaping or Silently Clipped HTML Controls (`MUST`):** Zero visible HTML interactive controls, cards, pills, badges, or headers may escape their parent container bounds (`childRect.right > parentRect.right + 1`) or overflow horizontally inside a non-scrollable container (`el.scrollWidth > el.clientWidth + 1` where computed `overflow-x` is not intentionally `auto` or `scroll`).
 3. **`0` Visible Content Cards Stuck at `opacity: 0` (`MUST`):** After initial route load, viewport resize, or category/search filter switching settles, zero rendered content cards or primary section containers may remain trapped at computed `opacity === 0` (preventing broken scroll-reveal observers or interrupted filter animations).
+4. **Zero-FOUC First Paint (`MUST`):** User-facing HTML entrypoints **MUST** ship render-blocking inline critical theme CSS inside `<head>` (setting root theme surface/background, foreground text color, and font stack) paired with `<head>`-mounted stylesheets, verified in headless E2E / post-deploy checks **with JavaScript blocked** so `0` unstyled white or default Times New Roman frames ever flash prior to hydration.
 
 ```mermaid
 flowchart LR
@@ -152,7 +155,7 @@ flowchart LR
     MOB --> GATE
     DESK --> GATE
     HGT --> GATE
-    GATE --> FLOOR["0 SVG Text Overflows (<4px pad)\n0 HTML Box Escapes (>+1px)\n0 Cards Stuck at opacity: 0"]
+    GATE --> FLOOR["0 SVG Text Overflows (<4px pad)\n0 HTML Box Escapes (>+1px)\n0 Cards Stuck at opacity: 0\nZero-FOUC First Paint (JS-Blocked Check)"]
 ```
 
 ### Quantitative & Qualitative Before-vs-After Impact Analysis
@@ -244,6 +247,81 @@ flowchart LR
 > - **Exempt Scope (`N/A`):** Internal CLI plumbing, low-level compiler/AST internals, pure machine-readable JSON/OpenAPI/Protobuf schemas, backend-only microservices with zero human UI, and `< 2 week` throwaway prototypes are **explicitly exempt** from interactive quest bars and Grade 6–8 UI verb rewrites (though public READMEs for libraries still benefit from plain-English Key Terms and worked examples).
 > - **Anti-Patronizing Guardrail:** Never remove formal terminology, mathematical proofs, exact policy JSON, or keyboard shortcuts in the name of simplicity; always layer everyday verbs/analogies *beside* formal terms and keep guided quest bars 1-click dismissible.
 > - **Zero Modal Blocking:** Never trap visitors in multi-step full-screen "Next → Next → Next" overlay carousels that dim the entire app and prevent direct interaction.
+
+---
+
+## 2.6 Before & After Visual Evidence on UI Pull Requests (`SHOULD` — `MUST` When UI-Scoped)
+
+### Problem Statement
+
+Text-based Git diffs (`+padding: 12px 16px;`, `-grid-template-columns: ...`) are structurally blind to how pixels actually compose in a real browser. Without side-by-side visual evidence attached to UI-modifying Pull Requests, four recurring review failures degrade both engineering velocity and product craft:
+
+1. **Blind Approvals on Subtle Layout Bugs:** Reviewers cannot infer CSS spacing balance, header pill clipping, Dark/Light mode contrast regressions, z-index collisions, or mobile overlap fixes from raw CSS/HTML diffs—leading to rubber-stamped approvals that leak visual defects into `main`.
+2. **High Reviewer Local-Checkout Tax:** Diligent reviewers waste `10–25 minutes` per UI PR stashing local work, checking out the branch, installing dependencies, booting dev servers, and resizing browser viewports manually just to verify a `15-line` styling fix.
+3. **Blanket Ceremony Backlash (Inverse Failure Mode):** Requiring screenshots on backend APIs, CLI flags, IaC stacks, AST linters, or docs-only PRs creates pointless busywork and prompts teams to ignore the PR template altogether.
+4. **Repository Bloat from Committed Review PNGs:** Committing raw one-off PR review screenshots directly into Git history permanently inflates clone sizes and pollutes `main` diffs.
+
+### Plain-Language Key Terms
+
+- **Diff-Scoped Visual Trigger:** Activating the visual evidence requirement *only* when a PR's changed file list touches user-facing visual source files—so non-UI PRs incur zero extra steps.
+- **Before & After Visual Evidence:** Inline side-by-side (or stacked) screenshots embedded directly in the PR description showing the rendered surface **Before** (from `main` or canonical live origin) and **After** (from the PR branch), covering Desktop and Mobile viewports whenever layout or navigation chrome changes.
+- **Zero Git-History Bloat Invariant:** Hosting review screenshots outside the Git object database (GitHub PR drag-and-drop attachments, ephemeral Gist/evidence URLs, or preview deployment URLs) so `main` stays lean and fast to clone forever.
+
+### Normative Standard (`SHOULD` — `MUST` When UI-Scoped · `RFC-005-PR-VISUAL-EVIDENCE`)
+
+#### 1. Diff-Scoped Trigger ("When It Makes Sense")
+This invariant triggers **ONLY** when a Pull Request modifies one or more user-facing visual files matching:
+
+- `*.css` (and `**/*.css`)
+- `index.html` (and `**/index.html`)
+- `*Styles.ts` (and `**/*Styles.ts`)
+- `*Render*.ts` (and `**/*Render*.ts`)
+- `src/views/**`
+- `src/components/**`
+- `packages/ui-*/**`
+- `workbench/**`
+- `examples/*/src/**`
+
+**Explicit Exemptions (`N/A` — Zero Ceremony):** Pure backend services, CLI tools, IaC/AWS CDK stacks, governance/AST rules, test-only PRs, and docs-only PRs are **explicitly exempt** and **MUST NOT** be prompted or blocked for UI screenshots.
+
+#### 2. Required Evidence & Non-Visual Escape Hatch (`MUST` when UI-scoped)
+Every PR matching the diff-scoped visual trigger **MUST** provide either:
+
+- **Inline Before & After Screenshots:** A `## Before & After Visual Evidence` section in the PR description containing inline **Before** (from `main` or live origin) and **After** (from the PR branch) screenshots—capturing **both Desktop and Mobile viewports** whenever layout, responsive breakpoints, or navigation chrome change; **OR**
+- **Explicit Non-Visual Escape Hatch:** For pure non-visual refactors inside UI files (e.g., TypeScript type tightening, dead-code deletion, telemetry plumbing, or comment/JSDoc cleanup with zero pixel change), state **`No visual change: <1-line reason>`** in the PR description **or** apply the **`chore:no-ui-visual-change`** label.
+
+#### 3. Zero Git-History Bloat Invariant (`MUST`)
+PR review screenshots **MUST** be attached via zero-bloat hosted links:
+- GitHub PR drag-and-drop image attachments (`https://github.com/user-attachments/assets/...`),
+- Ephemeral Gist / dedicated evidence-branch raw URLs, or
+- Live preview deployment URLs paired with inline captures.
+
+Authors **MUST NOT** commit raw review PNGs/JPEGs into `main` Git history (long-lived documentation assets in `DEMO.md` or portfolio preview cards remain explicitly separate and curated).
+
+```mermaid
+flowchart LR
+    PR["Pull Request Opened"] --> SCOPE{"Diff touches UI visual files?\n(*.css, index.html, *Styles.ts, *Render*.ts,\nsrc/views/**, src/components/**,\npackages/ui-*/**, workbench/**, examples/*/src/**)"}
+    SCOPE -->|"No (Backend / CLI / IaC /\nGovernance / Tests / Docs)"| EXEMPT["Exempt (N/A)\nZero Visual Evidence Ceremony"]
+    SCOPE -->|"Yes (UI-Scoped PR)"| ESC{"Non-visual refactor\ninside UI file?"}
+    ESC -->|"Yes"| HATCH["Escape Hatch\n'No visual change: (1-line reason)'\nor label chore:no-ui-visual-change"]
+    ESC -->|"No (Visual / Layout Change)"| EVID["Add '## Before & After Visual Evidence'\nInline Before (main/live) + After (branch)\nDesktop + Mobile if layout/chrome changed"]
+    EVID --> HOST["Zero Git-History Bloat Check\nGitHub PR Attachments / Ephemeral Gist / Preview URL\n(NEVER commit raw review PNGs into main)"]
+```
+
+### Quantitative & Qualitative Before-vs-After Impact Analysis
+
+*Baseline assumptions: `6–10` engineer frontend/full-stack team (`$125/hr` blended rate), `~30–40` UI-touching PRs/month across `2–4` web/TV repos, conservative ranges.*
+
+| Dimension | Status Quo (Text-Only UI Diffs) | With Section 2.6 (Diff-Scoped Before & After Visual Evidence) | Conservative Annual / Operational Delta |
+| :--- | :--- | :--- | :--- |
+| **Reviewer Local Branch-Checkout Overhead** | `10–25 min` per UI PR pulling branches & resizing browsers (`~60–150 eng-hrs/yr`) | `< 2 min` visual inspection directly inside the GitHub PR thread (`~12–20 eng-hrs/yr`) | **`~45–130 eng-hrs/yr` (`$5.6K–$16.2K/yr`) reclaimed** |
+| **Escaped CSS Contrast, Clipping & Mobile Overlap Bugs** | Subtle spacing, dark/light contrast, and mobile wrap regressions slip past text-only diffs | Caught immediately in PR review before merge via side-by-side Desktop + Mobile proof | **Eliminates avoidable post-merge CSS hotfix churn** |
+| **Author Evidence Cost & Non-UI Friction** | `$0` baseline | `~1–2 min` per UI PR (auto-captured via headless E2E or quick screenshot drag-and-drop); **`0 min`** on non-UI PRs | **Payback immediate · `$0` SaaS fees · `0` bytes Git bloat** |
+
+> **Explicit Trade-Offs & Where *Not* to Adopt (`N/A` Exemptions):**
+> - **Strict Diff-Scoping:** Never apply this check to pure backend, CLI, IaC/CDK, governance/AST, test-only, or docs-only PRs.
+> - **Escape Hatch Integrity:** Honor `No visual change: <1-line reason>` / `chore:no-ui-visual-change` for pure refactors inside UI files so engineers never waste time taking identical screenshots.
+> - **Not a Replacement for Automated E2E:** Visual PR evidence accelerates human design/code review; structural containment (`Section 2.4`) and behavioral `[SPEC-*]` contracts (`Chapter 01`) remain enforced deterministically by automated headless Chromium gates.
 
 ---
 

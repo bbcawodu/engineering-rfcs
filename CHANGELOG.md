@@ -2,14 +2,30 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.17](https://img.shields.io/badge/Manifest-v2.17%20(42%20Rules)-22c55e.svg)](#v217--universal-cognitive-accessibility-standard--6-role-stakeholder-value-matrix-rfc-005-v12)
+[![Latest Manifest: v2.18](https://img.shields.io/badge/Manifest-v2.18%20(43%20Rules)-22c55e.svg)](#v218--before--after-visual-evidence-on-ui-prs--zero-fouc-first-paint-rfc-005-v13)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.18` — Before & After Visual Evidence on UI PRs & Zero-FOUC First Paint (`RFC-005` v1.3)
+
+**Manifest:** `43` executable rules mapped across `5` active RFC specifications (`RFC-001`..`RFC-005`), verified by `scripts/verify-manifest-parity.mjs`.
+
+- **Added `RFC-005` (`v1.3`) `Section 2.6` — Before & After Visual Evidence on UI Pull Requests (`SHOULD` — `MUST` when UI-scoped):**
+  - **Problem-First Framing:** Code diffs alone cannot prove CSS spacing, header clipping, Dark/Light contrast, or mobile overlap fixes—reviewers otherwise waste `10–25 min/PR` checking out branches locally or approve broken visuals blindly.
+  - **Diff-Scoped Trigger ("When It Makes Sense"):** Applies **only** when a PR touches user-facing visual files (`*.css`, `index.html`, `*Styles.ts`, `*Render*.ts`, `src/views/**`, `src/components/**`, `packages/ui-*/**`, `workbench/**`, `examples/*/src/**`). Explicitly **exempts** pure backend, CLI, IaC/CDK, governance/AST, test-only, and docs-only PRs.
+  - **Required Evidence & Escape Hatch:** UI-touching PRs include a `## Before & After Visual Evidence` section with inline **Before** (`main`/live) and **After** (branch) screenshots (Desktop + Mobile when layout/chrome changes), OR declare `No visual change: <1-line reason>` / apply `chore:no-ui-visual-change` for pure non-visual refactors inside UI files.
+  - **Zero Git-History Bloat Invariant:** Screenshots **MUST** be attached via GitHub PR drag-and-drop attachments, ephemeral Gist/evidence URLs, or preview URLs—never commit raw review PNGs into `main` history.
+  - **Rule Mapped in `rules/rfc-manifest.json`:** Added `RFC-005-PR-VISUAL-EVIDENCE` (`tier: "SHOULD"`, `weight: 5`, `section: "RFC-005 §2.6"`).
+- **Tightened `RFC-005` `Section 2.4` with Zero-FOUC First Paint (`MUST` for User-Facing Frontends):**
+  - Requires render-blocking inline critical theme CSS in `<head>` plus `<head>`-mounted stylesheets verified in headless E2E / post-deploy checks **with JavaScript blocked** so `0` white or default Times New Roman unstyled frames ever flash prior to hydration (updated `RFC-005-BOX-CONTAINMENT` rubric).
+- **Synchronized Ecosystem Governance Docs:** Updated `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `docs/TECH_STACK_ONBOARDING.md`, `rfcs/rfc-005/README.md`, `rfcs/rfc-005/01-canonical-product-spec-schema.md`, `rfcs/rfc-005/02-media-and-surface-contracts.md`, and `rfcs/rfc-005/03-ci-cd-architecture-and-contribution-sync.md` to `v2.18` (`43` rules).
 
 ---
 
