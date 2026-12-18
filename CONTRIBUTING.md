@@ -5,12 +5,12 @@
 **Problem-first RFC 2119 specification authoring, predicate-tier discipline, 4-pillar synchronization, and downstream npm/AWS rollout governance.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![RFC-001 v2.10](https://img.shields.io/badge/RFC--001-v2.10-0ea5e9.svg)](./rfcs/rfc-001/README.md)
+[![RFC-001 v2.11](https://img.shields.io/badge/RFC--001-v2.11-0ea5e9.svg)](./rfcs/rfc-001/README.md)
 [![RFC-002 v1.5](https://img.shields.io/badge/RFC--002-v1.5-6366f1.svg)](./rfcs/rfc-002/README.md)
 [![RFC-003 v1.7](https://img.shields.io/badge/RFC--003-v1.7-10b981.svg)](./rfcs/rfc-003/README.md)
-[![RFC-004 v1.0](https://img.shields.io/badge/RFC--004-v1.0%20AI%20Policy-f59e0b.svg)](./rfcs/rfc-004/README.md)
+[![RFC-004 v1.1](https://img.shields.io/badge/RFC--004-v1.1%20AI%20Policy-f59e0b.svg)](./rfcs/rfc-004/README.md)
 [![RFC-005 v1.0](https://img.shields.io/badge/RFC--005-v1.0%20Thin%20Product%20Spec-22c55e.svg)](./rfcs/rfc-005/README.md)
-[![Manifest: v2.13 (37 Rules)](https://img.shields.io/badge/Manifest-v2.13%20(37%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
+[![Manifest: v2.14 (38 Rules)](https://img.shields.io/badge/Manifest-v2.14%20(38%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
 
 **Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md)
 
@@ -55,11 +55,11 @@ For complete end-to-end setup across Node `>= 22.18` (`.nvmrc`), `gh` CLI, Verda
 
 Only trigger a full **4-Pillar Sync** when a real contract, IAM boundary, or package-hygiene invariant changes (skip ceremony for typos or clarifications):
 
-1. **Land the RFC update** here in `bbcawodu/engineering-rfcs`, update [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) with any new deterministic pattern/metric/AST rules or advisory rubrics, bump the document version header (`v2.13`), and push an immutable Git tag (`git tag v2.13 && git push origin v2.13`).
-   - **Pinning rule (`RFC-001 §10.5`):** Downstream hard-fail CI merge gates pin immutable tags (`--ref v2.13`) so upstream edits never break unrelated PRs mid-flight; floating `main` is strictly `--warn-only`.
+1. **Land the RFC update** here in `bbcawodu/engineering-rfcs`, update [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) with any new deterministic pattern/metric/AST rules or advisory rubrics, bump the document version header (`v2.14`), and push an immutable Git tag (`git tag v2.14 && git push origin v2.14`).
+   - **Pinning rule (`RFC-001 §10.5`):** Downstream hard-fail CI merge gates pin immutable tags (`--ref v2.14`) so upstream edits never break unrelated PRs mid-flight; floating `main` is strictly `--warn-only`.
 2. **Enforce in Layer 0 (`build-once-spa/Build-Once-SPA-Platform`):** Add the AST check to `@build-once-spa/deploy-cli` or IAM assertion to `@build-once-spa/cdk-spa-preview`, bump package versions, and merge to `main` so `publish-packages.yml` publishes to `npmjs.org` automatically via Org `NPM_TOKEN`.
 3. **Roll out to Layer 1 (`openwebclient/openwebclient`):** Adopt the updated `@build-once-spa/*` tooling, apply the refactor, bump `@openwebclient/*` + `shared-browser-client-components`, and merge to `main` for automated topological `npmjs.org` publishing.
-4. **Roll out to Layer 2 (`best-media-software-system-ever`, `openclient-security-plane` & `bbcawodu/portfolio`):** Sync to the newly published `npmjs.org` versions, update AWS CDK stacks (`npx aws-cdk diff` + `npm run test:cdk`), verify zero-cost local + wire checks pass, and confirm the **Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate** ([`RFC-001 Section 10.12`](./rfcs/rfc-001/04-testing-and-merge-gates.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must)) passes on every deployed public origin (`main` CI + `<origin>/version.json` SHA parity polling + deep-link HTML fallback + live headless Chromium smoke).
+4. **Roll out to Layer 2 (`best-media-software-system-ever`, `openclient-security-plane` & `bbcawodu/portfolio`):** Sync to the newly published `npmjs.org` versions, update AWS CDK stacks (`npx aws-cdk diff` + `npm run test:cdk`), verify zero-cost local + wire checks pass, and confirm the **Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate** ([`RFC-001 Section 10.12`](./rfcs/rfc-001/04-testing-and-merge-gates.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must)) passes on every deployed public origin and transitions linked issues to `delivery:live-verified` via the **Deterministic 5-State Delivery FSM** ([`Section 10.12.5`](./rfcs/rfc-001/04-testing-and-merge-gates.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
 
 ---
 
@@ -80,7 +80,7 @@ node scripts/verify-manifest-parity.mjs
 AI coding assistants are welcome when governed by [**RFC-004 — AI Usage, Agentic Governance & Verification Invariants**](./rfcs/rfc-004/README.md):
 - **Human Ownership (`MUST`):** You are responsible for reviewing every AI-generated line, running verification commands *after* your final edit, and ensuring zero fabricated URLs, benchmarks, or placeholder stubs (`TODO: implement`).
 - **Privacy & IP Boundary (`MUST`):** Never paste secrets, `.env` files, PII, or proprietary former-employer code into prompts or commits.
-- **Deterministic Merge Gates (`MUST`):** All blocking CI gates remain deterministic (`verify-manifest-parity.mjs`, `lint`, `rfc-score`); any AI reviewer stays strictly advisory.
+- **Deterministic Merge Gates & Closed-Loop Supervision (`MUST`):** All blocking CI gates remain deterministic (`verify-manifest-parity.mjs`, `lint`, `rfc-score`); any AI reviewer stays strictly advisory. Neither humans nor AI agents claim live completion until the CI-driven 5-state Delivery FSM stamps `delivery:live-verified` ([`RFC-004 Section 3.7`](./rfcs/rfc-004/README.md#37-closed-loop-ai-agent-supervision-eliminating-hallucinated-done-must)).
 - **Single-Source Agent Contract (`SHOULD`):** Follow the repository root [`AGENTS.md`](./AGENTS.md) and keep diffs focused on one atomic issue without drive-by rewrites.
 
 ## 6. Opt-In Product & Experience Contracts (`RFC-005`)
