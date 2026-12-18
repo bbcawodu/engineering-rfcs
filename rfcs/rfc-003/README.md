@@ -70,6 +70,7 @@
 
 ### 2.3 Per-Function Least-Privilege IAM & OIDC Boundaries (`MUST`)
 - Every Lambda function **MUST** own an isolated IAM role with **zero** wildcard actions (`*` / `service:*`) and **zero** wildcard resources (`*`).
+  - **Reasoned exception (`rfc-allow`):** a few AWS APIs mandate `Resource: "*"` (e.g., `sts:GetServiceBearerToken`, which must be scoped by an `sts:AWSServiceName` condition instead). Suppress the scanner for exactly that line with `// rfc-allow RFC-003-NO-WILDCARD-IAM: <non-empty reason>` on the line directly above it. The reason is required (an empty reason never suppresses), scope is the next line only and only that rule ID, and every active `rfc-allow` is reviewed in the RFC-004 §4.5 Goodhart audit. Never obfuscate code to dodge the pattern.
 - DynamoDB single-table access **MUST** be restricted via `ForAllValues:StringLike` on `dynamodb:LeadingKeys` (`DEVICE#*`/`TOKEN#*` vs. `LEASE#*` vs. `VAULT#*`) paired with `Null: { "dynamodb:LeadingKeys": "false" }` so missing-key requests never evaluate vacuously true.
 - Serverless Lambda runtimes **MUST** track active LTS releases (**Node.js 24 `NODEJS_24_X`** or newer) and migrate proactively before AWS deprecation windows.
 - Asymmetric signing KMS keys (`SIGN_VERIFY`) and symmetric vault encryption KMS keys (`ENCRYPT_DECRYPT`, automatic key rotation enabled) **MUST** be separate keys with non-overlapping IAM grants.
