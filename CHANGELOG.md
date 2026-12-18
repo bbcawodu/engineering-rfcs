@@ -2,14 +2,27 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.11](https://img.shields.io/badge/Manifest-v2.11%20(33%20Rules)-22c55e.svg)](#v211--elite-device-lab-drm-memory--wake-lock-hardening-rfc-003-section-28)
+[![Latest Manifest: v2.12](https://img.shields.io/badge/Manifest-v2.12%20(36%20Rules)-22c55e.svg)](#v212--opt-in-executable-product--experience-specification-contract-rfc-005-v10)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.12` — Opt-In Executable Product & Experience Specification Contract (`RFC-005` v1.0)
+
+**Manifest:** `36` executable rules mapped across `5` active RFC specifications (`RFC-001`..`RFC-005`), verified by `scripts/verify-manifest-parity.mjs`.
+
+- **Added `RFC-005` (`v1.0`) — Opt-In Executable Product & Experience Specification Contract *(Thin Product Contract — Hub + 3 Chapters)*:**
+  - Introduces a lightweight, strictly opt-in `spec/product-spec.json` (`5–15` behavioral `SPEC-VIS`/`INT`/`BIZ`/`PERF` invariants bound directly to headless E2E test tags) for user-facing product/app repositories—explicitly exempt (`N/A`) for pure utility libraries, CLIs, IaC-only stacks, and `< 2 week` prototypes, with zero brittle pixel-diff or aesthetic lock-in.
+  - **Chapter 01 (`01-canonical-product-spec-schema.md`):** Full Configuration & Data Contract for `spec/product-spec.json` (`schemaVersion: "1.0"`), In-Scope vs. Out-of-Scope behavioral matrix, optional `docs/PRODUCT_SPEC.md` prose view, and frictionless single-PR amendment workflow.
+  - **Chapter 02 (`02-media-and-surface-contracts.md`):** Copy-ready reference contracts for Cinema Video Players (integrated viewport HUD `SPEC-VIS-001`, edge-to-edge fullscreen continuity `SPEC-VIS-002`, auto-hide + caption glide `SPEC-VIS-003`, dual-mode Desktop keyboard + 10-foot LRUD parity `SPEC-INT-001`, structured 4-state subtitle diagnostics `SPEC-BIZ-001`), Browse/Catalog/Reader/Auth/Paywall surfaces, and Portfolio Live Demo parity.
+  - **Chapter 03 (`03-ci-cd-architecture-and-contribution-sync.md`):** Zero-cost skip for non-opted-in repos, `< 50ms` schema + test-tag binding validation, thin PR template checkbox, and `RFC-004` + `AGENTS.md` AI guardrails (read before edit, never silently weaken `SPEC-*` invariants).
+  - **Tier 2 (`SHOULD`) Advisory Rules Mapped in `rules/rfc-manifest.json`:** `RFC-005-PRODUCT-SPEC-CONTRACT`, `RFC-005-PLAYER-CONTROLS-INTEGRATED`, and `RFC-005-SUBTITLE-DIAGNOSTICS`.
 
 ---
 

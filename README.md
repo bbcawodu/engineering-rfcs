@@ -6,9 +6,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#active-rfc-index)
-[![Active RFCs: 4](https://img.shields.io/badge/Active%20RFCs-4-22c55e.svg)](#active-rfc-index)
+[![Active RFCs: 5](https://img.shields.io/badge/Active%20RFCs-5-22c55e.svg)](#active-rfc-index)
 
-**Jump to:** &nbsp; [**📐 RFC-001: Style & Testing →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003: Zero-Trust IAM & APIs →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🤖 RFC-004: AI Governance →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](./CONTRIBUTING.md)
+**Jump to:** &nbsp; [**📐 RFC-001: Style & Testing →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003: Zero-Trust IAM & APIs →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🤖 RFC-004: AI Governance →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005: Product Spec →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](./CONTRIBUTING.md)
 
 </div>
 
@@ -34,6 +34,7 @@
 | **[RFC-002](./rfcs/rfc-002/README.md)** | Cloud-Agnostic Build-Once Runtime Base-Path, Subpath Edge Routing, Preview SEO Isolation, Toolchain Pinning, Inspectable npm Packages & Smart TV Delivery | `Active (v1.5)` | `@build-once-spa/{runtime-base-path,vite,cdk-spa-preview,deploy-cli,npm-publisher}` + `.nvmrc` pinning + portable `SpaHostingSpec` + `.d.ts.map`/`src/` tarball inspectability + RTL/viewport-clamped overlays + `X-Robots-Tag` + local edge simulator |
 | **[RFC-003](./rfcs/rfc-003/README.md)** | Cloud-Agnostic Zero-Trust Auth, Client API Consumption Standards, Least-Privilege IAM, Partner Fan-Out, Denial-of-Wallet & Device-Lab Hardening Boundaries | `Active (v1.7)` | Vendor-neutral `CloudSecurityPlaneSpec` ports + AWS CDK IAM/DLQ assertions (`0` wildcard `*`, `dynamodb:LeadingKeys`, split KMS keys, `kid` JWKS rotation), ES2017-safe `HttpApiError.cause` + terminal-4xx session isolation + OpenAPI 3.1 parity, OIDC Permission Boundary, and 16 Smart TV / WebView device-lab hardening invariants including FairPlay cert TTL, NTP clock-skew detection, `TextTrack` cue cleanup, bounded QoE ring buffers, MSE low-memory recovery & Screen Wake Lock ([Section 2.8 — Device-Lab Hardening](./rfcs/rfc-003/README.md#28-device-lab--hardware-certification-hardening-invariants-must--should)) |
 | **[RFC-004](./rfcs/rfc-004/README.md)** | AI Usage, Agentic Governance, Contribution Guidelines & Verification Invariants | `Active (v1.0)` | [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) (`RFC-004-NO-PLACEHOLDER-STUBS`, privacy/no-fabrication, accountability/anti-slop) + `@build-once-spa/governance` (`lint`, `check-pr`) + repo `AGENTS.md` + `CONTRIBUTING.md` AI policy |
+| **[RFC-005](./rfcs/rfc-005/README.md)** | Opt-In Executable Product & Experience Specification Contract *(Thin Product Contract — Hub + 3 Chapters)* | `Active (v1.0)` | Opt-in repo-local `spec/product-spec.json` (`5–15` behavioral `SPEC-VIS`/`INT`/`BIZ`/`PERF` invariants bound to headless E2E tests — `N/A` for non-UI libraries/CLIs/IaC, zero pixel-diff lock-in) + [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) (`RFC-005-*` advisory rules) |
 
 ---
 
@@ -45,6 +46,7 @@ flowchart TD
     RFC2["RFC-002: Cloud-Agnostic Build-Once SPA & Inspectable Packages (v1.5)"] --> GATE
     RFC3["RFC-003: Zero-Trust Auth, APIs, IAM & Device-Lab Hardening (v1.7)"] --> GATE
     RFC4["RFC-004: AI Usage, Agentic Governance & Verification (v1.0)"] --> GATE
+    RFC5["RFC-005: Opt-In Thin Product Contract (v1.0)"] --> GATE
     GATE --> R1["Delivery Platform & Tooling"]
     GATE --> R2["Modular Client Components"]
     GATE --> R3["Multi-Target Media Composer"]
@@ -57,7 +59,7 @@ flowchart TD
 
 1. **Draft:** Problem statement, baseline costs, explicit invariants, and rejected alternatives reviewed before implementation.
 2. **Active:** Backed by automated AST, CDK, coverage, hero-tab, link, or wire-protocol assertions so invariants cannot silently regress.
-3. **Amended (Design-Shift Trigger):** Versioned (`v2.0` → `v2.1` → `v2.2` → `v2.3` → `v2.4` → `v2.5` → `v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11`) whenever a **significant shift in design thinking** is detected—such as reframing procedural rules into mechanical invariants, tightening boundary contracts, or weakening overly rigid `MUST` rules into `SHOULD` heuristics. Every amendment ships with:
+3. **Amended (Design-Shift Trigger):** Versioned (`v2.0` → `v2.1` → `v2.2` → `v2.3` → `v2.4` → `v2.5` → `v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12`) whenever a **significant shift in design thinking** is detected—such as reframing procedural rules into mechanical invariants, tightening boundary contracts, or weakening overly rigid `MUST` rules into `SHOULD` heuristics. Every amendment ships with:
    - The **Problem & Shift Delta** (what changed and why),
    - **Hard Invariants (`MUST`) vs. Soft Heuristics (`SHOULD`)** (preventing Goodhart's Law / proxy gaming),
    - **4-Pillar Invariant Synchronization (IaC + RFC + Repo Changes + AI Tooling):** Synchronize CDK/CI workflows, normative RFC clauses, granular repo changes, and local/portable AI tooling + mechanical auditors so invariants never strand in chat or docs alone, and
@@ -69,10 +71,11 @@ flowchart TD
 
 ## Where to Go Next
 
-- **Status:** You are at the **Engineering RFC Hub** (starting point for all 4 active specifications).
+- **Status:** You are at the **Engineering RFC Hub** (starting point for all 5 active specifications).
 - **Recommended Reading Order:**
   1. [**Start with RFC-001: Style, Architecture & Testing (Hub + 5 Chapters) →**](./rfcs/rfc-001/README.md)
   2. [**Then RFC-002: Build-Once Multi-Surface SPA Delivery →**](./rfcs/rfc-002/README.md)
   3. [**Then RFC-003: Zero-Trust Auth, Client APIs & Serverless IAM →**](./rfcs/rfc-003/README.md)
   4. [**Then RFC-004: AI Usage, Agentic Governance & Verification Invariants →**](./rfcs/rfc-004/README.md)
+  5. [**Then RFC-005: Opt-In Executable Product & Experience Specification Contract (Hub + 3 Chapters) →**](./rfcs/rfc-005/README.md)
 - **Need to enforce these in CI right away?** Inspect the machine-readable [**Executable Rule Manifest (`rules/rfc-manifest.json`) →**](./rules/rfc-manifest.json) or read [**CONTRIBUTING.md →**](./CONTRIBUTING.md).

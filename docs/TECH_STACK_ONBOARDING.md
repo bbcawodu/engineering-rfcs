@@ -191,8 +191,9 @@ npm run test:cdk
 1. **Zero-Framework Web Components & TV Memory/Size Budgets:**
    - `openwebclient` enforces `bench:tv <= 175 KB` gzip (`fullLibrary`), ES2017 `./legacy` bundles, `file://` + `#/` fallback, `createViewportReclaimer` hysteresis eviction with D-pad focus pinning, and RTL-safe CSS logical properties.
    - Keep static demo seed fixtures under `__fixtures__/` so production bundles stay lean.
-2. **3-Viewport Visual Baselines & Cinema-Grade UI Craft (`RFC-001 Section 10.8`):**
+2. **3-Viewport Visual Baselines, Opt-In Thin Product Contracts (`RFC-005`) & Cinema-Grade UI Craft (`RFC-001 Section 10.8`):**
    - Run headless Chromium visual + Shadow-DOM WCAG checks across Desktop (`1440×900`), Smart TV 10-foot (`1280×720`), and Mobile (`390×844`) viewports before merging UI changes.
+   - User-facing product/app repos (exempt for pure libraries, CLIs, and IaC repos) may opt into [**RFC-005 — Thin Product Contract**](../rfcs/rfc-005/README.md) via a lean `spec/product-spec.json` (`5–15` behavioral `SPEC-*` invariants for viewport HUD/fullscreen continuity, dual-mode keyboard/LRUD parity, and structured diagnostics bound directly to headless E2E tests—zero brittle pixel-diff lock-in).
 3. **Living-Room Smart TV Packaging & Sideloading:**
    - **Samsung Tizen (`.wgt`):** Build the `dist-tizen` target, sign with a Tizen Studio distributor certificate (`tizen package -t wgt`), connect to the TV in Developer Mode (`sdb connect <TV_IP>`), and install via `tizen install`.
    - **LG webOS (`.ipk`):** Build the `dist-webos` target, package with `ares-package`, pair the Developer Mode app (`ares-setup-device`), and sideload with `ares-install`.
@@ -204,7 +205,7 @@ npm run test:cdk
 
 ### Layered AI Operating Contract (`RFC-004`)
 - **Normative Specification ([`RFC-004`](../rfcs/rfc-004/README.md)):** Defines Tier 1 (`MUST`) evidence-first verification, secret/IP privacy boundaries, human accountability on irreversible boundaries, deterministic-only CI gates (`FM-2`), zero fabrication, and zero production placeholder stubs, alongside Tier 2 (`SHOULD`) PR disclosure, single-source `AGENTS.md`, anti-slop diff budgets, and token efficiency.
-- **Repository-Scoped (`AGENTS.md` + `rules/rfc-manifest.json`):** Travels with every Git checkout so any AI assistant (CLI, IDE, CI review bot) enforces the same standards automatically.
+- **Repository-Scoped (`AGENTS.md` + `rules/rfc-manifest.json` + optional `spec/product-spec.json`):** Travels with every Git checkout so any AI assistant (CLI, IDE, CI review bot) enforces the same engineering standards and opt-in product invariants automatically.
 - **Cross-Surface Portable Profile:** Keep personal/portable AI assistant profiles secret-free and distilled (`<= 1 page`), referencing public standards without leaking local filesystem paths or private credentials.
 
 ### Mandatory Living Freshness Update Triggers (`RFC-001 Section 10.9`)

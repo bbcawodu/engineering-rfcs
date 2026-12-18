@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "version": "v2.11",
+  "version": "v2.12",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.9, RFC-002 v1.5, RFC-003 v1.7, and RFC-004 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
+  "description": "Machine-readable RFC-001 v2.9, RFC-002 v1.5, RFC-003 v1.7, RFC-004 v1.0, and RFC-005 v1.0 (Opt-In Thin Product Contract) compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -506,6 +506,51 @@
       "rubric": "Verify that AI-assisted PRs remain narrowly scoped to one atomic issue (zero unrequested drive-by rewrites or tautological comments), include concrete post-edit test/build verification evidence, preserve human approval on irreversible boundaries, and keep repo AGENTS.md and CONTRIBUTING.md aligned with RFC-004.",
       "why": "Unreviewed AI-generated bloat inflates human review cost 2x-4x and lets subtle architectural regressions slip into main.",
       "fixSuggestion": "Trim unrelated diff churn, verify tests after the final edit, confirm human comprehension of every line, and check the PR template AI verification box."
+    },
+    {
+      "id": "RFC-005-PRODUCT-SPEC-CONTRACT",
+      "rfc": "RFC-005",
+      "section": "§1.3",
+      "title": "Opt-In Thin Product Contract (spec/product-spec.json) bound to behavioral E2E tests (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.12/rfcs/rfc-005/01-canonical-product-spec-schema.md#13-explicit-configuration--data-contract-specproduct-specjson",
+      "tier": "SHOULD",
+      "weight": 4,
+      "appliesTo": ["spec/product-spec.json", "apps/*/spec/product-spec.json", "tests/e2e/**/*.ts", "src/views/**/*.ts"],
+      "exclude": ["**/*.d.ts"],
+      "engine": "semantic",
+      "rubric": "For user-facing web/TV product repositories that opt into RFC-005 (explicitly exempt for non-UI libraries, CLIs, IaC-only stacks, and <2 week prototypes), verify spec/product-spec.json stays lean (5-15 behavioral SPEC-VIS/INT/BIZ/PERF invariants with zero hex-color or brittle pixel-diff lock-in), conforms to schemaVersion 1.0, binds every blocking:true invariant to an existing automated E2E test tag, and prevents AI agents from silently deleting or weakening invariants without explicit human approval.",
+      "why": "Code-level unit tests and linters miss end-to-end UX, layout, fullscreen, and input regressions, while heavyweight pixel-diff specs stifle legitimate visual iteration; a thin opt-in behavioral contract protects critical user journeys at near-zero maintenance cost.",
+      "fixSuggestion": "Maintain a lean 5-15 entry spec/product-spec.json in user-facing product repos with each blocking invariant bound to a real headless E2E test tag ([SPEC-*]), and skip entirely on non-UI library/CLI/IaC repos."
+    },
+    {
+      "id": "RFC-005-PLAYER-CONTROLS-INTEGRATED",
+      "rfc": "RFC-005",
+      "section": "§2.1",
+      "title": "Media player integrated viewport HUD, fullscreen continuity, auto-hide caption glide & dual-mode keyboard/LRUD parity (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.12/rfcs/rfc-005/02-media-and-surface-contracts.md#21-cinema-video-player-reference-contract",
+      "tier": "SHOULD",
+      "weight": 4,
+      "appliesTo": ["src/views/**/*player*.ts", "src/components/**/*player*.ts", "packages/*player*/src/**/*.ts", "tests/e2e/**/*player*.ts"],
+      "exclude": ["**/*.d.ts"],
+      "engine": "semantic",
+      "rubric": "For cinema video player surfaces, verify primary transport controls render overlaid inside the active video viewport bounding box (SPEC-VIS-001), stay contained inside document.fullscreenElement edge-to-edge during fullscreen (SPEC-VIS-002), auto-hide cleanly while gliding captions clear of the scrub bar with 0.00 CLS (SPEC-VIS-003), and honor both Desktop keyboard shortcuts (outside text inputs/IME composition) and 10-foot Smart TV LRUD focus traversal with post-overlay focus recovery (SPEC-INT-001).",
+      "why": "Detached transport bars, missing fullscreen controls, hijacked text inputs, and broken LRUD focus break core video playback even when unit tests and TypeScript compilation pass.",
+      "fixSuggestion": "Mount the HUD and caption layer inside the shared fullscreen player stage container, bind Desktop shortcuts with input/IME guards alongside LRUD focus navigation, and verify with tagged headless E2E assertions."
+    },
+    {
+      "id": "RFC-005-SUBTITLE-DIAGNOSTICS",
+      "rfc": "RFC-005",
+      "section": "§2.1",
+      "title": "Structured 4-state subtitle and track failure diagnostics (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.12/rfcs/rfc-005/02-media-and-surface-contracts.md#21-cinema-video-player-reference-contract",
+      "tier": "SHOULD",
+      "weight": 4,
+      "appliesTo": ["src/**/*subtitle*.ts", "src/**/*caption*.ts", "src/**/*player*.ts", "packages/*player*/src/**/*.ts"],
+      "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**"],
+      "engine": "semantic",
+      "rubric": "Verify subtitle and caption track loaders distinguish expected source-unavailable (info severity, non-alarming UI state) from actionable fetch-error (HTTP/network/CORS), parse-error (malformed VTT/SRT/TTML), and render-error (cue/overlay mount fault) states without silently swallowing exceptions or collapsing actionable failures into a generic off state (SPEC-BIZ-001).",
+      "why": "Silent subtitle failures hide real network, parser, and overlay bugs behind an ambiguous off-state while causing false-positive error noise when a title genuinely lacks subtitles.",
+      "fixSuggestion": "Emit a typed 4-state diagnostic result (source-unavailable | fetch-error | parse-error | render-error) with appropriate log severity and user-facing status feedback, backed by wire-stubbed E2E tests."
     }
   ]
 }
