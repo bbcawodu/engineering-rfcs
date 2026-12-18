@@ -4,7 +4,7 @@
 
 **Section 10 — Expressive behavioral specs, 4-quadrant matrix, 3-tier pyramid, coverage safety floors, and GitHub rulesets.**
 
-![RFC-001 v2.10](https://img.shields.io/badge/RFC--001-v2.10%20Active-0ea5e9.svg)
+![RFC-001 v2.11](https://img.shields.io/badge/RFC--001-v2.11%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04%20Testing%20%26%20Gates-22c55e.svg)
 
@@ -254,21 +254,71 @@ flowchart LR
     CHROME --> LIVE["Verified Live"]
 ```
 
-#### Quantitative Before-vs-After Impact Analysis
-*Baseline assumptions: 6–10 engineer org (`$135/hr` blended rate), `3–5` deployed SPAs/mirrors shipping `15–25` production releases/month, `$0` extra third-party SaaS spend (standard GitHub Actions + bundled headless Chromium).*
+#### 10.12.5 Deterministic 5-State Ticket Delivery Lifecycle FSM (`MUST`)
 
-| Dimension | Status Quo (PR-Green-Only + Manual Spot Check) | With Section 10.12 Post-Merge & Post-Deploy Live Gate | Conservative Annual Delta |
+##### Plain-Language Problem (For Both Engineers & Product Designers)
+Native `Closes #N` closes an issue the instant a Pull Request merges to `main`. In real multi-repo teams, that creates a credibility gap for **product designers, PMs, QA, and autonomous AI agents**: a ticket flips to *"Closed / Done"* even while post-merge `main` CI is red, an npm package publish failed, a CDN wrapper mirror is still serving yesterday's build, or the live production URL has a layout/console regression. Meanwhile, asking humans to manually drag Kanban cards across *"Merged"*, *"QA"*, and *"Live"* columns drifts within days.
+
+The **Deterministic 5-State Ticket Delivery Lifecycle FSM** *(plain language: an automated 5-step status badge updated strictly by CI—never manual dragging)* guarantees that any engineer, product designer, or AI orchestrator can glance at a single issue badge and know with **100% certainty** whether a change is still in flight, merged-but-not-yet-live, broken post-merge, actively being fixed, or truly **verified live in production**.
+
+##### The Five Mutually Exclusive `delivery:*` States (`MUST`)
+Every tracked issue **MUST** carry **strictly one** active `delivery:*` label at any moment:
+
+| # | State Label | Plain-Language Meaning (Product & Engineering) | Automated Trigger & Issue/Timeline Action |
+| :-: | :--- | :--- | :--- |
+| **1** | **`delivery:in-progress`** | *"Work is actively under review in an open PR."* | Initial feature PR opened linking `#N`. Atomically strip any prior `delivery:*` label and apply `delivery:in-progress`. |
+| **2** | **`delivery:merged-pending-prod`** | *"Code merged to `main`, NOT yet proven live in prod."* | PR merged to `main`; awaiting post-merge `main` CI, package publish / static deploy, and live-origin regression. Atomically swap label to `delivery:merged-pending-prod`. |
+| **3** | **`delivery:verification-failed`** | *"Merged code broke post-merge, publish, or live prod—auto-reopened for action."* | Deterministically entered whenever **any** post-merge gate fails (`main` merge gate, npm publish, `<origin>/version.json` SHA mismatch, deep-link fallback failure, live headless-browser regression, or scheduled/canary live regression). **Automatically re-opens `#N`** (if GitHub auto-closed it on `Closes #N`) and posts the exact failing workflow run URL + failure class. |
+| **4** | **`delivery:remediating`** | *"A fix PR is actively open to resolve the post-merge failure."* | Automatically entered when a fix PR is opened referencing a `delivery:verification-failed` issue. Merging the fix PR transitions the issue back to `delivery:merged-pending-prod`. |
+| **5** | **`delivery:live-verified`** | *"Verified live in production with clickable proof—safe for design/QA sign-off."* | Terminal **Live-in-Prod** state, stamped **only** when the repository's terminal gate passes:<br>• **Deployable SPAs / Mirrors:** `post-deploy-regression` passes against the canonical live URL (`version.json` SHA match + deep-link fallback + `0` console/page/404 errors + `0px` overflow + critical probes).<br>• **Publishable Packages / CLIs:** `publish-packages` succeeds on the target npm registry.<br>• **Pure Docs / RFCs / Non-Deployed Repos:** `main` merge gate passes (prevents deadlocks).<br>Auto-closes `#N` (if reopened during remediation) and records the verified live URL or package version + source commit SHA on the issue timeline. |
+
+```mermaid
+stateDiagram-v2
+    state "delivery:in-progress" as InProgress
+    state "delivery:merged-pending-prod" as MergedPendingProd
+    state "delivery:verification-failed" as VerificationFailed
+    state "delivery:remediating" as Remediating
+    state "delivery:live-verified" as LiveVerified
+
+    [*] --> InProgress: PR opened linking issue
+    InProgress --> MergedPendingProd: PR merged to main
+    MergedPendingProd --> LiveVerified: Terminal gate passed
+    MergedPendingProd --> VerificationFailed: Post-merge or live gate failed - auto-reopen
+    VerificationFailed --> Remediating: Fix PR opened referencing issue
+    Remediating --> MergedPendingProd: Fix PR merged to main
+    LiveVerified --> VerificationFailed: Scheduled canary live regression - auto-reopen
+    LiveVerified --> [*]
+```
+
+##### Four Structural Determinism Invariants (`MUST`)
+1. **Single-State Mutual Exclusion (`MUST`):** Strictly `1` active `delivery:*` label per issue at any time—every transition atomically strips all other `delivery:*` labels so conflicting states (`delivery:merged-pending-prod` + `delivery:live-verified`) are structurally impossible.
+2. **Zero Manual Dragging (`MUST`):** All state transitions are 100% CI event-driven (GitHub Actions + `@build-once-spa/governance`)—never manually edited on Kanban boards.
+3. **Auto-Reopen on Post-Merge Failure (`MUST`):** Entering `delivery:verification-failed` **MUST** automatically re-open `#N` if `Closes #N` auto-closed it on merge, eliminating silently broken *"Closed"* tickets.
+4. **Immutable Timeline Audit Trail (`MUST`):** Every failure and terminal transition **MUST** append verifiable evidence to the issue timeline (exact failing run URL + failure class on `delivery:verification-failed`; verified canonical live URL or published npm package version + source commit SHA on `delivery:live-verified`).
+
+*See also [`RFC-004 Section 3.7 — Closed-Loop AI Agent Supervision`](../rfc-004/README.md#37-closed-loop-ai-agent-supervision-eliminating-hallucinated-done-must) for how this FSM eliminates the **"Hallucinated Done"** failure mode in autonomous AI coding agents.*
+
+#### Quantitative & Qualitative Before-vs-After Impact Analysis (Engineering & Product Design)
+*Baseline assumptions: real observed **60% post-merge/mirror drift rate across 5 active ecosystem repositories** prior to rollout; conservative **10-engineer org** shipping **160 PRs/month** (`$125/hr` blended rate) across `3–5` deployed SPAs/mirrors + published npm packages, using standard GitHub Actions + bundled headless Chromium (`$0` third-party SaaS licensing).*
+
+| Dimension (Engineering & Product Clarity) | Status Quo (PR-Green-Only + `Closes #N` + Manual Board Check) | With Sections 10.12 & 10.12.5 (Live Regression + 5-State Delivery FSM) | Conservative Annual / Operational Delta |
 | :--- | :--- | :--- | :--- |
-| **Time to Detect Live Deploy / CDN Regressions** | `2–48 hours` (discovered by end users or manual clicks) | **`1–4 minutes`** automated post-deploy failure alert | **> 95% faster** incident detection |
-| **Stale Wrapper / Mirror & Deep-Link 404 Incidents** | `4–8 incidents/yr` (`3–6 eng-hrs` triage + hotfix each) | **`0` silent drift releases** (blocked/flagged at deploy SHA poll) | **`~15–40 eng-hrs/yr`** (`~$2K–$5.4K/yr`) reclaimed |
-| **Concurrent-PR `main` Coverage / Budget Drift** | Discovered on the *next* unrelated PR (`30–90 min` context-switch tax × `12–20/yr`) | Caught immediately on the offending `main` merge commit | **`~10–25 eng-hrs/yr`** (`~$1.4K–$3.4K/yr`) reclaimed |
-| **Incremental CI Compute & Maintenance Cost** | `$0` baseline | `~1–2 min/deploy` headless smoke job (`$0–$15/mo` Actions runner minutes) | **`~$0–$180/yr`** compute · Payback **< 1 incident** |
+| **Observed Post-Merge / Live-Origin Drift Rate** | **60% observed drift** across 5 active repos (stale wrapper SHAs, unverified live mirrors, silent post-merge drift) | **0% silent drift** — every deploy polls `version.json` SHA + live Chromium regression before `delivery:live-verified` | **Eliminates silent release drift** |
+| **False-"Done" Tickets (Closed Despite Broken Prod/Publish)** | **`8–15%`** of merged tickets closed by `Closes #N` before live/publish verification succeeds | **`0%`** — `delivery:verification-failed` auto-reopens `#N` with exact failing run URL + failure class | **100% trustworthy ticket state** |
+| **Live Regression Detection Latency** | **`2–48 hours`** (caught by designers, QA, or end users after deploy) | **`60–180 seconds`** automated post-deploy & canary alert | **> 95% faster** incident detection |
+| **Engineering Triage, Re-Sync & Status-Check Toil** | `85–210 eng-hrs/yr` lost to stale-mirror debugging, concurrent-PR `main` drift, and *"is this live?"* Slack/board checks | Automated CI state machine + single-source live URL/SHA timeline proof | **`85–210 eng-hrs/yr` (`$10,600–$26,250/yr`) reclaimed** |
+| **Product Designer & QA Experience (Qualitative)** | Designers check stale previews, file duplicate bugs against unpropagated CDNs, and ping engineers to ask *"is #N actually live?"* | Designers look for one crisp **`delivery:live-verified`** badge + clickable live URL/SHA link before visual sign-off | **Zero status ambiguity across Product, Design & Eng** |
+| **AI Coding Agent Reliability (Qualitative)** | Agents see *"PR merged / issue closed"* and hallucinate completion even when live deploy or publish failed | Closed-loop FSM blocks *"Done"* claims until `delivery:live-verified` and auto-reopens `#N` for remediation | **Eliminates AI "Hallucinated Done" escapes** |
+| **Incremental CI Compute & Maintenance Cost** | `$0` baseline | `~1–2 min/deploy` headless smoke + label sync (`$0–$15/mo` Actions runner minutes) | **`~$0–$180/yr`** compute · Payback **< 1 week** |
 
-> **Where *Not* to Apply (Explicit Scope Boundary):** Pure non-deployed utility libraries, CLI-only packages, IaC-only construct repositories, and specification-only Markdown repos without a hosted public origin are **exempt** from Stages 2–4 (they still execute Stage 1 post-merge `main` CI verification).
+> **Explicit Trade-Offs & Where *Not* to Adopt:**
+> - **Exempt Scope:** Disposable `< 2 week` hackathon prototypes, private single-developer scratch repos with zero external users/stakeholders, or air-gapped repos without CI runners should **not** wire full post-deploy browser jobs or label FSMs.
+> - **Non-Deployed Libraries / CLIs / Docs:** Pure utility libraries, CLI packages, IaC-only stacks, and spec-only Markdown repos are **exempt from Stages 2–4** (no hosted web origin) and use their native terminal FSM gate (`publish-packages` for npm packages/CLIs; `main` merge gate for pure docs/RFCs) so tickets never deadlock.
+> - **Trade-Off:** Adds `~60–180s` of post-deploy verification latency before a ticket transitions from `delivery:merged-pending-prod` to `delivery:live-verified`, plus one thin reusable workflow caller per repository.
 
 ---
 
 ## Where to Go Next
 
-- **Progress:** **Chapter 4 of 5 complete** (Testing Pyramid, Merge Gates, Executable RFC Sync, Cold-Start UX, Quantitative Analysis, UI Craft, Full-Stack Onboarding, Explicit Data Contracts, 6-Class Ecosystem Propagation Matrix & Mandatory Post-Merge / Post-Deploy Live Origin Regression Gates).
+- **Progress:** **Chapter 4 of 5 complete** (Testing Pyramid, Merge Gates, Executable RFC Sync, Cold-Start UX, Quantitative Analysis, UI Craft, Full-Stack Onboarding, Explicit Data Contracts, 6-Class Ecosystem Propagation Matrix, Mandatory Post-Merge / Post-Deploy Live Origin Regression Gates & Deterministic 5-State Ticket Delivery Lifecycle FSM).
 - **Navigation:** [**← Previous: Chapter 03 — Readability & Control Flow**](./03-readability-and-conventions.md) &nbsp;·&nbsp; [**Next: Chapter 05 — Anti-Patterns & Binary PR Checklist (Final Chapter) →**](./05-checklist-and-anti-patterns.md) &nbsp;·&nbsp; [**🧰 Full Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🏠 RFC-001 Overview →**](./README.md)

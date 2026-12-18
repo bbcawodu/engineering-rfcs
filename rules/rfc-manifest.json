@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "version": "v2.13",
+  "version": "v2.14",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.10, RFC-002 v1.5, RFC-003 v1.7, RFC-004 v1.0, and RFC-005 v1.0 (Opt-In Thin Product Contract) compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
+  "description": "Machine-readable RFC-001 v2.11, RFC-002 v1.5, RFC-003 v1.7, RFC-004 v1.1 (AI Governance & Closed-Loop Supervision), and RFC-005 v1.0 (Opt-In Thin Product Contract) compliance rules synced into downstream CI pipelines via @build-once-spa/governance.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -416,6 +416,21 @@
       "rubric": "For deployable SPAs, interactive demos, and cross-repo mirrors (pure non-deployed libraries/CLIs/IaC still enforce Stage 1 post-merge main CI), verify that merging a PR is never treated as verified live and that CI enforces all four stages of RFC-001 Section 10.12: (1) post-merge main merge-gate re-execution (catching concurrent-PR coverage or bundle-budget drift), (2) canonical <origin>/version.json source-SHA parity check with bounded CDN propagation retry polling, (3) non-root deep-link HTML fallback verification returning the stamped SPA shell rather than raw host 404s, and (4) live headless Chromium smoke and regression against the deployed public URL asserting 0 console errors, 0 uncaught pageerror exceptions, 0 HTTP >= 400 asset failures, populated non-empty DOM hydration, 0px horizontal overflow across Desktop and Mobile viewports, and critical interactive/API or opted-in RFC-005 [SPEC-*] probes.",
       "why": "Pre-merge PR checks only test isolated branch builds on localhost; without post-merge main gates and post-deploy live-origin SHA, fallback, and Chromium smoke checks, concurrent-PR coverage/budget drift, stale wrapper mirrors, CDN rewrite 404s, and production-only layout/asset regressions ship undetected.",
       "fixSuggestion": "Wire a push-to-main merge gate plus a post-deploy workflow that polls <canonical-origin>/version.json until the merged source SHA matches, verifies deep-link HTML fallback, and runs headless Chromium smoke assertions (0 console/page errors, 0 HTTP >= 400 assets, hydrated DOM, 0px desktop/mobile overflow, and critical interactive/API probes)."
+    },
+    {
+      "id": "RFC-001-DELIVERY-LIFECYCLE-FSM",
+      "rfc": "RFC-001",
+      "section": "§10.12.5",
+      "title": "Deterministic 5-state CI-driven ticket delivery lifecycle FSM & closed-loop AI supervision (Advisory)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.14/rfcs/rfc-001/04-testing-and-merge-gates.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": [".github/workflows/**/*.yml", "packages/governance/src/**/*.ts", "build-once-spa.config.ts"],
+      "exclude": ["**/*.d.ts", "**/__tests__/**", "tests/**"],
+      "engine": "semantic",
+      "rubric": "Verify that CI ticket-sync workflows and governance tooling enforce the RFC-001 Section 10.12.5 5-state delivery lifecycle FSM and RFC-004 Section 3.7 closed-loop AI supervision with strictly 1 mutually exclusive delivery:* label per issue (delivery:in-progress, delivery:merged-pending-prod, delivery:verification-failed, delivery:remediating, delivery:live-verified): atomically stripping all other delivery:* labels on every transition, 100% CI event-driven with zero manual Kanban dragging, automatically re-opening #N with failing run URL + failure class whenever any post-merge/publish/live-origin or scheduled canary gate fails, transitioning to delivery:remediating on fix PR open, and stamping delivery:live-verified (plus auto-closing if reopened and recording verified live URL or package version + commit SHA) only when the repo-appropriate terminal gate passes (post-deploy-regression for SPAs/mirrors, publish-packages for npm packages/CLIs, main merge gate for pure docs/RFCs/non-deployed repos).",
+      "why": "Native Closes #N marks issues Done on merge before post-merge CI, publishing, or live-origin verification succeed, creating false-Done tickets for product designers and causing AI coding agents to hallucinate production completion.",
+      "fixSuggestion": "Wire CI event-driven delivery:* state transitions via @build-once-spa/governance enforcing single-label mutual exclusion, auto-reopening #N on post-merge failure with run URL + failure class, and stamping delivery:live-verified with verified live URL/package version + commit SHA only after the terminal gate passes."
     },
     {
       "id": "RFC-002-CLOUD-AGNOSTIC-BOUNDARY",

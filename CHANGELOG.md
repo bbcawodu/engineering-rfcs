@@ -2,14 +2,29 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.13](https://img.shields.io/badge/Manifest-v2.13%20(37%20Rules)-22c55e.svg)](#v213--mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-rfc-001-v210)
+[![Latest Manifest: v2.14](https://img.shields.io/badge/Manifest-v2.14%20(38%20Rules)-22c55e.svg)](#v214--deterministic-5-state-ticket-delivery-lifecycle-fsm--closed-loop-ai-supervision-rfc-001-v211--rfc-004-v11)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.14` — Deterministic 5-State Ticket Delivery Lifecycle FSM & Closed-Loop AI Supervision (`RFC-001` v2.11 & `RFC-004` v1.1)
+
+**Manifest:** `38` executable rules mapped across `5` active RFC specifications (`RFC-001`..`RFC-005`), verified by `scripts/verify-manifest-parity.mjs`.
+
+- **Added `RFC-001` (`v2.11`) `Section 10.12.5` — Deterministic 5-State Ticket Delivery Lifecycle FSM (`MUST`):**
+  - Codifies a strictly mutually exclusive, 100% CI event-driven 5-state delivery label machine (`delivery:in-progress` → `delivery:merged-pending-prod` → `delivery:verification-failed` [auto-reopening `#N` + failing run URL & failure class] / `delivery:remediating` → `delivery:live-verified` [terminal gate only, auto-closing if reopened + verified live URL or package version & commit SHA]) with a Mermaid `stateDiagram-v2` (including `LiveVerified → VerificationFailed` on scheduled/canary live regressions).
+  - Enforces 4 structural determinism invariants: Single-State Mutual Exclusion, Zero Manual Dragging, Auto-Reopen on Post-Merge Failure, and Immutable Timeline Audit Trail, with repo-type terminal gates (`post-deploy-regression` for deployed SPAs/mirrors, `publish-packages` for npm packages/CLIs, `main` merge gate for pure docs/RFCs/non-deployed repos).
+  - Adds a **Product-Designer-Friendly Plain-Language + Quantitative & Qualitative Before-vs-After Table** grounded in the observed `60%` drift rate across `5` active repos and conservative `10`-engineer / `160` PR/mo / `$125/hr` assumptions (`85–210 eng-hrs/yr` / `$10,600–$26,250/yr` reclaimed, `2–48 hours → 60–180 seconds` detection latency, `8–15% → 0%` false-*"Done"* tickets, plus explicit trade-offs and where not to adopt).
+  - **Tier 1 (`MUST`) Rule Mapped in `rules/rfc-manifest.json`:** Added `RFC-001-DELIVERY-LIFECYCLE-FSM` (`weight: 10`).
+- **Added `RFC-004` (`v1.1`) `Section 3.7` — Closed-Loop AI Agent Supervision: Eliminating *"Hallucinated Done"* (`MUST`):**
+  - Closes the verification loop (`merge → verify → fail/reopen → remediate → live-verified`) so neither human engineers nor autonomous AI coding orchestrators can claim production completion until the terminal CI/live gate stamps `delivery:live-verified`.
+- **Synchronized Ecosystem Governance Docs:** Updated `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `docs/TECH_STACK_ONBOARDING.md`, `rfcs/rfc-001/README.md`, `rfcs/rfc-001/05-checklist-and-anti-patterns.md`, and `rfcs/rfc-005/03-ci-cd-architecture-and-contribution-sync.md` to `v2.14` (`38` rules).
 
 ---
 

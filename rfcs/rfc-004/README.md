@@ -2,9 +2,9 @@
 
 # RFC-004: AI Usage, Agentic Governance, Contribution Guidelines & Verification Invariants
 
-**Problem-first specification (v1.0) governing human + AI-assisted engineering — pairing deterministic CI guardrails, zero-fabrication evidence standards, data/IP privacy boundaries, and single-source repository `AGENTS.md` contracts.**
+**Problem-first specification (v1.1) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, zero-fabrication evidence standards, data/IP privacy boundaries, and single-source repository `AGENTS.md` contracts.**
 
-[![RFC-004 v1.0](https://img.shields.io/badge/RFC--004-v1.0%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
+[![RFC-004 v1.1](https://img.shields.io/badge/RFC--004-v1.1%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#3-tier-1-hard-invariants-must--non-negotiable)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
@@ -18,7 +18,7 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-004` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v1.0`) |
+| **Status** | Active Specification (`v1.1`) |
 | **Scope** | All human contributors, CLI coding agents, IDE copilots, web chat assistants, and automated CI advisory reviewers operating across ecosystem repositories |
 | **Enforcement** | [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-004-*`), `@build-once-spa/governance` (`lint`, `check-pr`, `rfc-score`), repository `AGENTS.md`, and `CONTRIBUTING.md` |
 
@@ -31,6 +31,7 @@
 | **Non-Blocking AI Advisory (`FM-2`)** | Semantic LLM PR review emitting comments/hints without failing required branch-protection checks. | AI reviewers can suggest improvements, never randomly block a valid PR from merging. |
 | **Irreversible Boundary Gate** | Human review/approval checkpoint required before actions with external, security, or persistent blast radius. | Humans—not agents—approve public pushes, npm publishes, live AWS deploys, and IAM/RFC shifts. |
 | **Single-Source Agent Contract (`AGENTS.md`)** | Thin repository-root Markdown contract inheriting shared RFC standards while declaring repo-specific boundaries. | One canonical instruction file per repo so every AI tool and human follows the exact same rules. |
+| **Closed-Loop Agent Supervision ("Hallucinated Done" Guard)** | Binding AI task completion strictly to CI-verified post-merge / live-origin FSM evidence (`delivery:live-verified`) rather than PR merge events. | An AI assistant cannot declare a feature "live and done" until production or the npm registry proves it—if post-merge fails, the ticket automatically re-opens with the exact error. |
 
 ---
 
@@ -97,6 +98,25 @@ flowchart LR
 ### 3.6 Zero Placeholder Stubs in Production Code (`MUST`)
 - Production source files **MUST NOT** ship unimplemented AI stubs (`TODO: implement`, `TODO: fill in`, `TODO: placeholder`, or `throw new Error('Not implemented')`). Enforced mechanically via `RFC-004-NO-PLACEHOLDER-STUBS` in `rules/rfc-manifest.json` and `@build-once-spa/governance lint`.
 
+### 3.7 Closed-Loop AI Agent Supervision: Eliminating "Hallucinated Done" (`MUST`)
+- **The "Hallucinated Done" Failure Mode:** Autonomous coding agents and multi-agent orchestrators routinely observe *"PR merged to `main`"* or GitHub's native `Closes #N` auto-close event and immediately report *"Shipped and live!"*—even when post-merge `main` CI fails due to concurrent-PR drift, an npm publish aborts, a cross-repo mirror/CDN stays stuck on a stale SHA, or the deployed public URL breaks with console/asset/overflow errors.
+- **Closed-Loop Verification Binding (`MUST` — Aligned with [`RFC-001 Section 10.12.5`](../rfc-001/04-testing-and-merge-gates.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)):** Neither humans nor autonomous AI agents may declare a tracked issue *"live"* or *"verified in production"* on merge alone. All tracked delivery issues **MUST** progress through the CI-driven **Deterministic 5-State Ticket Delivery Lifecycle FSM** (`merge → verify → fail/reopen → remediate → live-verified`):
+  1. Merging a PR transitions `#N` to `delivery:merged-pending-prod` (explicitly signaling *"merged, NOT yet live"*).
+  2. Any failure in post-merge `main` CI, package publishing, `<origin>/version.json` SHA parity polling, deep-link fallback, live headless Chromium regression, or scheduled canary checks deterministically transitions `#N` to `delivery:verification-failed`, **automatically re-opens `#N`**, and posts the exact failing workflow run URL + failure class—giving engineers and AI agents an unambiguous, machine-readable remediation queue.
+  3. Opening a fix PR moves `#N` to `delivery:remediating`; merging the fix cycles back to `delivery:merged-pending-prod`.
+  4. Only when the repository's terminal verification gate succeeds (`post-deploy-regression` for deployed SPAs/mirrors, `publish-packages` for npm packages/CLIs, or `main` merge gate for pure docs/RFCs) does CI stamp **`delivery:live-verified`**, auto-close `#N` (if reopened), and record the verified canonical live URL or package version + source commit SHA on the timeline.
+
+```mermaid
+flowchart LR
+    MERGE["PR Merged to main\n(Closes #N)"] --> PENDING["delivery:merged-pending-prod\n(Merged != Live)"]
+    PENDING --> GATE{"Terminal CI / Live Gate\n(main CI / npm / Live Chromium)"}
+    GATE -->|"Pass"| LIVE["delivery:live-verified\n(Live URL / Version + SHA Proof)"]
+    GATE -->|"Fail"| FAIL["delivery:verification-failed\n(Auto-Reopen #N + Run URL)"]
+    FAIL --> REMED["delivery:remediating\n(Fix PR Opened)"]
+    REMED -->|"Fix PR Merged"| PENDING
+    LIVE -.->|"Scheduled Canary Fail"| FAIL
+```
+
 ---
 
 ## 4. Tier 2 Soft Heuristics (`SHOULD` — Strong Defaults)
@@ -131,10 +151,11 @@ flowchart LR
 - [ ] **Deterministic Gates Green:** Typecheck, AST lint, coverage floors, and pinned `rfc-score` pass with `0` placeholder stubs (`Sections 3.4 & 3.6`).
 - [ ] **Zero Fabrication:** All cited URLs, benchmarks, UI walkthrough steps, and facts were verified live (`Section 3.5`).
 - [ ] **Focused Anti-Slop Diff:** Atomic issue linked (`Closes #<N>` or valid exemption), zero unrequested drive-by rewrites (`Section 4.3`).
+- [ ] **Closed-Loop Delivery Verification:** Issue completion is never claimed live until the CI-driven 5-state FSM stamps `delivery:live-verified` after the terminal post-merge/publish/live-origin gate (`Section 3.7` & [`RFC-001 Section 10.12.5`](../rfc-001/04-testing-and-merge-gates.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
 
 ---
 
 ## Where to Go Next
 
-- **Status:** You have completed **RFC-004 (v1.0)** — AI Usage, Agentic Governance & Verification Invariants.
+- **Status:** You have completed **RFC-004 (v1.1)** — AI Usage, Agentic Governance, Closed-Loop Supervision & Verification Invariants.
 - **Navigation:** [**🏠 Engineering RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](../../rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](../../CONTRIBUTING.md)
