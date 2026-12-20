@@ -8,9 +8,9 @@
 [![RFC-001 v2.13](https://img.shields.io/badge/RFC--001-v2.13-0ea5e9.svg)](./rfcs/rfc-001/README.md)
 [![RFC-002 v1.5](https://img.shields.io/badge/RFC--002-v1.5-6366f1.svg)](./rfcs/rfc-002/README.md)
 [![RFC-003 v1.7](https://img.shields.io/badge/RFC--003-v1.7-10b981.svg)](./rfcs/rfc-003/README.md)
-[![RFC-004 v1.2](https://img.shields.io/badge/RFC--004-v1.2%20AI%20Policy-f59e0b.svg)](./rfcs/rfc-004/README.md)
+[![RFC-004 v1.3](https://img.shields.io/badge/RFC--004-v1.3%20AI%20Policy-f59e0b.svg)](./rfcs/rfc-004/README.md)
 [![RFC-005 v1.3](https://img.shields.io/badge/RFC--005-v1.3%20Display%20Matrix%20%26%20Spec-22c55e.svg)](./rfcs/rfc-005/README.md)
-[![Manifest: v2.19 (45 Rules)](https://img.shields.io/badge/Manifest-v2.19%20(45%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
+[![Manifest: v2.21 (51 Rules)](https://img.shields.io/badge/Manifest-v2.21%20(51%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
 
 **Jump to:** &nbsp; [**📖 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🧱 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**📦 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🔐 RFC-003 →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🔒 Security Policy →**](./SECURITY.md)
 

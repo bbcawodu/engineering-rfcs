@@ -1,0 +1,84 @@
+<div align="center">
+
+# RFC-006 Section 4 — Human-Agent Collaboration & Personal Development
+
+**Claims for parallel agents, a standard handoff/handback format, AI-PR review etiquette, external-collaborator onboarding, human ownership of irreversible actions, and the personal-development loop.**
+
+[![RFC-006 v1.0](https://img.shields.io/badge/RFC--006-v1.0%20Section%204-0ea5e9.svg)](./README.md)
+[![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#44-rule-mapping)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
+
+**Jump to:** &nbsp; [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**🔒 Claims →**](#41-claims-should) &nbsp;·&nbsp; [**📨 Handoff Format →**](#42-handoff--handback-format-should) &nbsp;·&nbsp; [**👀 Review →**](#43-ai-pr-review-etiquette-onboarding--human-ownership-should) &nbsp;·&nbsp; [**🌱 Personal Loop →**](#45-personal-development-loop-should)
+
+</div>
+
+---
+
+## Problem First
+
+- **G7:** no claim protocol for parallel agents sharing one working tree; no standard handoff format between agent↔agent, model↔model, agent↔human; decisions not logged durably; external collaborators have only `AGENTS.md`; no review etiquette beyond [`RFC-004 Section 4.1`](../rfc-004/README.md#41-lightweight-pr-ai-disclosure--human-verification-note-should).
+- **G8:** the hub scope describes repositories only; nothing governs the individual's learning loop, sustainable pace, or the agentic workflow as a system.
+
+*Everyday intuition:* two cooks in one kitchen need to say "I've got the stove"; a team that learns from mistakes writes the lesson on the wall, not just in memory.
+
+---
+
+## 4.1 Claims (`SHOULD`)
+
+- **One writer per working tree.** Parallel agents **SHOULD** use isolated `share`/`branch` workspaces (or separate worktrees), never the same checkout.
+- **`delivery:in-progress` is the claim** on a tracked issue ([`RFC-001 Section 10.12.5`](../rfc-001/04-testing-and-merge-gates.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)); an unclaimed issue is fair game, a claimed issue is not.
+- Branches of open PRs owned by someone else are **pinned**: do not edit them; list them under *Never-do constraints* in the ledger.
+- Claims **SHOULD** be recorded in the ledger *In-flight work* section.
+
+## 4.2 Handoff / Handback Format (`SHOULD`)
+
+Every agent↔agent, model↔model, or agent↔human handoff **SHOULD** use these fields:
+
+| Field | Content |
+| :--- | :--- |
+| **Goal** | One sentence |
+| **State** | Repo, branch, PR, delivery state |
+| **Done / Not done** | Verified items only, with the command and exit code |
+| **Decisions needed** | Question, options, recommended default, owner |
+| **Risks / failures** | Known failures and workarounds |
+| **Next step** | Single next action |
+
+A handback to a human **SHOULD** happen only on real decisions: irreversible actions, ambiguity that changes the outcome, or policy changes.
+
+## 4.3 AI-PR Review Etiquette, Onboarding & Human Ownership (`SHOULD`)
+
+- **Author:** disclose AI assistance via the PR-template checkbox, keep one atomic issue per PR, attach post-edit evidence ([`RFC-004 Section 3.1`](../rfc-004/README.md#31-evidence-first-verification-zero-unverified-claims-must)).
+- **Reviewer:** review the diff and the evidence, not the prose; ask for a failing test before a fix; treat AI advisory comments as non-blocking ([`FM-2`](../rfc-004/README.md#34-deterministic-hard-fail-ci-gates-only-must--fm-2)).
+- **External collaborators:** onboarding is the generated `AGENTS.md` ([Section 1](./01-context-pack-schema.md)) plus `CONTRIBUTING.md`; no private context required.
+- **Humans own irreversible actions:** public pushes, publishes, live deploys, IAM changes, and merges ([`RFC-004 Section 3.3`](../rfc-004/README.md#33-human-accountability--irreversible-action-validation-gates-must)). Agents never merge.
+
+## 4.4 Rule Mapping
+
+| Rule ID | Tier | Check |
+| :--- | :---: | :--- |
+| `RFC-006-COLLAB-CLAIMS` | `SHOULD` | One writer per tree; `delivery:in-progress` claim; standard handoff fields; decisions logged |
+
+## 4.5 Personal Development Loop (`SHOULD`)
+
+1. **Invariant ratchet:** after any correction from a human or a failed check, promote the lesson into a persistent invariant (rule, test, or audit script) rather than leaving it in chat ([`RFC-001 Section 14.1 C`](../rfc-001/README.md#c-design-shift-detection--automatic-amendment-triggers)).
+2. **Milestone retros** reuse the [`RFC-004 Section 4.5`](../rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence) Goodhart audit, including pruning rules that caught nothing in `30+` days.
+3. **Sustainable pace / crunch guard:** track after-hours and weekend load as a structural metric; a sustained spike is a schedule-risk signal, not a badge of honor.
+4. **Personal documents stay outside git** ([`RFC-004 Section 3.2`](../rfc-004/README.md#32-data-privacy-secret--ip-isolation-boundary-must)).
+
+## 4.6 Before vs After (Assumptions: `$135/hr`)
+
+| Metric | Before | After (target; `Est. Pending Benchmark`) |
+| :--- | :--- | :--- |
+| Edit collisions between parallel agents | possible on a shared tree | `0` (isolated workspaces) |
+| Decisions recoverable after compaction | chat summary only | ledger + decision log |
+| Lessons surviving a correction | chat only | persisted invariant |
+
+> **Where *Not* to Adopt:** single-agent solo sessions need no claims; do not add retros below the `~10–15` PR cadence.
+
+---
+
+## Where to Go Next
+
+- **Status:** You have completed **RFC-006 Section 4** (end of RFC-006).
+- **Next:** [**🔎 PM-002 — Model-Switch Context Loss →**](../../docs/post-mortems/PM-002-model-switch-context-loss.md) or the [**RFC-004 v1.3 amendments →**](../rfc-004/README.md)
+- **Navigation:** [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](../../rules/rfc-manifest.json)
