@@ -50,13 +50,17 @@ A handback to a human **SHOULD** happen only on real decisions: irreversible act
 - **Author:** disclose AI assistance via the PR-template checkbox, keep one atomic issue per PR, attach post-edit evidence ([`RFC-004 Section 3.1`](../rfc-004/README.md#31-evidence-first-verification-zero-unverified-claims-must)).
 - **Reviewer:** review the diff and the evidence, not the prose; ask for a failing test before a fix; treat AI advisory comments as non-blocking ([`FM-2`](../rfc-004/README.md#34-deterministic-hard-fail-ci-gates-only-must--fm-2)).
 - **External collaborators:** onboarding is the generated `AGENTS.md` ([Section 1](./01-context-pack-schema.md)) plus `CONTRIBUTING.md`; no private context required.
-- **Humans own irreversible actions:** public pushes, publishes, live deploys, IAM changes, and merges ([`RFC-004 Section 3.3`](../rfc-004/README.md#33-human-accountability--irreversible-action-validation-gates-must)). Agents never merge.
+- **Humans own canonical & published actions (`MUST` — Two-Zone `externalMutationPolicy`, `RFC-004 Section 3.3`):** Configure agentic mutation gating via `externalMutationPolicy` (`'canonical-gated'` default | `'pre-push-gated'` | `'strict-every-write'`):
+  - **Zone 1 — Hard Human Approval Every Time (`RFC-004-CANONICAL-PUBLIC-ARTIFACT-GATE` & `RFC-006-NO-UNAPPROVED-DEFAULT-PUSH`, `MUST`):** Agentic tools **MUST NEVER** push directly to `main`/`master`/`release/*` and **MUST NEVER** merge a PR on **any** remote repository—**public OR private**—without explicit user approval first (enforced mechanically via server-side Repository Rulesets plus versioned `.githooks/pre-push` / `.git/hooks/pre-push` guards, never bypassed with `--no-verify`). Agentic tools **MUST** also obtain explicit user approval before publishing npm/registry packages, pushing annotated release tags (`v*`) or GitHub Releases, deploying live websites/cloud infra, modifying repo rulesets/settings/IAM/visibility, creating new public repos or unrequested public issues, or creating publicly listed Gists (use **unlisted** Gists for PR visual evidence).
+  - **Zone 2 — Scoped Proposal Staging (Pre-Authorized in default `'canonical-gated'`):** Within an active user-assigned task—only after local tests and `audit_publish_safety --strict` pass—agents may push non-default `feat/*`/`fix/*`/`docs/*`/`chore/*` branches, open/update unmerged PRs so CI verifies green, upload **unlisted** visual-evidence Gists, and sync `delivery:*` status on assigned tickets (`'pre-push-gated'` adds 1 batch approval before pushing branches; `'strict-every-write'` requires approval before every remote write).
 
 ## 4.4 Rule Mapping
 
 | Rule ID | Tier | Check |
 | :--- | :---: | :--- |
 | `RFC-006-COLLAB-CLAIMS` | `SHOULD` | One writer per tree; `delivery:in-progress` claim; standard handoff fields; decisions logged |
+| `RFC-004-CANONICAL-PUBLIC-ARTIFACT-GATE` | `MUST` | Explicit user approval before mutating canonical/published public surfaces (npm, release tags, live deploys, repo rulesets/settings/IAM, public repos/Gists); configurable `externalMutationPolicy` |
+| `RFC-006-NO-UNAPPROVED-DEFAULT-PUSH` | `MUST` | Zero direct pushes to `main`/`master` and zero agent PR merges on any remote repo (public or private); enforced via rulesets + `pre-push` hooks |
 
 ## 4.5 Personal Development Loop (`SHOULD`)
 

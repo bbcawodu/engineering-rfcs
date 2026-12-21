@@ -6,7 +6,7 @@
 
 [![RFC-006 v1.0](https://img.shields.io/badge/RFC--006-v1.0%20Active-0ea5e9.svg)](#1-problem-statement--requirement-map)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#4-tier-summary)
-[![Rules: 7 SHOULD](https://img.shields.io/badge/Rules-7%20SHOULD-22c55e.svg)](../../rules/rfc-manifest.json)
+[![Rules: 9 (2 MUST, 7 SHOULD)](https://img.shields.io/badge/Rules-2%20MUST%20%7C%207%20SHOULD-22c55e.svg)](../../rules/rfc-manifest.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚠️ Problems G1–G8 →**](#1-problem-statement--requirement-map) &nbsp;·&nbsp; [**⚖️ Options & ROI →**](#2-architectural-options--quantitative-comparison) &nbsp;·&nbsp; [**🧱 01 Context Pack →**](./01-context-pack-schema.md) &nbsp;·&nbsp; [**🔁 02 Model Switch →**](./02-model-switch-protocol.md) &nbsp;·&nbsp; [**💸 03 Cost Model →**](./03-cost-efficiency-model.md) &nbsp;·&nbsp; [**🤝 04 Collaboration →**](./04-collaboration-and-personal-development.md) &nbsp;·&nbsp; [**👥 Perspectives →**](#5-who-benefits-6-roles--researcher)
@@ -102,6 +102,8 @@ flowchart LR
 | `RFC-006-COST-LEDGER` | `SHOULD` | [3](./03-cost-efficiency-model.md) | stays `SHOULD` |
 | `RFC-006-MEASURED-OPTIMIZATION-SCAN` | `SHOULD` | [3.5](./03-cost-efficiency-model.md#35-proactive-optimization-scanning-across-measured-dimensions-should) | stays `SHOULD` |
 | `RFC-006-COLLAB-CLAIMS` | `SHOULD` | [4](./04-collaboration-and-personal-development.md) | stays `SHOULD` |
+| `RFC-004-CANONICAL-PUBLIC-ARTIFACT-GATE` | `MUST` | [4.3](./04-collaboration-and-personal-development.md#43-ai-pr-review-etiquette-onboarding--human-ownership-should) | active `MUST` |
+| `RFC-006-NO-UNAPPROVED-DEFAULT-PUSH` | `MUST` | [4.3](./04-collaboration-and-personal-development.md#43-ai-pr-review-etiquette-onboarding--human-ownership-should) | active `MUST` |
 
 **Cost invariant:** never trade Tier 1 correctness (post-edit verification, privacy, human gates, deterministic CI) for savings.
 
