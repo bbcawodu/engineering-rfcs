@@ -26,7 +26,7 @@
 ## 4.1 Claims (`SHOULD`)
 
 - **One writer per working tree.** Parallel agents **SHOULD** use isolated `share`/`branch` workspaces (or separate worktrees), never the same checkout.
-- **`delivery:in-progress` is the claim** on a tracked issue ([`RFC-001 Section 10.12.5`](../rfc-001/04-testing-and-merge-gates.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)); an unclaimed issue is fair game, a claimed issue is not.
+- **`delivery:in-progress` is the claim** on a tracked issue ([`RFC-001 Section 10.12.5`](../rfc-001/04b-ci-pipelines-and-scorecard.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)); an unclaimed issue is fair game, a claimed issue is not.
 - Branches of open PRs owned by someone else are **pinned**: do not edit them; list them under *Never-do constraints* in the ledger.
 - Claims **SHOULD** be recorded in the ledger *In-flight work* section.
 
