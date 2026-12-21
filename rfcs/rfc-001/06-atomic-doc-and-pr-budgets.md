@@ -8,7 +8,7 @@
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#151-atomic-markdown-file-word-budget-should)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001 Spine →**](./README.md) &nbsp;·&nbsp; [**📄 Doc Word Budget →**](#151-atomic-markdown-file-word-budget-should) &nbsp;·&nbsp; [**🔀 PR Diff Budget →**](#152-atomic-pull-request-diff-budget-should) &nbsp;·&nbsp; [**💰 ROI & Trade-Offs →**](#153-quantitative-before-vs-after--where-not-to-adopt)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001 Spine →**](./README.md) &nbsp;·&nbsp; [**📄 Doc Word Budget →**](#151-atomic-markdown-file-word-budget-should) &nbsp;·&nbsp; [**🔀 PR Diff Budget →**](#152-atomic-pull-request-diff-budget-should) &nbsp;·&nbsp; [**🧩 Lossless Splits →**](#153-lossless-modular-decomposition-over-semantic-truncation-should) &nbsp;·&nbsp; [**💰 ROI & Trade-Offs →**](#154-quantitative-before-vs-after--where-not-to-adopt)
 
 </div>
 
@@ -49,7 +49,18 @@
 
 ---
 
-## 15.3 Quantitative Before vs. After & Where Not to Adopt
+## 15.3 Lossless Modular Decomposition Over Semantic Truncation (`SHOULD`)
+
+- **Anti-Goodhart Clause on All Size Budgets (`RFC-001-LOSSLESS-MODULAR-DECOMPOSITION`):** When modifying code, documentation, or pull requests to comply with atomic size limits (`<= 150` / `<= 250` LOC for source files, `<= 2,500` / `<= 5,000` words for Markdown docs, or `<= 400` / `<= 1,000` changed lines for PRs), authors and AI agents **MUST NOT** truncate, delete nuance/examples/stated baselines, compress explanations into cryptic shorthand, or strip JSDoc/type clarity solely to satisfy a numeric threshold.
+- **Required Remedy — Break Out Into Linked Files:** Whenever legitimate domain substance outgrows a single file or changeset budget, preserve **100% of semantic meaning** by decomposing into cohesive, cross-linked files:
+  - **Documentation:** Keep a scannable hub `README.md` with executive framing and extract deep reference contracts, walkthroughs, or annexes into dedicated spoke docs (`docs/<topic>.md`, `CONTRIBUTING.md`, numbered RFC sub-chapters) connected by clickable relative links and `Where to Go Next` footers.
+  - **Source Code:** Extract cohesive single-responsibility sub-modules re-exported cleanly through a barrel `index.ts` so callers experience zero breaking changes while every module remains readable and self-documenting.
+  - **Pull Requests:** Slice multi-concern work into dependency-ordered atomic PRs rather than dropping tests, docs, or edge-case handling to fit under `1,000` lines.
+- Only prune genuine duplication or empty filler—never domain substance.
+
+---
+
+## 15.4 Quantitative Before vs. After & Where Not to Adopt
 
 *Baseline assumptions: solo Principal or `8–12` engineer team @ `$135/hr`, `~30` PRs/month; defect-escape and review-time deltas marked conservative / `Est. Pending Benchmark`.*
 
