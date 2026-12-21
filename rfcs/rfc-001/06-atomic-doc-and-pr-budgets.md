@@ -1,0 +1,70 @@
+<div align="center">
+
+# RFC-001 Chapter 06 — Atomic Markdown File & Pull Request Size Budgets
+
+**Section 15 (v2.14) — Cognitive-load ceilings for single Markdown documentation files (`<= 2,500` words soft / `<= 5,000` words hard) and atomic GitHub Pull Requests (`warn 400` / `max 1,000` changed lines) so humans and AI agents maintain accurate mental models.**
+
+[![RFC-001 v2.14](https://img.shields.io/badge/RFC--001-v2.14%20Section%2015-0ea5e9.svg)](./README.md)
+[![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#151-atomic-markdown-file-word-budget-should)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
+
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001 Spine →**](./README.md) &nbsp;·&nbsp; [**📄 Doc Word Budget →**](#151-atomic-markdown-file-word-budget-should) &nbsp;·&nbsp; [**🔀 PR Diff Budget →**](#152-atomic-pull-request-diff-budget-should) &nbsp;·&nbsp; [**💰 ROI & Trade-Offs →**](#153-quantitative-before-vs-after--where-not-to-adopt)
+
+</div>
+
+---
+
+## Everyday Intuition & Measured Problem Statement
+
+**Everyday Analogy (Read Before the Thresholds):** Source code already has an atomic modularity ceiling (`<= 150` LOC soft / `<= 250` LOC hard in [Chapter 01 — Architecture & Layer Isolation](./01-architecture-and-isolation.md)) because a 1,500-line function overwhelms working memory. Documentation and pull requests obey the exact same human cognitive limit—reading a `6,700`-word monolith or reviewing a `+5,000`-line PR is like trying to proofread an entire book chapter in a single breath: reviewers glaze over, rubber-stamp subtle bugs, and stop forming accurate mental models.
+
+**Measured Ecosystem Baseline (`2026-12-21`):**
+- **Documentation bloat:** Across the 5 core repositories, **`16` Markdown files exceeded `2,500` words** and **`4` exceeded `5,000` words** (peaking at `6,712` words in `rfc-001/04`, `5,790` words in `rfc-005/02`, `5,662` words in `packages/governance/README.md`, and `5,238` words in `rfc-003/README.md`). Line-count checks missed this entirely because single Markdown lines held 150+ words.
+- **Oversized PRs:** In the last `15` merged platform PRs, **`7` exceeded `1,000` added lines** (peaking at `+5,086`, `+3,385`, `+2,851`, and `+1,859` lines), because `diffSizeBudget` previously configured only a non-blocking `warnLines: 600` with no hard ceiling.
+
+### Key Terms (Formal & Plain-Language Guide)
+
+| Term | Formal Definition | Plain-Language Meaning |
+| :--- | :--- | :--- |
+| **Atomic Unit Budget** | Upper bound on a single self-contained reviewable artifact (one Markdown chapter or one GitHub PR). | Keep every doc file and every PR small enough to hold in your head in one sitting. |
+| **Word-Count Metric (`max-words`)** | Prose-length ceiling measured in whitespace-delimited words rather than newline count (`max-loc`). | Stops long unwrapped paragraphs from sneaking past a 400-line limit. |
+| **Hub-and-Spoke Chapter Split** | Decomposing a growing Markdown spec into a short index `README.md` linked to focused numbered sub-chapters. | Replace one 6,000-word wall of text with four 1,500-word chapters connected by "Where to Go Next" links. |
+| **Generated / Lockfile Exemption** | Exclusion list removing non-authored machine diffs (`package-lock.json`, `dist/`, `__baselines__/`) from PR diff budgets. | Only count lines humans actually have to read and review. |
+
+---
+
+## 15.1 Atomic Markdown File Word Budget (`SHOULD`)
+
+- Individual authored Markdown files (`README.md`, `DEMO.md`, `CONTRIBUTING.md`, `docs/**/*.md`, `rfcs/**/*.md`) **SHOULD** stay at or below **`2,500` words** (soft target) and **SHOULD NOT** exceed **`5,000` words** (hard ceiling; enforced via `RFC-001-DOC-WORD-BUDGET` and `@build-once-spa/governance` `max-words` engine).
+- When a file approaches `2,500` words, split it into a concise hub `README.md` plus focused sub-chapters linked via clickable `Section N — Topic` anchors and **"Where to Go Next"** footers—preserving existing inbound anchors where backwards compatibility applies ([Chapter 03 — Section 7.4](./03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-should)).
+- **Explicit Exemptions:** Append-only release histories (`CHANGELOG.md`), machine-generated API reference dumps (`dist-docs/`, `portable-knowledge.md`), archived snapshots (`archive/**`), and test fixtures.
+
+---
+
+## 15.2 Atomic Pull Request Diff Budget (`SHOULD`)
+
+- Authored Pull Requests **SHOULD** target **`<= 400` changed lines** (`warnLines: 400`) and **SHOULD NOT** exceed **`1,000` changed lines** (`maxLines: 1000`; enforced via `RFC-001-PR-DIFF-BUDGET` and `@build-once-spa/governance check-pr`).
+- **Automatic Exclusions:** Lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `Cargo.lock`), generated build artifacts (`dist/`, `dist-lib/`, `dist-packages/`), and `__baselines__/**`.
+- **Auditable Escape Hatch:** When an atomic mechanical migration or vendored schema import cannot be cleanly sliced below `1,000` lines, apply the `chore:large-diff-approved` label with a 1-line justification in the PR `## Description` (reviewed during the next `RFC-004 Section 4.5` Goodhart audit).
+
+---
+
+## 15.3 Quantitative Before vs. After & Where Not to Adopt
+
+*Baseline assumptions: solo Principal or `8–12` engineer team @ `$135/hr`, `~30` PRs/month; defect-escape and review-time deltas marked conservative / `Est. Pending Benchmark`.*
+
+| Metric | Before (Unbounded Docs & PRs) | After (`Section 15` Atomic Budgets) | Conservative Delta |
+| :--- | :--- | :--- | :--- |
+| **Single Markdown File Ceiling** | Up to `6,712` words (`16` files `> 2,500w`) | `<= 2,500w` soft / `<= 5,000w` hard | Faster cold-reader comprehension & lower AI token load (`Est. Pending Benchmark`) |
+| **Authored PR Diff Size** | `7/15` PRs `> 1,000` added lines (up to `+5,086`) | `<= 400` warn / `<= 1,000` hard (excl. lockfiles) | Shorter review latency & smaller rollback blast radius (`~40–90 eng-hrs/yr`, *Est. Pending Benchmark*) |
+
+> [!NOTE]
+> **Where *Not* to Adopt:** Do not artificially fragment a cohesive 2,600-word tutorial mid-example solely to chase a number, and never split a single breaking API rename across two unbuildable PRs—use `chore:large-diff-approved` when atomicity requires it.
+
+---
+
+## Where to Go Next
+
+- **Status:** You have completed **RFC-001 Chapter 06 (Section 15)**.
+- **Previous Chapter:** [**Chapter 05 — Anti-Patterns & Binary Checklist →**](./05-checklist-and-anti-patterns.md)
+- **Navigation:** [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001 Spine →**](./README.md) &nbsp;·&nbsp; [**🎯 RFC-005 Chapter 04 →**](../rfc-005/04-interactive-state-glossary-and-propagation.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](../../rules/rfc-manifest.json)

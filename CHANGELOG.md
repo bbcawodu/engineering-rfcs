@@ -2,14 +2,23 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.21](https://img.shields.io/badge/Manifest-v2.21%20(51%20Rules)-22c55e.svg)](#v221--rfc-006-portable-agentic-context--rfc-004-v13)
+[![Latest Manifest: v2.22](https://img.shields.io/badge/Manifest-v2.22%20(57%20Rules)-22c55e.svg)](#v222--atomic-docpr-budgets-inert-control-ux-glossary-tooltips--shared-first-propagation)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.22` — Atomic Doc/PR Budgets, Inert-Control UX, Glossary Tooltips & Shared-First Propagation
+
+**Manifest:** `57` rules (`+6` `SHOULD` rules across `RFC-001 v2.14` and `RFC-005 v1.4`; `0` `MUST` added so downstream `rfc-score` stays green during Wave 2/3 rollout).
+
+- **Added [`RFC-001 Chapter 06`](./rfcs/rfc-001/06-atomic-doc-and-pr-budgets.md) (`v2.14` Section 15):** `RFC-001-DOC-WORD-BUDGET` (`<= 2,500` words soft / `<= 5,000` hard per Markdown file; `CHANGELOG.md` and generated files exempt) and `RFC-001-PR-DIFF-BUDGET` (`warn 400` / `max 1,000` changed lines per PR, excluding lockfiles, generated artifacts, and baselines).
+- **Added [`RFC-005 Chapter 04`](./rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md) (`v1.4` Section 4):** `RFC-005-INERT-CONTROL-DISABLED` (controls suppressed by state render visibly disabled with `aria-disabled` + reason), `RFC-005-GLOSSARY-TOOLTIPS` (programmatic single-source glossary definition tooltips on hover/focus/tap), `RFC-005-DEDICATED-TOUR-SLOT` (non-occluding dedicated layout slot for Interactive Guided Walkthroughs), and `RFC-005-SHARED-FIRST-PROPAGATION` (shared package first, publish, then propagate).
 
 ---
 
