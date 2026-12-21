@@ -42,7 +42,7 @@ Every invariant in `spec/product-spec.json` belongs to one of four behavioral ca
 
 ## 1.3 Explicit Configuration & Data Contract (`spec/product-spec.json`)
 
-In accordance with [RFC-001 Section 10.10 — Explicit Data Contracts](../rfc-001/04-testing-and-merge-gates.md#1010-explicit-data-contracts-for-configurable-abstractions-should--tier-2-soft-heuristic-must-for-published-clis--configs), `spec/product-spec.json` defines a strict, minimal, zero-ambiguity schema:
+In accordance with [RFC-001 Section 10.10 — Explicit Data Contracts](../rfc-001/04b-ci-pipelines-and-scorecard.md#1010-explicit-data-contracts-for-configurable-abstractions-should--tier-2-soft-heuristic-must-for-published-clis--configs), `spec/product-spec.json` defines a strict, minimal, zero-ambiguity schema:
 
 ### Top-Level Schema
 

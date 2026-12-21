@@ -114,7 +114,7 @@ Across **public APIs, npm package exports, CLI flags, CSS custom properties (`va
 4. **Explicit Breaking-Change Protocol (`SHOULD`):** When a breaking change is genuinely justified (security fix, architectural simplification, or executing a planned shim sunset), ship all three together:
    - **Explicit notice** in the PR summary, `CHANGELOG.md`, and affected package `README.md` Data Contract;
    - **Migration path / shim** (codemod, dual-accept parser, or clear before/after snippet) where appropriate; and
-   - **SemVer alignment** (major bump `>= 1.0.0`, or explicit minor breaking note on `0.x` packages) propagated across downstream consumers per [Section 10.11 — Six-Class Ecosystem Propagation Matrix](./04-testing-and-merge-gates.md#1011-six-class-ecosystem-propagation-matrix-should--tier-2-soft-heuristic).
+   - **SemVer alignment** (major bump `>= 1.0.0`, or explicit minor breaking note on `0.x` packages) propagated across downstream consumers per [Section 10.11 — Six-Class Ecosystem Propagation Matrix](./04b-ci-pipelines-and-scorecard.md#1011-six-class-ecosystem-propagation-matrix-should--tier-2-soft-heuristic).
 
 > **Where *Not* to Over-Shim:** Private internal module helpers (non-exported), unreleased feature branches, and `< 2 week` throwaway prototypes do **not** require deprecation shims—delete dead internal code cleanly rather than accumulating unnecessary compatibility layers.
 

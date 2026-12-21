@@ -1,14 +1,14 @@
 <div align="center">
 
-# RFC-005 Chapter 04 — Inert-Control State Binding, Programmatic Glossary Tooltips, Dedicated-Slot Tours & Shared-First Propagation
+# RFC-005 Chapter 04 — Inert-Control State Binding, Anti-Jitter Glossary Tooltips, Dedicated-Slot Tours, Top Expandable Persona Lens & Shared-First Propagation
 
-**Section 4 (v1.4) — Eliminates silent no-op UI controls, empty glossary hover stubs, overlapping guided-tour overlays, and `3x–4x` cross-repo component drift across every deployed website and demo.**
+**Section 4 (v1.5) — Eliminates silent no-op UI controls, empty or jittery glossary hover tooltips, overlapping guided-tour overlays, blocking stakeholder panels, and `3x–4x` cross-repo component drift across every deployed website and demo.**
 
-[![RFC-005 v1.4](https://img.shields.io/badge/RFC--005-v1.4%20Section%204-0ea5e9.svg)](./README.md)
+[![RFC-005 v1.5](https://img.shields.io/badge/RFC--005-v1.5%20Section%204-0ea5e9.svg)](./README.md)
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD%20(Promoting%20to%20MUST)-6366f1.svg)](#41-inert-control-state-binding-invariant-should)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**🎯 RFC-005 Spine →**](./README.md) &nbsp;·&nbsp; [**🚫 4.1 Inert Controls →**](#41-inert-control-state-binding-invariant-should) &nbsp;·&nbsp; [**📖 4.2 Glossary Tooltips →**](#42-programmatic-glossary-synced-definition-tooltips-should) &nbsp;·&nbsp; [**🧭 4.3 Dedicated Tour Slot →**](#43-dedicated-slot-guided-walkthrough-containment-should) &nbsp;·&nbsp; [**🔁 4.4 Shared-First →**](#44-shared-component-first-then-propagate-should)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**🎯 RFC-005 Spine →**](./README.md) &nbsp;·&nbsp; [**🚫 4.1 Inert Controls →**](#41-inert-control-state-binding-invariant-should) &nbsp;·&nbsp; [**📖 4.2 Glossary Tooltips →**](#42-bottom-of-page-expandable-glossary-automatic-prose-annotation--anti-jitter-hover-hysteresis) &nbsp;·&nbsp; [**🧭 4.3 Dedicated Tour Slot →**](#43-dedicated-slot-guided-walkthrough-containment-should) &nbsp;·&nbsp; [**👥 4.4 Top Persona Lens →**](#44-top-of-page-non-blocking-expandable-stakeholder-deep-dive) &nbsp;·&nbsp; [**🔁 4.5 Shared-First →**](#45-shared-component-first-then-propagate-should)
 
 </div>
 
@@ -45,32 +45,51 @@ This chapter closes four recurring live-site escape modes observed across deploy
 
 ---
 
-## 4.2 Programmatic Glossary-Synced Definition Tooltips (`SHOULD`)
+## 4.2 Bottom-of-Page Expandable Glossary, Automatic Prose Annotation & Anti-Jitter Hover Hysteresis
 
-- Whenever a deployed website or interactive documentation app includes a glossary of terms (`RFC-005-GLOSSARY-TOOLTIPS`, extending [Chapter 02 — Section 2.5](./02-media-and-surface-contracts.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)):
-  1. Store all term definitions in **one canonical data module** (build-time or client-side JSON/TS dictionary—never hand-copied into HTML attributes);
-  2. Render inline defined terms through a shared primitive (`<sbc-glossary-term>` or programmatic glossary binder) that displays the verbatim glossary definition inside an accessible popover (`role="tooltip"`, `aria-describedby`);
-  3. Support **hover, keyboard `Tab` focus, and touch tap** with viewport-clamped positioning (`0px` overflow) and `Escape` dismissal; and
-  4. Assert in tests that `0` glossary triggers render an empty tooltip or undefined term key.
+**Tier:** `SHOULD` (`RFC-005-GLOSSARY-TOOLTIPS`, extending [Chapter 02b — Section 2.5](./02b-surface-craft-and-accessibility.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)).
+
+Whenever a deployed website or interactive documentation app includes a glossary of terms:
+1. **Bottom-of-Page Expandable Glossary Disclosure (`MUST`):** Keep the full glossary positioned at the **bottom of the page** as a **collapsed-by-default expandable `<details>` disclosure** (`<sbc-glossary-panel>` or `.glossary-panel`) so visitors never scroll past a wall of reference cards before reaching primary content, while still retaining instant 1-click access to the complete term list.
+2. **Single Canonical Dictionary (`MUST`):** Store all term definitions and aliases in **one canonical data module** (build-time or client-side JSON/TS dictionary—never hand-copied into HTML attributes).
+3. **Automatic Prose Term Annotation (`MUST`):** Every eligible occurrence of a defined glossary term (or alias) encountered in page prose **MUST** automatically display its synced single-source definition in an accessible tooltip (`role="tooltip"`, `aria-describedby`) when hovered, keyboard-focused (`Tab`), or tapped—via `bindGlossaryTooltips` / `annotateGlossaryTermsInContent`—while excluding headings (`h1`–`h3`), `code`/`pre`, interactive controls (`a`, `button`, `input`, `select`), navigation chrome, and the bottom glossary panel itself.
+4. **Anti-Jitter Hover-Intent Hysteresis & Zero Layout Shift (`MUST`):** Hover tooltips **MUST** enforce:
+   - **Hover-intent hysteresis:** `>= 180ms` open delay and `>= 100ms` close grace window so cursor sweeps across prose never flash or flicker popovers;
+   - **Non-blocking unpinned pointer semantics:** `pointer-events: none` while unpinned so the tooltip itself never steals hover or blocks clicks underneath;
+   - **Measured non-overlapping placement:** viewport-clamped positioning (`0px` overflow) that never covers the triggering term;
+   - **`O(1)` idle global listeners:** single delegated listener rather than per-term `window` listeners; and
+   - **Zero typography or outline layout shift on `:hover`:** use a dotted underline + soft tint on `:hover`, reserving `2px` focus outlines strictly for `:focus-visible`, with `Escape` dismissal.
+5. **Automated Test Proof (`SHOULD`):** Assert in tests that `0` glossary triggers render an empty tooltip or undefined term key.
 
 ---
 
 ## 4.3 Dedicated-Slot Guided Walkthrough Containment (`SHOULD`)
 
-- Interactive Guided Walkthrough / Quest Bars ([Chapter 02 — Section 2.5](./02-media-and-surface-contracts.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)) **SHOULD** (`RFC-005-DEDICATED-TOUR-SLOT`, scheduled to promote to `MUST` post-Wave-3 rollout) occupy a **dedicated document-flow layout slot** (never floating `position: fixed/absolute` on top of primary navigation, interactive controls, or content cards) across `320px → 1920px`, collapsing cleanly to `0px` height upon 1-click dismissal.
+- Interactive Guided Walkthrough / Quest Bars ([Chapter 02b — Section 2.5](./02b-surface-craft-and-accessibility.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)) **SHOULD** (`RFC-005-DEDICATED-TOUR-SLOT`, scheduled to promote to `MUST` post-Wave-3 rollout) occupy a **dedicated document-flow layout slot** (never floating `position: fixed/absolute` on top of primary navigation, interactive controls, or content cards) across `320px → 1920px`, collapsing cleanly to `0px` height upon 1-click dismissal.
 
 ---
 
-## 4.4 Shared-Component-First, Then Propagate (`SHOULD`)
+## 4.4 Top-of-Page Non-Blocking Expandable Stakeholder Deep Dive
 
-- For any UI component, player control, layout matrix, glossary tooltip, or distributed-system client object shared across `>= 2` surfaces, teams **SHOULD** (`RFC-005-SHARED-FIRST-PROPAGATION`):
+**Tier:** `SHOULD` (`RFC-005-EXPANDABLE-TOP-PERSONA-LENS`).
+
+- On deployed product and engineering showcase pages that include a **"6-Role Stakeholder Deep Dive"** (covering Product Designer, Staff/Principal Engineer, EM/PM, VP/CTO, Founder/CEO, and Academic/CS Researcher), position it at the **top of the page** as a **collapsed-by-default expandable `<details>` disclosure** (`<sbc-persona-lens>`):
+  1. Display the active role pill and a concise **1-line benefit headline** inside a compact `~44–48px` `<summary>` bar so multi-perspective value is immediately visible on arrival without blocking or pushing down core page flow;
+  2. Expand smoothly in document flow on click/Enter/Space to reveal the full role switcher, quantitative deltas, and tailored deep-dive bullets; and
+  3. Preserve `0px` horizontal overflow across `320px → 1920px` and persist the selected role cleanly when toggled.
+
+---
+
+## 4.5 Shared-Component-First, Then Propagate (`SHOULD`)
+
+- For any UI component, player control, layout matrix, glossary tooltip, persona lens, or distributed-system client object shared across `>= 2` surfaces, teams **SHOULD** (`RFC-005-SHARED-FIRST-PROPAGATION`):
   1. Implement, unit-test, and E2E-verify the capability **first** in the canonical upstream package (`@openwebclient/ui-kit`, `@openwebclient/ui-player`, `@build-once-spa/*`);
   2. Publish/release the upstream package cleanly; and
   3. Propagate the upgrade to downstream apps, workbenches, demos, and portfolio—deleting duplicated local copies rather than maintaining forks.
 
 ---
 
-## 4.5 Quantitative Before vs. After & Multi-Perspective Value
+## 4.6 Quantitative Before vs. After & Multi-Perspective Value
 
 *Baseline assumptions: `4` deployed web apps/demos + `1` shared UI kit @ `$135/hr` blended rate; unmeasured labor savings marked `Est. Pending Benchmark`.*
 

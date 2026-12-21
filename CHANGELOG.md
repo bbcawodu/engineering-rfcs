@@ -2,14 +2,28 @@
 
 # Engineering RFCs — Release Changelog
 
-**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22`).**
+**Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22` → `v2.23`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.22](https://img.shields.io/badge/Manifest-v2.22%20(57%20Rules)-22c55e.svg)](#v222--atomic-docpr-budgets-inert-control-ux-glossary-tooltips--shared-first-propagation)
+[![Latest Manifest: v2.23](https://img.shields.io/badge/Manifest-v2.23%20(58%20Rules)-22c55e.svg)](#v223--anti-jitter-bottom-glossary-top-expandable-persona-lens--legacy-5000w-chapter-splits)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.23` — Anti-Jitter Bottom Glossary, Top Expandable Persona Lens & Legacy `> 5,000w` Chapter Splits
+
+**Manifest:** `58` rules (`+1` `SHOULD` rule `RFC-005-EXPANDABLE-TOP-PERSONA-LENS`; refined `RFC-005-GLOSSARY-TOOLTIPS`; `0` `MUST` added).
+
+- **Amended [`RFC-005 Chapter 04`](./rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md) (`v1.5`):**
+  - Refined **Section 4.2** to codify bottom-of-page collapsed-by-default `<details>` glossary disclosure, automatic prose term/alias annotation (`bindGlossaryTooltips` / `annotateGlossaryTermsInContent` with heading/code/interactive/nav/glossary exclusions), and anti-jitter hover-intent hysteresis (`>= 180ms` open / `>= 100ms` close, `pointer-events: none` unpinned, measured placement, `O(1)` idle listeners, zero `:hover` layout shift).
+  - Added **Section 4.4** (`RFC-005-EXPANDABLE-TOP-PERSONA-LENS`) positioning the 6-Role Stakeholder Deep Dive at the top of showcase pages as a collapsed-by-default `<details>` disclosure (`~44–48px` summary bar showing active role + 1-line benefit headline); shifted Shared-First Propagation to Section 4.5.
+- **Split 3 legacy `> 5,000`-word chapters** so 100% of `.md` files in `engineering-rfcs` stay `<= 5,000` words (`RFC-001 §15.1`):
+  - `rfcs/rfc-001/04-testing-and-merge-gates.md` → `04-testing-and-merge-gates.md` + [`04b-ci-pipelines-and-scorecard.md`](./rfcs/rfc-001/04b-ci-pipelines-and-scorecard.md)
+  - `rfcs/rfc-005/02-media-and-surface-contracts.md` → `02-media-and-surface-contracts.md` + [`02b-surface-craft-and-accessibility.md`](./rfcs/rfc-005/02b-surface-craft-and-accessibility.md)
+  - `rfcs/rfc-003/README.md` → `README.md` + [`02-constrained-device-and-api-hardening.md`](./rfcs/rfc-003/02-constrained-device-and-api-hardening.md)
 
 ---
 
