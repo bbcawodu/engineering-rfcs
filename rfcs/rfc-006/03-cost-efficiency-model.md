@@ -8,7 +8,7 @@
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#33-ai-cost-ledger-should)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
-**Jump to:** &nbsp; [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**📊 11 Dimensions →**](#31-the-eleven-cost-dimensions) &nbsp;·&nbsp; [**🎚️ Levers →**](#32-levers) &nbsp;·&nbsp; [**🧾 Cost Ledger →**](#33-ai-cost-ledger-should) &nbsp;·&nbsp; [**🤝 Section 4 →**](./04-collaboration-and-personal-development.md)
+**Jump to:** &nbsp; [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**📊 11 Dimensions →**](#31-the-eleven-cost-dimensions) &nbsp;·&nbsp; [**🎚️ Levers →**](#32-levers) &nbsp;·&nbsp; [**🧾 Cost Ledger →**](#33-ai-cost-ledger-should) &nbsp;·&nbsp; [**🔎 Optimization Scan →**](#35-proactive-optimization-scanning-across-measured-dimensions-should) &nbsp;·&nbsp; [**🤝 Section 4 →**](./04-collaboration-and-personal-development.md)
 
 </div>
 
@@ -68,6 +68,22 @@ At each milestone (see the `~10–15` PR cadence in `RFC-004 Section 4.5`), reco
 | Human attention at `$135/hr` | each avoidable handback `~5–10 min` (`$11–$23`) assumed | tracked per milestone |
 
 > **Where *Not* to Adopt:** one-off sessions with no subagents; formal ledgers are overhead below `~10` PRs.
+
+## 3.5 Proactive Optimization Scanning Across Measured Dimensions (`SHOULD`)
+
+AI coding agents and governance/agentic CLIs (`RFC-006-MEASURED-OPTIMIZATION-SCAN`) **SHOULD** scan across **measured dimensions** when appropriate—specifically at verification checkpoints, wave/PR/session boundaries, milestone Goodhart audits, or immediately upon observing a threshold breach—and surface concise, evidence-backed optimization opportunities ranked by `ROI / effort`:
+
+| Measured Domain | Concrete Telemetry Sources | Example Trigger & High-Leverage Lever |
+| :--- | :--- | :--- |
+| **1. Agentic Cost, Quota & Effectiveness (`§3.1` #1–#11)** | `context check --report`, provider quota status, subagent registry count, session rework logs | `>= 2` mechanical turns on paid/frontier tiers -> route to lighter tier / `$0` `C0` local / `$0` `C1` OSS tier; `>= 5` subagents or `> 60%` window -> prune idle subagents / hand off via `L4`; `>= 2` rework/refusal loops -> step up tier or freedom class |
+| **2. Runtime, Bundle & Resource Headroom (`RFC-001` / `RFC-003`)** | `bench:tv` bundle report, build/test timings, listener/observer audits, coverage floor reports | Bundle `> 95%` of hard cap (e.g., `229 KB / 230 KB`) -> trim non-semantic overhead before next feature; `O(N)` idle global listeners -> convert to `O(1)` open-only listeners |
+| **3. Modularity & Cognitive-Load Ceilings (`RFC-001 §15`)** | `wc -w`, `rfc-score` LOC/diff metrics, Jaccard duplicate audits | Files crossing `85–90%` of soft caps (`2,500w` / `150` LOC / `400` PR lines) -> plan lossless hub-and-spoke split (`§15.3`); near-duplicates (`0.70–0.84`) -> consolidate early |
+| **4. CI, Delivery & Cloud Efficiency (`RFC-001 §10`)** | GitHub Actions run/rerun history, `delivery:*` FSM audit, cloud billing/TTL checks | Missing `cancel-in-progress: true` causing stale race runs -> add concurrency group; `>= 1` flake rerun per PR -> quarantine/fix runner dependency; idle fixed cloud spend -> migrate to free/TTL baseline |
+
+- **Two-Path Evidence Routing & Anti-Noise Guardrails:**
+  - **Path A — Numerically Grounded (`evidenceKind: 'measured'`):** Cite the actual measured value versus its budget or baseline (`Optimization Note [<dimension>]: <measured metric> -> <lever> (<expected delta>)`).
+  - **Path B — Non-Numerical / Unmeasured -> Explicit Human-Inspection Handoff (`evidenceKind: 'human-inspection-required'`):** Whenever an optimization opportunity (e.g., UX flow clarity, abstraction ergonomics, readability, architectural boundary, or a not-yet-instrumented hotspot) **cannot be grounded in honest numerical evidence**, tooling and agents **MUST NOT** fabricate proxy numbers, silently drop the insight, or execute the change autonomously—they **MUST** hand the candidate off explicitly for user inspection (`Human-Inspection Candidate [<domain>]: <qualitative observation & why numerical grounding is unavailable> -> <what the human should inspect/decide>`, plus an optional instrumentation suggestion if the dimension should become measurable later).
+  - Emit **zero** boilerplate on turns where measured dimensions are healthy and no real qualitative handoff candidate exists, never auto-mutate protected settings or out-of-scope infrastructure without approval, and never trade Tier 1 correctness for savings.
 
 ---
 
