@@ -4,12 +4,12 @@
 
 **Problem-first specification (v1.3) defining a lightweight, opt-in "Thin Product Contract" (`spec/product-spec.json`), the org-wide Deterministic Container-Aware Display Matrix and Element-Level Box-Containment & Zero-FOUC First-Paint Floor, the Universal Cognitive Accessibility & Interactive Guided-Discovery Standard, and Diff-Scoped Before & After Visual Evidence on UI Pull Requests — binding critical visual, responsive, interaction/LRUD, business-logic, cognitive-clarity, and diagnostic invariants directly to automated E2E tests without heavy bureaucracy or rigid pixel-diff lock-in.**
 
-[![RFC-005 v1.3](https://img.shields.io/badge/RFC--005-v1.3%20Active-0ea5e9.svg)](#1-problem-statement--recurring-ux-escape-modes)
+[![RFC-005 v1.4](https://img.shields.io/badge/RFC--005-v1.4%20Active-0ea5e9.svg)](#1-problem-statement--recurring-ux-escape-modes)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#4-normative-tier-summary-opt-in-posture)
 [![Adoption: Opt-In Thin Contract](https://img.shields.io/badge/Adoption-Opt--In%20Thin%20Contract-22c55e.svg)](#2-architectural-options-cost-vs-benefit--anti-lock-in-guardrails)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 Overview →**](./README.md) &nbsp;·&nbsp; [**01 Thin Contract Schema →**](./01-canonical-product-spec-schema.md) &nbsp;·&nbsp; [**02 Surface Contracts →**](./02-media-and-surface-contracts.md) &nbsp;·&nbsp; [**03 CI & Governance Sync →**](./03-ci-cd-architecture-and-contribution-sync.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](../../rules/rfc-manifest.json)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 Overview →**](./README.md) &nbsp;·&nbsp; [**01 Thin Contract Schema →**](./01-canonical-product-spec-schema.md) &nbsp;·&nbsp; [**02 Surface Contracts →**](./02-media-and-surface-contracts.md) &nbsp;·&nbsp; [**03 CI & Governance Sync →**](./03-ci-cd-architecture-and-contribution-sync.md) &nbsp;·&nbsp; [**04 Inert Controls & Glossary →**](./04-interactive-state-glossary-and-propagation.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](../../rules/rfc-manifest.json)
 
 </div>
 
@@ -19,7 +19,7 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-005` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v1.3`) |
+| **Status** | Active Specification (`v1.4`) |
 | **Adoption Posture** | **Tier 1 (`MUST`) for User-Facing Frontends** for [Section 2.4 — Display Matrix, Element-Level Box Containment & Zero-FOUC First Paint](./02-media-and-surface-contracts.md#24-deterministic-container-aware-display-matrix--element-level-box-containment-floor-must-for-user-facing-frontends); **Tier 2 (`SHOULD` — `MUST` when UI-scoped)** for [Section 2.6 — Before & After Visual Evidence on UI Pull Requests](./02-media-and-surface-contracts.md#26-before--after-visual-evidence-on-ui-pull-requests-should--must-when-ui-scoped); **Tier 2 (`SHOULD`)** for [Section 2.5 — Universal Cognitive Accessibility & Guided Discovery](./02-media-and-surface-contracts.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic) and opt-in `spec/product-spec.json`; **Explicitly Exempt (`N/A`)** for pure utility libraries, internal CLI plumbing, pure machine schemas, IaC-only stacks, backend-only microservices, governance/AST, test-only/docs-only PRs, and `< 2 week` prototypes |
 | **Scope** | Critical end-user journeys across Web, Mobile, Tablet, and 10-foot Smart TV/Console client surfaces (video players, catalogs, readers, auth/paywall flows, responsive layout matrices, interactive guided walkthroughs, UI-touching PR reviews, and flagship live demos/docs) |
 | **Enforcement** | Repo-local `spec/product-spec.json` bound to existing headless E2E tests + [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.19`, `45` rules across `5` RFCs: `RFC-005-DISPLAY-MATRIX` & `RFC-005-BOX-CONTAINMENT` Tier 1 `MUST` + `RFC-005-GUIDED-ACCESSIBILITY`, `RFC-005-PR-VISUAL-EVIDENCE` & `RFC-005-*` rules) + optional PR template checkbox |
@@ -39,13 +39,14 @@
 | **Universal Cognitive Accessibility Floors** | Layered Grade 6–8 UI Intuitiveness (single primary CTA, everyday action verbs + technical subtitles, `< 150ms` visual cause-and-effect, 1-click dismissible `3–5` step Quest Bar) paired with Grade 9–12 Pedagogical Docs (analogy first, acronym definitions, worked numbers, *Where to Go Next* footers). | A bright newcomer grasps the system in `< 30 seconds` without dumbing down formal math, policy traces, or expert workflows. |
 | **Before & After UI PR Visual Evidence (`Section 2.6`)** | Diff-scoped PR review requirement triggered *only* when modifying user-facing visual files (`*.css`, `index.html`, `*Styles.ts`, `*Render*.ts`, `src/views/**`, `src/components/**`, `packages/ui-*/**`, `workbench/**`, `examples/*/src/**`): inline Before/After screenshots (Desktop + Mobile on layout/chrome shifts) hosted outside `main` Git history, or explicit `No visual change: <1-line reason>` / `chore:no-ui-visual-change` escape hatch. | Reviewers verify real rendered spacing, contrast, and mobile layout in seconds without checking out branches locally—and non-UI PRs pay zero ceremony. |
 
-### Specification Chapters (Read in Order: Chapters 1 → 3)
+### Specification Chapters (Read in Order: Chapters 1 → 4)
 
 | Chapter | Focus Area | Key Contents |
 | :--- | :--- | :--- |
 | **[Chapter 01 — Canonical Thin Product Contract Schema](./01-canonical-product-spec-schema.md)** | `spec/product-spec.json` Schema & Anti-Lock-In Boundaries | Complete data contract (`SPEC-VIS-*`, `SPEC-INT-*`, `SPEC-BIZ-*`, `SPEC-PERF-*`), In-Scope vs. Out-of-Scope table, optional `docs/PRODUCT_SPEC.md` view, and single-PR change workflow |
 | **[Chapter 02 — Reference Media & Surface Contracts](./02-media-and-surface-contracts.md)** | Reusable Surface Templates, Layout Containment, Cognitive Clarity & PR Visual Proof | Cinema Video Player (overlay HUD, fullscreen continuity, auto-hide + caption glide, dual-mode keyboard/LRUD, subtitle diagnostics), Browse/Catalog/Reader/Auth/Paywall, Portfolio Demo parity, **Section 2.4 — Deterministic Container-Aware Display Matrix, Element-Level Box-Containment & Zero-FOUC First-Paint Floor (`MUST`)**, **Section 2.5 — Universal Cognitive Accessibility & Interactive Guided-Discovery Standard (`SHOULD`)**, and **Section 2.6 — Before & After Visual Evidence on UI Pull Requests (`SHOULD` — `MUST` when UI-scoped)** |
 | **[Chapter 03 — CI/CD, Architecture & Contribution Sync](./03-ci-cd-architecture-and-contribution-sync.md)** | Lightweight Tooling & Governance Integration | Zero-drift E2E test bindings, opt-in CI validation, lightweight PR template checkbox, `CONTRIBUTING.md`, and `RFC-004` + `AGENTS.md` AI guardrails |
+| **[Chapter 04 — Inert Controls, Glossary Tooltips, Dedicated Tour Slot & Shared-First](./04-interactive-state-glossary-and-propagation.md)** | Section 4 *(Interactive State Honesty & Propagation)* | `RFC-005-INERT-CONTROL-DISABLED`, `RFC-005-GLOSSARY-TOOLTIPS`, `RFC-005-DEDICATED-TOUR-SLOT`, and `RFC-005-SHARED-FIRST-PROPAGATION` |
 
 ---
 

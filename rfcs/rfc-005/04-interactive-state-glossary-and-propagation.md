@@ -1,0 +1,92 @@
+<div align="center">
+
+# RFC-005 Chapter 04 — Inert-Control State Binding, Programmatic Glossary Tooltips, Dedicated-Slot Tours & Shared-First Propagation
+
+**Section 4 (v1.4) — Eliminates silent no-op UI controls, empty glossary hover stubs, overlapping guided-tour overlays, and `3x–4x` cross-repo component drift across every deployed website and demo.**
+
+[![RFC-005 v1.4](https://img.shields.io/badge/RFC--005-v1.4%20Section%204-0ea5e9.svg)](./README.md)
+[![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD%20(Promoting%20to%20MUST)-6366f1.svg)](#41-inert-control-state-binding-invariant-should)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
+
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**🎯 RFC-005 Spine →**](./README.md) &nbsp;·&nbsp; [**🚫 4.1 Inert Controls →**](#41-inert-control-state-binding-invariant-should) &nbsp;·&nbsp; [**📖 4.2 Glossary Tooltips →**](#42-programmatic-glossary-synced-definition-tooltips-should) &nbsp;·&nbsp; [**🧭 4.3 Dedicated Tour Slot →**](#43-dedicated-slot-guided-walkthrough-containment-should) &nbsp;·&nbsp; [**🔁 4.4 Shared-First →**](#44-shared-component-first-then-propagate-should)
+
+</div>
+
+---
+
+## Everyday Intuition & Recurring Failure Modes
+
+**Everyday Analogy (Read Before the Contracts):** Imagine sitting in a car whose cruise control is locked on—if the dashboard still lets you spin a manual throttle knob that secretly does nothing, you think the car is broken. Or imagine hovering over a bold vocabulary word in a textbook and seeing an empty tooltip box while a "Welcome Tour" banner sits directly on top of the navigation bar. Every one of these defects signals sloppy craft immediately, even when unit tests are 100% green.
+
+This chapter closes four recurring live-site escape modes observed across deployed SPAs (`2026-12-18` to `2026-12-21`):
+1. **Inert Controls (`FM-UX-1`):** Manual layout dimension/scale controls remained clickable while `strictBinding` was enabled, and the defense FMV scrubber remained interactive when no local video was loaded.
+2. **Empty Glossary Tooltips (`FM-UX-2`):** Defined glossary terms triggered hover tooltips without rendering the glossary definition.
+3. **Occluding Guided Walkthroughs (`FM-UX-3`):** Interactive Guided Walkthrough bars floated over other UI controls instead of occupying a dedicated layout slot.
+4. **Consumer-First Patch Drift (`FM-UX-4`):** Display-matrix and player fixes were patched inside individual demos (`examples/shared`) instead of `@openwebclient/ui-kit` / `@openwebclient/ui-player`, causing the same bug to resurface across `3–4` sites.
+
+### Key Terms (Formal & Plain-Language Guide)
+
+| Term | Formal Definition | Plain-Language Meaning |
+| :--- | :--- | :--- |
+| **Inert Control** | An interactive DOM element (`<button>`, `<input>`, `<select>`) whose state mutation is suppressed by current application state. | A button or slider that looks clickable even though the app is currently ignoring it. |
+| **Programmatic Glossary Tooltip** | Accessible `role="tooltip"` / `aria-describedby` overlay whose text is bound at build or render time to a single canonical glossary map. | Hover, tab-focus, or tap any glossary term on a site and read its exact definition—never an empty hover box. |
+| **Dedicated Layout Slot** | A reserved CSS Grid/Flex flow region allocated exclusively to a persistent chrome element (such as a Quest Bar). | Give the guided tour its own shelf in the layout so it never covers buttons or cards. |
+| **Shared-First Propagation** | Engineering workflow requiring shared UI/client primitives to land, test, and publish in the upstream library before updating consumer apps. | Fix the shared building block once instead of copy-pasting patches into four websites. |
+
+---
+
+## 4.1 Inert-Control State-Binding Invariant (`SHOULD`)
+
+- Whenever an interactive control's effect is suppressed by current application state (e.g., manual layout preset/dimension/scale overrides while `strictBinding === true`, or a media scrubber/frame-step control while `readyState === 0` / no source loaded), the control **SHOULD** (`RFC-005-INERT-CONTROL-DISABLED`, scheduled to promote to `MUST` post-Wave-3 rollout):
+  1. Render visibly disabled (`disabled` attribute and/or `aria-disabled="true"` with muted disabled styling);
+  2. Surface a plain-language reason explaining *why* it is disabled and *how* to enable it (inline caption, `title`, or `aria-describedby` tooltip, e.g., *"Turn off Strict Binding to override layout manually"*);
+  3. Guard its event handler against no-op state mutations; and
+  4. Re-enable deterministically the instant the blocking state clears.
+
+---
+
+## 4.2 Programmatic Glossary-Synced Definition Tooltips (`SHOULD`)
+
+- Whenever a deployed website or interactive documentation app includes a glossary of terms (`RFC-005-GLOSSARY-TOOLTIPS`, extending [Chapter 02 — Section 2.5](./02-media-and-surface-contracts.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)):
+  1. Store all term definitions in **one canonical data module** (build-time or client-side JSON/TS dictionary—never hand-copied into HTML attributes);
+  2. Render inline defined terms through a shared primitive (`<sbc-glossary-term>` or programmatic glossary binder) that displays the verbatim glossary definition inside an accessible popover (`role="tooltip"`, `aria-describedby`);
+  3. Support **hover, keyboard `Tab` focus, and touch tap** with viewport-clamped positioning (`0px` overflow) and `Escape` dismissal; and
+  4. Assert in tests that `0` glossary triggers render an empty tooltip or undefined term key.
+
+---
+
+## 4.3 Dedicated-Slot Guided Walkthrough Containment (`SHOULD`)
+
+- Interactive Guided Walkthrough / Quest Bars ([Chapter 02 — Section 2.5](./02-media-and-surface-contracts.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)) **SHOULD** (`RFC-005-DEDICATED-TOUR-SLOT`, scheduled to promote to `MUST` post-Wave-3 rollout) occupy a **dedicated document-flow layout slot** (never floating `position: fixed/absolute` on top of primary navigation, interactive controls, or content cards) across `320px → 1920px`, collapsing cleanly to `0px` height upon 1-click dismissal.
+
+---
+
+## 4.4 Shared-Component-First, Then Propagate (`SHOULD`)
+
+- For any UI component, player control, layout matrix, glossary tooltip, or distributed-system client object shared across `>= 2` surfaces, teams **SHOULD** (`RFC-005-SHARED-FIRST-PROPAGATION`):
+  1. Implement, unit-test, and E2E-verify the capability **first** in the canonical upstream package (`@openwebclient/ui-kit`, `@openwebclient/ui-player`, `@build-once-spa/*`);
+  2. Publish/release the upstream package cleanly; and
+  3. Propagate the upgrade to downstream apps, workbenches, demos, and portfolio—deleting duplicated local copies rather than maintaining forks.
+
+---
+
+## 4.5 Quantitative Before vs. After & Multi-Perspective Value
+
+*Baseline assumptions: `4` deployed web apps/demos + `1` shared UI kit @ `$135/hr` blended rate; unmeasured labor savings marked `Est. Pending Benchmark`.*
+
+| Metric | Before (Consumer-First & Ad-Hoc UI) | After (`Section 4` Shared-First & State-Bound UI) | Stakeholder Value |
+| :--- | :--- | :--- | :--- |
+| **Sites Patched per UI Fix** | `3–4` repos patched separately (`2,235` LOC duplicated) | `1` shared package + semver bump (`-60%` to `-75%` rework, *Est. Pending Benchmark*) | **Staff Eng / CTO:** Single source of truth, zero fork drift |
+| **Inert Controls & Empty Tooltips** | Clickable no-ops under strict binding; empty hover tooltips | `0` inert enabled controls; `100%` glossary-synced definitions | **Product Designer / Cold User:** Immediate cause-and-effect clarity (`< 30s`) |
+| **Walkthrough Occlusion** | Floating tour overlaps header/controls on desktop & mobile | `0px` element overlap via dedicated layout slot | **EM / PM / Researcher:** Reliable self-serve demos without live hand-holding |
+
+> [!NOTE]
+> **Where *Not* to Adopt:** Pure backend services, headless CLIs, IaC packages, and single-surface throwaway `< 2 week` prototypes are explicitly exempt from `RFC-005 Chapter 04`.
+
+---
+
+## Where to Go Next
+
+- **Status:** You have completed **RFC-005 Chapter 04 (Section 4)**.
+- **Previous Chapter:** [**Chapter 03 — CI/CD, Architecture & Contribution Sync →**](./03-ci-cd-architecture-and-contribution-sync.md)
+- **Navigation:** [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**🎯 RFC-005 Spine →**](./README.md) &nbsp;·&nbsp; [**📐 RFC-001 Chapter 06 →**](../rfc-001/06-atomic-doc-and-pr-budgets.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](../../rules/rfc-manifest.json)
