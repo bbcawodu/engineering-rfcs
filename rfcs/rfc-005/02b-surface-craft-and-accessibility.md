@@ -124,7 +124,7 @@ This invariant triggers **ONLY** when a Pull Request modifies one or more user-f
 #### 2. Required Evidence & Non-Visual Escape Hatch (`MUST` when UI-scoped)
 Every PR matching the diff-scoped visual trigger **MUST** provide either:
 
-- **Inline Before & After Screenshots:** A `## Before & After Visual Evidence` section in the PR description containing inline **Before** (from `main` or live origin) and **After** (from the PR branch) screenshots—capturing **both Desktop and Mobile viewports** whenever layout, responsive breakpoints, or navigation chrome change; **OR**
+- **Inline Before & After Screenshots:** A `## Before & After Visual Evidence` section in the PR description containing inline **Before** (from `main` or live origin) and **After** (from the PR branch) screenshots—capturing **both Desktop and Mobile viewports** whenever layout, responsive breakpoints, or navigation chrome change, and covering **EVERY affected deployed endpoint, app, or showcase surface** when a single PR modifies multiple endpoints (never a single representative sample); **OR**
 - **Explicit Non-Visual Escape Hatch:** For pure non-visual refactors inside UI files (e.g., TypeScript type tightening, dead-code deletion, telemetry plumbing, or comment/JSDoc cleanup with zero pixel change), state **`No visual change: <1-line reason>`** in the PR description **or** apply the **`chore:no-ui-visual-change`** label.
 
 #### 3. Zero Git-History Bloat Invariant (`MUST`)

@@ -94,5 +94,5 @@
 ## Where to Go Next
 
 - **Status:** You have reviewed **PM-002**.
-- **Read the standard:** [**RFC-006 →**](../../rfcs/rfc-006/README.md) · [**Template →**](./POST_MORTEM_TEMPLATE.md) · [**PM-001 →**](./PM-001-ui-styling-and-slider-regression-wave.md)
+- **Read the standard:** [**RFC-006 →**](../../rfcs/rfc-006/README.md) · [**Next: PM-003 →**](./PM-003-multi-endpoint-pr-visual-evidence-escape.md) · [**Template →**](./POST_MORTEM_TEMPLATE.md) · [**PM-001 →**](./PM-001-ui-styling-and-slider-regression-wave.md)
 - **Navigation:** [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**🤖 RFC-004 →**](../../rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](../../rules/rfc-manifest.json)
