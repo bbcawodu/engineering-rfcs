@@ -101,5 +101,5 @@
 ## Where to Go Next
 
 - **Status:** You have reviewed **PM-003 — Multi-Endpoint UI PR Visual Evidence CI-Blind Escape**.
-- **Previous Post-Mortem:** [**PM-002 — Model-Switch Context Loss →**](./PM-002-model-switch-context-loss.md)
+- **Previous Post-Mortem:** [**PM-002 — Model-Switch Context Loss →**](./PM-002-model-switch-context-loss.md) · **Next:** [**PM-004 — Root-Domain Mirror Lag & Repo Hygiene →**](./PM-004-canonical-root-mirror-and-repo-hygiene-drift.md)
 - **Navigation:** [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**🎯 RFC-005 Section 2.6 →**](../../rfcs/rfc-005/02b-surface-craft-and-accessibility.md#26-before--after-visual-evidence-on-ui-pull-requests-should--must-when-ui-scoped) &nbsp;·&nbsp; [**🤖 RFC-004 Section 4.5 →**](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence) &nbsp;·&nbsp; [**📋 Template →**](./POST_MORTEM_TEMPLATE.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](../../rules/rfc-manifest.json)
