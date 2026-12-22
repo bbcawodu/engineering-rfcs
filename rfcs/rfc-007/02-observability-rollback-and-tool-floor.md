@@ -35,6 +35,7 @@ Without structured telemetry per agent session, teams cannot verify whether mode
 
 2. **Zero Secret or Raw Prompt Egress (`MUST`):** Telemetry records **MUST NEVER** store raw source code snippets, raw user prompts, API tokens, cookies, or PII—only structural counts, identifiers, and redacted gate outcomes.
 3. **Optional PR Summary Block (`SHOULD`):** Tooling **SHOULD** support rendering a concise 3-line Markdown summary (model/cost class, gates passed, files touched, duration) for PR descriptions and monthly Goodhart audits (`RFC-004 §4.5`).
+4. **Empirical Quota & Cost-Optimization Advisories (`SHOULD`):** `build-once-agentic observe summary` **SHOULD** evaluate empirical telemetry signals (`RFC-006 §3.5`)—including optional `--agy-remaining-pct <n>` quota thresholds, `> 30%` mechanical or high-volume `C2` subscription burn, and repeated handback rework—and emit actionable `C0`/`C1` offload commands (`build-once-agentic handoff --to ...`) with zero fabricated projections when records are absent.
 
 ---
 
@@ -46,16 +47,16 @@ Today, when post-deploy live verification fails, the Delivery FSM reopens the wo
 ### Two-Stage Automated Recovery Contract (`MUST` / `SHOULD`)
 Whenever a post-deploy regression gate fails (`delivery:verification-failed`) on a deployed origin:
 
-1. **Stage 1 — Immediate Hosting Origin Rollback (`SHOULD`, `<= 60s` MTTR):**
-   - CI invokes `build-once-spa rollback --provider <id> --target-sha <lastLiveVerifiedSha>` via `StaticHostingAndCdnPort.rollbackToRelease(...)` (`RFC-002 Chapter 02`).
+1. **Stage 1 — Immediate Hosting Origin Rollback & Provenance Verification (`SHOULD`, `<= 60s` MTTR):**
+   - CI invokes `build-once-spa rollback --provider <id> --target-sha <lastLiveVerifiedSha> --verify-url <canonicalOrigin>` via `StaticHostingAndCdnPort.rollbackToRelease(...)` (`RFC-002 Chapter 02`).
    - On **GCP Firebase Hosting**, this clones/releases the prior immutable finalized version (`POST /v1beta1/sites/:siteId/releases?versionName=...` or `firebase hosting:clone`) in `< 10s`.
    - On **AWS S3 + CloudFront**, this syncs `s3://<bucket>/releases/<lastVerifiedReleaseId>/` back to root and invalidates `/index.html` and `/version.json`.
-   - Post-rollback smoke verification confirms `<origin>/version.json` matches `lastLiveVerifiedSha` with `0` console/HTTP `>= 400` errors.
+   - When `--verify-url <origin>` is supplied, the rollback command **MUST** immediately probe `<origin>/version.json` (with bounded retry) and fail closed (`422`) if the restored origin does not match `lastLiveVerifiedSha` with `0` console/HTTP `>= 400` errors.
 2. **Stage 2 — Unmerged Auto-Revert Changeset (`MUST` Preserve Zone 1 Human Gate):**
    - CI **MAY** automatically push a `revert/<short-sha>` branch and open an unmerged `revert: <original PR title>` Pull Request referencing the reopened `delivery:verification-failed` ticket.
    - Automation **MUST NEVER** force-push `main` or auto-merge the revert PR without explicit human approval (`RFC-004 §3.3` Zone 1 invariant).
-3. **Deterministic Emergency Kill Switch (`MUST`):**
-   - Setting `AGENTIC_KILL_SWITCH=1` (or `externalMutationPolicy: 'strict-every-write'` in config) **MUST** immediately block all Zone 2 remote mutations (`git push`, PR creation/updates, ticket label writes, unlisted Gist uploads) while keeping local read-only diagnosis and verification active.
+3. **Uniform Deterministic Emergency Kill Switch (`MUST`):**
+   - Setting `AGENTIC_KILL_SWITCH=1` (or `externalMutationPolicy: 'strict-every-write'` in config) **MUST** immediately return `409 Kill Switch Active` and block all non-`--dry-run` Zone 2 remote mutations uniformly across `@build-once-spa/deploy-cli` (`rollback`), `@build-once-spa/governance` (`ticket-delivery`, `sync-parent-issue`, `sync-preview`, `setup-app-secrets`, and mutating MCP calls), and `@build-once-spa/agentic`, while keeping local read-only diagnosis and verification active.
 
 ```mermaid
 flowchart LR
