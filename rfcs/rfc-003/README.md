@@ -2,13 +2,13 @@
 
 # RFC-003: Zero-Trust Client Auth, Least-Privilege Serverless IAM & Authoritative Media Leases
 
-**Defines the server-only security boundary for Smart TV/console activation, OAuth 2.1 replay protection, DynamoDB concurrency leases, KMS edge signing, and AWS IAM blast-radius isolation.**
+**Defines the server-only security boundary for Smart TV/console activation, OAuth 2.1 replay protection, TTL document/KV concurrency leases, hardware-backed KMS edge signing, and least-privilege IAM blast-radius isolation across AWS (Reference Adapter), GCP, Cloudflare, and self-hosted runtimes.**
 
-![RFC-003](https://img.shields.io/badge/RFC--003-v1.7%20Active-0ea5e9.svg)
+![RFC-003](https://img.shields.io/badge/RFC--003-v1.8%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Security](https://img.shields.io/badge/IAM-Zero%20Wildcards-FF9900.svg)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](../rfc-002/README.md) &nbsp;·&nbsp; [**📺 Chapter 02: Device-Lab & API Hardening →**](./02-constrained-device-and-api-hardening.md) &nbsp;·&nbsp; [**🤖 RFC-004: AI Governance →**](../rfc-004/README.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](../rfc-002/README.md) &nbsp;·&nbsp; [**📺 Chapter 02: Device-Lab & APIs →**](./02-constrained-device-and-api-hardening.md) &nbsp;·&nbsp; [**☁️ Chapter 03: Cloud Security Ports →**](./03-provider-agnostic-security-capabilities.md) &nbsp;·&nbsp; [**🤖 RFC-004: AI Governance →**](../rfc-004/README.md)
 
 </div>
 
@@ -95,16 +95,7 @@
 Moved to dedicated annex **[Chapter 02 — Constrained-Device & Client API Hardening (Section 2.6)](./02-constrained-device-and-api-hardening.md#26-standardized-client-side-api-consumption-session-hygiene--openapi-parity-must--should)** to keep every RFC chapter within the `RFC-001 §15.1` word budget.
 
 ### 2.7 Cloud-Agnostic Control-Plane Ports & Multi-Cloud Security Mapping (`SHOULD` — Tier 2 Soft Heuristic)
-- **Hexagonal Cloud Ports + Thin Native IaC Adapters (`SHOULD`):** Domain security services (RFC 8628 device auth, OAuth 2.1 rotation, stream leases, partner vault, OTT edge API) **MUST** consume vendor-neutral TypeScript ports (`KeyValueStore`, `AsymmetricSigner`, `EnvelopeCipher`, `EventPublisher`, `CloudSecurityPlaneSpec`) so the entire business & security core runs unchanged across AWS, GCP, Heroku, Cloudflare, or local Node.js. Keep IAM, KMS, and OIDC wiring in thin native provider IaC modules so cloud-specific least-privilege controls are never diluted into lowest-common-denominator wildcards.
-
-| Portable Control-Plane Port | AWS Adapter (Reference CDK) | GCP Adapter | Heroku / Fly.io / Self-Hosted Adapter |
-| :--- | :--- | :--- | :--- |
-| **TTL Key-Value Store (`KeyValueStore`)** | DynamoDB Single-Table + `LeadingKeys` ABAC + TTL | Firestore / Memorystore + IAM / security rules | PostgreSQL / Redis with TTL + per-role DB schemas |
-| **Asymmetric Signer (`AsymmetricSigner`)** | AWS KMS `ECC_NIST_P256` (`kms:Sign` only) | GCP Cloud KMS Asymmetric Sign (`EC_SIGN_P256`) | HashiCorp Vault Transit Engine / HSM |
-| **Vault Cipher (`EnvelopeCipher`)** | Separate rotated AWS KMS Symmetric Key | Separate rotated GCP Cloud KMS Symmetric Key | Vault Transit / KMS-backed envelope key |
-| **Async Event Bus + DLQ (`EventPublisher`)** | DynamoDB Stream → SNS → SQS DLQ | Eventarc / Cloud Pub/Sub + Dead-Letter Topic | Redis Streams / BullMQ / RabbitMQ + DLQ |
-| **Compute & API Edge** | API Gateway HTTP API v2 + ARM64 Lambda | Cloud Run / Cloud Functions + API Gateway | Heroku Web Dyno / Fly.io Machine + TLS proxy |
-| **CI Deploy Identity** | GitHub OIDC + IAM Permission Boundary | Workload Identity Federation (WIF) | Short-lived OIDC / scoped deploy token |
+Moved and expanded losslessly in [**Chapter 03 — Provider-Agnostic Security & Persistence Capability Contracts**](./03-provider-agnostic-security-capabilities.md), defining `DocumentAndTtlKvStorePort`, `CryptographicKmsPort` (`AsymmetricSigner` + `EnvelopeCipher`), and `SecretAndConfigVaultPort` with the full AWS (Reference Production Adapter) / GCP (Cloud Run + Firestore + Cloud KMS + Secret Manager + WIF) / Cloudflare / Self-Hosted adapter matrix.
 
 ### 2.8 Device-Lab & Hardware Certification Hardening Invariants (`MUST` / `SHOULD`)
 Moved to dedicated annex **[Chapter 02 — Constrained-Device & Client API Hardening (Section 2.8)](./02-constrained-device-and-api-hardening.md#28-device-lab--hardware-certification-hardening-invariants-must--should)** (covering all 16 Smart TV, WebView, FairPlay TTL, EME teardown, `TextTrack`, QoE ring-buffer, MSE low-memory & Screen Wake Lock invariants).
