@@ -1,14 +1,14 @@
 <div align="center">
 
-# RFC-001 / 04b: UI Craft, Onboarding, Data Contracts, Post-Deploy Regression & 5-State Delivery FSM
+# RFC-001 / 04b: UI Craft, Onboarding, Data Contracts & Ecosystem Propagation
 
-**Sections 10.8–10.12.5 — Cinema-grade UI craft, living tech stack onboarding, explicit data contracts, 6-class ecosystem propagation, mandatory post-merge/post-deploy live-origin regression gates, and the deterministic 5-state ticket delivery lifecycle FSM.**
+**Sections 10.8–10.11 — Cinema-grade UI craft, living tech stack onboarding, explicit data contracts, and the 6-class ecosystem propagation matrix. Sections 10.12–10.12.6 (Post-Deploy Gates, 5-State Delivery FSM & Tiered Verification) moved losslessly to [Chapter 04c](./04c-post-deploy-and-delivery-fsm.md).**
 
-![RFC-001 v2.14](https://img.shields.io/badge/RFC--001-v2.14%20Active-0ea5e9.svg)
+![RFC-001 v2.26](https://img.shields.io/badge/RFC--001-v2.26%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
-![Chapter](https://img.shields.io/badge/Chapter-04b%20CI%20%26%20Delivery-22c55e.svg)
+![Chapter](https://img.shields.io/badge/Chapter-04b%20UI%20%26%20Contracts-22c55e.svg)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 Overview →**](./README.md) &nbsp;·&nbsp; [**04 Testing & Gates →**](./04-testing-and-merge-gates.md) &nbsp;·&nbsp; [**04b CI & Post-Deploy →**](./04b-ci-pipelines-and-scorecard.md) &nbsp;·&nbsp; [**05 Checklist →**](./05-checklist-and-anti-patterns.md) &nbsp;·&nbsp; [**06 Budgets →**](./06-atomic-doc-and-pr-budgets.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 Overview →**](./README.md) &nbsp;·&nbsp; [**04 Testing & Gates →**](./04-testing-and-merge-gates.md) &nbsp;·&nbsp; [**04b UI & Contracts →**](./04b-ci-pipelines-and-scorecard.md) &nbsp;·&nbsp; [**04c Post-Deploy & FSM →**](./04c-post-deploy-and-delivery-fsm.md) &nbsp;·&nbsp; [**05 Checklist →**](./05-checklist-and-anti-patterns.md) &nbsp;·&nbsp; [**06 Budgets →**](./06-atomic-doc-and-pr-budgets.md)
 
 </div>
 
@@ -81,109 +81,15 @@ To prevent process overhead and ceremony creep, **explicitly skip cross-surface 
 
 ### 10.12 Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate (`MUST`)
 
-#### Problem Statement
-Pre-merge Pull Request checks validate an isolated feature branch against a mocked or localhost build artifact—they **cannot** prove that the merged `main` commit actually landed cleanly on production infrastructure. Treating *"PR merged"* as *"verified live"* produces four recurring production failures:
-1. **Concurrent-PR `main` Drift:** Two PRs that each passed independently against an older `main` base can silently combine to break branch-coverage floors, TypeScript contracts, or bundle-size budgets once merged together.
-2. **Stale Wrapper, Mirror & CDN Propagation Drift:** Cross-repo mirrors, wrapper pages, or aggressive CDN caches silently keep serving an older build SHA even though the source repository's `main` branch merged cleanly.
-3. **Broken Deep-Link HTML Fallbacks:** Missing edge rewrites, `404.html` stamping regressions, or misconfigured subpath prefixes cause hard reloads on nested routes (e.g., `/<app>/watch/<id>`) to return raw CDN `404` pages.
-4. **Live-Origin Runtime & Layout Regressions:** Production-only CSP headers, CORS restrictions, missing runtime env/config stamps, asset `404`s, blank hydration shells, or horizontal viewport overflow slip past localhost checks and degrade real users silently.
-
-#### Plain-Language Key Terms
-* **Canonical Public Origin:** The authoritative public HTTPS URL where end users actually load the deployed application (including any custom domain, subpath mirror, or CDN distribution—never just a staging preview or `localhost`).
-* **CDN Propagation Polling:** Repeatedly checking the live origin with bounded backoff (`60–180s`) after a deploy finishes so edge caches have time to invalidate before declaring a SHA mismatch.
-* **Deep-Link HTML Fallback:** The edge/CDN rewrite rule that serves the SPA's stamped `index.html` shell when a user navigates directly to or hard-reloads a nested application route.
-
-#### Normative Four-Stage Post-Merge & Post-Deploy Contract (`MUST`)
-Merging a Pull Request **MUST NOT** be treated as *"verified live."* Every deployable SPA, interactive demo, or cross-repo mirror **MUST** execute an automated post-merge and post-deploy regression gate covering all four stages below:
-
-1. **Post-Merge `main` Merge-Gate Execution (`MUST`):** Every push/merge to `main` **MUST** re-run the full deterministic CI merge gate (strict typecheck, lint, unit/wire/CDK suites, coverage safety floors, and bundle-size budgets) on the exact resulting `main` commit so concurrent-PR drift or budget creep is caught immediately.
-2. **Push-Driven Cross-Repo Mirror Dispatch & All-Canonical-Origin `<origin>/version.json` SHA Parity (`MUST`, `PM-004`):** Whenever a source repository deploys through a secondary mirror or root-domain repository (e.g. `owner/portfolio` → `owner/owner.github.io`), relying solely on throttled `schedule: cron` polling is **PROHIBITED** as the primary sync path (`cron` is permitted only as a backup safety-net). The source `main` deploy workflow **MUST** push-dispatch (`repository_dispatch` via short-lived GitHub App token) the downstream mirror immediately after source validation, and an automated post-deploy job **MUST** poll `<canonical-origin>/version.json` across **every** public canonical origin (both subpath and root mirror where both exist) with concurrency-tolerant retry/backoff (e.g., `>= 240s` / `48 × 5s` to absorb queued `concurrency` deploys and CDN propagation) asserting that the reported source commit SHA matches the merged source repository `main` SHA (`0` stale wrapper or mirror drift).
-3. **Deep-Link HTML Fallback Verification (`MUST`):** The post-deploy workflow **MUST** fetch at least one representative non-root deep-link URL on the canonical public origin and assert a valid HTML SPA shell response (`Content-Type: text/html`, stamped `<meta name="app-base-path">` / root mount container present, and zero raw host `404` error pages).
-4. **Live Headless Chromium Smoke & Regression Against the Deployed Public URL (`MUST`):** Once SHA parity passes, CI **MUST** execute an automated headless Chromium smoke and regression suite directly against the canonical public origin asserting:
-   * **`0` browser `console.error` messages** and **`0` uncaught `pageerror` exceptions**,
-   * **`0` HTTP `>= 400` asset or critical API failures** (broken JS chunks, CSS, icons, or config payloads),
-   * **Populated, non-empty DOM hydration** (real application content mounted—never stuck on a blank viewport or static boot spinner),
-   * **`0px` horizontal overflow** (`document.documentElement.scrollWidth <= window.innerWidth`) **paired with the Element-Level Box-Containment Floor** ([RFC-005 Section 2.4](../rfc-005/02-media-and-surface-contracts.md#24-deterministic-container-aware-display-matrix--element-level-box-containment-floor-must-for-user-facing-frontends): `0` SVG `<text>` box overflows/`< 4px` margin kissing, `0` HTML control/card/pill parent-box escapes or non-scrollable overflows, and `0` cards stuck at `opacity: 0`) across Mobile (`390px`), Tablet (`768px`), and Desktop (`1280px`/`1440px`) viewports, and
-   * **Critical interactive & API smoke probes** (verifying at least one core user route transition, reload, or opted-in [`RFC-005`](../rfc-005/03-ci-cd-architecture-and-contribution-sync.md#31-zero-drift-e2e-binding--opt-in-ci-gate) `[SPEC-*]` live-origin check) proving end-to-end production health.
-
-```mermaid
-flowchart LR
-    PR["PR Checks Green\n(Local dist/ E2E)"] --> MERGE["Merge to main"]
-    MERGE --> MAINCI["1. Post-Merge main CI\n(Typecheck + Coverage + Budgets)"]
-    MAINCI --> DEPLOY["Deploy / Mirror Sync\nto Canonical Origin"]
-    DEPLOY --> SHA["2. Poll origin/version.json\n(Retry until Source SHA Matches)"]
-    SHA --> DEEP["3. Deep-Link HTML Fallback\n(Nested Route -> Stamped Shell)"]
-    DEEP --> CHROME["4. Live Chromium Regression\n(0 Errors/404s, Hydrated DOM,\n0px Overflow, Interactive Probes)"]
-    CHROME --> LIVE["Verified Live"]
-```
+*Moved losslessly to [**Chapter 04c — Section 10.12**](./04c-post-deploy-and-delivery-fsm.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must) under RFC-001 §15.3 word-budget decomposition (preserving this heading anchor for pinned external links).*
 
 #### 10.12.5 Deterministic 5-State Ticket Delivery Lifecycle FSM (`MUST`)
 
-##### Plain-Language Problem (For Both Engineers & Product Designers)
-Native `Closes #N` closes an issue the instant a Pull Request merges to `main`. In real multi-repo teams, that creates a credibility gap for **product designers, PMs, QA, and autonomous AI agents**: a ticket flips to *"Closed / Done"* even while post-merge `main` CI is red, an npm package publish failed, a CDN wrapper mirror is still serving yesterday's build, or the live production URL has a layout/console regression. Meanwhile, asking humans to manually drag Kanban cards across *"Merged"*, *"QA"*, and *"Live"* columns drifts within days.
-
-The **Deterministic 5-State Ticket Delivery Lifecycle FSM** *(plain language: an automated 5-step status badge updated strictly by CI—never manual dragging)* guarantees that any engineer, product designer, or AI orchestrator can glance at a single issue badge and know with **100% certainty** whether a change is still in flight, merged-but-not-yet-live, broken post-merge, actively being fixed, or truly **verified live in production**.
-
-##### The Five Mutually Exclusive `delivery:*` States (`MUST`)
-Every tracked issue **MUST** carry **strictly one** active `delivery:*` label at any moment:
-
-| # | State Label | Plain-Language Meaning (Product & Engineering) | Automated Trigger & Issue/Timeline Action |
-| :-: | :--- | :--- | :--- |
-| **1** | **`delivery:in-progress`** | *"Work is actively under review in an open PR."* | Initial feature PR opened linking `#N`. Atomically strip any prior `delivery:*` label and apply `delivery:in-progress`. |
-| **2** | **`delivery:merged-pending-prod`** | *"Code merged to `main`, NOT yet proven live in prod."* | PR merged to `main`; awaiting post-merge `main` CI, package publish / static deploy, and live-origin regression. Atomically swap label to `delivery:merged-pending-prod`. |
-| **3** | **`delivery:verification-failed`** | *"Merged code broke post-merge, publish, or live prod—auto-reopened for action."* | Deterministically entered whenever **any** post-merge gate fails (`main` merge gate, npm publish, `<origin>/version.json` SHA mismatch, deep-link fallback failure, live headless-browser regression, or scheduled/canary live regression). **Automatically re-opens `#N`** (if GitHub auto-closed it on `Closes #N`) and posts the exact failing workflow run URL + failure class. |
-| **4** | **`delivery:remediating`** | *"A fix PR is actively open to resolve the post-merge failure."* | Automatically entered when a fix PR is opened referencing a `delivery:verification-failed` issue. Merging the fix PR transitions the issue back to `delivery:merged-pending-prod`. |
-| **5** | **`delivery:live-verified`** | *"Verified live in production with clickable proof—safe for design/QA sign-off."* | Terminal **Live-in-Prod** state, stamped **only** when the repository's terminal gate passes:<br>• **Deployable SPAs / Mirrors:** `post-deploy-regression` passes against the canonical live URL (`version.json` SHA match + deep-link fallback + `0` console/page/404 errors + `0px` overflow + critical probes).<br>• **Publishable Packages / CLIs:** `publish-packages` succeeds on the target npm registry.<br>• **Pure Docs / RFCs / Non-Deployed Repos:** `main` merge gate passes (prevents deadlocks).<br>Auto-closes `#N` (if reopened during remediation) and records the verified live URL or package version + source commit SHA on the issue timeline. |
-
-```mermaid
-stateDiagram-v2
-    state "delivery:in-progress" as InProgress
-    state "delivery:merged-pending-prod" as MergedPendingProd
-    state "delivery:verification-failed" as VerificationFailed
-    state "delivery:remediating" as Remediating
-    state "delivery:live-verified" as LiveVerified
-
-    [*] --> InProgress: PR opened linking issue
-    InProgress --> MergedPendingProd: PR merged to main
-    MergedPendingProd --> LiveVerified: Terminal gate passed
-    MergedPendingProd --> VerificationFailed: Post-merge or live gate failed - auto-reopen
-    VerificationFailed --> Remediating: Fix PR opened referencing issue
-    Remediating --> MergedPendingProd: Fix PR merged to main
-    LiveVerified --> VerificationFailed: Scheduled canary live regression - auto-reopen
-    LiveVerified --> [*]
-```
-
-##### Four Structural Determinism Invariants (`MUST`)
-1. **Single-State Mutual Exclusion (`MUST`):** Strictly `1` active `delivery:*` label per issue at any time—every transition atomically strips all other `delivery:*` labels so conflicting states (`delivery:merged-pending-prod` + `delivery:live-verified`) are structurally impossible.
-2. **Zero Manual Dragging (`MUST`):** All state transitions are 100% CI event-driven (GitHub Actions + `@build-once-spa/governance`)—never manually edited on Kanban boards.
-3. **Auto-Reopen on Post-Merge Failure (`MUST`):** Entering `delivery:verification-failed` **MUST** automatically re-open `#N` if `Closes #N` auto-closed it on merge, eliminating silently broken *"Closed"* tickets.
-4. **Immutable Timeline Audit Trail (`MUST`):** Every failure and terminal transition **MUST** append verifiable evidence to the issue timeline (exact failing run URL + failure class on `delivery:verification-failed`; verified canonical live URL or published npm package version + source commit SHA on `delivery:live-verified`).
-
-*See also [`RFC-004 Section 3.7 — Closed-Loop AI Agent Supervision`](../rfc-004/README.md#37-closed-loop-ai-agent-supervision-eliminating-hallucinated-done-must) for how this FSM eliminates the **"Hallucinated Done"** failure mode in autonomous AI coding agents.*
-
-#### Quantitative & Qualitative Before-vs-After Impact Analysis (Engineering & Product Design)
-*Baseline assumptions: real observed **60% post-merge/mirror drift rate across 5 active ecosystem repositories** prior to rollout; conservative **10-engineer org** shipping **160 PRs/month** (`$125/hr` blended rate) across `3–5` deployed SPAs/mirrors + published npm packages, using standard GitHub Actions + bundled headless Chromium (`$0` third-party SaaS licensing).*
-
-| Dimension (Engineering & Product Clarity) | Status Quo (PR-Green-Only + `Closes #N` + Manual Board Check) | With Sections 10.12 & 10.12.5 (Live Regression + 5-State Delivery FSM) | Conservative Annual / Operational Delta |
-| :--- | :--- | :--- | :--- |
-| **Observed Post-Merge / Live-Origin Drift Rate** | **60% observed drift** across 5 active repos (stale wrapper SHAs, unverified live mirrors, silent post-merge drift) | **0% silent drift** — every deploy polls `version.json` SHA + live Chromium regression before `delivery:live-verified` | **Eliminates silent release drift** |
-| **False-"Done" Tickets (Closed Despite Broken Prod/Publish)** | **`8–15%`** of merged tickets closed by `Closes #N` before live/publish verification succeeds | **`0%`** — `delivery:verification-failed` auto-reopens `#N` with exact failing run URL + failure class | **100% trustworthy ticket state** |
-| **Live Regression Detection Latency** | **`2–48 hours`** (caught by designers, QA, or end users after deploy) | **`60–180 seconds`** automated post-deploy & canary alert | **> 95% faster** incident detection |
-| **Engineering Triage, Re-Sync & Status-Check Toil** | `85–210 eng-hrs/yr` lost to stale-mirror debugging, concurrent-PR `main` drift, and *"is this live?"* Slack/board checks | Automated CI state machine + single-source live URL/SHA timeline proof | **`85–210 eng-hrs/yr` (`$10,600–$26,250/yr`) reclaimed** |
-| **Product Designer & QA Experience (Qualitative)** | Designers check stale previews, file duplicate bugs against unpropagated CDNs, and ping engineers to ask *"is #N actually live?"* | Designers look for one crisp **`delivery:live-verified`** badge + clickable live URL/SHA link before visual sign-off | **Zero status ambiguity across Product, Design & Eng** |
-| **AI Coding Agent Reliability (Qualitative)** | Agents see *"PR merged / issue closed"* and hallucinate completion even when live deploy or publish failed | Closed-loop FSM blocks *"Done"* claims until `delivery:live-verified` and auto-reopens `#N` for remediation | **Eliminates AI "Hallucinated Done" escapes** |
-| **Incremental CI Compute & Maintenance Cost** | `$0` baseline | `~1–2 min/deploy` headless smoke + label sync (`$0–$15/mo` Actions runner minutes) | **`~$0–$180/yr`** compute · Payback **< 1 week** |
-
-> **Explicit Trade-Offs & Where *Not* to Adopt:**
-> - **Exempt Scope:** Disposable `< 2 week` hackathon prototypes, private single-developer scratch repos with zero external users/stakeholders, or air-gapped repos without CI runners should **not** wire full post-deploy browser jobs or label FSMs.
-> - **Non-Deployed Libraries / CLIs / Docs:** Pure utility libraries, CLI packages, IaC-only stacks, and spec-only Markdown repos are **exempt from Stages 2–4** (no hosted web origin) and use their native terminal FSM gate (`publish-packages` for npm packages/CLIs; `main` merge gate for pure docs/RFCs) so tickets never deadlock.
-> - **Trade-Off:** Adds `~60–180s` of post-deploy verification latency before a ticket transitions from `delivery:merged-pending-prod` to `delivery:live-verified`, plus one thin reusable workflow caller per repository.
-
----
+*Moved losslessly to [**Chapter 04c — Sections 10.12.5 & 10.12.6**](./04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must) (including the tiered verification trust hierarchy `QA > dev > agentic`, configurable floor, and SHA-bound Verification Ledger).*
 
 ---
 
 ## Where to Go Next
 
-- **Progress:** **Chapter 4b complete** (Sections 10.8–10.12.5: UI Craft, Full-Stack Onboarding, Explicit Data Contracts, 6-Class Ecosystem Propagation Matrix, Mandatory Post-Merge / Post-Deploy Live Origin Regression Gates & Deterministic 5-State Ticket Delivery Lifecycle FSM).
-- **Navigation:** [**← Previous: Chapter 04 — Testing & Merge Gates**](./04-testing-and-merge-gates.md) &nbsp;·&nbsp; [**Next: Chapter 05 — Anti-Patterns & Binary PR Checklist →**](./05-checklist-and-anti-patterns.md) &nbsp;·&nbsp; [**🧰 Full Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🏠 RFC-001 Overview →**](./README.md)
+- **Progress:** **Chapter 4b complete** (Sections 10.8–10.11: UI Craft, Full-Stack Onboarding, Explicit Data Contracts & 6-Class Ecosystem Propagation Matrix).
+- **Navigation:** [**← Previous: Chapter 04 — Testing & Merge Gates**](./04-testing-and-merge-gates.md) &nbsp;·&nbsp; [**Next: Chapter 04c — Post-Deploy Gates, 5-State FSM & Tiered Verification →**](./04c-post-deploy-and-delivery-fsm.md) &nbsp;·&nbsp; [**🧰 Full Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🏠 RFC-001 Overview →**](./README.md)
