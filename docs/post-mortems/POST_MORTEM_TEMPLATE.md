@@ -5,6 +5,7 @@
 **Reusable blameless template for analyzing CI-Blind Escapes, recurring 3-strike defects, and P0/P1 regressions — auditing both gamed green proxies (false negatives) and dead-weight rules (false positives).**
 
 [![Governing Spec: RFC-004 v1.3](https://img.shields.io/badge/RFC--004-v1.3%20Section%204.5-0ea5e9.svg)](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)
+[![Example: PM-003](https://img.shields.io/badge/Example-PM--003-22c55e.svg)](./PM-003-multi-endpoint-pr-visual-evidence-escape.md)
 [![Example: PM-002](https://img.shields.io/badge/Example-PM--002-22c55e.svg)](./PM-002-model-switch-context-loss.md)
 [![Example: PM-001](https://img.shields.io/badge/Inaugural%20Audit-PM--001-22c55e.svg)](./PM-001-ui-styling-and-slider-regression-wave.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
