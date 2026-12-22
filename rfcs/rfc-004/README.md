@@ -100,6 +100,7 @@ flowchart LR
 ### 3.5 Zero Fabrication (`MUST`)
 - Never invent API methods, benchmark metrics, external URLs, live job/product listings, biographical history, or manual cloud/web UI button labels from stale memory.
 - Verify external docs, live pages, and active local paths/CLI scopes before referencing them—or explicitly mark unmeasured cells `Est. Pending Benchmark` / `Unverified`.
+- **API/CLI-First & Outcome-Only Human Web Gates (`MUST`, [PM-005](../../docs/post-mortems/PM-005-authenticated-saas-console-ui-drift-and-cdn-negative-cache.md)):** Always execute programmable cloud/DNS/repo work via official CLI, REST API, or declarative import (e.g., RFC 1035 BIND file) rather than manual web consoles; for unavoidable human-only web steps (billing/registrar checkout, signup, MFA), provide an account-agnostic deep link plus exact input values, safety invariants, and success cues without prescribing unverified sidebar/form labels from lagging vendor docs. Never claim a custom domain live from `curl /version.json` alone—verify `/` in headless Chrome with real browser headers first.
 
 ### 3.6 Zero Placeholder Stubs in Production Code (`MUST`)
 - Production source files **MUST NOT** ship unimplemented AI stubs (`TODO: implement`, `TODO: fill in`, `TODO: placeholder`, or `throw new Error('Not implemented')`). Enforced mechanically via `RFC-004-NO-PLACEHOLDER-STUBS` in `rules/rfc-manifest.json` and `@build-once-spa/governance lint`.

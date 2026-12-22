@@ -5,11 +5,20 @@
 **Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22` → `v2.23`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.23](https://img.shields.io/badge/Manifest-v2.23%20(58%20Rules)-22c55e.svg)](#v223--anti-jitter-bottom-glossary-top-expandable-persona-lens--legacy-5000w-chapter-splits)
+[![Latest Manifest: v2.29](https://img.shields.io/badge/Manifest-v2.29%20(71%20Rules)-22c55e.svg)](#v229--pm-005-api-first-human-web-gates--custom-domain-browser-verification)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.29` — `PM-005` API-First Human Web Gates & Custom-Domain Browser Verification
+
+**Manifest:** `71` rules (`+1` `MUST` rule `RFC-004-API-FIRST-AND-OUTCOME-ONLY-WEB-GATES`; synced manifest `"version"` through `v2.24`–`v2.28` releases including `PM-003`, `PM-004`, tiered verification `v2.26`, cloud-agnostic capability contracts `v2.27`, and `RFC-007` control-plane parity `v2.28`).
+
+- **Published [`PM-005`](./docs/post-mortems/PM-005-authenticated-saas-console-ui-drift-and-cdn-negative-cache.md):** Analyzed 4 consecutive authenticated SaaS console UI walkthrough mismatches (GitHub, Firebase Console, Cloudflare Registrar & DNS editor) and a Fastly CDN compressed-header `404` negative-cache escape on `https://bradleyawodu.com/` after `curl /version.json` returned `200`.
+- **Amended [`RFC-004 Section 3.5`](./rfcs/rfc-004/README.md#35-zero-fabrication-must):** Pruned brittle vendor-doc sidebar/field label prescriptions in favor of (1) API/CLI/declarative-import first (`gcloud`, `gh`, REST, RFC 1035 BIND), (2) account-agnostic deep links + target values/invariants/outcomes for human-only billing/signup/MFA gates, and (3) real headless-browser root `/` verification on custom domains.
 
 ---
 
