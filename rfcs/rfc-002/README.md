@@ -4,11 +4,11 @@
 
 **Standardizes single-artifact promotion across root domains, ephemeral PR subpaths, canary channels, and packaged `file://` Smart TV WebViews.**
 
-![RFC-002](https://img.shields.io/badge/RFC--002-v1.5%20Active-0ea5e9.svg)
+![RFC-002](https://img.shields.io/badge/RFC--002-v1.6%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Twelve-Factor](https://img.shields.io/badge/Standard-Twelve--Factor%20V-22c55e.svg)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003: Zero-Trust IAM & APIs →**](../rfc-003/README.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**☁️ Chapter 02: Cloud Contracts →**](./02-cloud-capability-contracts.md) &nbsp;·&nbsp; [**🛡️ RFC-003: Zero-Trust IAM & APIs →**](../rfc-003/README.md)
 
 </div>
 
@@ -32,10 +32,10 @@
 
 *Baseline assumptions: 12-engineer frontend/platform team, conservative `$100/hr` blended engineering rate, 4 target environments/enclaves (`dev`, `PR previews`, `staging/regulated`, `prod`), 8–10 releases/month.*
 
-| Pain Point / Dimension | Status Quo (Per-Env Rebuilds + Enterprise PaaS) | With `RFC-002` (Build-Once S3 OAC + CloudFront JS 2.0) | Conservative Annual Delta |
+| Pain Point / Dimension | Status Quo (Per-Env Rebuilds + Enterprise PaaS) | With `RFC-002` (Build-Once Hosting/CDN Adapter: Firebase Spark / S3+CF / Cloudflare) | Conservative Annual Delta |
 | :--- | :--- | :--- | :--- |
 | **Per-Environment & Air-Gap Rebuilds** | `4×` CI rebuilds + repeated QA/ATO hash re-verification (`~35–45 eng-hrs/mo`) | `1` SHA-256 verified artifact adapting base-path at runtime (`0` rebuilds) | **`420–540 eng-hrs/yr`** (`~$42K–$54K/yr`) reclaimed |
-| **Enterprise PaaS + HIPAA/GovCloud Hosting** | `$30K–$54K/yr` SaaS seat/BAA markups or `$2K–$4K/mo` idle staging/NAT Gateways | Private S3 OAC + CloudFront JS 2.0 + 14d preview expiry (`0` NAT Gateways) | **`$30K–$50K/yr`** direct infra/SaaS savings (`$0.05–$1.50/mo` static floor) |
+| **Enterprise PaaS + Multi-Env Hosting** | `$30K–$54K/yr` SaaS seat/BAA markups or `$2K–$4K/mo` idle staging/NAT Gateways | Provider-agnostic static CDN adapter (`$0/mo` Firebase Spark baseline or `$0.05–$1.50/mo` S3+CF; `0` NAT Gateways) | **`$30K–$50K/yr`** direct infra/SaaS savings |
 | **Shared Staging Queue & PR Review Bottlenecks** | Engineers wait in shared staging queues (`~40–55 eng-hrs/mo` blocked) | Instant gated `/previews/pr-<n>/` subpaths on 1 shared CDN | **`480–660 eng-hrs/yr`** (`~$48K–$66K/yr`) velocity recovered |
 | **Upfront Adoption Investment** | `$0` immediate change | `~2–4 eng-days` to wire `@build-once-spa/*` adapter + CDK construct | Payback in **< 1 month** |
 
@@ -89,16 +89,9 @@ Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in stric
 | Downstream repos pin `^0.1.0` before upstream packages exist on the registry (`E404`) | Topological Layer 0 → 1 → 2 publish-and-verify rollout against npmjs OIDC or CodeArtifact IaC |
 
 ### 2.5 Cloud-Agnostic Delivery Contract & Multi-Cloud Provider Mapping (`SHOULD` — Tier 2 Soft Heuristic)
-- **Vendor-Neutral Host Contracts (`SHOULD`):** Model static SPA hosting, edge routing, cache policies, and artifact lifecycle expiry via portable TypeScript contracts (`SpaHostingSpec` + `CloudLifecycleSpec`) so application code, CLIs, and smoke tests never couple to a single cloud vendor. Bind each target cloud through a thin native IaC/deploy adapter rather than a leaky lowest-common-denominator wrapper.
+Moved and expanded losslessly in [**Chapter 02 — Provider-Agnostic Delivery & Infrastructure Capability Contracts**](./02-cloud-capability-contracts.md), defining the 5 canonical delivery/CI ports (`StaticHostingAndCdnPort`, `EphemeralPreviewChannelPort`, `ObjectArtifactStoragePort`, `DnsAndTlsCertificatePort`, `CiFederatedIdentityPort`) and the full AWS / GCP (Firebase Hosting Spark `$0` baseline) / Cloudflare / GitHub Pages adapter matrix.
 
-| Portable Capability | AWS Adapter (Reference CDK) | GCP Adapter | Cloudflare Adapter | Heroku / Fly.io / GitHub Pages |
-| :--- | :--- | :--- | :--- | :--- |
-| **Private Artifact Store** | S3 Bucket (`BLOCK_ALL` + lifecycle expiry) | Cloud Storage Bucket (Uniform access + lifecycle) | R2 / Pages Asset Store | GitHub Pages artifact / Container image + S3/R2 |
-| **Subpath Edge Router & Cache** | CloudFront OAC + CloudFront JS 2.0 | Cloud CDN + URL Map / Load Balancer | Cloudflare Workers / Pages `_redirects` | Caddy / Nginx static router / `404.html` SPA fallback |
-| **Preview Gating & SEO Isolation** | CloudFront viewer-request cookie + `X-Robots-Tag: noindex` | IAP / Edge Auth + custom response header | Cloudflare Access / Worker header injection | HTTP Basic / middleware + `X-Robots-Tag: noindex` |
-| **Artifact Registry** | AWS CodeArtifact (`CodeArtifactRegistryConstruct`) | GCP Artifact Registry (npm) | Public npmjs OIDC / Private registry | Public npmjs OIDC / GitHub Packages |
-
-- **Injectable Static Host Stamping (`SHOULD`):** Delegate platform-specific base-path `<meta>` injection and SPA fallback artifacts (`404.html` + `.nojekyll` on GitHub Pages, `_redirects` on Cloudflare Pages/Netlify, edge-routed `index.html` on S3/CloudFront) to a single platform CLI (`npx build-once-spa stamp-static --dist dist --platform <id> --base-path <path>`) rather than duplicating inline shell/Node snippets across CI workflows.
+- **Injectable Static Host Stamping (`SHOULD`):** Delegate platform-specific base-path `<meta>` injection and SPA fallback artifacts (`404.html` + `.nojekyll` on GitHub Pages, `firebase.json` rewrites on Firebase Hosting, `_redirects` on Cloudflare Pages/Netlify, edge-routed `index.html` on S3/CloudFront) to a single platform CLI (`npx build-once-spa stamp-static --dist dist --platform <id> --base-path <path>`).
 
 ### 2.6 Constrained-Device UI Memory Reclamation & Bounded Telemetry (`SHOULD` — Tier 2 Soft Heuristic)
 - **Viewport Reclamation for Heavy Surfaces (`SHOULD`):** Media-heavy UI components (`SbcResponsiveImage`, `SbcCarousel`, `SbcRecyclerRail`) **SHOULD** coordinate through a single shared `IntersectionObserver` (`createViewportReclaimer`) with a hysteresis overscan band (`rootMargin: '320px 0px'`), eviction cooldown (`>= 1000ms` cancelling on scroll reversal), locked container dimensions (`min-height` / `aspect-ratio` + CSS `content-visibility: auto`) for `0.00` CLS, and a **focus-pin invariant** (`isPinned`) so active D-pad/keyboard focus is never evicted.
@@ -112,11 +105,11 @@ Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in stric
 
 ```mermaid
 flowchart LR
-    BUILD["Compile Once per Commit SHA + Stamp version.json"] --> S3["S3 Prefix (/previews/pr-N/ or /releases/vX/)"]
-    S3 --> CF["CloudFront JS 2.0 Viewer-Request Router"]
-    CF -->|"Hashed Asset"| IMM["1-Year Immutable Cache"]
-    CF -->|"Deep Link (No Ext)"| HTML["index.html (Short Revalidated Cache)"]
-    CF -->|"Missing Static Ext"| NF["404 (Never Rewrite to HTML)"]
+    BUILD["Compile Once per Commit SHA + Stamp version.json"] --> STORE["ObjectArtifactStoragePort (/previews/pr-N/ or /releases/vX/)"]
+    STORE --> EDGE["StaticHostingAndCdnPort (Firebase / CloudFront / Cloudflare)"]
+    EDGE -->|"Hashed Asset"| IMM["1-Year Immutable Cache"]
+    EDGE -->|"Deep Link (No Ext)"| HTML["index.html (Short Revalidated Cache)"]
+    EDGE -->|"Missing Static Ext"| NF["404 (Never Rewrite to HTML)"]
     HTML --> BOOT["Runtime Base-Path Resolver + Headless Smoke Verify"]
 ```
 
