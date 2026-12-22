@@ -47,6 +47,15 @@
 - **Automatic Exclusions:** Lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `Cargo.lock`), generated build artifacts (`dist/`, `dist-lib/`, `dist-packages/`), and `__baselines__/**`.
 - **Auditable Escape Hatch:** When an atomic mechanical migration or vendored schema import cannot be cleanly sliced below `1,000` lines, apply the `chore:large-diff-approved` label with a 1-line justification in the PR `## Description` (reviewed during the next `RFC-004 Section 4.5` Goodhart audit).
 
+### 15.2.1 Human Readability Priority in Changesets (`SHOULD`)
+
+- **Problem:** A small diff line count alone does not guarantee reviewability. Hand-minified single-line CSS/HTML/JSON strings inside `.ts` files, formatting churn mixed into behavioral logic, and jargon-first PR or `.changeset/*.md` headers force reviewers to decode noise instead of verifying intent—even when the PR stays under `400` lines.
+- **Normative Standard (`RFC-001-CHANGESET-HUMAN-READABILITY`):** Every changeset artifact (authored source diffs, Pull/Merge Request descriptions, and `.changeset/*.md` release notes) **SHOULD** prioritize human comprehension first:
+  1. **Multi-Line Readable Source Over Hand-Minification:** Never hand-minify CSS, HTML, or JSON into single-line walls inside `.ts` source files to save bundle bytes or line counts; rely on build-time compiler/bundler stripping (`removeComments`, minifiers) so humans read clean, multi-line diffs.
+  2. **Plain-English Narrative Lead:** Lead every PR description and `.changeset/*.md` entry with a concise *"What Changed & Why It Matters"* explanation before internal ticket or rule IDs.
+  3. **Isolate Formatting Churn:** Keep pure whitespace, rename, or lint-reformat passes separate from behavioral changes whenever practical so line-by-line diffs highlight actual logic deltas.
+  4. **Cohesive Concern Slicing:** Organize each changeset around one coherent mental model and split multi-concern work cleanly ([Section 15.3 — Lossless Modular Decomposition](#153-lossless-modular-decomposition-over-semantic-truncation-should)) rather than compressing code.
+
 ---
 
 ## 15.3 Lossless Modular Decomposition Over Semantic Truncation (`SHOULD`)
