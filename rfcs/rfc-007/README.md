@@ -32,7 +32,7 @@ An empirical audit of our engineering RFCs (`RFC-001` through `RFC-006`) reveale
 | # | Control-Plane Domain | Baseline Evidence (Before RFC-007) | Target Parity Invariant (With RFC-007) | Executable Enforcement / CLI |
 | :-: | :--- | :--- | :--- | :--- |
 | **1** | **Testing** | Strong (`RFC-001 §10`: `80/75/80` floors, wire servers, E2E) | Maintained at parity; regression tests required for every control-plane gate | `build-once-gov coverage-gate`, `npm test` |
-| **2** | **Governance** | Strong (`RFC-004`, `66` manifest rules, 5-state Delivery FSM v2) | Maintained at parity with `RFC-007` manifest rules (`70` total) | `build-once-gov rfc-score`, `check-changeset` |
+| **2** | **Governance** | Strong (`RFC-004`, `66` manifest rules, 5-state Delivery FSM v2) | Maintained at parity with `RFC-007` manifest rules, `--compact` gates & lean stdio MCP (`§3.4`) | `build-once-gov rfc-score --compact`, `build-once-gov mcp` |
 | **3** | **Focused Context** | Partial (`RFC-006` `L0 <= 16 KiB`, no per-task module profiles) | Task-class context profiles load only relevant `L2` modules (`§2`) | `build-once-agentic context check --report --profile <taskClass>` |
 | **4** | **Least-Privilege Guardrails** | Partial (two-zone mutation gate, no per-task tool floor) | Agents receive strictly the minimum floor of tools/MCPs per task class (`§3`) | Per-task tool profile manifest + MCP tool filter + skill parking |
 | **5** | **Observability** | Thin (`2` mentions, `0` structured session logs) | Append-only JSONL session & cost ledger + PR summary (`Chapter 02 §4`) | `build-once-agentic` session logger (`0` raw secrets/prompts) |
@@ -87,6 +87,14 @@ Granting every agent full read/write/shell/cloud/MCP tool access by default wide
 
 2. **Inactive Skill & MCP Parking (`SHOULD`):** Domain-specific skill packs and MCP servers (e.g., AWS CLI skills during non-AWS tasks) **SHOULD** be parked out of active discovery and restored on demand so both blast radius and prompt schema overhead stay minimal.
 3. **Zone 1 Gate Preservation (`MUST`):** Regardless of task class, all Zone 1 canonical public artifact mutations (`RFC-004 §3.3`) remain strictly gated on explicit human approval.
+
+### 3.4 Delta-First `--compact` CLI Output & `<= 600`-Token Stdio MCP Floor (`SHOULD`)
+
+Verbose passing CLI logs and bloated MCP server tool catalogs (`50+` schemas consuming `15,000+` tokens/turn) exhaust agent quota across every harness:
+
+1. **Delta-First `--compact` Mode (`SHOULD`):** Governance and agentic CLIs (`build-once-gov`, `build-once-agentic`) **SHOULD** expose a `--compact` flag that emits **1 single summary line** on passing runs and **delta-only failing findings** on non-zero runs (target `>= 10x` token reduction vs. verbose JSON/table output).
+2. **Lean Stdio MCP Floor (`SHOULD`):** Governance MCP servers (`build-once-gov mcp --task-class <cls>`) **SHOULD** run over zero-dependency stdio JSON-RPC 2.0, expose strictly the core read/check/delivery tools filtered by the active `taskClass` floor, keep total exposed tool-schema payload **`<= 600` estimated tokens** (`<= 2,400` UTF-8 bytes), and enforce `AGENTIC_KILL_SWITCH=1` on mutating tool calls.
+3. **Agent-Native Discovery (`SHOULD`):** Platform repositories **SHOULD** publish a root `llms.txt` index and a truncation-proof `docs/agent-setup.md` (ending with an explicit `End of setup file.` sentinel) so any alternative AI CLI can bootstrap context and MCP wiring in one read.
 
 ---
 

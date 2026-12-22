@@ -5,10 +5,10 @@
 **Session-boundary triggers, the 7-section durable ledger, model-neutral wording, and promotion of reused scratch scripts into typed tools.**
 
 [![RFC-006 v1.0](https://img.shields.io/badge/RFC--006-v1.0%20Section%202-0ea5e9.svg)](./README.md)
-[![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#24-rule-mapping)
+[![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#25-rule-mapping)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
-**Jump to:** &nbsp; [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**⏱️ Triggers →**](#21-session-boundary-triggers-should) &nbsp;·&nbsp; [**📒 Ledger →**](#22-handoff-ledger-seven-required-sections-should) &nbsp;·&nbsp; [**🔊 Context Echo →**](#23-context-echo--model-neutrality-should) &nbsp;·&nbsp; [**💸 Section 3 →**](./03-cost-efficiency-model.md)
+**Jump to:** &nbsp; [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**⏱️ Triggers →**](#21-session-boundary-triggers-should) &nbsp;·&nbsp; [**📒 Ledger →**](#22-handoff-ledger-seven-required-sections-should) &nbsp;·&nbsp; [**🔊 Context Echo →**](#23-context-echo--model-neutrality-should) &nbsp;·&nbsp; [**🔁 Multi-Tool Handoff →**](#24-multi-tool-handoff-privacy-egress-pre-check--turn-1-context-echo-must--should) &nbsp;·&nbsp; [**💸 Section 3 →**](./03-cost-efficiency-model.md)
 
 </div>
 
@@ -64,13 +64,22 @@ The ledger **MUST NOT** contain secrets or absolute local paths ([`RFC-004 Secti
 - Instructions **SHOULD** be model-neutral (role tiers *planner / executor / mechanical*, not vendor tier names); vendor-specific quirks live only in adapter modules ([Section 1](./01-context-pack-schema.md)).
 - Any scratch script reused `>= 2` times **SHOULD** be promoted to a typed tool in a repository ([`RFC-001 Section 7.7`](../rfc-001/03-readability-and-conventions.md#77-language-agnostic-strongly-typed-first-code-scripts--automation-should--tier-2-soft-heuristic)).
 
-## 2.4 Rule Mapping
+## 2.4 Multi-Tool Handoff, Privacy Egress Pre-Check & Turn-1 Context Echo (`MUST` / `SHOULD`)
+
+When switching coding harnesses mid-session (e.g., Antigravity -> Freebuff, OpenCode, Claude Code, Codex CLI, Gemini CLI, Cursor, Copilot, or Aider/Ollama) to protect subscription quota or match a freedom/cost tier:
+
+1. **Privacy Egress Pre-Check (`MUST`):** Before emitting any handoff packet, the CLI (`build-once-agentic handoff --to <tool> --data <class>`) **MUST** evaluate `RFC-004 Section 3.2` data classification against the destination tool's `safeDataClasses`. Routing `private-repo` or `restricted-local` work to a `public-oss`-only or ad/training-funded target **MUST** fail closed (`403 PRIVACY_EGRESS_BLOCKED`) and recommend the highest-scoring compliant failover target.
+2. **Deterministic Turn-1 Context Echo Digest (`SHOULD`):** Every generated handoff packet **SHOULD** include a deterministic 12-character hex `CONTEXT_ECHO` digest computed from `(targetTool, taskClass, focusedModules, toolFloor, ledgerFingerprint)` and instruct the receiving agent to echo the digest plus top never-do constraints on Turn 1 before editing any file—verifiable via `--verify-echo`.
+3. **Focused Profile & Tool-Floor Carryover (`SHOULD`):** The handoff prompt **SHOULD** list only the `RFC-007 §2` focused L2 modules and `RFC-007 §3` minimum tool floor for the active `taskClass`, never an unfiltered workspace dump.
+
+## 2.5 Rule Mapping
 
 | Rule ID | Tier | Check |
 | :--- | :---: | :--- |
 | `RFC-006-HANDOFF-LEDGER` | `SHOULD` | Ledger exists with all 7 sections at boundaries; excluded from L0 |
+| `RFC-006-MULTI-TOOL-HANDOFF-ECHO` | `SHOULD` | Multi-tool handoffs fail closed on privacy egress mismatches and emit a verifiable Turn-1 Context Echo digest |
 
-## 2.5 Before vs After (Assumptions: `$135/hr`)
+## 2.6 Before vs After (Assumptions: `$135/hr`)
 
 | Metric | Before | After (target) |
 | :--- | :--- | :--- |
