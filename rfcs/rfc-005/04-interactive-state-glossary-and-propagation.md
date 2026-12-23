@@ -82,10 +82,11 @@ Whenever a deployed website or interactive documentation app includes a glossary
 
 ## 4.5 Shared-Component-First, Then Propagate (`SHOULD`)
 
-- For any UI component, player control, layout matrix, glossary tooltip, persona lens, or distributed-system client object shared across `>= 2` surfaces, teams **SHOULD** (`RFC-005-SHARED-FIRST-PROPAGATION`):
+- For any UI component, player control, layout matrix, glossary tooltip, persona lens, navigation shell, or distributed-system client object shared across `>= 2` surfaces, teams **SHOULD** (`RFC-005-SHARED-FIRST-PROPAGATION`, tightened in [PM-006](../../docs/post-mortems/PM-006-downstream-shell-drift-and-custom-domain-www-acme-window.md)):
   1. Implement, unit-test, and E2E-verify the capability **first** in the canonical upstream package (`@openwebclient/ui-kit`, `@openwebclient/ui-player`, `@build-once-spa/*`);
-  2. Publish/release the upstream package cleanly; and
-  3. Propagate the upgrade to downstream apps, workbenches, demos, and portfolio—deleting duplicated local copies rather than maintaining forks.
+  2. Publish/release the upstream package cleanly;
+  3. Propagate the upgrade to downstream apps, workbenches, demos, and portfolio by **actively deleting forked local shell chrome and inline `<template>` duplicates** (e.g., legacy `#theme-toggle` or local inspector templates) and reconciling each consumer's `spec/product-spec.json` assertions—never stopping at a `package.json` semver bump while stale local templates stay mounted; and
+  4. Verify collection/category navigation cards (e.g., `/libraries/:id`) route to `contentKind: 'collection'` views rather than silently falling back to a single default item, backed by live headless-browser regression checks (`verify_live_origins.ts`).
 
 ---
 
