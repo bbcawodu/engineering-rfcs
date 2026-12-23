@@ -8,7 +8,7 @@
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD%20(Promoting%20to%20MUST)-6366f1.svg)](#41-inert-control-state-binding-invariant-should)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**🎯 RFC-005 Spine →**](./README.md) &nbsp;·&nbsp; [**🚫 4.1 Inert Controls →**](#41-inert-control-state-binding-invariant-should) &nbsp;·&nbsp; [**📖 4.2 Glossary Tooltips →**](#42-bottom-of-page-expandable-glossary-automatic-prose-annotation--anti-jitter-hover-hysteresis) &nbsp;·&nbsp; [**🧭 4.3 Dedicated Tour Slot →**](#43-dedicated-slot-guided-walkthrough-containment-should) &nbsp;·&nbsp; [**👥 4.4 Top Persona Lens →**](#44-top-of-page-non-blocking-expandable-stakeholder-deep-dive) &nbsp;·&nbsp; [**🔁 4.5 Shared-First →**](#45-shared-component-first-then-propagate-should)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**🎯 RFC-005 Spine →**](./README.md) &nbsp;·&nbsp; [**🚫 4.1 Inert Controls →**](#41-inert-control-state-binding-invariant-should) &nbsp;·&nbsp; [**📖 4.2 Glossary Tooltips →**](#42-bottom-of-page-expandable-glossary-automatic-prose-annotation--anti-jitter-hover-hysteresis) &nbsp;·&nbsp; [**🧭 4.3 Dedicated Tour Slot →**](#43-dedicated-slot-guided-walkthrough-containment-should) &nbsp;·&nbsp; [**👥 4.4 Top Persona Lens →**](#44-top-of-page-non-blocking-expandable-stakeholder-deep-dive) &nbsp;·&nbsp; [**🔁 4.5 Shared-First →**](#45-shared-component-first-then-propagate-must-on-defects--should-on-new-capabilities)
 
 </div>
 
@@ -80,13 +80,14 @@ Whenever a deployed website or interactive documentation app includes a glossary
 
 ---
 
-## 4.5 Shared-Component-First, Then Propagate (`SHOULD`)
+## 4.5 Shared-Component-First, Then Propagate (`MUST` on Defects / `SHOULD` on New Capabilities)
 
-- For any UI component, player control, layout matrix, glossary tooltip, persona lens, navigation shell, or distributed-system client object shared across `>= 2` surfaces, teams **SHOULD** (`RFC-005-SHARED-FIRST-PROPAGATION`, tightened in [PM-006](../../docs/post-mortems/PM-006-downstream-shell-drift-and-custom-domain-www-acme-window.md)):
-  1. Implement, unit-test, and E2E-verify the capability **first** in the canonical upstream package (`@openwebclient/ui-kit`, `@openwebclient/ui-player`, `@build-once-spa/*`);
-  2. Publish/release the upstream package cleanly;
-  3. Propagate the upgrade to downstream apps, workbenches, demos, and portfolio by **actively deleting forked local shell chrome and inline `<template>` duplicates** (e.g., legacy `#theme-toggle` or local inspector templates) and reconciling each consumer's `spec/product-spec.json` assertions—never stopping at a `package.json` semver bump while stale local templates stay mounted; and
-  4. Verify collection/category navigation cards (e.g., `/libraries/:id`) route to `contentKind: 'collection'` views rather than silently falling back to a single default item, backed by live headless-browser regression checks (`verify_live_origins.ts`).
+- Governing generalized contract: [RFC-004 Section 3.8 — Planning-Stage Shared-Dependency Attribution & Classified Consumer Fan-Out](../rfc-004/README.md#38-planning-stage-shared-dependency-attribution--classified-consumer-fan-out-must).
+- For any UI component, player control, layout matrix, glossary tooltip, persona lens, navigation shell, or distributed-system client object shared across `>= 2` surfaces (`RFC-005-SHARED-FIRST-PROPAGATION`, promoted to **`MUST`** on UI/behavioral defects and Class A consumer fan-out; `SHOULD` on Class B discretionary polish; `EXEMPT` on Class C disjoint-subpath consumers):
+  1. **Upstream Attribution & Fix (`MUST` on defects):** During planning and bug triage, trace whether the root cause lives in the canonical upstream package (`@openwebclient/*`, `shared-browser-client-components`, `@build-once-spa/*`) and implement, unit-test, and E2E-verify the fix upstream first—never masking shared bugs with single-app consumer workarounds;
+  2. **Classified Topological Rollout (`MUST` for Class A):** Enumerate cross-repo consumers via `audit_consumer_impact.ts` / `package-impact.ts`, publish/release the upstream package cleanly, and update every **Class A** consumer (including automated version/rule metadata mirrors like `portfolio` `sync-ecosystem-manifest.ts`) while recording 1-line **Class C** exemptions for disjoint subpath consumers;
+  3. **Delete Consumer Forks (`MUST`):** Propagate to downstream apps, workbenches, and demos by **actively deleting forked local shell chrome and inline `<template>` duplicates** (e.g., legacy `#theme-toggle` or local inspector templates) and reconciling each consumer's `spec/product-spec.json` assertions—never stopping at a `package.json` semver bump while stale local templates stay mounted ([PM-006](../../docs/post-mortems/PM-006-downstream-shell-drift-and-custom-domain-www-acme-window.md)); and
+  4. **Verify All Class A Live Origins (`MUST`):** Verify collection/category navigation cards (e.g., `/libraries/:id`) and fixed interactive flows across **every** Class A live origin via `verify_live_origins.ts` before `delivery:live-verified`.
 
 ---
 
