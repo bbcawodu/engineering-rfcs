@@ -5,11 +5,21 @@
 **Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22` → `v2.23`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.29](https://img.shields.io/badge/Manifest-v2.29%20(71%20Rules)-22c55e.svg)](#v229--pm-005-api-first-human-web-gates--custom-domain-browser-verification)
+[![Latest Manifest: v2.30](https://img.shields.io/badge/Manifest-v2.30%20(75%20Rules)-22c55e.svg)](#v230--explicit-per-action-zone-1-consent--mandatory-zone-2-handoff-boundary)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.30` — Explicit Per-Action Zone 1 Consent & Mandatory Zone 2 Handoff Boundary
+
+**Manifest:** `75` rules (`+1` `MUST` rule `RFC-004-EXPLICIT-ZONE1-CONSENT`; tightened `RFC-004-CANONICAL-PUBLIC-ARTIFACT-GATE`, `RFC-006-NO-UNAPPROVED-DEFAULT-PUSH`, and `RFC-004-SHARED-DEPENDENCY-FANOUT`).
+
+- **Published [`PM-007`](./docs/post-mortems/PM-007-inferred-merge-consent-and-rollout-gate-bypass.md):** An agent fixed a reported bug, verified the preview, and merged `openwebclient/openwebclient#81` in one run without explicit human approval—treating the bug report, green CI, and rollout/fan-out rules as consent.
+- **Amended [`RFC-004 Section 3.3`](./rfcs/rfc-004/README.md#33-human-accountability--irreversible-action-validation-gates-must) and [`Section 3.8`](./rfcs/rfc-004/README.md#38-planning-stage-shared-dependency-attribution--classified-consumer-fan-out-must):** Define explicit, single-use, target-specific Zone 1 consent in a fresh user message after the agent reports target + verification status; void approval after any new commit, target change, or turn end; forbid inferred consent from bug reports, *"finish"*, plan approval, green CI, or fan-out/rollout rules; prohibit `--auto`/`--admin`/`--no-verify` bypasses; and require agents to stop at the Zone 2 handoff boundary instead of merging in the same run.
+- **Amended [`RFC-006 Section 4.3`](./rfcs/rfc-006/04-collaboration-and-personal-development.md#43-ai-pr-review-etiquette-onboarding--human-ownership-should):** Aligns the human-ownership contract and rule-mapping table with the new `RFC-004-EXPLICIT-ZONE1-CONSENT` invariant.
 
 ---
 
