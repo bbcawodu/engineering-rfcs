@@ -157,9 +157,9 @@ done
 ```
 
 ### Standard Contributor PR & Ticket Sync Flow
-1. Create or pick an atomic issue in the repository where the code lives (attached as a native Sub-Issue under any cross-repo Epic).
+1. Create or claim an atomic issue in the repository where the code lives **before** opening the PR (attached as a native Sub-Issue under any cross-repo Epic).
 2. Branch off `main` (`feat/...`, `fix/...`, `docs/...`), make changes, and run local verification + `npm run rfc:score`.
-3. Open a PR using the 4-section template (Overview + Investigations/Rejected Approaches, Major & Minor Reviewers, Happy/Sad Testing Instructions, Operational Readiness Checklist) containing `Closes #<N>` (or apply `chore:no-ticket` / `hotfix` for justified exemptions).
+3. Open a PR using the 4-section template (Overview + Investigations/Rejected Approaches, Major & Minor Reviewers, Happy/Sad Testing Instructions, Operational Readiness Checklist) containing `Closes #<N>`. Agents **MUST NOT** self-apply `chore:no-ticket`/`hotfix` to routine work; those are narrow human-applied exemptions only (urgent production hotfix or infrastructure/multi-repo slice explicitly tracked via `Refs #<N>`).
 4. Wait for all CI checks (`ci.yml`, `pr-gate.yml`, `rfc-score`) to turn green, then **Squash and merge**. CI automatically drives the **Deterministic 5-State Ticket Delivery Lifecycle FSM** ([`RFC-001 Section 10.12.5`](../rfcs/rfc-001/04b-ci-pipelines-and-scorecard.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must) & [`RFC-004 Section 3.7`](../rfcs/rfc-004/README.md#37-closed-loop-ai-agent-supervision-eliminating-hallucinated-done-must)) with strictly `1` active mutually exclusive `delivery:*` label (`delivery:in-progress` → `delivery:merged-pending-prod` → `delivery:verification-failed` [auto-reopening `#N` + failing run URL if post-merge/publish/live checks fail] / `delivery:remediating` → `delivery:live-verified` once the terminal gate proves production/registry success)—giving engineers, product designers, and AI orchestrators zero-ambiguity live status while `ticket-sync.yml` rolls up progress to the parent Epic.
 
 ---
