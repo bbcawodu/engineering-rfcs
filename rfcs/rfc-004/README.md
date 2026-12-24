@@ -2,9 +2,9 @@
 
 # RFC-004: AI Usage, Agentic Governance, Contribution Guidelines & Verification Invariants
 
-**Problem-first specification (v1.6) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, adaptive Post-Mortem & Goodhart's Law invariant audits, explicit per-action human consent gates, durable consumer-reference hygiene, zero-fabrication evidence standards, data/IP privacy boundaries, single-source generated repository `AGENTS.md` contracts, and model-switch continuity, cost, and multi-agent collaboration (delegated to [RFC-006](../rfc-006/README.md)).**
+**Problem-first specification (v1.7) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, adaptive Post-Mortem & Goodhart's Law invariant audits, explicit per-action human consent gates, provider-validated external identity claims, composition-root defaults with profile-aware operator docs, durable consumer-reference hygiene, zero-fabrication evidence standards, data/IP privacy boundaries, single-source generated repository `AGENTS.md` contracts, and model-switch continuity, cost, and multi-agent collaboration (delegated to [RFC-006](../rfc-006/README.md)).**
 
-[![RFC-004 v1.6](https://img.shields.io/badge/RFC--004-v1.6%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
+[![RFC-004 v1.7](https://img.shields.io/badge/RFC--004-v1.7%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#3-tier-1-hard-invariants-must--non-negotiable)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
@@ -18,7 +18,7 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-004` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v1.6`) |
+| **Status** | Active Specification (`v1.7`) |
 | **Scope** | All human contributors, CLI coding agents, IDE copilots, web chat assistants, and automated CI advisory reviewers operating across ecosystem repositories |
 | **Enforcement** | [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-004-*`), `@build-once-spa/governance` (`lint`, `check-pr`, `rfc-score`, `context`), repository `AGENTS.md`, and `CONTRIBUTING.md`; companion [`RFC-006`](../rfc-006/README.md) |
 
@@ -139,9 +139,13 @@ flowchart LR
 - **Upstream-First Defect Fix & Class-A Completion (`MUST`):** Defects rooted in shared units **MUST** be fixed in the owning upstream unit (never papered over with consumer-only workarounds), published/deployed topologically, and live-verified across **every** Class A origin before `delivery:live-verified`.
 - **Zone 1 Gate Boundary (`MUST`):** Classified fan-out, topological rollout, and Class-A completion rules govern planning and Zone 2 proposal staging only; they **MUST NOT** be read as authorization to merge, tag, publish, or deploy. Each Zone 1 step still requires explicit per-action consent under [Section 3.3](#33-human-accountability--irreversible-action-validation-gates-must).
 
----
+### 3.9 External Identity & Protocol Claim Validation (`MUST`)
 
-## 4. Tier 2 Soft Heuristics (`SHOULD` — Strong Defaults)
+- **Problem & Generalized Scope:** External providers evolve identity/protocol claim formats—GitHub OIDC immutable subject claims (`repo:<owner>@<owner-id>/<repo>@<repo-id>:ref:refs/heads/<branch>` vs legacy `repo:<owner>/<repo>:ref:...`), cloud trust principals, registry metadata, and API audiences. Hard-coding an assumed legacy string into IAM trust policies, trust conditions, or docs lets pre-merge tests pass against the same assumption while live STS/provider calls reject every deployment (`PM-009`).
+- **Provider-Derived Claims (`MUST` — `RFC-004-EXTERNAL-CLAIM-VALIDATION`):** External identity/protocol claims (`OIDC sub`/`aud`, cloud trust principals, registry metadata) **MUST** be derived from or validated against provider configuration or live provider metadata (e.g., GitHub `actions/oidc/customization/sub`, live STS/OIDC discovery, registry metadata) rather than assumed legacy formats. Where immutable and legacy formats can both occur, synthesize the format required by the target repository/account (pass numeric repository/owner IDs explicitly, validate numeric shape) and test the assumed subject against provider metadata during planning or a non-blocking preflight.
+- **Evidence & Failure Mode:** A pre-merge green IAM assertion that only re-checks the code's own assumed string is not proof; record whether the repository requires immutable subject claims before wiring trust policies, and stop/report if live STS rejects a token rather than weakening trust to wildcard subjects.
+
+### 4. Tier 2 Soft Heuristics (`SHOULD` — Strong Defaults)
 
 ### 4.1 Lightweight PR AI Disclosure & Human Verification Note (`SHOULD`)
 - Every repository's `.github/PULL_REQUEST_TEMPLATE.md` **SHOULD** include a single, zero-friction verification checkbox confirming that any AI-assisted changes were reviewed line-by-line and verified against tests/preview—without forcing verbose prose essays.
@@ -208,6 +212,13 @@ Consumer PRs **SHOULD NOT** commit mutable feature-branch refs (`@feat/*`, `@fix
 
 **Anti-Theater Guard (`SHOULD`):** Do not add mandatory CLI gates, approval labels, or parallel release processes upfront for this heuristic; prefer existing release tooling, changesets, and PR review. If temporary-wiring escapes recur (3-strike) or a gate records `0` real catches over `30+` days, apply the Goodhart pruning rule (`Section 4.5`) and only then add or remove a targeted mechanical guard.
 
+### 4.7 Composition-Root Defaults & Profile-Aware Operator Docs (`SHOULD` / `MUST` Boundary)
+
+**Problem & Intuition:** A reusable stack or library that embeds repository-specific identifiers as defaults silently couples unrelated consumers and pins infrastructure to one org/account; meanwhile operator docs that hardcode a placeholder SSO session name (`--profile org-sso`) look runnable but fail against real workstation profiles (`~/.aws/config`). Both create green-looking artifacts that fail at the human/cloud boundary.
+
+- **Composition-Root Defaults Only (`MUST` — `RFC-004-COMPOSITION-ROOT-DEFAULTS`):** Repository-specific defaults are allowed **only** as named constants in a dedicated defaults module/entrypoint (composition root) with documented override seams (`-c` CDK context, environment variables, or CLI flags). Reusable stacks, libraries, and modules **MUST** require injected values for repository/account/org identifiers and **MUST NOT** embed repo-specific identifiers in their own default path. Document the override precedence and which layer owns each default.
+- **Profile/Session-Aware Operator Docs (`SHOULD` — `RFC-004-OPERATOR-DOCS-PROFILE-AWARE`):** Operator docs and commands **SHOULD** be profile/session-aware and **SHOULD NOT** present a literal placeholder as a usable value. Show how to discover the reader's actual profile/session (or state the placeholder clearly as `<your-profile>` plus an example that matches a documented default), verify the command against current provider docs/tooling, and link canonical onboarding guidance rather than duplicating drifting copies.
+
 ---
 
 ## 5. Tier 3 Provisional Guidance (`MAY`)
@@ -228,6 +239,8 @@ Consumer PRs **SHOULD NOT** commit mutable feature-branch refs (`@feat/*`, `@fix
 - [ ] **Zero Fabrication:** All cited URLs, benchmarks, UI walkthrough steps, and facts were verified live (`Section 3.5`).
 - [ ] **Ticket-First Anti-Slop Diff:** Atomic issue created/claimed in the repository where the code lives before the PR and linked (`Closes #<N>`; narrow human-applied exemption only where valid), zero unrequested drive-by rewrites (`Section 4.3`).
 - [ ] **Closed-Loop Delivery Verification:** Issue completion is never claimed live until the CI-driven 5-state FSM stamps `delivery:live-verified` after the terminal post-merge/publish/live-origin gate (`Section 3.7` & [`RFC-001 Section 10.12.5`](../rfc-001/04b-ci-pipelines-and-scorecard.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
+- [ ] **External Claims & Composition-Root Defaults:** External identity/protocol claims (OIDC `sub`/`aud`, trust principals, registry metadata) were validated against provider config/live metadata instead of assumed legacy formats; repo-specific defaults live only in a named composition-root defaults module with override seams, never embedded in reusable stacks/libraries; operator docs are profile/session-aware and do not present literal placeholders as usable values (`Sections 3.9 & 4.7`).
+- [ ] **Complete Post-Merge Run Audit:** After merge/deploy, every workflow run for the exact merged SHA (required and non-required, deploy/preview/ticket-sync) was inspected and failures triaged before reporting completion (`RFC-001 Section 10.12 Stage 5`).
 - [ ] **Shared-Dependency Attribution & Class A Fan-Out:** Planning traced upstream ownership, classified cross-repo consumers (`Class A MUST` / `Class B SHOULD` / `Class C EXEMPT`), fixed shared defects upstream, and sequenced Class A propagation (`Section 3.8`).
 - [ ] **Consumer Reference Hygiene:** Consumer PRs reference durable coordinates (released semver, internal/pre-release, immutable SHA/tag, or workspace) and avoid mutable feature-branch refs/placeholder pins; any temporary-wiring exception records its blocking reason, immutable SHA, human acceptance, expected durable coordinate, cleanup owner, and `<= 7 days` / next-release expiry (`Section 4.6`).
 - [ ] **Goodhart & Post-Mortem Hygiene:** Any CI-Blind Escape, 3-strike defect, or P0/P1 regression captures the gamed proxy vs. true outcome metric using [`POST_MORTEM_TEMPLATE.md`](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) and checks dead-weight rules for pruning (`Section 4.5`).
@@ -238,6 +251,6 @@ Consumer PRs **SHOULD NOT** commit mutable feature-branch refs (`@feat/*`, `@fix
 
 ## Where to Go Next
 
-- **Status:** You have completed **RFC-004 (v1.6)** — AI Usage, Agentic Governance, Explicit Per-Action Human Consent, Closed-Loop Supervision, Adaptive Goodhart Audits, Consumer Reference Hygiene & Verification Invariants.
+- **Status:** You have completed **RFC-004 (v1.7)** — AI Usage, Agentic Governance, Explicit Per-Action Human Consent, Provider-Validated External Claims, Composition-Root Defaults, Closed-Loop Supervision, Adaptive Goodhart Audits, Consumer Reference Hygiene & Verification Invariants.
 - **Post-Mortems & Audits:** [**📄 Post-Mortem Template →**](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) &nbsp;·&nbsp; [**🔎 Inaugural Audit: PM-001 →**](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md) &nbsp;·&nbsp; [**🔎 PM-002: Context Loss →**](../../docs/post-mortems/PM-002-model-switch-context-loss.md)
 - **Navigation:** [**🏠 Engineering RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🎯 RFC-005: Product Spec →**](../rfc-005/README.md) &nbsp;·&nbsp; [**🧠 RFC-006: Agentic Context →**](../rfc-006/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](../../rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](../../CONTRIBUTING.md)

@@ -5,11 +5,22 @@
 **Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22` → `v2.23`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.32](https://img.shields.io/badge/Manifest-v2.32%20(77%20Rules)-22c55e.svg)](#v232--consumer-reference-hygiene--temporary-wiring-exception)
+[![Latest Manifest: v2.33](https://img.shields.io/badge/Manifest-v2.33%20(81%20Rules)-22c55e.svg)](#v233--external-identity-claims-composition-root-defaults--all-run-post-merge-audit)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.33` — External Identity Claims, Composition-Root Defaults & All-Run Post-Merge Audit
+
+**Manifest:** `81` rules (`+4`: `MUST` `RFC-004-EXTERNAL-CLAIM-VALIDATION`, `MUST` `RFC-004-COMPOSITION-ROOT-DEFAULTS`, `SHOULD` `RFC-004-OPERATOR-DOCS-PROFILE-AWARE`, `MUST` `RFC-001-POST-MERGE-ALL-RUNS-AUDIT`; RFC-001 `v2.15 → v2.16`, RFC-004 `v1.6 → v1.7`).
+
+- **Published [`PM-009`](./docs/post-mortems/PM-009-external-identity-claims-composition-root-and-post-merge-audit.md):** Immutable GitHub OIDC subject claims rejected the legacy trust format assumed by `openclient-security-plane` deploys twice; the composition-root defaults move, profile-aware SSO docs, and incomplete post-merge run audits were captured with timeline, 5-Whys, Goodhart audit, and pruning review.
+- **Amended [`RFC-004 Section 3.9`](./rfcs/rfc-004/README.md#39-external-identity--protocol-claim-validation-must) & [`Section 4.7`](./rfcs/rfc-004/README.md#47-composition-root-defaults--profile-aware-operator-docs-should--must-boundary):** Require external identity/protocol claims (`OIDC sub`/`aud`, cloud trust principals, registry metadata) to be derived from or validated against provider config/live metadata instead of assumed legacy formats; restrict repository-specific defaults to named constants in a dedicated composition-root defaults module with documented `-c`/env override seams (reusable stacks/libraries require injected identifiers); keep operator docs/commands profile/session-aware without presenting literal placeholders as usable values.
+- **Amended [`RFC-001 Section 10.12`](./rfcs/rfc-001/04c-post-deploy-and-delivery-fsm.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must) (Stage 5):** Inspect **every** workflow run for the exact merged SHA—including non-required deploy/preview/ticket-sync workflows—and triage failures before reporting post-merge completion.
+- **Updated version/count docs:** RFC-001 `v2.16`, RFC-004 `v1.7`, manifest `v2.32 → v2.33` (`77 → 81` rules); README, AGENTS, manifest contract, codebase tour, onboarding, tutorial, `llms.txt`, and post-mortem index synced.
 
 ---
 

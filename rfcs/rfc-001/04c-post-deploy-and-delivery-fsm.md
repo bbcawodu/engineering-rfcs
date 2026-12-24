@@ -4,7 +4,7 @@
 
 **Sections 10.12–10.12.6 — Mandatory post-merge/post-deploy live-origin regression gates, the deterministic 5-state ticket delivery lifecycle FSM, and the tiered verification trust hierarchy (`QA > dev > agentic`) with configurable pre-prod and post-prod floors.**
 
-![RFC-001 v2.26](https://img.shields.io/badge/RFC--001-v2.26%20Active-0ea5e9.svg)
+![RFC-001 v2.16](https://img.shields.io/badge/RFC--001-v2.16%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04c%20Delivery%20FSM-22c55e.svg)
 
@@ -28,8 +28,8 @@ Pre-merge Pull Request checks validate an isolated feature branch against a mock
 * **CDN Propagation Polling:** Repeatedly checking the live origin with bounded backoff (`60–180s`) after a deploy finishes so edge caches have time to invalidate before declaring a SHA mismatch.
 * **Deep-Link HTML Fallback:** The edge/CDN rewrite rule that serves the SPA's stamped `index.html` shell when a user navigates directly to or hard-reloads a nested application route.
 
-#### Normative Four-Stage Post-Merge & Post-Deploy Contract (`MUST`)
-Merging a Pull Request **MUST NOT** be treated as *"verified live."* Every deployable SPA, interactive demo, or cross-repo mirror **MUST** execute an automated post-merge and post-deploy regression gate covering all four stages below:
+#### Normative Five-Stage Post-Merge & Post-Deploy Contract (`MUST`)
+Merging a Pull Request **MUST NOT** be treated as *"verified live."* Every deployable SPA, interactive demo, or cross-repo mirror **MUST** execute an automated post-merge and post-deploy regression gate covering all five stages below:
 
 1. **Post-Merge `main` Merge-Gate Execution (`MUST`):** Every push/merge to `main` **MUST** re-run the full deterministic CI merge gate (strict typecheck, lint, unit/wire/CDK suites, coverage safety floors, and bundle-size budgets) on the exact resulting `main` commit so concurrent-PR drift or budget creep is caught immediately.
 2. **Push-Driven Cross-Repo Mirror Dispatch & All-Canonical-Origin `<origin>/version.json` SHA Parity (`MUST`, `PM-004`):** Whenever a source repository deploys through a secondary mirror or root-domain repository (e.g. `owner/portfolio` → `owner/owner.github.io`), relying solely on throttled `schedule: cron` polling is **PROHIBITED** as the primary sync path (`cron` is permitted only as a backup safety-net). The source `main` deploy workflow **MUST** push-dispatch (`repository_dispatch` via short-lived GitHub App token) the downstream mirror immediately after source validation, and an automated post-deploy job **MUST** poll `<canonical-origin>/version.json` across **every** public canonical origin (both subpath and root mirror where both exist) with concurrency-tolerant retry/backoff (e.g., `>= 240s` / `48 × 5s`) asserting that the reported source commit SHA matches the merged source repository `main` SHA.
@@ -40,6 +40,7 @@ Merging a Pull Request **MUST NOT** be treated as *"verified live."* Every deplo
    * **Populated, non-empty DOM hydration**,
    * **`0px` horizontal overflow** paired with the Element-Level Box-Containment Floor ([RFC-005 Section 2.4](../rfc-005/02-media-and-surface-contracts.md#24-deterministic-container-aware-display-matrix--element-level-box-containment-floor-must-for-user-facing-frontends)) across Mobile (`390px`), Tablet (`768px`), and Desktop (`1280px`/`1440px`) viewports, and
    * **Critical interactive & API smoke probes** proving end-to-end production health.
+5. **Complete All-Workflow-Run Audit for the Exact Merged SHA (`MUST` — `RFC-001-POST-MERGE-ALL-RUNS-AUDIT`):** After merge and deploy, inspect **every** workflow run for the exact merged commit SHA—required and non-required, `push`, `workflow_dispatch`, `issues`, preview, deploy, merge-gate, and ticket-sync workflows—recording each status/conclusion before reporting completion. Do not report *"verified"* from required checks alone, a single green deploy run, or the first successful workflow; triage any `failure`/`timed_out`/unexpected `skipped` run into a linked issue or fix, verify its rerun/rollback, and only then proceed toward `delivery:live-verified` (`PM-009`).
 
 ```mermaid
 flowchart LR
@@ -49,7 +50,8 @@ flowchart LR
     DEPLOY --> SHA["2. Poll origin/version.json\n(Retry until Source SHA Matches)"]
     SHA --> DEEP["3. Deep-Link HTML Fallback\n(Nested Route -> Stamped Shell)"]
     DEEP --> CHROME["4. Live Chromium Regression\n(0 Errors/404s, Hydrated DOM,\n0px Overflow, Interactive Probes)"]
-    CHROME --> LIVE["Verified Live"]
+    CHROME --> ALLRUNS["5. All-Run Audit on Exact SHA\n(Every workflow, incl. non-required)"]
+    ALLRUNS --> LIVE["Verified Live"]
 ```
 
 ---
