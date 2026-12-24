@@ -45,7 +45,8 @@
 
 - Authored Pull Requests **SHOULD** target **`<= 400` changed lines** (`warnLines: 400`) and **SHOULD NOT** exceed **`1,000` changed lines** (`maxLines: 1000`; enforced via `RFC-001-PR-DIFF-BUDGET` and `@build-once-spa/governance check-pr`).
 - **Automatic Exclusions:** Lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `Cargo.lock`), generated build artifacts (`dist/`, `dist-lib/`, `dist-packages/`), and `__baselines__/**`.
-- **Auditable Escape Hatch:** When an atomic mechanical migration or vendored schema import cannot be cleanly sliced below `1,000` lines, apply the `chore:large-diff-approved` label with a 1-line justification in the PR `## Description` (reviewed during the next `RFC-004 Section 4.5` Goodhart audit).
+- **Auditable Escape Hatch (Human-Only):** When an atomic mechanical migration or vendored schema import cannot be cleanly sliced below `1,000` lines, a **human maintainer** applies the `chore:large-diff-approved` label with a 1-line justification in the PR `## Description` (reviewed during the next `RFC-004 Section 4.5` Goodhart audit).
+- **Human-Only Approval Labels (`MUST`):** AI agents and automation **MUST NOT** add or remove a human-only approval label (currently only `chore:large-diff-approved`); the label records a person's decision, so a tool applying it would defeat the control. When a PR is over budget, the agent splits it into atomic PRs, or stops and asks the human to decide. Enforcement today is local: an agent `PreToolUse` hook denies any agent command that adds or removes the label. A server-side check of who applied the label has to wait for a separate agent identity, because agents currently use the human's own GitHub credentials. Routine labels such as `chore:no-ticket` are not human-only.
 
 ### 15.2.1 Human Readability Priority in Changesets (`SHOULD`)
 
@@ -79,7 +80,7 @@
 | **Authored PR Diff Size** | `7/15` PRs `> 1,000` added lines (up to `+5,086`) | `<= 400` warn / `<= 1,000` hard (excl. lockfiles) | Shorter review latency & smaller rollback blast radius (`~40–90 eng-hrs/yr`, *Est. Pending Benchmark*) |
 
 > [!NOTE]
-> **Where *Not* to Adopt:** Do not artificially fragment a cohesive 2,600-word tutorial mid-example solely to chase a number, and never split a single breaking API rename across two unbuildable PRs—use `chore:large-diff-approved` when atomicity requires it.
+> **Where *Not* to Adopt:** Do not artificially fragment a cohesive 2,600-word tutorial mid-example solely to chase a number, and never split a single breaking API rename across two unbuildable PRs—ask a human maintainer to apply `chore:large-diff-approved` when atomicity requires it.
 
 ---
 
