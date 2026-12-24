@@ -5,11 +5,20 @@
 **Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22` → `v2.23`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.31](https://img.shields.io/badge/Manifest-v2.31%20(76%20Rules)-22c55e.svg)](#v231--ticket-first-atomic-issues--narrow-human-applied-exemptions)
+[![Latest Manifest: v2.32](https://img.shields.io/badge/Manifest-v2.32%20(77%20Rules)-22c55e.svg)](#v232--consumer-reference-hygiene--temporary-wiring-exception)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.32` — Consumer Reference Hygiene & Temporary-Wiring Exception
+
+**Manifest:** `77` rules (`+1` `SHOULD` rule `RFC-004-CONSUMER-REFERENCE-HYGIENE`; RFC-004 `v1.5 → v1.6`).
+
+- **Amended [`RFC-004 Section 4.6`](./rfcs/rfc-004/README.md#46-consumer-reference-hygiene--temporary-wiring-exception-should):** Prefer durable consumer coordinates (released semver, internal/private registry or pre-release tag, immutable git SHA/tag, or same-repo workspace path); avoid mutable feature-branch refs, placeholder pins, and merge-eligible temporary wiring. A high-bar `SHOULD` exception allows temporary wiring only for urgent/blocking atomic rollouts with an immutable SHA, explicit human acceptance in the PR description, expected durable coordinate, cleanup owner, and `<= 7 days`/next-release expiry; never force public publish solely for internal fan-out, and add no upfront mandatory CLI gates or parallel release processes.
+- **Updated RFC-004 status/checklist, manifest metadata, and version/count docs:** RFC-004 `v1.5 → v1.6`, manifest `v2.31 → v2.32` (`76 → 77` rules).
 
 ---
 

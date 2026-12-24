@@ -2,9 +2,9 @@
 
 # RFC-004: AI Usage, Agentic Governance, Contribution Guidelines & Verification Invariants
 
-**Problem-first specification (v1.5) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, adaptive Post-Mortem & Goodhart's Law invariant audits, explicit per-action human consent gates, zero-fabrication evidence standards, data/IP privacy boundaries, single-source generated repository `AGENTS.md` contracts, and model-switch continuity, cost, and multi-agent collaboration (delegated to [RFC-006](../rfc-006/README.md)).**
+**Problem-first specification (v1.6) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, adaptive Post-Mortem & Goodhart's Law invariant audits, explicit per-action human consent gates, durable consumer-reference hygiene, zero-fabrication evidence standards, data/IP privacy boundaries, single-source generated repository `AGENTS.md` contracts, and model-switch continuity, cost, and multi-agent collaboration (delegated to [RFC-006](../rfc-006/README.md)).**
 
-[![RFC-004 v1.5](https://img.shields.io/badge/RFC--004-v1.5%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
+[![RFC-004 v1.6](https://img.shields.io/badge/RFC--004-v1.6%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#3-tier-1-hard-invariants-must--non-negotiable)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
@@ -18,7 +18,7 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-004` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v1.5`) |
+| **Status** | Active Specification (`v1.6`) |
 | **Scope** | All human contributors, CLI coding agents, IDE copilots, web chat assistants, and automated CI advisory reviewers operating across ecosystem repositories |
 | **Enforcement** | [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-004-*`), `@build-once-spa/governance` (`lint`, `check-pr`, `rfc-score`, `context`), repository `AGENTS.md`, and `CONTRIBUTING.md`; companion [`RFC-006`](../rfc-006/README.md) |
 
@@ -188,6 +188,26 @@ flowchart LR
 
 > **Where *Not* to Apply:** Skip formal `PM-NNN` write-ups for isolated single-file typos or throwaway `< 2 week` prototypes—reserve post-mortems for CI-Blind Escapes, 3-strike defect classes, P0/P1 incidents, and release-boundary Goodhart sweeps.
 
+### 4.6 Consumer Reference Hygiene & Temporary-Wiring Exception (`SHOULD`)
+
+**Problem & Intuition:** Shared packages, CLIs, and reusable workflows often fan out to consumers before the base change has a durable released reference. Pinning a consumer to a mutable feature branch or stale package version looks fast, but leaves temporary "trash" wiring, a mandatory cleanup commit, and a second review/deploy cycle. Conversely, forcing a public publish just to unblock internal fan-out pushes unfinished components into public distribution and adds release ceremony.
+
+**Durable-Reference Default (`SHOULD`):** Consumer PRs **SHOULD** reference only a durable coordinate available at the appropriate visibility boundary:
+- released semver for a public package,
+- an internal/private registry version or pre-release dist-tag when a public release is not yet appropriate,
+- an immutable git commit SHA/tag for reusable workflows, or
+- the same-repo workspace path for internal consumers.
+
+Consumer PRs **SHOULD NOT** commit mutable feature-branch refs (`@feat/*`, `@fix/*`), placeholder pins, or merge-eligible temporary wiring that requires a cleanup follow-up commit. If no durable coordinate exists yet, the consumer PR **SHOULD** remain unopened, draft, or blocked until the base is ready.
+
+**High-Bar Escape Hatch (`SHOULD` exception):** A consumer PR **MAY** merge with temporary wiring only when all of the following are true:
+1. **Blocking reason:** urgent production hotfix/security remediation, or an atomic cross-repo breaking contract where landing/publishing the base separately would break `main` or downstream CI.
+2. **Immutable pin:** any temporary workflow/package reference uses an immutable commit SHA, not a mutable branch name. Mutable branch refs **SHOULD NOT** be committed to mergeable workflows.
+3. **Explicit human acceptance:** a human reviewer records `Temporary wiring exception:` in the PR description with the reason, base PR/ticket, expected durable coordinate, cleanup owner, and expiry (`<= 7 days` or next scheduled release).
+4. **No forced publication:** no public package publish is made solely to unblock internal fan-out; use internal/pre-release channels or a SHA instead.
+
+**Anti-Theater Guard (`SHOULD`):** Do not add mandatory CLI gates, approval labels, or parallel release processes upfront for this heuristic; prefer existing release tooling, changesets, and PR review. If temporary-wiring escapes recur (3-strike) or a gate records `0` real catches over `30+` days, apply the Goodhart pruning rule (`Section 4.5`) and only then add or remove a targeted mechanical guard.
+
 ---
 
 ## 5. Tier 3 Provisional Guidance (`MAY`)
@@ -209,6 +229,7 @@ flowchart LR
 - [ ] **Ticket-First Anti-Slop Diff:** Atomic issue created/claimed in the repository where the code lives before the PR and linked (`Closes #<N>`; narrow human-applied exemption only where valid), zero unrequested drive-by rewrites (`Section 4.3`).
 - [ ] **Closed-Loop Delivery Verification:** Issue completion is never claimed live until the CI-driven 5-state FSM stamps `delivery:live-verified` after the terminal post-merge/publish/live-origin gate (`Section 3.7` & [`RFC-001 Section 10.12.5`](../rfc-001/04b-ci-pipelines-and-scorecard.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
 - [ ] **Shared-Dependency Attribution & Class A Fan-Out:** Planning traced upstream ownership, classified cross-repo consumers (`Class A MUST` / `Class B SHOULD` / `Class C EXEMPT`), fixed shared defects upstream, and sequenced Class A propagation (`Section 3.8`).
+- [ ] **Consumer Reference Hygiene:** Consumer PRs reference durable coordinates (released semver, internal/pre-release, immutable SHA/tag, or workspace) and avoid mutable feature-branch refs/placeholder pins; any temporary-wiring exception records its blocking reason, immutable SHA, human acceptance, expected durable coordinate, cleanup owner, and `<= 7 days` / next-release expiry (`Section 4.6`).
 - [ ] **Goodhart & Post-Mortem Hygiene:** Any CI-Blind Escape, 3-strike defect, or P0/P1 regression captures the gamed proxy vs. true outcome metric using [`POST_MORTEM_TEMPLATE.md`](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) and checks dead-weight rules for pruning (`Section 4.5`).
 - [ ] **Context Continuity:** Always-loaded context is within budget, adapters are generated (not hand-edited) with manifest-pinned RFC versions, and a handoff ledger was refreshed at every model switch, compaction, or handback ([`RFC-006`](../rfc-006/README.md)).
 - [ ] **Collaboration & Cost Hygiene:** Parallel agents used isolated workspaces with a visible claim; milestone AI cost ledger recorded where applicable ([`RFC-006 Sections 3 & 4`](../rfc-006/README.md#3-chapter-map)).
@@ -217,6 +238,6 @@ flowchart LR
 
 ## Where to Go Next
 
-- **Status:** You have completed **RFC-004 (v1.5)** — AI Usage, Agentic Governance, Explicit Per-Action Human Consent, Closed-Loop Supervision, Adaptive Goodhart Audits & Verification Invariants.
+- **Status:** You have completed **RFC-004 (v1.6)** — AI Usage, Agentic Governance, Explicit Per-Action Human Consent, Closed-Loop Supervision, Adaptive Goodhart Audits, Consumer Reference Hygiene & Verification Invariants.
 - **Post-Mortems & Audits:** [**📄 Post-Mortem Template →**](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) &nbsp;·&nbsp; [**🔎 Inaugural Audit: PM-001 →**](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md) &nbsp;·&nbsp; [**🔎 PM-002: Context Loss →**](../../docs/post-mortems/PM-002-model-switch-context-loss.md)
 - **Navigation:** [**🏠 Engineering RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🎯 RFC-005: Product Spec →**](../rfc-005/README.md) &nbsp;·&nbsp; [**🧠 RFC-006: Agentic Context →**](../rfc-006/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](../../rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](../../CONTRIBUTING.md)

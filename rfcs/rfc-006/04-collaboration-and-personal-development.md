@@ -86,5 +86,5 @@ A handback to a human **SHOULD** happen only on real decisions: irreversible act
 ## Where to Go Next
 
 - **Status:** You have completed **RFC-006 Section 4** (end of RFC-006).
-- **Next:** [**🔎 PM-007 — Inferred Merge Consent & Rollout Gate Bypass →**](../../docs/post-mortems/PM-007-inferred-merge-consent-and-rollout-gate-bypass.md) or the [**RFC-004 v1.5 amendments →**](../rfc-004/README.md)
+- **Next:** [**🔎 PM-007 — Inferred Merge Consent & Rollout Gate Bypass →**](../../docs/post-mortems/PM-007-inferred-merge-consent-and-rollout-gate-bypass.md) or the [**RFC-004 v1.6 amendments →**](../rfc-004/README.md)
 - **Navigation:** [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](../../rules/rfc-manifest.json)
