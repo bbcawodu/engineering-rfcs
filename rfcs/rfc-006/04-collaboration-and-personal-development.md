@@ -53,14 +53,16 @@ A handback to a human **SHOULD** happen only on real decisions: irreversible act
 - **Humans own canonical & published actions (`MUST` — Two-Zone `externalMutationPolicy`, `RFC-004 Section 3.3`):** Configure agentic mutation gating via `externalMutationPolicy` (`'canonical-gated'` default | `'pre-push-gated'` | `'strict-every-write'`):
   - **Zone 1 — Hard Human Approval Every Time (`RFC-004-CANONICAL-PUBLIC-ARTIFACT-GATE` & `RFC-006-NO-UNAPPROVED-DEFAULT-PUSH`, `MUST`):** Agentic tools **MUST NEVER** push directly to `main`/`master`/`release/*` and **MUST NEVER** merge a PR on **any** remote repository—**public OR private**—without explicit user approval first (enforced mechanically via server-side Repository Rulesets plus versioned `.githooks/pre-push` / `.git/hooks/pre-push` guards, never bypassed with `--no-verify`). Agentic tools **MUST** also obtain explicit user approval before publishing npm/registry packages, pushing annotated release tags (`v*`) or GitHub Releases, deploying live websites/cloud infra, modifying repo rulesets/settings/IAM/visibility, creating new public repos or unrequested public issues, or creating publicly listed Gists (use **unlisted** Gists for PR visual evidence).
   - **Zone 2 — Scoped Proposal Staging (Pre-Authorized in default `'canonical-gated'`):** Within an active user-assigned task—only after local tests and `audit_publish_safety --strict` pass—agents may push non-default `feat/*`/`fix/*`/`docs/*`/`chore/*` branches, open/update unmerged PRs so CI verifies green, upload **unlisted** visual-evidence Gists, and sync `delivery:*` status on assigned tickets (`'pre-push-gated'` adds 1 batch approval before pushing branches; `'strict-every-write'` requires approval before every remote write).
+  - **Explicit Approval Semantics (`MUST` — [`RFC-004 Section 3.3`](../rfc-004/README.md#33-human-accountability--irreversible-action-validation-gates-must)):** Zone 1 approval **MUST** be an explicit, single-use, target-specific user directive issued after the agent reports the exact action/target and verification status; it is void after any new commit, target change, or turn end. Agents **MUST NOT** infer approval from bug reports, *"finish"*/*"continue"*/*"looks good"*, approval of an earlier plan or different PR, green CI, or fan-out/rollout rules, and **MUST** end their turn at the Zone 2 handoff boundary instead of merging in the same run. `gh pr merge --auto`/`--admin` and `--no-verify` require the same per-action approval.
 
 ## 4.4 Rule Mapping
 
 | Rule ID | Tier | Check |
 | :--- | :---: | :--- |
 | `RFC-006-COLLAB-CLAIMS` | `SHOULD` | One writer per tree; `delivery:in-progress` claim; standard handoff fields; decisions logged |
-| `RFC-004-CANONICAL-PUBLIC-ARTIFACT-GATE` | `MUST` | Explicit user approval before mutating canonical/published public surfaces (npm, release tags, live deploys, repo rulesets/settings/IAM, public repos/Gists); configurable `externalMutationPolicy` |
-| `RFC-006-NO-UNAPPROVED-DEFAULT-PUSH` | `MUST` | Zero direct pushes to `main`/`master` and zero agent PR merges on any remote repo (public or private); enforced via rulesets + `pre-push` hooks |
+| `RFC-004-CANONICAL-PUBLIC-ARTIFACT-GATE` | `MUST` | Explicit, per-action user approval before mutating canonical/published public surfaces (npm, release tags, live deploys, repo rulesets/settings/IAM, public repos/Gists); configurable `externalMutationPolicy` |
+| `RFC-006-NO-UNAPPROVED-DEFAULT-PUSH` | `MUST` | Zero direct pushes to `main`/`master` and zero agent PR merges on any remote repo (public or private); no `--auto`/`--admin` bypass; enforced via rulesets + `pre-push` hooks |
+| `RFC-004-EXPLICIT-ZONE1-CONSENT` | `MUST` | Explicit, single-use, target-specific consent; approval void on new commit/target change; no inferred consent; mandatory stop at the Zone 2 handoff boundary |
 
 ## 4.5 Personal Development Loop (`SHOULD`)
 
@@ -84,5 +86,5 @@ A handback to a human **SHOULD** happen only on real decisions: irreversible act
 ## Where to Go Next
 
 - **Status:** You have completed **RFC-006 Section 4** (end of RFC-006).
-- **Next:** [**🔎 PM-002 — Model-Switch Context Loss →**](../../docs/post-mortems/PM-002-model-switch-context-loss.md) or the [**RFC-004 v1.3 amendments →**](../rfc-004/README.md)
+- **Next:** [**🔎 PM-007 — Inferred Merge Consent & Rollout Gate Bypass →**](../../docs/post-mortems/PM-007-inferred-merge-consent-and-rollout-gate-bypass.md) or the [**RFC-004 v1.5 amendments →**](../rfc-004/README.md)
 - **Navigation:** [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](../../rules/rfc-manifest.json)

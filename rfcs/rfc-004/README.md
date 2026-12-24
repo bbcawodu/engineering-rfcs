@@ -2,9 +2,9 @@
 
 # RFC-004: AI Usage, Agentic Governance, Contribution Guidelines & Verification Invariants
 
-**Problem-first specification (v1.3) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, adaptive Post-Mortem & Goodhart's Law invariant audits, zero-fabrication evidence standards, data/IP privacy boundaries, single-source generated repository `AGENTS.md` contracts, and model-switch continuity, cost, and multi-agent collaboration (delegated to [RFC-006](../rfc-006/README.md)).**
+**Problem-first specification (v1.5) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, adaptive Post-Mortem & Goodhart's Law invariant audits, explicit per-action human consent gates, zero-fabrication evidence standards, data/IP privacy boundaries, single-source generated repository `AGENTS.md` contracts, and model-switch continuity, cost, and multi-agent collaboration (delegated to [RFC-006](../rfc-006/README.md)).**
 
-[![RFC-004 v1.3](https://img.shields.io/badge/RFC--004-v1.3%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
+[![RFC-004 v1.5](https://img.shields.io/badge/RFC--004-v1.5%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#3-tier-1-hard-invariants-must--non-negotiable)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
@@ -18,7 +18,7 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-004` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v1.3`) |
+| **Status** | Active Specification (`v1.5`) |
 | **Scope** | All human contributors, CLI coding agents, IDE copilots, web chat assistants, and automated CI advisory reviewers operating across ecosystem repositories |
 | **Enforcement** | [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-004-*`), `@build-once-spa/governance` (`lint`, `check-pr`, `rfc-score`, `context`), repository `AGENTS.md`, and `CONTRIBUTING.md`; companion [`RFC-006`](../rfc-006/README.md) |
 
@@ -30,6 +30,7 @@
 | **Deterministic Merge Gate** | Reproducible mechanical CI check (compiler, AST linter, coverage floor, IAM test, pinned manifest) yielding identical pass/fail results on identical diffs. | Only predictable automated checks can block a PR merge—never a noisy probabilistic AI guess. |
 | **Non-Blocking AI Advisory (`FM-2`)** | Semantic LLM PR review emitting comments/hints without failing required branch-protection checks. | AI reviewers can suggest improvements, never randomly block a valid PR from merging. |
 | **Irreversible Boundary Gate** | Human review/approval checkpoint required before actions with external, security, or persistent blast radius. | Humans—not agents—approve public pushes, npm publishes, live AWS deploys, and IAM/RFC shifts. |
+| **Explicit Per-Action Consent** | A single-use user directive that names one specific Zone 1 action and target after the agent reports the exact target and verification status. | A clear *"merge PR #81"* or *"tag v2.30"* — never guessed from *"finish"*, green CI, or an earlier plan. |
 | **Single-Source Agent Contract (`AGENTS.md`)** | Thin repository-root Markdown contract inheriting shared RFC standards while declaring repo-specific boundaries. | One canonical instruction file per repo so every AI tool and human follows the exact same rules. |
 | **Closed-Loop Agent Supervision ("Hallucinated Done" Guard)** | Binding AI task completion strictly to CI-verified post-merge / live-origin FSM evidence (`delivery:live-verified`) rather than PR merge events. | An AI assistant cannot declare a feature "live and done" until production or the npm registry proves it—if post-merge fails, the ticket automatically re-opens with the exact error. |
 | **Goodhart's Law (Proxy Gaming)** | The phenomenon where optimizing a measurable proxy (`100/100` score, `94%` coverage, `0` console errors, synthetic event dispatch) decouples it from the true user outcome. | Chasing green badges instead of real working software—like passing a spelling test written in white ink on white paper. |
@@ -92,6 +93,8 @@ flowchart LR
 ### 3.3 Human Accountability & Irreversible-Action Validation Gates (`MUST`)
 - Every PR author owns **100% line-by-line comprehension and architectural responsibility** for all AI-assisted code submitted under their identity—*"the AI wrote it"* is never an acceptable review defense.
 - Reserve explicit human approval for irreversible or high-blast-radius boundaries: public Git pushes, remote npm publishes, live AWS/cloud deployments, IAM/security policy shifts, and RFC predicate-tier changes.
+- **Explicit, Per-Action Consent (`MUST` — `RFC-004-EXPLICIT-ZONE1-CONSENT`):** For any Zone 1 action (pushing to `main`/`master`/`release/*`, merging any PR on any remote repository, publishing npm/registry packages, pushing annotated release tags `v*` or GitHub Releases, deploying live sites/cloud infrastructure, mutating repository rulesets/settings/IAM/visibility, creating public repositories/unrequested public issues/public Gists, or adding/removing human-only approval labels), the agent **MUST** first report the exact pending action and target (for example `owner/repo#PR`, `package@version`, tag, or origin) plus current verification status, then wait for the user to explicitly direct that exact action in a new message. Approval is **single-use and target-specific**, and is void when a new commit is pushed after approval, the target changes, or the turn ends. Agents **MUST NOT** infer approval from bug reports, task-completion words (*"finish"*, *"continue"*, *"looks good"*), approval of an earlier plan or different PR, green CI, or any rollout/fan-out rule in this or sibling RFCs. `gh pr merge --auto` and `--admin`, `--no-verify`, and equivalent bypass flags are Zone 1 actions requiring the same explicit approval.
+- **Mandatory Zone 2 Handoff Boundary (`MUST` — `RFC-004-EXPLICIT-ZONE1-CONSENT`):** On reaching a Zone 1 step, the agent **MUST** stop at the Zone 2 boundary—branch pushed, PR open or updated, checks reported, exact next command or URL presented—and end its turn waiting for approval. It **MUST NOT** fix a reported bug, push a commit, wait for CI, and merge in one continuous run; a PR that receives a new commit after review is a fresh unapproved PR.
 
 ### 3.4 Deterministic Hard-Fail CI Gates Only (`MUST` — `FM-2`)
 - Blocking CI merge gates **MUST** rely exclusively on deterministic checks (strict TypeScript, AST lint, placeholder-stub pattern guards, coverage safety floors, CDK IAM assertions, and pinned `rfc-score` tags).
@@ -134,6 +137,7 @@ flowchart LR
      - **Class B (`SHOULD` Update In-Wave or Track via Issue):** Consumers affected only by discretionary capability additions or visual polish.
      - **Class C (`EXEMPT` — Record 1-Line Reason):** Consumers importing disjoint subpaths/symbols or affected only by internal non-behavioral refactors/tests.
 - **Upstream-First Defect Fix & Class-A Completion (`MUST`):** Defects rooted in shared units **MUST** be fixed in the owning upstream unit (never papered over with consumer-only workarounds), published/deployed topologically, and live-verified across **every** Class A origin before `delivery:live-verified`.
+- **Zone 1 Gate Boundary (`MUST`):** Classified fan-out, topological rollout, and Class-A completion rules govern planning and Zone 2 proposal staging only; they **MUST NOT** be read as authorization to merge, tag, publish, or deploy. Each Zone 1 step still requires explicit per-action consent under [Section 3.3](#33-human-accountability--irreversible-action-validation-gates-must).
 
 ---
 
@@ -199,6 +203,7 @@ flowchart LR
 - [ ] **Post-Edit Proof:** Every build, typecheck, lint, test, and E2E claim was executed *after* the final edit (`Section 3.1`).
 - [ ] **Privacy & Safety:** Zero secrets, `.env` values, private paths, PII, or proprietary former-employer strings (`Section 3.2`).
 - [ ] **Line-by-Line Human Ownership:** Author understands every changed line and kept irreversible actions human-gated (`Section 3.3`).
+- [ ] **Explicit Per-Action Zone 1 Consent:** Merges, tags, publishes, deploys, and other Zone 1 actions were approved in a fresh user message naming the exact action and target; no inferred consent, `--auto`/`--admin` bypass, or merge in the same run after a new commit (`Sections 3.3 & 3.8`).
 - [ ] **Deterministic Gates Green:** Typecheck, AST lint, coverage floors, and pinned `rfc-score` pass with `0` placeholder stubs (`Sections 3.4 & 3.6`).
 - [ ] **Zero Fabrication:** All cited URLs, benchmarks, UI walkthrough steps, and facts were verified live (`Section 3.5`).
 - [ ] **Focused Anti-Slop Diff:** Atomic issue linked (`Closes #<N>` or valid exemption), zero unrequested drive-by rewrites (`Section 4.3`).
@@ -212,6 +217,6 @@ flowchart LR
 
 ## Where to Go Next
 
-- **Status:** You have completed **RFC-004 (v1.3)** — AI Usage, Agentic Governance, Closed-Loop Supervision, Adaptive Goodhart Audits & Verification Invariants.
+- **Status:** You have completed **RFC-004 (v1.5)** — AI Usage, Agentic Governance, Explicit Per-Action Human Consent, Closed-Loop Supervision, Adaptive Goodhart Audits & Verification Invariants.
 - **Post-Mortems & Audits:** [**📄 Post-Mortem Template →**](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) &nbsp;·&nbsp; [**🔎 Inaugural Audit: PM-001 →**](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md) &nbsp;·&nbsp; [**🔎 PM-002: Context Loss →**](../../docs/post-mortems/PM-002-model-switch-context-loss.md)
 - **Navigation:** [**🏠 Engineering RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🎯 RFC-005: Product Spec →**](../rfc-005/README.md) &nbsp;·&nbsp; [**🧠 RFC-006: Agentic Context →**](../rfc-006/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](../../rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](../../CONTRIBUTING.md)
