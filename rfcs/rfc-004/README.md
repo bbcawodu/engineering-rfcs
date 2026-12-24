@@ -124,6 +124,17 @@ flowchart LR
     LIVE -.->|"Scheduled Canary Fail"| FAIL
 ```
 
+### 3.8 Planning-Stage Shared-Dependency Attribution & Classified Consumer Fan-Out (`MUST`)
+- **Problem & Generalized Scope:** Recurring regressions escape across single-repo fixes whenever a defect or contract change originates in a shared unit and consumers are patched ad hoc or omitted from rollout (`PM-001`, `PM-003`, `PM-006`). This invariant generalizes across **5 shared-dependency classes**: (1) shared UI & media packages (`@openwebclient/*`, `shared-browser-client-components`), (2) runtime/build/deploy/governance/agentic CLIs (`@build-once-spa/*`), (3) reusable CI/CD workflow contracts (`.github/workflows/reusable-*.yml`), (4) cross-origin API/IAM/CORS contracts (e.g., JWKS `allowedOrigins` and OpenAPI schemas), and (5) executable governance/context schemas & live metadata mirrors (`rules/rfc-manifest.json`, `sync-ecosystem-manifest.ts`).
+- **Planning-Stage Attribution & Classification Gate (`MUST`):** Before implementing any bug fix, feature, contract, workflow, or policy change touching or backed by a shared unit, the plan **MUST**:
+  1. Trace whether root-cause ownership resides in an upstream shared unit before proposing consumer-local edits;
+  2. Enumerate cross-repo downstream consumers mechanically (`audit_consumer_impact.ts` / `package-impact.ts` / workflow & origin scans) and sequence topological `Zone 1` publish/deploy gates up front; and
+  3. Classify every downstream consumer explicitly into one of three buckets (preventing both missed regressions and lockstep monolith churn):
+     - **Class A (`MUST` Update & Live-Verify In-Wave):** Consumers importing or executing the modified symbol, workflow, CORS policy, or automated version/rule parity check for **defect fixes, security fixes, breaking contracts, or live metadata mirrors**.
+     - **Class B (`SHOULD` Update In-Wave or Track via Issue):** Consumers affected only by discretionary capability additions or visual polish.
+     - **Class C (`EXEMPT` — Record 1-Line Reason):** Consumers importing disjoint subpaths/symbols or affected only by internal non-behavioral refactors/tests.
+- **Upstream-First Defect Fix & Class-A Completion (`MUST`):** Defects rooted in shared units **MUST** be fixed in the owning upstream unit (never papered over with consumer-only workarounds), published/deployed topologically, and live-verified across **every** Class A origin before `delivery:live-verified`.
+
 ---
 
 ## 4. Tier 2 Soft Heuristics (`SHOULD` — Strong Defaults)
@@ -192,6 +203,7 @@ flowchart LR
 - [ ] **Zero Fabrication:** All cited URLs, benchmarks, UI walkthrough steps, and facts were verified live (`Section 3.5`).
 - [ ] **Focused Anti-Slop Diff:** Atomic issue linked (`Closes #<N>` or valid exemption), zero unrequested drive-by rewrites (`Section 4.3`).
 - [ ] **Closed-Loop Delivery Verification:** Issue completion is never claimed live until the CI-driven 5-state FSM stamps `delivery:live-verified` after the terminal post-merge/publish/live-origin gate (`Section 3.7` & [`RFC-001 Section 10.12.5`](../rfc-001/04b-ci-pipelines-and-scorecard.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
+- [ ] **Shared-Dependency Attribution & Class A Fan-Out:** Planning traced upstream ownership, classified cross-repo consumers (`Class A MUST` / `Class B SHOULD` / `Class C EXEMPT`), fixed shared defects upstream, and sequenced Class A propagation (`Section 3.8`).
 - [ ] **Goodhart & Post-Mortem Hygiene:** Any CI-Blind Escape, 3-strike defect, or P0/P1 regression captures the gamed proxy vs. true outcome metric using [`POST_MORTEM_TEMPLATE.md`](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) and checks dead-weight rules for pruning (`Section 4.5`).
 - [ ] **Context Continuity:** Always-loaded context is within budget, adapters are generated (not hand-edited) with manifest-pinned RFC versions, and a handoff ledger was refreshed at every model switch, compaction, or handback ([`RFC-006`](../rfc-006/README.md)).
 - [ ] **Collaboration & Cost Hygiene:** Parallel agents used isolated workspaces with a visible claim; milestone AI cost ledger recorded where applicable ([`RFC-006 Sections 3 & 4`](../rfc-006/README.md#3-chapter-map)).
