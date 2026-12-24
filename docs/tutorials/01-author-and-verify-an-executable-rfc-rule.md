@@ -70,7 +70,7 @@ node scripts/verify-manifest-parity.mjs --base origin/main
 Expected output:
 
 ```text
-[PASS] RFC-to-Manifest Parity Gate passed (7 RFC directories mapped across 81 rules).
+[PASS] RFC-to-Manifest Parity Gate passed (7 RFC directories mapped across 82 rules).
 ```
 
 If you intentionally edited normative prose for typo/formatting fixes without adding a new rule, document `[manifest-exempt: editorial wording cleanup only]` in your PR description.

@@ -5,11 +5,22 @@
 **Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22` → `v2.23`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.33](https://img.shields.io/badge/Manifest-v2.33%20(81%20Rules)-22c55e.svg)](#v233--external-identity-claims-composition-root-defaults--all-run-post-merge-audit)
+[![Latest Manifest: v2.34](https://img.shields.io/badge/Manifest-v2.34%20(82%20Rules)-22c55e.svg)](#v234--effectively-ui-visual-evidence-for-uiplayer-dependency-bumps)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.34` — Effectively-UI Visual Evidence for UI/Player Dependency Bumps
+
+**Manifest:** `82` rules (`+1` `MUST` rule `RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`; updated `RFC-005-PR-VISUAL-EVIDENCE`; RFC-005 `v1.5 → v1.6`).
+
+- **Published [`PM-010`](./docs/post-mortems/PM-010-recurring-missing-visual-evidence-dependency-bumps.md):** Composer PR `#53` bumped `shared-browser-client-components ^0.1.20 → ^0.1.21` (`ui-player 0.1.14`, `media-core 0.1.9`, `media-shaka 0.1.11`) with green CI and no Before/After evidence because path-only `uiGlobs` ignored dependency-only manifests; the human reviewer caught it pre-merge (`>= 2` occurrence of this visual-evidence miss class with `PM-003`).
+- **Amended [`RFC-005 Section 2.6`](./rfcs/rfc-005/02b-surface-craft-and-accessibility.md#26-before--after-visual-evidence-on-ui-pull-requests-should--must-when-ui-scoped):** Trigger applies to **effectively UI-changing PRs**—UI source globs, UI/player/shared-component dependency/version bumps (`shared-browser-client-components`, `@openwebclient/*` UI/player/media), and shared-workflow surface changes. Keep `2×N` per-surface coverage; require Before/After hosted screenshots captured on preview/live origin, record Before/After package versions + commit SHAs for dependency bumps, re-verify live origin post-merge when preview-captured; restrict `No visual change:` / `chore:no-ui-visual-change` to verified pixel-neutral changes and keep non-UI dependency bumps exempt. Surface the step in local/L0 context with the unlisted-Gist PNG workflow (verify HTTP 200 `image/png`; never commit PNGs).
+- **Governance tooling (platform repo):** `@build-once-spa/governance` `visualEvidenceCheck` extended additively to inspect dependency manifest/lockfile patches (`dependencyManifestGlobs`, `uiDependencyPatterns`, optional `uiWorkflowGlobs`) and flag UI dependency bumps without evidence while keeping non-UI dependency PRs ceremony-free.
+- **Updated version/count docs:** RFC-005 `v1.6`, manifest `v2.33 → v2.34` (`81 → 82` rules); README, AGENTS, manifest contract, codebase tour, tutorial, `llms.txt`, and post-mortem index synced.
 
 ---
 

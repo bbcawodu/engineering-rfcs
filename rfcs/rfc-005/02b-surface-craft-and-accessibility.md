@@ -4,7 +4,7 @@
 
 **Sections 2.5–2.6 — Universal Cognitive Accessibility Floors (Grade 6–8 UI & Grade 9–12 Docs), Interactive Guided Walkthroughs, and Diff-Scoped Before & After Visual Evidence on UI Pull Requests.**
 
-[![RFC-005 v1.5](https://img.shields.io/badge/RFC--005-v1.5%20Active-0ea5e9.svg)](./README.md)
+[![RFC-005 v1.6](https://img.shields.io/badge/RFC--005-v1.6%20Active-0ea5e9.svg)](./README.md)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](./README.md#4-normative-tier-summary-opt-in-posture)
 [![Chapter](https://img.shields.io/badge/Chapter-02b%20Accessibility%20%26%20Visuals-22c55e.svg)](#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)
 
@@ -97,17 +97,18 @@ Text-based Git diffs (`+padding: 12px 16px;`, `-grid-template-columns: ...`) are
 2. **High Reviewer Local-Checkout Tax:** Diligent reviewers waste `10–25 minutes` per UI PR stashing local work, checking out the branch, installing dependencies, booting dev servers, and resizing browser viewports manually just to verify a `15-line` styling fix.
 3. **Blanket Ceremony Backlash (Inverse Failure Mode):** Requiring screenshots on backend APIs, CLI flags, IaC stacks, AST linters, or docs-only PRs creates pointless busywork and prompts teams to ignore the PR template altogether.
 4. **Repository Bloat from Committed Review PNGs:** Committing raw one-off PR review screenshots directly into Git history permanently inflates clone sizes and pollutes `main` diffs.
+5. **Dependency-Bump & Workflow Blind Spots:** A dependency-only bump (`package.json`/`package-lock.json`) of shared UI/player packages or a shared workflow change can alter the rendered loading overlay, scrubber, or navigation chrome with zero `src/**` diff—evading path-only `uiGlobs` triggers while also being easy for a new agent session to overlook unless the local context surfaces the evidence step at PR creation.
 
 ### Plain-Language Key Terms
 
-- **Diff-Scoped Visual Trigger:** Activating the visual evidence requirement *only* when a PR's changed file list touches user-facing visual source files—so non-UI PRs incur zero extra steps.
-- **Before & After Visual Evidence:** Inline side-by-side (or stacked) screenshots embedded directly in the PR description showing the rendered surface **Before** (from `main` or canonical live origin) and **After** (from the PR branch), covering Desktop and Mobile viewports whenever layout or navigation chrome changes.
+- **Effectively-UI-Changing Trigger:** Activating the visual evidence requirement when a PR changes rendered user-facing surfaces—direct UI source files matching the globs below, **or** dependency/version/lockfile changes (e.g., `package.json`, `package-lock.json`, pnpm/yarn lockfiles) that bump UI/player/shared-component packages (`shared-browser-client-components`, `@openwebclient/*` UI/player/media packages), **or** shared workflow changes that alter rendered consumer surfaces—so pure backend/non-UI PRs incur zero extra steps.
+- **Before & After Visual Evidence:** Inline side-by-side (or stacked) screenshots embedded directly in the PR description showing the rendered surface **Before** (from `main` or canonical live origin) and **After** (from the PR branch/preview or live origin after deploy), covering Desktop and Mobile viewports whenever layout, responsive breakpoints, or navigation chrome change.
 - **Zero Git-History Bloat Invariant:** Hosting review screenshots outside the Git object database (GitHub PR drag-and-drop attachments, ephemeral Gist/evidence URLs, or preview deployment URLs) so `main` stays lean and fast to clone forever.
 
-### Normative Standard (`SHOULD` — `MUST` When UI-Scoped · `RFC-005-PR-VISUAL-EVIDENCE`)
+### Normative Standard (`SHOULD` — `MUST` When UI-Scoped · `RFC-005-PR-VISUAL-EVIDENCE` + `RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`)
 
-#### 1. Diff-Scoped Trigger ("When It Makes Sense")
-This invariant triggers **ONLY** when a Pull Request modifies one or more user-facing visual files matching:
+#### 1. Effectively-UI-Changing Trigger ("When It Makes Sense")
+This invariant triggers when a Pull Request either (a) modifies one or more user-facing visual files matching:
 
 - `*.css` (and `**/*.css`)
 - `index.html` (and `**/index.html`)
@@ -119,13 +120,20 @@ This invariant triggers **ONLY** when a Pull Request modifies one or more user-f
 - `workbench/**`
 - `examples/*/src/**`
 
-**Explicit Exemptions (`N/A` — Zero Ceremony):** Pure backend services, CLI tools, IaC/AWS CDK stacks, governance/AST rules, test-only PRs, and docs-only PRs are **explicitly exempt** and **MUST NOT** be prompted or blocked for UI screenshots.
+**OR** (b) is **effectively UI-changing** despite no UI source diff:
 
-#### 2. Required Evidence & Non-Visual Escape Hatch (`MUST` when UI-scoped)
-Every PR matching the diff-scoped visual trigger **MUST** provide either:
+- **UI/Player Dependency Bump (`RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`, `MUST` when effectively UI-scoped):** A dependency/version/lockfile change bumps UI/player/shared-component packages (`shared-browser-client-components`, `@openwebclient/*` UI/player/media packages such as `@openwebclient/all`, `@openwebclient/ui-*`, `@openwebclient/ui-player`, `@openwebclient/media-*`) whose rendered output can change consumer surfaces (e.g., loading/buffering overlay, DVR scrubber bounds, navigation chrome). Record the Before/After package versions and source commit SHAs in the PR description alongside the screenshots; do not assume "no source diff" means "no visual change."
+- **Shared Workflow / Build Surface Change:** A PR changes a reusable workflow, template, or shared styling/build config that alters rendered consumer surfaces (not purely CI metadata); capture evidence for affected surfaces when rendered output changes.
 
-- **Inline Before & After Screenshots:** A `## Before & After Visual Evidence` section in the PR description containing inline **Before** (from `main` or live origin) and **After** (from the PR branch) screenshots—capturing **both Desktop and Mobile viewports** whenever layout, responsive breakpoints, or navigation chrome change, and covering **EVERY affected deployed endpoint, app, or showcase surface** when a single PR modifies multiple endpoints (never a single representative sample); **OR**
-- **Explicit Non-Visual Escape Hatch:** For pure non-visual refactors inside UI files (e.g., TypeScript type tightening, dead-code deletion, telemetry plumbing, or comment/JSDoc cleanup with zero pixel change), state **`No visual change: <1-line reason>`** in the PR description **or** apply the **`chore:no-ui-visual-change`** label.
+**Explicit Exemptions (`N/A` — Zero Ceremony):** Pure backend services, CLI tools not rendering UI, IaC/AWS CDK stacks, governance/AST rules, test-only PRs, docs-only PRs, and dependency bumps of non-UI packages are **explicitly exempt** and **MUST NOT** be prompted or blocked for UI screenshots.
+
+#### 2. Required Evidence, Pre-Merge vs. Live Capture & Narrow Escape Hatch (`MUST` when UI-scoped)
+Every PR matching the effectively-UI-changing trigger **MUST** provide either:
+
+- **Inline Before & After Screenshots:** A `## Before & After Visual Evidence` section in the PR description containing inline **Before** (from `main` or canonical live origin—for dependency bumps, the previous released version/SHA) and **After** (from the PR preview/branch—or live origin after deploy when preview cannot render the affected flow) screenshots—capturing **both Desktop and Mobile viewports** whenever layout, responsive breakpoints, or navigation chrome change, and covering **EVERY affected deployed endpoint, app, or showcase surface** when a single PR modifies multiple endpoints (never a single representative sample). For dependency-only bumps, include the Before/After package version chain and commit SHAs in the PR body/preview URL provenance and re-verify on the live origin post-merge when evidence was captured on a preview. **OR**
+- **Narrow Explicit Non-Visual Escape Hatch:** For pure non-visual refactors inside UI files (e.g., TypeScript type tightening, dead-code deletion, telemetry plumbing, or comment/JSDoc cleanup with zero pixel change), state **`No visual change: <1-line reason>`** in the PR description **or** apply the **`chore:no-ui-visual-change`** label (human-applied). UI/player dependency bumps **MUST NOT** use the escape hatch unless the author explicitly verifies and records why the bump is pixel-neutral for every affected surface; when in doubt, attach Before/After captures.
+
+**Context-Surfacing Requirement (`SHOULD`):** Local/L0 agent context and delegated briefs **SHOULD** surface this Before/After step prominently at PR creation/completion for every UI-affecting change—including dependency bumps—and name the unlisted-Gist/evidence workflow (upload PNGs via git push to an unlisted Gist, verify raw URLs return HTTP 200 `image/png`, never commit PNGs).
 
 #### 3. Zero Git-History Bloat Invariant (`MUST`)
 PR review screenshots **MUST** be attached via zero-bloat hosted links:
@@ -137,12 +145,12 @@ Authors **MUST NOT** commit raw review PNGs/JPEGs into `main` Git history (long-
 
 ```mermaid
 flowchart LR
-    PR["Pull Request Opened"] --> SCOPE{"Diff touches UI visual files?\n(*.css, index.html, *Styles.ts, *Render*.ts,\nsrc/views/**, src/components/**,\npackages/ui-*/**, workbench/**, examples/*/src/**)"}
-    SCOPE -->|"No (Backend / CLI / IaC /\nGovernance / Tests / Docs)"| EXEMPT["Exempt (N/A)\nZero Visual Evidence Ceremony"]
-    SCOPE -->|"Yes (UI-Scoped PR)"| ESC{"Non-visual refactor\ninside UI file?"}
+    PR["Pull Request Opened"] --> SCOPE{"Effectively UI-changing?\nUI globs (*.css, index.html, *Styles.ts,\n*Render*.ts, src/views/**, src/components/**,\npackages/ui-*/**, workbench/**, examples/*/src/**)\nOR UI/player dependency bump in package.json/lockfile\nOR shared workflow altering rendered surface"}
+    SCOPE -->|"No (Backend / CLI / IaC /\nGovernance / Tests / Docs / non-UI dep)"| EXEMPT["Exempt (N/A)\nZero Visual Evidence Ceremony"]
+    SCOPE -->|"Yes (Effectively UI-Scoped PR)"| ESC{"Verified pixel-neutral\nrefactor/bump?"}
     ESC -->|"Yes"| HATCH["Escape Hatch\n'No visual change: (1-line reason)'\nor label chore:no-ui-visual-change"]
-    ESC -->|"No (Visual / Layout Change)"| EVID["Add '## Before & After Visual Evidence'\nInline Before (main/live) + After (branch)\nDesktop + Mobile if layout/chrome changed"]
-    EVID --> HOST["Zero Git-History Bloat Check\nGitHub PR Attachments / Ephemeral Gist / Preview URL\n(NEVER commit raw review PNGs into main)"]
+    ESC -->|"No (Visual / Layout Change)"| EVID["Add '## Before & After Visual Evidence'\nInline Before (main/live) + After (preview/branch)\nDesktop + Mobile if layout/chrome changed\nDependency bumps: record versions + SHAs"]
+    EVID --> HOST["Zero Git-History Bloat Check\nGitHub PR Attachments / Unlisted Gist / Preview URL\n(NEVER commit raw review PNGs into main)"]
 ```
 
 ### Quantitative & Qualitative Before-vs-After Impact Analysis
@@ -156,8 +164,8 @@ flowchart LR
 | **Author Evidence Cost & Non-UI Friction** | `$0` baseline | `~1–2 min` per UI PR (auto-captured via headless E2E or quick screenshot drag-and-drop); **`0 min`** on non-UI PRs | **Payback immediate · `$0` SaaS fees · `0` bytes Git bloat** |
 
 > **Explicit Trade-Offs & Where *Not* to Adopt (`N/A` Exemptions):**
-> - **Strict Diff-Scoping:** Never apply this check to pure backend, CLI, IaC/CDK, governance/AST, test-only, or docs-only PRs.
-> - **Escape Hatch Integrity:** Honor `No visual change: <1-line reason>` / `chore:no-ui-visual-change` for pure refactors inside UI files so engineers never waste time taking identical screenshots.
+> - **Strict Effective-UI Scoping:** Never apply this check to pure backend, CLI, IaC/CDK, governance/AST, test-only, docs-only, or non-UI dependency-bump PRs; however UI/player dependency bumps and shared-workflow changes that alter rendered consumer surfaces are **not exempt** (`PM-010`).
+> - **Escape Hatch Integrity:** Honor `No visual change: <1-line reason>` / `chore:no-ui-visual-change` only for verified pixel-neutral refactors inside UI files (or a verified pixel-neutral bump with explicit reason) so engineers never waste time taking identical screenshots; never use it as a blanket shortcut for UI package version bumps.
 > - **Not a Replacement for Automated E2E:** Visual PR evidence accelerates human design/code review; structural containment (`Section 2.4`) and behavioral `[SPEC-*]` contracts (`Chapter 01`) remain enforced deterministically by automated headless Chromium gates.
 
 ---
