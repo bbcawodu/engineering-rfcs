@@ -5,11 +5,21 @@
 **Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22` → `v2.23`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.30](https://img.shields.io/badge/Manifest-v2.30%20(75%20Rules)-22c55e.svg)](#v230--explicit-per-action-zone-1-consent--mandatory-zone-2-handoff-boundary)
+[![Latest Manifest: v2.31](https://img.shields.io/badge/Manifest-v2.31%20(76%20Rules)-22c55e.svg)](#v231--ticket-first-atomic-issues--narrow-human-applied-exemptions)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.31` — Ticket-First Atomic Issues & Narrow Human-Applied Exemptions
+
+**Manifest:** `76` rules (`+1` `MUST` rule `RFC-001-TICKET-FIRST-MANDATORY`; promoted `RFC-001-PR-TICKET-SYNC` from `SHOULD` to `MUST`).
+
+- **Published [`PM-008`](./docs/post-mortems/PM-008-ticketless-pr-drift-and-blanket-exemption.md):** Audit found 14 merged PRs across 6 repositories in ~24h with 0 linked tickets—13 self-labeled `chore:no-ticket` and 1 merged through `engineering-rfcs` with no PR gate.
+- **Amended [`RFC-001 Section 10.4`](./rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must):** Require creating/claiming an atomic issue in the repository where the code lives before opening a PR (`Closes #<N>`); restrict `chore:no-ticket`/`hotfix` to narrow human-applied exemptions; enforce `check-pr`/`check-changeset` on every managed repository including `engineering-rfcs`; and flag blanket exemptions in `audit-ticket-drift`.
+- **Updated [`AGENTS.md`](./AGENTS.md), [`docs/TECH_STACK_ONBOARDING.md`](./docs/TECH_STACK_ONBOARDING.md), and RFC-001 docs (`v2.15`):** Ticket-first workflow and exemption ownership aligned.
 
 ---
 

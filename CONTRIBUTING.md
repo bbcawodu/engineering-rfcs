@@ -83,7 +83,7 @@ AI coding assistants are welcome when governed by [**RFC-004 — AI Usage, Agent
 - **Human Ownership (`MUST`):** You are responsible for reviewing every AI-generated line, running verification commands *after* your final edit, and ensuring zero fabricated URLs, benchmarks, or placeholder stubs (`TODO: implement`).
 - **Privacy & IP Boundary (`MUST`):** Never paste secrets, `.env` files, PII, or proprietary former-employer code into prompts or commits.
 - **Deterministic Merge Gates & Closed-Loop Supervision (`MUST`):** All blocking CI gates remain deterministic (`verify-manifest-parity.mjs`, `lint`, `rfc-score`); any AI reviewer stays strictly advisory. Neither humans nor AI agents claim live completion until the CI-driven 5-state Delivery FSM stamps `delivery:live-verified` ([`RFC-004 Section 3.7`](./rfcs/rfc-004/README.md#37-closed-loop-ai-agent-supervision-eliminating-hallucinated-done-must)).
-- **Single-Source Agent Contract (`SHOULD`):** Follow the repository root [`AGENTS.md`](./AGENTS.md) and keep diffs focused on one atomic issue without drive-by rewrites.
+- **Single-Source Agent Contract (`SHOULD`):** Follow the repository root [`AGENTS.md`](./AGENTS.md), create or claim the atomic issue before opening a PR, and keep diffs focused on one atomic issue without drive-by rewrites.
 
 ## 6. Opt-In Product & Experience Contracts (`RFC-005`)
 

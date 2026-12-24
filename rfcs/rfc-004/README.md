@@ -150,7 +150,7 @@ flowchart LR
 - Every active repository **SHOULD** ship a concise root `AGENTS.md` inheriting global specifications (`RFC-001` through `RFC-006`) while declaring only repo-specific boundaries, test commands, and package invariants—preventing multi-tool rule drift. `AGENTS.md` **SHOULD** be generated from a single source with RFC versions pinned from `rules/rfc-manifest.json` and vendor adapters generated from the same body (see [RFC-006 Section 1](../rfc-006/01-context-pack-schema.md)).
 
 ### 4.3 Diff-Size Budgets & Anti-Slop Review Hygiene (`SHOULD`)
-- Keep AI-assisted PRs tightly scoped to one atomic sub-issue (`Closes #<N>`), respecting `@build-once-spa/governance` diff-size budgets, avoiding unrequested drive-by reformatting of unrelated files, and eliminating tautological comments (`// return result`).
+- Keep AI-assisted PRs tightly scoped to one atomic sub-issue created or claimed before the PR opens (`Closes #<N>`), respecting `@build-once-spa/governance` diff-size budgets, avoiding unrequested drive-by reformatting of unrelated files, and eliminating tautological comments (`// return result`).
 
 ### 4.4 Token, Context & Cost Efficiency Discipline (`SHOULD`)
 - Cost discipline across all 11 dimensions is specified in [RFC-006 Section 3 — AI Cost-Efficiency Model](../rfc-006/03-cost-efficiency-model.md); Tier 1 correctness is never traded for savings.
@@ -206,7 +206,7 @@ flowchart LR
 - [ ] **Explicit Per-Action Zone 1 Consent:** Merges, tags, publishes, deploys, and other Zone 1 actions were approved in a fresh user message naming the exact action and target; no inferred consent, `--auto`/`--admin` bypass, or merge in the same run after a new commit (`Sections 3.3 & 3.8`).
 - [ ] **Deterministic Gates Green:** Typecheck, AST lint, coverage floors, and pinned `rfc-score` pass with `0` placeholder stubs (`Sections 3.4 & 3.6`).
 - [ ] **Zero Fabrication:** All cited URLs, benchmarks, UI walkthrough steps, and facts were verified live (`Section 3.5`).
-- [ ] **Focused Anti-Slop Diff:** Atomic issue linked (`Closes #<N>` or valid exemption), zero unrequested drive-by rewrites (`Section 4.3`).
+- [ ] **Ticket-First Anti-Slop Diff:** Atomic issue created/claimed in the repository where the code lives before the PR and linked (`Closes #<N>`; narrow human-applied exemption only where valid), zero unrequested drive-by rewrites (`Section 4.3`).
 - [ ] **Closed-Loop Delivery Verification:** Issue completion is never claimed live until the CI-driven 5-state FSM stamps `delivery:live-verified` after the terminal post-merge/publish/live-origin gate (`Section 3.7` & [`RFC-001 Section 10.12.5`](../rfc-001/04b-ci-pipelines-and-scorecard.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
 - [ ] **Shared-Dependency Attribution & Class A Fan-Out:** Planning traced upstream ownership, classified cross-repo consumers (`Class A MUST` / `Class B SHOULD` / `Class C EXEMPT`), fixed shared defects upstream, and sequenced Class A propagation (`Section 3.8`).
 - [ ] **Goodhart & Post-Mortem Hygiene:** Any CI-Blind Escape, 3-strike defect, or P0/P1 regression captures the gamed proxy vs. true outcome metric using [`POST_MORTEM_TEMPLATE.md`](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) and checks dead-weight rules for pruning (`Section 4.5`).

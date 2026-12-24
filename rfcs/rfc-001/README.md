@@ -2,9 +2,9 @@
 
 # RFC-001: Full-Stack Engineering Coding Style, Abstraction Boundaries & Modularity Specification
 
-**Executive Spine (v2.14) — Problem-first full-stack engineering standard for client libraries, app composers, build tooling, and AWS serverless services.**
+**Executive Spine (v2.15) — Problem-first full-stack engineering standard for client libraries, app composers, build tooling, and AWS serverless services.**
 
-![RFC-001 v2.14](https://img.shields.io/badge/RFC--001-v2.14%20Active-0ea5e9.svg)
+![RFC-001 v2.15](https://img.shields.io/badge/RFC--001-v2.15%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-Executive%20Spine-22c55e.svg)
 
@@ -18,7 +18,7 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-001` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v2.14`) |
+| **Status** | Active Specification (`v2.15`) |
 | **Scope** | All client applications, shared component/plugin libraries, platform SDKs, build/deploy tooling, and API/event-driven serverless backend services |
 | **Normative Language** | `MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHOULD`, `MAY`, and `OPTIONAL` follow [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119) *(plain language: **`MUST`** = hard rule enforced by CI/reviews; **`SHOULD`** = strong default with documented exceptions; **`MAY`** = optional)*. |
 
