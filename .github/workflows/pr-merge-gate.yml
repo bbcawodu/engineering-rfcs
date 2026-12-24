@@ -1,0 +1,44 @@
+name: PR & Main Merge Gate (@build-once-spa/governance)
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+  push:
+    branches: [main]
+
+concurrency:
+  group: pr-gate-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  pr-quality-and-ticket-gate:
+    name: Enforce PR sections, conventional title, and ticket linkage
+    runs-on: ubuntu-latest
+    env:
+      # Bump after build-once-spa/Build-Once-SPA-Platform#130 releases narrowed ticket exemptions.
+      GOV_CLI_VERSION: '0.2.0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.18.0'
+      - name: Verify repository PR template contract
+        run: npx --yes "@build-once-spa/governance@${GOV_CLI_VERSION}" check-quality --root . --config build-once-spa.config.json
+      - name: Enforce PR body sections, conventional title, and ticket linkage
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          ARGS="--root . --config build-once-spa.config.json --provider github-pr --repo $GITHUB_REPOSITORY --pr ${{ github.event.pull_request.number }}"
+          if [ -n "$PR_LABELS" ]; then ARGS="$ARGS --labels $PR_LABELS"; fi
+          npx --yes "@build-once-spa/governance@${GOV_CLI_VERSION}" check-changeset $ARGS

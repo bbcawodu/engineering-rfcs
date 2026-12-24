@@ -1,0 +1,30 @@
+{
+  "changesetPolicy": {
+    "requiredTemplateSections": [
+      "Linked Issue / Ticket",
+      "Overview",
+      "Problem, Options & Design-Shift Delta",
+      "Verification Checklist"
+    ],
+    "requiredPrBodySections": [
+      "Linked Issue / Ticket",
+      "Overview",
+      "Problem, Options & Design-Shift Delta",
+      "Verification Checklist"
+    ],
+    "conventionalTitle": {
+      "enabled": true,
+      "types": ["feat", "fix", "refactor", "docs", "chore", "ci", "test", "perf", "build", "revert"],
+      "requireScope": false
+    },
+    "operationalChecklist": {
+      "enabled": false
+    },
+    "diffSizeBudget": {
+      "warnLines": 400,
+      "maxLines": 1000,
+      "exemptLabels": ["chore:large-diff-approved"],
+      "excludeGlobs": ["**/*.md"]
+    }
+  }
+}
