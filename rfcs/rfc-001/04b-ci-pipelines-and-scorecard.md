@@ -4,7 +4,7 @@
 
 **Sections 10.8–10.11 — Cinema-grade UI craft, living tech stack onboarding, explicit data contracts, and the 6-class ecosystem propagation matrix. Sections 10.12–10.12.6 (Post-Deploy Gates, 5-State Delivery FSM & Tiered Verification) moved losslessly to [Chapter 04c](./04c-post-deploy-and-delivery-fsm.md).**
 
-![RFC-001 v2.26](https://img.shields.io/badge/RFC--001-v2.26%20Active-0ea5e9.svg)
+![RFC-001 v2.16](https://img.shields.io/badge/RFC--001-v2.16%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04b%20UI%20%26%20Contracts-22c55e.svg)
 
