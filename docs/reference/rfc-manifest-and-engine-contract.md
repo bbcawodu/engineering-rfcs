@@ -2,7 +2,7 @@
 
 # Reference — RFC Manifest & Parity Engine Contract
 
-**Authoritative schema, evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.37`, 88 rules).**
+**Authoritative schema, rule-lifecycle/migration contract, evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.37`, 88 rules).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Diataxis: Reference](https://img.shields.io/badge/Diataxis-Reference-6366f1.svg)](../README.md)
@@ -27,8 +27,29 @@ Every entry in `rules[]` inside [`rules/rfc-manifest.json`](../../rules/rfc-mani
 | `weight` | `number` | Yes | `> 0` positive integer | Score penalty applied per violation by `rfc-score` |
 | `why` | `string` | Yes | Non-empty plain-English explanation | Printed in CLI/CI diagnostics so fixes teach intent |
 | `fixSuggestion` | `string` | Yes | Non-empty actionable remediation | Printed alongside violations in compact reports |
-| `docUrl` | `string` | Yes | Relative path + `#anchor` inside `rfcs/` | Direct traceability link back to the normative clause |
+| `docUrl` | `string` | Yes | Durable URL + `#anchor` to the normative clause | Direct traceability link back to the normative clause; preserve historical pinned URLs |
+| `lifecycle` | `'active' \| 'deprecated'` | No | Defaults to `active` | Deprecated rules require `deprecation: { since, reason, owner, supersededBy?, reviewBy?, expiresAt? }`; expired metadata fails validation |
 | `pattern` | `string` | When `engine = "pattern"` | Valid JS RegExp (`m` flag) | Compiled by `verify-manifest-parity.mjs` to catch invalid regexes |
+
+### Top-Level Migration Fields (`RfcManifest`)
+
+| Field | Type | Required | Semantics |
+| :--- | :--- | :---: | :--- |
+| `schemaVersion` | `string` | No | Default `'1.0'`; lifecycle-capable manifests use `'1.1'` additively while remaining readable by `rfc-score`. |
+| `ruleAliases` | `readonly RfcRuleAlias[]` | No | Retired-ID compatibility map: `{ id, canonicalId, since, retiredIn, reason, owner, reviewBy?, expiresAt? }`. Aliases never enter `rules[]`, scoring denominators, or weights; one canonical hop only. |
+
+### Rule Lifecycle & Compatible Migration Contract
+
+Rule IDs are a permanent public contract. Never recycle a retired ID for a new obligation, mutate an old release tag, or rewrite historical `CHANGELOG.md`, post-mortem, archive, or immutable `docUrl` references.
+
+1. **Additive-first:** add new rules normally. On a merge/rename/retirement, keep canonical rules in `rules[]`, add a `ruleAliases` entry for every retired ID, and aggregate all merged obligations under the strongest required tier (`MUST` stays `MUST`).
+2. **Owner/reason/expiry:** both `ruleAliases` and `deprecation` metadata require non-empty `since`, `reason`, and `owner`; optional `reviewBy`/`expiresAt` dates are validated, and an expired `expiresAt` fails validation.
+3. **Resolution & no double-scoring:** `build-once-gov rfc-rules resolve --id <old>` resolves legacy IDs to the canonical rule and prints a bounded deprecation warning; `rfc-score` evaluates only canonical `rules[]` entries.
+4. **Deterministic diff & table:** `rfc-rules diff --from <ref|path> --to <ref|path>` reports added/removed/changed rules plus alias additions/removals; `rfc-rules migration-map --format markdown` emits a stable compatibility table.
+5. **Reference hygiene:** `rfc-rules validate --check-references` flags retired IDs in active files while excluding `CHANGELOG.md`, post-mortems, archives, generated directories, lockfiles, and manifest definitions. Default is warning-only; add `--fail-on-references` for a hard gate.
+6. **Rollout order:** upgrade the governance reader/validator before publishing a manifest that retires IDs; keep old tags self-contained and route RFC tag/pin fan-out through `#142`.
+
+**Valid migration example:** `rules[]` contains canonical `RFC-001-NEW`, `ruleAliases` maps `RFC-001-OLD → RFC-001-NEW` with `since`/`retiredIn`/`reason`/`owner`/`expiresAt`, and active docs reference only `RFC-001-NEW`. **Invalid examples:** keeping `RFC-001-OLD` in `rules[]` beside the canonical rule, aliasing to an alias/missing ID, reusing a retired ID, omitting owner/expiry metadata, or rewriting historical changelog/pinned references.
 
 ---
 

@@ -45,6 +45,25 @@ function validateManifestSchema(manifest) {
   }
 
   const seenIds = new Set();
+  const today = new Date().toISOString().slice(0, 10);
+  const metadataErrors = (kind, id, meta) => {
+    const out = [];
+    if (!meta || typeof meta !== 'object') return [`${kind} "${id}" is missing lifecycle metadata.`];
+    for (const field of ['since', 'reason', 'owner']) {
+      if (typeof meta[field] !== 'string' || !meta[field].trim()) out.push(`${kind} "${id}" requires non-empty ${field}.`);
+    }
+    for (const field of ['reviewBy', 'expiresAt']) {
+      const value = meta[field];
+      if (value === undefined) continue;
+      if (typeof value !== 'string' || Number.isNaN(Date.parse(value))) {
+        out.push(`${kind} "${id}" has invalid ${field} date.`);
+      } else if (field === 'expiresAt' && value.slice(0, 10) < today) {
+        out.push(`${kind} "${id}" expired on ${value}; retire, refresh, or remove it.`);
+      }
+    }
+    return out;
+  };
+
   for (const rule of manifest.rules) {
     if (!rule.id || seenIds.has(rule.id)) errors.push(`Duplicate or missing rule id: ${rule.id}`);
     seenIds.add(rule.id);
@@ -55,6 +74,15 @@ function validateManifestSchema(manifest) {
     if (!rule.why || !rule.fixSuggestion || !rule.docUrl) {
       errors.push(`${rule.id}: must include why, fixSuggestion, and docUrl`);
     }
+    if (rule.lifecycle !== undefined && rule.lifecycle !== 'active' && rule.lifecycle !== 'deprecated') {
+      errors.push(`${rule.id}: invalid lifecycle "${rule.lifecycle}"`);
+    }
+    if (rule.lifecycle === 'deprecated') {
+      errors.push(...metadataErrors('Deprecated rule', rule.id, rule.deprecation));
+      if (rule.deprecation?.supersededBy) {
+        if (rule.deprecation.supersededBy === rule.id) errors.push(`${rule.id}: deprecated rule cannot supersede itself`);
+      }
+    }
     if (rule.engine === 'pattern') {
       try {
         new RegExp(rule.pattern, 'm');
@@ -62,6 +90,40 @@ function validateManifestSchema(manifest) {
         errors.push(`${rule.id}: invalid regex pattern (${err.message})`);
       }
     }
+  }
+
+  for (const rule of manifest.rules) {
+    if (rule.lifecycle === 'deprecated' && rule.deprecation?.supersededBy && !seenIds.has(rule.deprecation.supersededBy)) {
+      errors.push(`${rule.id}: deprecated rule points to missing supersededBy "${rule.deprecation.supersededBy}"`);
+    }
+  }
+
+  const deprecatedIds = new Set(manifest.rules.filter((rule) => rule.lifecycle === 'deprecated').map((rule) => rule.id));
+
+  if (manifest.ruleAliases !== undefined && !Array.isArray(manifest.ruleAliases)) {
+    errors.push('Manifest ruleAliases must be an array when present.');
+  }
+  const aliasIds = new Set();
+  for (const alias of Array.isArray(manifest.ruleAliases) ? manifest.ruleAliases : []) {
+    if (!alias || typeof alias !== 'object') {
+      errors.push('Every ruleAliases entry must be an object.');
+      continue;
+    }
+    if (!alias.id || !alias.canonicalId) {
+      errors.push('Every ruleAliases entry requires non-empty id and canonicalId.');
+      continue;
+    }
+    if (aliasIds.has(alias.id)) errors.push(`Duplicate rule alias id: ${alias.id}`);
+    aliasIds.add(alias.id);
+    if (seenIds.has(alias.id)) errors.push(`Alias id "${alias.id}" collides with an active rule id (retired IDs cannot be reused).`);
+    if (alias.id === alias.canonicalId) errors.push(`Alias "${alias.id}" cannot target itself.`);
+    if (!seenIds.has(alias.canonicalId)) {
+      errors.push(`Alias "${alias.id}" targets missing or non-canonical rule "${alias.canonicalId}".`);
+    } else if (deprecatedIds.has(alias.canonicalId)) {
+      errors.push(`Alias "${alias.id}" must target an active rule, not deprecated "${alias.canonicalId}".`);
+    }
+    if (typeof alias.retiredIn !== 'string' || !alias.retiredIn.trim()) errors.push(`Rule alias "${alias.id}" requires non-empty retiredIn.`);
+    errors.push(...metadataErrors('Rule alias', alias.id, alias));
   }
   return errors;
 }
