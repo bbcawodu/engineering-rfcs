@@ -27,4 +27,4 @@ jobs:
       build-command: ''
       test-command: ''
       extra-command: ''
-      gov-cli: npx --yes @build-once-spa/governance@0.3.0
+      gov-cli: npx --yes @build-once-spa/governance@0.4.0
