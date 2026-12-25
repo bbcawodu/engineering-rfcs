@@ -55,7 +55,7 @@ Keep shell profiles minimal and single-source, never blindly kill unrelated proc
 
 ## 4. Mandatory Pre-Commit Verification
 
-For every new AI-assisted task, end the turn at **assign/claim ticket → concise plan → END TURN** and begin implementation only after a fresh explicit user directive approving that plan/ticket ([`RFC-004 Section 3.3`](../rfcs/rfc-004/README.md#33-human-accountability--irreversible-action-validation-gates-must)). Link concrete references with exact clickable Markdown links in responses, handoffs, and durable docs ([`RFC-004 Section 4.9`](../rfcs/rfc-004/04b-workstation-and-reference-hygiene.md#49-clickable-reference-hygiene-must--rfc-004-clickable-reference-hygiene)).
+For every new AI-assisted task, create/update the ticket **unassigned** and end the turn at **plan → END TURN**; begin implementation only after a fresh explicit user directive approving that plan/ticket, then assign/claim the ticket at work start before coding/branching/PR (leave other-assignee ownership unchanged) ([`RFC-004 Section 3.3`](../rfcs/rfc-004/README.md#33-human-accountability--irreversible-action-validation-gates-must)). Link concrete references with exact clickable Markdown links in responses, handoffs, and durable docs ([`RFC-004 Section 4.9`](../rfcs/rfc-004/04b-workstation-and-reference-hygiene.md#49-clickable-reference-hygiene-must--rfc-004-clickable-reference-hygiene)).
 
 Always verify manifest parity after any AI-assisted edit before opening a PR:
 

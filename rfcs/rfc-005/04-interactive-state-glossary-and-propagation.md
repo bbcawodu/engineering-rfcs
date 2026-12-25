@@ -37,7 +37,7 @@ This chapter closes four recurring live-site escape modes observed across deploy
 
 ## 4.1 Inert-Control State-Binding Invariant (`SHOULD`)
 
-- Whenever an interactive control's effect is suppressed by current application state (e.g., manual layout preset/dimension/scale overrides while `strictBinding === true`, or a media scrubber/frame-step control while `readyState === 0` / no source loaded), the control **SHOULD** (`RFC-005-INERT-CONTROL-DISABLED`, scheduled to promote to `MUST` post-Wave-3 rollout):
+- Whenever an interactive control's effect is suppressed by current application state (e.g., manual layout preset/dimension/scale overrides while `strictBinding === true`, or a media scrubber/frame-step control while `readyState === 0` / no source loaded), the control **SHOULD** (`RFC-005-GUIDED-ACCESSIBILITY`, consolidating inert-control state binding; scheduled to promote to `MUST` post-Wave-3 rollout):
   1. Render visibly disabled (`disabled` attribute and/or `aria-disabled="true"` with muted disabled styling);
   2. Surface a plain-language reason explaining *why* it is disabled and *how* to enable it (inline caption, `title`, or `aria-describedby` tooltip, e.g., *"Turn off Strict Binding to override layout manually"*);
   3. Guard its event handler against no-op state mutations; and
@@ -47,7 +47,7 @@ This chapter closes four recurring live-site escape modes observed across deploy
 
 ## 4.2 Bottom-of-Page Expandable Glossary, Automatic Prose Annotation & Anti-Jitter Hover Hysteresis
 
-**Tier:** `SHOULD` (`RFC-005-GLOSSARY-TOOLTIPS`, extending [Chapter 02b — Section 2.5](./02b-surface-craft-and-accessibility.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)).
+**Tier:** `SHOULD` (`RFC-005-GUIDED-ACCESSIBILITY`, consolidating anti-jitter glossary tooltips and extending [Chapter 02b — Section 2.5](./02b-surface-craft-and-accessibility.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)).
 
 Whenever a deployed website or interactive documentation app includes a glossary of terms:
 1. **Bottom-of-Page Expandable Glossary Disclosure (`MUST`):** Keep the full glossary positioned at the **bottom of the page** as a **collapsed-by-default expandable `<details>` disclosure** (`<sbc-glossary-panel>` or `.glossary-panel`) so visitors never scroll past a wall of reference cards before reaching primary content, while still retaining instant 1-click access to the complete term list.
@@ -65,13 +65,13 @@ Whenever a deployed website or interactive documentation app includes a glossary
 
 ## 4.3 Dedicated-Slot Guided Walkthrough Containment (`SHOULD`)
 
-- Interactive Guided Walkthrough / Quest Bars ([Chapter 02b — Section 2.5](./02b-surface-craft-and-accessibility.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)) **SHOULD** (`RFC-005-DEDICATED-TOUR-SLOT`, scheduled to promote to `MUST` post-Wave-3 rollout) occupy a **dedicated document-flow layout slot** (never floating `position: fixed/absolute` on top of primary navigation, interactive controls, or content cards) across `320px → 1920px`, collapsing cleanly to `0px` height upon 1-click dismissal.
+- Interactive Guided Walkthrough / Quest Bars ([Chapter 02b — Section 2.5](./02b-surface-craft-and-accessibility.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)) **SHOULD** (`RFC-005-GUIDED-ACCESSIBILITY`, consolidating the dedicated tour slot; scheduled to promote to `MUST` post-Wave-3 rollout) occupy a **dedicated document-flow layout slot** (never floating `position: fixed/absolute` on top of primary navigation, interactive controls, or content cards) across `320px → 1920px`, collapsing cleanly to `0px` height upon 1-click dismissal.
 
 ---
 
 ## 4.4 Top-of-Page Non-Blocking Expandable Stakeholder Deep Dive
 
-**Tier:** `SHOULD` (`RFC-005-EXPANDABLE-TOP-PERSONA-LENS`).
+**Tier:** `SHOULD` (`RFC-005-GUIDED-ACCESSIBILITY`, consolidating the top expandable persona lens).
 
 - On deployed product and engineering showcase pages that include a **"6-Role Stakeholder Deep Dive"** (covering Product Designer, Staff/Principal Engineer, EM/PM, VP/CTO, Founder/CEO, and Academic/CS Researcher), position it at the **top of the page** as a **collapsed-by-default expandable `<details>` disclosure** (`<sbc-persona-lens>`):
   1. Display the active role pill and a concise **1-line benefit headline** inside a compact `~44–48px` `<summary>` bar so multi-perspective value is immediately visible on arrival without blocking or pushing down core page flow;
@@ -83,7 +83,7 @@ Whenever a deployed website or interactive documentation app includes a glossary
 ## 4.5 Shared-Component-First, Then Propagate (`MUST` on Defects / `SHOULD` on New Capabilities)
 
 - Governing generalized contract: [RFC-004 Section 3.8 — Planning-Stage Shared-Dependency Attribution & Classified Consumer Fan-Out](../rfc-004/README.md#38-planning-stage-shared-dependency-attribution--classified-consumer-fan-out-must).
-- For any UI component, player control, layout matrix, glossary tooltip, persona lens, navigation shell, or distributed-system client object shared across `>= 2` surfaces (`RFC-005-SHARED-FIRST-PROPAGATION`, promoted to **`MUST`** on UI/behavioral defects and Class A consumer fan-out; `SHOULD` on Class B discretionary polish; `EXEMPT` on Class C disjoint-subpath consumers):
+- For any UI component, player control, layout matrix, glossary tooltip, persona lens, navigation shell, or distributed-system client object shared across `>= 2` surfaces (`RFC-004-SHARED-DEPENDENCY-FANOUT`, promoted to **`MUST`** on UI/behavioral defects and Class A consumer fan-out; `SHOULD` on Class B discretionary polish; `EXEMPT` on Class C disjoint-subpath consumers; obligation preserved from the retired `RFC-005` alias):
   1. **Upstream Attribution & Fix (`MUST` on defects):** During planning and bug triage, trace whether the root cause lives in the canonical upstream package (`@openwebclient/*`, `shared-browser-client-components`, `@build-once-spa/*`) and implement, unit-test, and E2E-verify the fix upstream first—never masking shared bugs with single-app consumer workarounds;
   2. **Classified Topological Rollout (`MUST` for Class A):** Enumerate cross-repo consumers via `audit_consumer_impact.ts` / `package-impact.ts`, publish/release the upstream package cleanly, and update every **Class A** consumer (including automated version/rule metadata mirrors like `portfolio` `sync-ecosystem-manifest.ts`) while recording 1-line **Class C** exemptions for disjoint subpath consumers;
   3. **Delete Consumer Forks (`MUST`):** Propagate to downstream apps, workbenches, and demos by **actively deleting forked local shell chrome and inline `<template>` duplicates** (e.g., legacy `#theme-toggle` or local inspector templates) and reconciling each consumer's `spec/product-spec.json` assertions—never stopping at a `package.json` semver bump while stale local templates stay mounted ([PM-006](../../docs/post-mortems/PM-006-downstream-shell-drift-and-custom-domain-www-acme-window.md)); and

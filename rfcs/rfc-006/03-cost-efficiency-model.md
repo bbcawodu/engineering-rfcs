@@ -4,7 +4,7 @@
 
 **Cost beyond tokens: each dimension has a metric, a way to measure it, and a lever — plus a milestone AI cost ledger. Never trade Tier 1 correctness for savings.**
 
-[![RFC-006 v1.0](https://img.shields.io/badge/RFC--006-v1.0%20Section%203-0ea5e9.svg)](./README.md)
+[![RFC-006 v1.1](https://img.shields.io/badge/RFC--006-v1.1%20Section%203-0ea5e9.svg)](./README.md)
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#33-ai-cost-ledger-should)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
@@ -57,7 +57,7 @@ At each milestone (see the `~10–15` PR cadence in `RFC-004 Section 4.5`), reco
 
 | Rule ID | Tier | Check |
 | :--- | :---: | :--- |
-| `RFC-006-COST-LEDGER` | `SHOULD` | Milestone ledger lists the 11 dimensions with measured or `Est. Pending Benchmark` values |
+| `RFC-006-COST-LEDGER` | `SHOULD` | Milestone ledger lists the 11 dimensions with measured or `Est. Pending Benchmark` values; measured-dimension optimization scan also surfaces evidence-backed levers and hands non-numerical candidates to human inspection |
 
 ## 3.4 Before vs After (Assumptions: solo Principal + agents, `$135/hr`)
 
@@ -71,7 +71,7 @@ At each milestone (see the `~10–15` PR cadence in `RFC-004 Section 4.5`), reco
 
 ## 3.5 Proactive Optimization Scanning Across Measured Dimensions (`SHOULD`)
 
-AI coding agents and governance/agentic CLIs (`RFC-006-MEASURED-OPTIMIZATION-SCAN`) **SHOULD** scan across **measured dimensions** when appropriate—specifically at verification checkpoints, wave/PR/session boundaries, milestone Goodhart audits, or immediately upon observing a threshold breach—and surface concise, evidence-backed optimization opportunities ranked by `ROI / effort`:
+AI coding agents and governance/agentic CLIs (`RFC-006-COST-LEDGER`) **SHOULD** scan across **measured dimensions** when appropriate—specifically at verification checkpoints, wave/PR/session boundaries, milestone Goodhart audits, or immediately upon observing a threshold breach—and surface concise, evidence-backed optimization opportunities ranked by `ROI / effort`:
 
 | Measured Domain | Concrete Telemetry Sources | Example Trigger & High-Leverage Lever |
 | :--- | :--- | :--- |
@@ -82,7 +82,7 @@ AI coding agents and governance/agentic CLIs (`RFC-006-MEASURED-OPTIMIZATION-SCA
 
 - **Two-Path Evidence Routing & Anti-Noise Guardrails:**
   - **Path A — Numerically Grounded (`evidenceKind: 'measured'`):** Cite the actual measured value versus its budget or baseline (`Optimization Note [<dimension>]: <measured metric> -> <lever> (<expected delta>)`).
-  - **Path B — Non-Numerical / Unmeasured -> Explicit Human-Inspection Handoff (`evidenceKind: 'human-inspection-required'`):** Whenever an optimization opportunity (e.g., UX flow clarity, abstraction ergonomics, readability, architectural boundary, or a not-yet-instrumented hotspot) **cannot be grounded in honest numerical evidence**, tooling and agents **MUST NOT** fabricate proxy numbers, silently drop the insight, or execute the change autonomously—they **MUST** hand the candidate off explicitly for user inspection (`Human-Inspection Candidate [<domain>]: <qualitative observation & why numerical grounding is unavailable> -> <what the human should inspect/decide>`, plus an optional instrumentation suggestion if the dimension should become measurable later).
+  - **Path B — Non-Numerical / Unmeasured -> Explicit Human-Inspection Handoff (`evidenceKind: 'human-inspection-required'`):** Whenever an optimization opportunity (e.g., UX flow clarity, abstraction ergonomics, readability, architectural boundary, or a not-yet-instrumented hotspot) **cannot be grounded in honest numerical evidence**, tooling and agents **MUST NOT** fabricate proxy numbers, silently drop the insight, or execute the change autonomously—they **MUST** hand the candidate off explicitly for user inspection (consolidated under `RFC-006-COST-LEDGER`) (`Human-Inspection Candidate [<domain>]: <qualitative observation & why numerical grounding is unavailable> -> <what the human should inspect/decide>`, plus an optional instrumentation suggestion if the dimension should become measurable later).
   - Emit **zero** boilerplate on turns where measured dimensions are healthy and no real qualitative handoff candidate exists, never auto-mutate protected settings or out-of-scope infrastructure without approval, and never trade Tier 1 correctness for savings.
 
 ---

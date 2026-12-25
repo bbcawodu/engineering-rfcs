@@ -2,9 +2,9 @@
 
 # RFC-001: Full-Stack Engineering Coding Style, Abstraction Boundaries & Modularity Specification
 
-**Executive Spine (v2.19) — Problem-first full-stack engineering standard for client libraries, app composers, build tooling, and AWS serverless services.**
+**Executive Spine (v2.20) — Problem-first full-stack engineering standard for client libraries, app composers, build tooling, and AWS serverless services.**
 
-![RFC-001 v2.19](https://img.shields.io/badge/RFC--001-v2.19%20Active-0ea5e9.svg)
+![RFC-001 v2.20](https://img.shields.io/badge/RFC--001-v2.20%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-Executive%20Spine-22c55e.svg)
 
@@ -18,7 +18,7 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-001` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v2.19`) |
+| **Status** | Active Specification (`v2.20`) |
 | **Scope** | All client applications, shared component/plugin libraries, platform SDKs, build/deploy tooling, and API/event-driven serverless backend services |
 | **Normative Language** | `MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHOULD`, `MAY`, and `OPTIONAL` follow [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119) *(plain language: **`MUST`** = hard rule enforced by CI/reviews; **`SHOULD`** = strong default with documented exceptions; **`MAY`** = optional)*. |
 
@@ -40,11 +40,11 @@
 | **[Chapter 01 — Architecture & Layer Isolation](./01-architecture-and-isolation.md)** | Sections 4, 5 & 9 *(Isolation, Granularity & Build-Once)* | Zero-Platform-Awareness Law, unidirectional tiers, EventBus + plugin lifecycle, 4-tier granularity (`<= 150 LOC` soft target / `<= 250 LOC` hard ceiling), build-once runtime & staged bootstrap gates |
 | **[Chapter 02 — DI, Capability Contracts & Backend](./02-backend-middleware-di.md)** | Section 6 *(Dependency Injection & Serverless Services)* | Safe-default `DeviceContext`, declarative `VideoCapabilityProfile`, DI `MediaBackendContract`, legacy TV safety, serverless `Router -> Middleware DI -> Controller -> Service` |
 | **[Chapter 03 — Readability, Topologies & Control Flow](./03-readability-and-conventions.md)** | Sections 7 & 8 *(Folders, Naming, Backwards Compatibility, Readability, Strongly-Typed-First & Defensive Flow)* | Canonical client/backend folders, naming grammar, atomic `select*`, **[Section 7.4 Backwards Compatibility, Additive Evolution & Deprecation Discipline](./03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-should)**, **Section 7.5 semantic paragraphing & contract JSDoc**, **Section 7.6 import specifier policy**, **[Section 7.7 language-agnostic strongly-typed-first code, scripts & automation](./03-readability-and-conventions.md#77-language-agnostic-strongly-typed-first-code-scripts--automation-should--tier-2-soft-heuristic)**, tri-state async, 5-tier `BEX-*` errors |
-| **[Chapter 04 — Semantic Testing & Merge Gates](./04-testing-and-merge-gates.md)** | Sections 10.1–10.7 *(Tests, Coverage Floors, RFC Sync, Cold-Start UX & Quantitative Analysis)* | Expressive `describe -> it("should ... when ...")` grammar, strict `.test.ts`, `mockFactory<T>`, **80/75/80 floors, Sections 10.5–10.7 (RFC Sync, Cold-Start UX & Quantitative Analysis)** |
+| **[Chapter 04 — Semantic Testing & Merge Gates](./04-testing-and-merge-gates.md)** | Sections 10.1–10.7 *(Tests, Coverage Floors, RFC Sync, Cold-Start UX & Quantitative Analysis)* | Expressive `describe -> it("should ... when ...")` grammar, strict `.test.ts`, `mockFactory<T>`, **80/75/80 floors, Ticket-First + Assign-at-Start + `<=1d` atomic-task cap, Section 10.4.1 Dependency-Ordered Fail-Closed Workflow Stage DAGs, Sections 10.5–10.7 (RFC Sync, Cold-Start UX & Quantitative Analysis)** |
 | **[Chapter 04b — UI Craft, Onboarding, Data Contracts & Propagation](./04b-ci-pipelines-and-scorecard.md)** | Sections 10.8–10.11 *(UI Craft, Stack Onboarding, [Data Contracts](./04b-ci-pipelines-and-scorecard.md#1010-explicit-data-contracts-for-configurable-abstractions-should--tier-2-soft-heuristic-must-for-published-clis--configs), [6-Class Propagation](./04b-ci-pipelines-and-scorecard.md#1011-six-class-ecosystem-propagation-matrix-should--tier-2-soft-heuristic))* | Cinema-grade UI craft, living tech stack onboarding, explicit data contracts, and 6-class ecosystem propagation |
-| **[Chapter 04c — Post-Deploy Gates, 5-State Delivery FSM & Tiered Verification](./04c-post-deploy-and-delivery-fsm.md)** | Sections 10.12–10.12.6 *([Post-Deploy Gate](./04c-post-deploy-and-delivery-fsm.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must), [5-State FSM](./04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must) & [Tiered Verification](./04c-post-deploy-and-delivery-fsm.md#10126-tiered-verification-trust-hierarchy-qa--dev--agentic--ledger-must--should))* | Mandatory post-merge/post-deploy live-origin regression gates, deterministic 5-state delivery FSM, and `QA > dev > agentic` verification ledger with configurable floor |
+| **[Chapter 04c — Post-Deploy Gates, 5-Phase (5-State) Delivery FSM & Orthogonal Tiered Verification](./04c-post-deploy-and-delivery-fsm.md)** | Sections 10.12–10.12.7 *([Post-Deploy Gate](./04c-post-deploy-and-delivery-fsm.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must), [5-Phase FSM](./04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must), [Orthogonal Tiered Verification](./04c-post-deploy-and-delivery-fsm.md#10126-tiered-verification-trust-hierarchy-qa--dev--agentic--ledger-must--should) & [Board Parity](./04c-post-deploy-and-delivery-fsm.md#10127-delivery-label--project-board-status-single-source-parity-must))* | Mandatory post-merge/post-deploy live-origin regression + all-run audit, deterministic 5-phase (5-state) delivery FSM, and orthogonal `QA > dev > agentic` verification ledger/floor with `delivery:live-verified` floor semantics |
 | **[Chapter 05 — Anti-Patterns & Binary Checklist](./05-checklist-and-anti-patterns.md)** | Sections 12 & 13 *(Before/After Refactors & PR Sign-Off)* | Concrete Before/After refactors & binary PR/AI compliance checklist |
-| **[Chapter 06 — Atomic Markdown & PR Size Budgets](./06-atomic-doc-and-pr-budgets.md)** | Section 15 *(Cognitive-Load Ceilings for Docs & PRs)* | `<= 2,500` soft / `<= 5,000` hard word budget per Markdown file (`RFC-001-DOC-WORD-BUDGET`), `warn 400` / `max 1,000` changed lines per PR (`RFC-001-PR-DIFF-BUDGET`), lockfile/generated exemptions & escape hatch |
+| **[Chapter 06 — Atomic Markdown & PR Size Budgets](./06-atomic-doc-and-pr-budgets.md)** | Section 15 *(Cognitive-Load Ceilings for Docs, PRs & Atomic Tasks)* | `<= 2,500` soft / `<= 5,000` hard word budget per Markdown file (`RFC-001-DOC-WORD-BUDGET`), `warn 300` / `max 750` changed lines per PR (`spa-app` warn `560`; `RFC-001-PR-DIFF-BUDGET`), lockfile/generated exemptions & escape hatch, `<= 1` engineering-day atomic-task soft cap (`Section 15.5`, `RFC-001-ATOMIC-TASK-EFFORT-CAP`) |
 
 ---
 
