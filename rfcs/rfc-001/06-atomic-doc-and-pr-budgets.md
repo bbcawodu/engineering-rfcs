@@ -2,9 +2,9 @@
 
 # RFC-001 Chapter 06 — Atomic Markdown File & Pull Request Size Budgets
 
-**Section 15 (v2.16) — Cognitive-load ceilings for single Markdown documentation files (`<= 2,500` words soft / `<= 5,000` words hard) and atomic GitHub Pull Requests (`warn 400` / `max 1,000` changed lines) so humans and AI agents maintain accurate mental models.**
+**Section 15 (v2.18) — Cognitive-load ceilings for single Markdown documentation files (`<= 2,500` words soft / `<= 5,000` words hard) and atomic GitHub Pull Requests (`warn 400` / `max 1,000` changed lines) so humans and AI agents maintain accurate mental models.**
 
-[![RFC-001 v2.16](https://img.shields.io/badge/RFC--001-v2.16%20Section%2015-0ea5e9.svg)](./README.md)
+[![RFC-001 v2.18](https://img.shields.io/badge/RFC--001-v2.18%20Section%2015-0ea5e9.svg)](./README.md)
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#151-atomic-markdown-file-word-budget-should)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 

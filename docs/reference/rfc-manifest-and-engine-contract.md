@@ -2,11 +2,11 @@
 
 # Reference — RFC Manifest & Parity Engine Contract
 
-**Authoritative schema, evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.34`, 82 rules).**
+**Authoritative schema, evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.36`, 84 rules).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Diataxis: Reference](https://img.shields.io/badge/Diataxis-Reference-6366f1.svg)](../README.md)
-[![Manifest: v2.34](https://img.shields.io/badge/Manifest-v2.34%20(82%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Manifest: v2.36](https://img.shields.io/badge/Manifest-v2.36%20(84%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
 
 **Jump to:** &nbsp; [**📚 Docs Hub →**](../README.md) &nbsp;·&nbsp; [**🧭 Codebase Tour →**](../../CODEBASE_TOUR.md) &nbsp;·&nbsp; [**🧪 Tutorial →**](../tutorials/01-author-and-verify-an-executable-rfc-rule.md) &nbsp;·&nbsp; [**🧠 Architecture →**](../explanation/architecture-and-domain-model.md)
 

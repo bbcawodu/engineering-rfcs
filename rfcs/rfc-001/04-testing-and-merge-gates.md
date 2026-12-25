@@ -4,7 +4,7 @@
 
 **Sections 10.1–10.7 — Expressive behavioral specs, 4-quadrant matrix, 3-tier pyramid, coverage safety floors, executable RFC sync, cold-start UX, and quantitative adoption analysis.**
 
-![RFC-001 v2.16](https://img.shields.io/badge/RFC--001-v2.16%20Active-0ea5e9.svg)
+![RFC-001 v2.18](https://img.shields.io/badge/RFC--001-v2.18%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04%20Testing%20%26%20Gates-22c55e.svg)
 

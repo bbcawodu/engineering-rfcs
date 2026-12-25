@@ -2,9 +2,9 @@
 
 # RFC-001 / 04b: UI Craft, Onboarding, Data Contracts & Ecosystem Propagation
 
-**Sections 10.8–10.11 — Cinema-grade UI craft, living tech stack onboarding, explicit data contracts, and the 6-class ecosystem propagation matrix. Sections 10.12–10.12.6 (Post-Deploy Gates, 5-State Delivery FSM & Tiered Verification) moved losslessly to [Chapter 04c](./04c-post-deploy-and-delivery-fsm.md).**
+**Sections 10.8–10.11 — Cinema-grade UI craft, living tech stack onboarding, explicit data contracts, and the 6-class ecosystem propagation matrix; Section 10.13 — Computed ROI/Effort Priority Score & Context-Aware Default Prioritization. Sections 10.12–10.12.7 (Post-Deploy Gates, 5-State Delivery FSM, Tiered Verification & Board Parity) moved losslessly to [Chapter 04c](./04c-post-deploy-and-delivery-fsm.md).**
 
-![RFC-001 v2.16](https://img.shields.io/badge/RFC--001-v2.16%20Active-0ea5e9.svg)
+![RFC-001 v2.18](https://img.shields.io/badge/RFC--001-v2.18%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04b%20UI%20%26%20Contracts-22c55e.svg)
 
@@ -79,6 +79,18 @@ Evaluate every non-trivial change against the six classes below and propagate up
 #### Explicit Anti-Ceremony Exemption (`SHOULD`)
 To prevent process overhead and ceremony creep, **explicitly skip cross-surface propagation** for isolated leaf refactors, internal variable renames, comment clarifications, or single-file typos that do not alter external contracts, capabilities, UX, governance, packaging, or recurring defect classes.
 
+### 10.13 Computed ROI/Effort Priority Score & Context-Aware Default Prioritization (`MUST` / `SHOULD`)
+
+#### Problem Statement
+Backlog order drifted between informal ROI judgments, effort estimates, and ad-hoc board numbers: one board held a hand-maintained `Score` field, sibling boards had no computed score at all, and no rule stated whether effort-adjusted ROI was the default priority order or how other context should override it. Without a single computed definition, agents and humans cannot explain why a ticket ranks where it does, and stale or fabricated scores silently distort planning.
+
+#### Normative Prioritization Contract
+- **Computed Priority Score (`MUST`):** Configured project boards **MUST** expose a governance-maintained `Priority Score` NUMBER field computed as `round(ROI / effort-days, 2)` from the canonical `ROI` and `Effort Points` (effort-days) fields. Because GitHub Projects v2 has no native formula field type, `reconcile-priority-score` (configured by `ticketSync.priorityScore`: `mode`, `fieldName`, `roiFieldName`, `effortFieldName`, `legacyFieldNames`, `decimals`, `reportRankAdvisory`) **MUST** ensure the field (renaming a legacy `Score` field or creating a missing NUMBER field), backfill values idempotently across configured boards, and reconcile drift in `enforce` mode.
+- **Default Ordering with Encouraged Context Overrides (`MUST` default / `SHOULD` alternative):** Default ordering for unblocked, unstarted backlog work **MUST** be descending Priority Score (higher score = higher priority; lower `Rank` = higher priority), with deterministic tie-breakers (`Priority Score` desc, `ROI` desc, effort-days asc, repo, issue number). Other metrics—risk/security, urgency/customer impact, dependencies/blockers, strategic/roadmap value, learning/leverage, deadlines/capacity—**MAY and are encouraged to** determine order instead whenever they are a better fit for the current situation, provided the rationale is recorded on the ticket/board; rank drift vs score is advisory rather than a hard failure.
+- **Goodhart & Anti-Ceremony Guardrails (`MUST`):** Never fabricate missing or invalid `ROI`/`Effort Points` to populate a score; report missing metadata instead. Treat the score as a planning aid and default heuristic, never a performance metric or veto over justified context-aware judgment. Do not add new boards, labels, delivery states, or build/CI merge gates for prioritization; write only the score field/values and preserve historical closed-item scores when source effort is unavailable.
+
+---
+
 ### 10.12 Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate (`MUST`)
 
 *Moved losslessly to [**Chapter 04c — Section 10.12**](./04c-post-deploy-and-delivery-fsm.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must) under RFC-001 §15.3 word-budget decomposition (preserving this heading anchor for pinned external links).*
@@ -91,5 +103,5 @@ To prevent process overhead and ceremony creep, **explicitly skip cross-surface 
 
 ## Where to Go Next
 
-- **Progress:** **Chapter 4b complete** (Sections 10.8–10.11: UI Craft, Full-Stack Onboarding, Explicit Data Contracts & 6-Class Ecosystem Propagation Matrix).
+- **Progress:** **Chapter 4b complete** (Sections 10.8–10.11: UI Craft, Full-Stack Onboarding, Explicit Data Contracts, 6-Class Ecosystem Propagation Matrix; Section 10.13: Priority Score & Context-Aware Prioritization).
 - **Navigation:** [**← Previous: Chapter 04 — Testing & Merge Gates**](./04-testing-and-merge-gates.md) &nbsp;·&nbsp; [**Next: Chapter 04c — Post-Deploy Gates, 5-State FSM & Tiered Verification →**](./04c-post-deploy-and-delivery-fsm.md) &nbsp;·&nbsp; [**🧰 Full Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**🏠 RFC-001 Overview →**](./README.md)

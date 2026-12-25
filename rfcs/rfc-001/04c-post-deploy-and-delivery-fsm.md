@@ -2,13 +2,13 @@
 
 # RFC-001 / 04c: Post-Deploy Regression, 5-State Delivery FSM & Tiered Verification Ledger
 
-**Sections 10.12–10.12.6 — Mandatory post-merge/post-deploy live-origin regression gates, the deterministic 5-state ticket delivery lifecycle FSM, and the tiered verification trust hierarchy (`QA > dev > agentic`) with configurable pre-prod and post-prod floors.**
+**Sections 10.12–10.12.7 — Mandatory post-merge/post-deploy live-origin regression gates, the deterministic 5-state ticket delivery lifecycle FSM, the tiered verification trust hierarchy (`QA > dev > agentic`) with configurable pre-prod and post-prod floors, and single-source delivery label ↔ board status parity.**
 
-![RFC-001 v2.16](https://img.shields.io/badge/RFC--001-v2.16%20Active-0ea5e9.svg)
+![RFC-001 v2.18](https://img.shields.io/badge/RFC--001-v2.18%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04c%20Delivery%20FSM-22c55e.svg)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 Overview →**](./README.md) &nbsp;·&nbsp; [**04b UI & Contracts →**](./04b-ci-pipelines-and-scorecard.md) &nbsp;·&nbsp; [**10.12 Post-Deploy →**](#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must) &nbsp;·&nbsp; [**10.12.5 5-State FSM →**](#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must) &nbsp;·&nbsp; [**10.12.6 Tiered Verification →**](#10126-tiered-verification-trust-hierarchy-qa--dev--agentic--ledger-must--should) &nbsp;·&nbsp; [**05 Checklist →**](./05-checklist-and-anti-patterns.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 Overview →**](./README.md) &nbsp;·&nbsp; [**04b UI & Contracts →**](./04b-ci-pipelines-and-scorecard.md) &nbsp;·&nbsp; [**10.12 Post-Deploy →**](#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must) &nbsp;·&nbsp; [**10.12.5 5-State FSM →**](#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must) &nbsp;·&nbsp; [**10.12.6 Tiered Verification →**](#10126-tiered-verification-trust-hierarchy-qa--dev--agentic--ledger-must--should) &nbsp;·&nbsp; [**10.12.7 Board Parity →**](#10127-delivery-label--project-board-status-single-source-parity-must) &nbsp;·&nbsp; [**05 Checklist →**](./05-checklist-and-anti-patterns.md)
 
 </div>
 
@@ -96,7 +96,7 @@ stateDiagram-v2
 ##### Four Structural Determinism Invariants (`MUST`)
 1. **Single-State Mutual Exclusion (`MUST`):** Strictly `1` active `delivery:*` label per work item at any time—never add parallel `delivery:verified-*` labels. Every transition atomically strips all other `delivery:*` labels.
 2. **Zero Manual Dragging (`MUST`):** All state transitions are 100% CI/CLI event-driven via `@build-once-spa/governance` (`TaskTrackerAdapter` across GitHub Issues and Jira)—never manually edited on Kanban boards.
-3. **Auto-Reopen on Post-Merge Failure (`MUST`):** Entering `delivery:verification-failed` **MUST** automatically re-open the work item if `Closes #N` auto-closed it on merge.
+3. **Auto-Reopen on Post-Merge Failure (`MUST`):** Entering `delivery:verification-failed` **MUST** automatically re-open the work item if `Closes #N` auto-closed it on merge. Non-terminal lifecycle states (`delivery:in-progress`, `delivery:merged-pending-prod`, `delivery:verification-failed`, `delivery:remediating`) **MUST** remain open; only `delivery:live-verified` closes a work item.
 4. **Immutable Timeline Audit Trail (`MUST`):** Every failure, partial verification tier, and terminal transition **MUST** append or upsert verifiable evidence on the work item timeline.
 
 *See also [`RFC-004 Section 3.7`](../rfc-004/README.md#37-closed-loop-ai-agent-supervision-eliminating-hallucinated-done-must) for how this FSM eliminates the **"Hallucinated Done"** failure mode in autonomous AI coding agents.*
@@ -131,6 +131,25 @@ Treating all verification as a single binary boolean conflates three fundamental
    * **Single-Label Preservation (`MUST`):** While `post-prod` verification is partially complete (e.g., `agentic` passed, `dev` and `qa` pending), the work item **MUST** remain `OPEN` with strictly one active label: `delivery:merged-pending-prod`.
    * **SHA-Bound Idempotent Verification Ledger (`SHOULD`):** Tier results `(stage, tier, status, commitSha, verifier, recordedAt, evidenceUrl)` are persisted in a single idempotent ledger comment (`<!-- bos-verification-ledger -->`) via `TaskTrackerAdapter.upsertIdempotentComment` (portable across GitHub Markdown and Jira ADF). A new `commitSha` invalidates prior SHA sign-offs for that stage; any tier reporting `fail` transitions immediately to `delivery:verification-failed` and auto-reopens the work item.
 
+#### 10.12.7 Delivery Label ↔ Project Board Status Single-Source Parity (`MUST`)
+The single active `delivery:*` label is the **single source of truth** for ticket lifecycle state; every GitHub Projects v2 `Status` column (personal and organization boards alike) is a **projection** that **MUST** mirror it.
+
+| Canonical Ticket State | Required Project Board `Status` |
+| :--- | :--- |
+| `delivery:in-progress` | `In Progress` |
+| `delivery:merged-pending-prod` | `Merged (Pending Prod)` |
+| `delivery:verification-failed` | `Verification Failed` |
+| `delivery:remediating` | `Remediating` |
+| `delivery:live-verified` (closed) | `Live Verified` |
+| Open, no `delivery:*` label (pre-delivery backlog) | `Backlog` |
+| Closed legacy ticket with no `delivery:*` label | normalized to `delivery:live-verified` ↔ `Live Verified` |
+
+- **Single-source precedence (`MUST`):** Labels, issue open/closed state, and every linked/configured board `Status` **MUST** agree under this mapping. Board status **MUST NOT** be hand-edited independently of the canonical delivery label; conflicts (more than one `delivery:*` label) **MUST** fail safe and be reported rather than guessed.
+- **Deterministic reconciliation (`MUST`):** A configurable `reconcile-ticket-status` mechanism (`ticketSync.projectBoard` policy: `projectIds`, `ownerLogins`, `statusMapping`, `backlogStatus`, `normalizeLegacyClosedIssues`, `enforceIssueState`, `parityMode: 'off'|'warn'|'enforce'`) **MUST** reconcile labels, issue state, and all configured board columns after delivery transitions and on a scheduled/manual cadence; resolution precedence is CLI flags > `GOV_PROJECT_IDS`/`GOV_PROJECT_OWNERS` env > config > defaults, and `parityMode: 'enforce'` **MUST** fail the drift gate when unresolved mismatches remain.
+- **Goodhart guardrail (`MUST NOT`):** Parity reconciliation **MUST NOT** fabricate `delivery:live-verified` or close work items without terminal verification; it is a projection check, never a substitute for the SHA-bound Verification Ledger (§10.12.6). No new delivery labels, states, boards, or duplicate status taxonomies may be added for parity.
+
+---
+
 #### Quantitative & Qualitative Impact Analysis
 *Baseline: observed **60% post-merge/mirror drift** across 5 active repos; conservative 10-engineer org (`$125/hr`, 160 PRs/mo).*
 
@@ -147,5 +166,5 @@ Treating all verification as a single binary boolean conflates three fundamental
 
 ## Where to Go Next
 
-- **Progress:** **Chapter 4c complete** (Sections 10.12–10.12.6: Post-Deploy Live Origin Regression Gate, Deterministic 5-State Delivery FSM & Tiered Verification Trust Hierarchy).
+- **Progress:** **Chapter 4c complete** (Sections 10.12–10.12.7: Post-Deploy Live Origin Regression Gate, Deterministic 5-State Delivery FSM, Tiered Verification Trust Hierarchy & Delivery Label ↔ Board Status Parity).
 - **Navigation:** [**← Previous: Chapter 04b — UI Craft, Onboarding & Data Contracts**](./04b-ci-pipelines-and-scorecard.md) &nbsp;·&nbsp; [**Next: Chapter 05 — Anti-Patterns & Binary PR Checklist →**](./05-checklist-and-anti-patterns.md) &nbsp;·&nbsp; [**🏠 RFC-001 Overview →**](./README.md)

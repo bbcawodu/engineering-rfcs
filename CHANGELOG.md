@@ -5,11 +5,22 @@
 **Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22` → `v2.23`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.34](https://img.shields.io/badge/Manifest-v2.34%20(82%20Rules)-22c55e.svg)](#v234--effectively-ui-visual-evidence-for-uiplayer-dependency-bumps)
+[![Latest Manifest: v2.35](https://img.shields.io/badge/Manifest-v2.35%20(83%20Rules)-22c55e.svg)](#v235--delivery-label--project-board-status-parity)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.35` — Delivery Label ↔ Project Board Status Parity
+
+**Manifest:** `83` rules (`+1` `MUST` rule `RFC-001-DELIVERY-BOARD-STATUS-PARITY`; RFC-001 `v2.16 → v2.17`).
+
+- **Problem:** Across all three active boards (master personal + `build-once-spa` + `openwebclient`), 56 board-status rows drifted from their canonical `delivery:*` labels/states on 2026-12-25 (e.g., `delivery:live-verified` tickets shown as `In Progress`, closed verified tickets in `Backlog`, legacy closed tickets without delivery labels).
+- **Amended [`RFC-001 Section 10.12.7`](./rfcs/rfc-001/04c-post-deploy-and-delivery-fsm.md#10127-delivery-label--project-board-status-single-source-parity-must):** Makes the single active `delivery:*` label the sole source of truth, maps each state to its required ProjectV2 `Status` (`Backlog` for open unlabeled; closed legacy normalized to `delivery:live-verified`; non-terminal states stay open; `live-verified` closes), and requires configurable reconciliation (`ticketSync.projectBoard`: `projectIds`, `ownerLogins`, `statusMapping`, `backlogStatus`, `normalizeLegacyClosedIssues`, `enforceIssueState`, `parityMode`) after transitions and on schedule, with flags > env > config > defaults precedence and fail-safe handling of conflicting labels. Never fabricate `live-verified` to satisfy parity.
+- **Governance tooling (platform repo):** `@build-once-spa/governance` adds `reconcile-ticket-status`, per-owner GitHub App token candidates for cross-owner boards, configurable board-sync policy/mapping, label/state/status parity reconciliation + drift failures, and reusable-ticket-sync `delivery-status-sync` mode; AI context rules updated at both personal and org levels.
+- **Updated version/count docs:** RFC-001 `v2.17`, manifest `v2.34 → v2.35` (`82 → 83` rules); README, AGENTS, manifest contract, codebase tour, tutorial, `llms.txt`, and RFC-005 manifest reference synced.
 
 ---
 
