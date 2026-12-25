@@ -2,9 +2,9 @@
 
 # RFC-005 / 02b: Cognitive Accessibility, Guided Discovery & UI PR Visual Evidence
 
-**Sections 2.5–2.6 — Universal Cognitive Accessibility Floors (Grade 6–8 UI & Grade 9–12 Docs), Interactive Guided Walkthroughs, and Diff-Scoped Before & After Visual Evidence on UI Pull Requests.**
+**Sections 2.5–2.7 — Universal Cognitive Accessibility Floors (Grade 6–8 UI & Grade 9–12 Docs), Interactive Guided Walkthroughs, Diff-Scoped Before & After Visual Evidence on UI Pull Requests, and Living Visual Documentation & Screenshot Freshness.**
 
-[![RFC-005 v1.6](https://img.shields.io/badge/RFC--005-v1.6%20Active-0ea5e9.svg)](./README.md)
+[![RFC-005 v1.7](https://img.shields.io/badge/RFC--005-v1.7%20Active-0ea5e9.svg)](./README.md)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](./README.md#4-normative-tier-summary-opt-in-posture)
 [![Chapter](https://img.shields.io/badge/Chapter-02b%20Accessibility%20%26%20Visuals-22c55e.svg)](#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)
 
@@ -170,9 +170,30 @@ flowchart LR
 
 ---
 
+## 2.7 Living Visual Documentation & Screenshot Freshness (`SHOULD` — RFC-005 §2.7)
+
+### Problem Statement
+
+Durable visual representations of a shipped product—portfolio preview cards, README/DEMO screenshots, feature galleries, architecture/flow diagrams, and walkthrough images—silently age into shelfware while PR-time visual evidence (`Section 2.6`) only proves a point-in-time diff. Without an explicit definition, ownership, provenance, and refresh trigger, stale screenshots keep presenting an outdated product as the primary representation.
+
+### Scope & Applicability
+
+- **Applies (`SHOULD`):** Durable, user-facing, decision-relevant visual surfaces that represent current shipped state—landing/portfolio previews, README/DEMO screenshots, feature galleries, architecture/flow diagrams reflecting current routes/packages, and walkthrough images.
+- **Explicitly Exempt (`N/A`):** Transient PR Before/After evidence (`Section 2.6`), historical archives/changelogs/incident captures, generated artifacts controlled by another source, and repos/surfaces where visuals are not appropriate (pure CLIs, backend-only services, machine schemas).
+
+### Normative Standard (`RFC-005-LIVING-VISUAL-DOCS`)
+
+- **Portfolio/Provenance Minimum (`SHOULD`, warn-first):** Each applicable visual surface records an owner, source route or capture command, viewport/device when relevant, and last-verified date/commit provenance—auto-derived from capture/deploy metadata where practical rather than a hand-maintained table. Missing metadata is a warning, never fabricated.
+- **Event-First Lifecycle (`SHOULD`):** Refresh when the represented UI, route, design system, package version, or diagrammed architecture materially changes; scheduled review is only a low-noise backstop (for example flagship/landing visuals on a modest cadence—never blanket recapture of every image). Stale assets are marked stale, refreshed from the current live/preview source, or retired so a misleading asset never remains the primary representation.
+- **Reproducible Capture & Accessibility (`SHOULD`):** Prefer reproducible captures or source-generated diagrams over manual one-offs; preserve alt text and captions; keep site-required local assets in optimized formats within size budgets, and use hosted/unlisted-Gist raw URLs for review evidence—never commit raw screenshot dumps or binary bloat.
+- **Attestation & Goodhart Guardrails (`MUST`):** Measure accuracy/freshness of representation—never screenshot count, pixel churn, or percentage of freshly captured files. Do not add mandatory pixel-diff locks, image-count KPIs, always-on screenshot daemons, blanket recapture, or blocking CI on subjective image quality. Allow explicit `"verified current as of <date> / visually unchanged"` notes with reviewer/agent rationale; warn-first for metadata gaps; apply proportionally (exempt tiny internal images).
+- **Propagation & Rollout:** Personal context lives in `ai-context` (`ui-and-device-craft`, `docs-and-ux-copy`, `oss-docs-and-demos`); repo-wide inventory, provenance rollout, and stale-screenshot refresh are tracked separately in platform rollout ticket `#165` and follow the `#142` pin workflow.
+
+---
+
 ## Where to Go Next
 
-- **Status:** You have completed **Chapter 02b** — Cognitive Accessibility, Guided Discovery & UI PR Visual Evidence (Sections 2.5–2.6).
+- **Status:** You have completed **Chapter 02b** — Cognitive Accessibility, Guided Discovery, UI PR Visual Evidence & Living Visual Documentation (Sections 2.5–2.7).
 - **Previous:** [**← Chapter 02 — Reference Media, Surface & Display Matrix Contracts**](./02-media-and-surface-contracts.md)
 - **Next:** [**Chapter 03 — CI/CD, Architecture & Contribution Sync →**](./03-ci-cd-architecture-and-contribution-sync.md)
 - **Hub:** [**🏠 Engineering RFC Hub →**](../../README.md)

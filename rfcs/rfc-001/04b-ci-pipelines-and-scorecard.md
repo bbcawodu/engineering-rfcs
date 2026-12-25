@@ -4,7 +4,7 @@
 
 **Sections 10.8–10.11 — Cinema-grade UI craft, living tech stack onboarding, explicit data contracts, and the 6-class ecosystem propagation matrix; Section 10.13 — Computed ROI/Effort Priority Score & Context-Aware Default Prioritization. Sections 10.12–10.12.7 (Post-Deploy Gates, 5-State Delivery FSM, Tiered Verification & Board Parity) moved losslessly to [Chapter 04c](./04c-post-deploy-and-delivery-fsm.md).**
 
-![RFC-001 v2.18](https://img.shields.io/badge/RFC--001-v2.18%20Active-0ea5e9.svg)
+![RFC-001 v2.19](https://img.shields.io/badge/RFC--001-v2.19%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04b%20UI%20%26%20Contracts-22c55e.svg)
 

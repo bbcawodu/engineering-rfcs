@@ -5,11 +5,26 @@
 **Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22` → `v2.23`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.36](https://img.shields.io/badge/Manifest-v2.36%20(84%20Rules)-22c55e.svg)](#v236--delivery-label--project-board-status-parity--computed-priority-score-default-ordering)
+[![Latest Manifest: v2.37](https://img.shields.io/badge/Manifest-v2.37%20(88%20Rules)-22c55e.svg)](#v237--plan-gate-workstation-hygiene-clickable-references--living-visual-docs)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.37` — Plan Gate, Workstation Hygiene, Clickable References & Living Visual Docs
+
+**Manifest:** `88` rules (`+4`: `MUST` `RFC-004-PLAN-TICKET-GATE`, `SHOULD` `RFC-004-WORKSTATION-TEARDOWN-HYGIENE`, `MUST` `RFC-004-CLICKABLE-REFERENCE-HYGIENE`, `SHOULD` `RFC-005-LIVING-VISUAL-DOCS`; RFC-001 `v2.18 → v2.19`, RFC-004 `v1.7 → v1.8`, RFC-005 `v1.6 → v1.7`).
+
+- **Problem:** Agents could move from ticket assignment straight into branching/coding/PRs within the same turn; workstation startup/teardown drifted with duplicate shell init, ad-hoc daemons, and ephemeral `/tmp` helpers; responses/handoffs had bare issue numbers and non-clickable URLs; and durable screenshots/diagrams had no ownership or freshness lifecycle.
+- **Amended [`RFC-004 Section 3.3`](./rfcs/rfc-004/README.md#33-human-accountability--irreversible-action-validation-gates-must) & [`RFC-001 Section 10.4`](./rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must):** New-task Plan/Ticket-Creation Gate ends the turn at assign/claim → plan → END TURN; implementation waits for a fresh explicit user directive and is never inferred.
+- **Added [`RFC-004 Section 4.8`](./rfcs/rfc-004/04b-workstation-and-reference-hygiene.md#48-workstation--dev-workflow-startupteardown-hygiene-should--rfc-004-workstation-teardown-hygiene):** Workstation/dev-workflow startup/teardown hygiene—minimal single-source profiles, bounded intentional daemons, durable `status`/`teardown` contract outside `/tmp`, local advisory metrics, and Goodhart/environment guardrails.
+- **Added [`RFC-004 Section 4.9`](./rfcs/rfc-004/04b-workstation-and-reference-hygiene.md#49-clickable-reference-hygiene-must--rfc-004-clickable-reference-hygiene):** Clickable Reference Hygiene requires exact first-occurrence Markdown links for issues/PRs, files, RFC sections, commits, and URLs with fallback and copy-paste coexistence; rejects link-count quotas and heavy per-turn linters.
+- **Added [`RFC-005 Section 2.7`](./rfcs/rfc-005/02b-surface-craft-and-accessibility.md#27-living-visual-documentation--screenshot-freshness-should--rfc-005-27):** Living Visual Documentation & Screenshot Freshness defines applicability, owner/provenance, event-first refresh triggers, staleness handling, reproducible capture/accessibility, and anti-Goodhart guardrails (no screenshot quotas, blanket recapture, or pixel-diff locks).
+- **Personal context & templates:** `ai-context` canonical sources (`core`, `communication-core`, `execution-efficiency`, `ui-and-device-craft`, `docs-and-ux-copy`, workspace rules, model-guide runbook, skills) updated and generated adapters synced; platform `context init` scaffold prompt reinforced with the plan gate and tests added.
+- **Updated version/count docs:** manifest `v2.36 → v2.37` (`84 → 88` rules); RFC-001 `v2.19`, RFC-004 `v1.8`, RFC-005 `v1.7`; README, AGENTS, CODEBASE_TOUR, docs hub, manifest contract, tutorial, architecture model, RFC-005 references, and `llms.txt` synced.
+- **Rollout companions (open):** `#165` visual-doc inventory/refresh, `#170` workstation audit/durable helper, `#173` clickable-link adapters/checks; pin fan-out via `#142` after tag.
 
 ---
 

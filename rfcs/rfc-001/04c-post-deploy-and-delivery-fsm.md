@@ -4,7 +4,7 @@
 
 **Sections 10.12–10.12.7 — Mandatory post-merge/post-deploy live-origin regression gates, the deterministic 5-state ticket delivery lifecycle FSM, the tiered verification trust hierarchy (`QA > dev > agentic`) with configurable pre-prod and post-prod floors, and single-source delivery label ↔ board status parity.**
 
-![RFC-001 v2.18](https://img.shields.io/badge/RFC--001-v2.18%20Active-0ea5e9.svg)
+![RFC-001 v2.19](https://img.shields.io/badge/RFC--001-v2.19%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04c%20Delivery%20FSM-22c55e.svg)
 

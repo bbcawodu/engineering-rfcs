@@ -2,9 +2,9 @@
 
 # RFC-004: AI Usage, Agentic Governance, Contribution Guidelines & Verification Invariants
 
-**Problem-first specification (v1.7) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, adaptive Post-Mortem & Goodhart's Law invariant audits, explicit per-action human consent gates, provider-validated external identity claims, composition-root defaults with profile-aware operator docs, durable consumer-reference hygiene, zero-fabrication evidence standards, data/IP privacy boundaries, single-source generated repository `AGENTS.md` contracts, and model-switch continuity, cost, and multi-agent collaboration (delegated to [RFC-006](../rfc-006/README.md)).**
+**Problem-first specification (v1.8) governing human + AI-assisted engineering — pairing deterministic CI guardrails, closed-loop post-deploy agent supervision, adaptive Post-Mortem & Goodhart's Law invariant audits, explicit per-action human consent gates, a plan/ticket-creation gate before implementation, provider-validated external identity claims, composition-root defaults with profile-aware operator docs, durable consumer-reference hygiene, clickable reference hygiene, workstation startup/teardown hygiene, zero-fabrication evidence standards, data/IP privacy boundaries, single-source generated repository `AGENTS.md` contracts, and model-switch continuity, cost, and multi-agent collaboration (delegated to [RFC-006](../rfc-006/README.md)).**
 
-[![RFC-004 v1.7](https://img.shields.io/badge/RFC--004-v1.7%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
+[![RFC-004 v1.8](https://img.shields.io/badge/RFC--004-v1.8%20Active-0ea5e9.svg)](#1-problem-statement--failure-modes)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#3-tier-1-hard-invariants-must--non-negotiable)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
@@ -18,7 +18,7 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-004` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v1.7`) |
+| **Status** | Active Specification (`v1.8`) |
 | **Scope** | All human contributors, CLI coding agents, IDE copilots, web chat assistants, and automated CI advisory reviewers operating across ecosystem repositories |
 | **Enforcement** | [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-004-*`), `@build-once-spa/governance` (`lint`, `check-pr`, `rfc-score`, `context`), repository `AGENTS.md`, and `CONTRIBUTING.md`; companion [`RFC-006`](../rfc-006/README.md) |
 
@@ -95,6 +95,7 @@ flowchart LR
 - Reserve explicit human approval for irreversible or high-blast-radius boundaries: public Git pushes, remote npm publishes, live AWS/cloud deployments, IAM/security policy shifts, and RFC predicate-tier changes.
 - **Explicit, Per-Action Consent (`MUST` — `RFC-004-EXPLICIT-ZONE1-CONSENT`):** For any Zone 1 action (pushing to `main`/`master`/`release/*`, merging any PR on any remote repository, publishing npm/registry packages, pushing annotated release tags `v*` or GitHub Releases, deploying live sites/cloud infrastructure, mutating repository rulesets/settings/IAM/visibility, creating public repositories/unrequested public issues/public Gists, or adding/removing human-only approval labels), the agent **MUST** first report the exact pending action and target (for example `owner/repo#PR`, `package@version`, tag, or origin) plus current verification status, then wait for the user to explicitly direct that exact action in a new message. Approval is **single-use and target-specific**, and is void when a new commit is pushed after approval, the target changes, or the turn ends. Agents **MUST NOT** infer approval from bug reports, task-completion words (*"finish"*, *"continue"*, *"looks good"*), approval of an earlier plan or different PR, green CI, or any rollout/fan-out rule in this or sibling RFCs. `gh pr merge --auto` and `--admin`, `--no-verify`, and equivalent bypass flags are Zone 1 actions requiring the same explicit approval.
 - **Mandatory Zone 2 Handoff Boundary (`MUST` — `RFC-004-EXPLICIT-ZONE1-CONSENT`):** On reaching a Zone 1 step, the agent **MUST** stop at the Zone 2 boundary—branch pushed, PR open or updated, checks reported, exact next command or URL presented—and end its turn waiting for approval. It **MUST NOT** fix a reported bug, push a commit, wait for CI, and merge in one continuous run; a PR that receives a new commit after review is a fresh unapproved PR.
+- **Plan/Ticket Gate (`MUST` — `RFC-004-PLAN-TICKET-GATE`):** New AI-assisted tasks start in planning/ticket-creation only: agents **MAY** inspect, clarify, estimate, and create/claim/update atomic issues, then present a concise plan with ticket links and **MUST** end the turn—no branch, edit, PR, or implementation command. Implementation **MUST** wait for a fresh explicit user directive approving that plan/ticket (never inferred from wording, urgency, bug reports, earlier plan approval, or green CI); any exception **MUST** be explicit human-authored policy/approval naming it. If a public issue needs Zone 1 consent, propose title/body/assignee and stop; existing tickets auto-assign. Sequence: **assign/claim ticket → plan → END TURN**.
 
 ### 3.4 Deterministic Hard-Fail CI Gates Only (`MUST` — `FM-2`)
 - Blocking CI merge gates **MUST** rely exclusively on deterministic checks (strict TypeScript, AST lint, placeholder-stub pattern guards, coverage safety floors, CDK IAM assertions, and pinned `rfc-score` tags).
@@ -219,6 +220,10 @@ Consumer PRs **SHOULD NOT** commit mutable feature-branch refs (`@feat/*`, `@fix
 - **Composition-Root Defaults Only (`MUST` — `RFC-004-COMPOSITION-ROOT-DEFAULTS`):** Repository-specific defaults are allowed **only** as named constants in a dedicated defaults module/entrypoint (composition root) with documented override seams (`-c` CDK context, environment variables, or CLI flags). Reusable stacks, libraries, and modules **MUST** require injected values for repository/account/org identifiers and **MUST NOT** embed repo-specific identifiers in their own default path. Document the override precedence and which layer owns each default.
 - **Profile/Session-Aware Operator Docs (`SHOULD` — `RFC-004-OPERATOR-DOCS-PROFILE-AWARE`):** Operator docs and commands **SHOULD** be profile/session-aware and **SHOULD NOT** present a literal placeholder as a usable value. Show how to discover the reader's actual profile/session (or state the placeholder clearly as `<your-profile>` plus an example that matches a documented default), verify the command against current provider docs/tooling, and link canonical onboarding guidance rather than duplicating drifting copies.
 
+### 4.8–4.9 Workstation & Reference Hygiene
+
+*Moved to [**RFC-004 Chapter 04b**](./04b-workstation-and-reference-hygiene.md#48-workstation--dev-workflow-startupteardown-hygiene-should--rfc-004-workstation-teardown-hygiene).*
+
 ---
 
 ## 5. Tier 3 Provisional Guidance (`MAY`)
@@ -235,6 +240,8 @@ Consumer PRs **SHOULD NOT** commit mutable feature-branch refs (`@feat/*`, `@fix
 - [ ] **Privacy & Safety:** Zero secrets, `.env` values, private paths, PII, or proprietary former-employer strings (`Section 3.2`).
 - [ ] **Line-by-Line Human Ownership:** Author understands every changed line and kept irreversible actions human-gated (`Section 3.3`).
 - [ ] **Explicit Per-Action Zone 1 Consent:** Merges, tags, publishes, deploys, and other Zone 1 actions were approved in a fresh user message naming the exact action and target; no inferred consent, `--auto`/`--admin` bypass, or merge in the same run after a new commit (`Sections 3.3 & 3.8`).
+- [ ] **Plan/Ticket Gate:** New agent tasks ended at assign/claim → plan → END TURN; implementation waited for fresh explicit approval naming that plan/ticket (`Section 3.3`).
+- [ ] **Workstation & Reference Hygiene:** Durable `status`/`teardown` contract outside `/tmp`, minimal profiles, bounded daemons; clickable exact links, no bare `#N`/fabricated URLs (`Sections 4.8–4.9`).
 - [ ] **Deterministic Gates Green:** Typecheck, AST lint, coverage floors, and pinned `rfc-score` pass with `0` placeholder stubs (`Sections 3.4 & 3.6`).
 - [ ] **Zero Fabrication:** All cited URLs, benchmarks, UI walkthrough steps, and facts were verified live (`Section 3.5`).
 - [ ] **Ticket-First Anti-Slop Diff:** Atomic issue created/claimed in the repository where the code lives before the PR and linked (`Closes #<N>`; narrow human-applied exemption only where valid), zero unrequested drive-by rewrites (`Section 4.3`).
@@ -251,6 +258,6 @@ Consumer PRs **SHOULD NOT** commit mutable feature-branch refs (`@feat/*`, `@fix
 
 ## Where to Go Next
 
-- **Status:** You have completed **RFC-004 (v1.7)** — AI Usage, Agentic Governance, Explicit Per-Action Human Consent, Provider-Validated External Claims, Composition-Root Defaults, Closed-Loop Supervision, Adaptive Goodhart Audits, Consumer Reference Hygiene & Verification Invariants.
+- **Status:** You have completed **RFC-004 (v1.8)** — AI Usage, Agentic Governance, Explicit Per-Action Human Consent, Plan/Ticket Gate, Provider-Validated External Claims, Composition-Root Defaults, Closed-Loop Supervision, Adaptive Goodhart Audits, Consumer & Clickable Reference Hygiene, Workstation Teardown Hygiene & Verification Invariants.
 - **Post-Mortems & Audits:** [**📄 Post-Mortem Template →**](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) &nbsp;·&nbsp; [**🔎 Inaugural Audit: PM-001 →**](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md) &nbsp;·&nbsp; [**🔎 PM-002: Context Loss →**](../../docs/post-mortems/PM-002-model-switch-context-loss.md)
 - **Navigation:** [**🏠 Engineering RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🎯 RFC-005: Product Spec →**](../rfc-005/README.md) &nbsp;·&nbsp; [**🧠 RFC-006: Agentic Context →**](../rfc-006/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](../../docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Executable Rule Manifest →**](../../rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤝 Contributing →**](../../CONTRIBUTING.md)
