@@ -5,7 +5,7 @@
 **Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22` → `v2.23`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.35](https://img.shields.io/badge/Manifest-v2.35%20(83%20Rules)-22c55e.svg)](#v235--delivery-label--project-board-status-parity)
+[![Latest Manifest: v2.36](https://img.shields.io/badge/Manifest-v2.36%20(84%20Rules)-22c55e.svg)](#v236--delivery-label--project-board-status-parity--computed-priority-score-default-ordering)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
@@ -13,7 +13,21 @@
 
 ---
 
+## `v2.36` — Delivery Label ↔ Project Board Status Parity & Computed Priority Score Default Ordering
+
+**Manifest:** `84` rules (`+2` `MUST` rules `RFC-001-DELIVERY-BOARD-STATUS-PARITY`, `RFC-001-PRIORITY-SCORE-DEFAULT-ORDER`; RFC-001 `v2.16 → v2.18`).
+
+- **Problem:** Delivery labels, issue state, and ProjectV2 Status drifted in both directions (56 rows), and backlog ordering relied on manual priority buckets without a computed score; both governance surfaces needed single-source, executable invariants at personal (`ai-context`) and org (`engineering-rfcs`) levels.
+- **Amended [`RFC-001 Section 10.12.7`](./rfcs/rfc-001/04c-post-deploy-and-delivery-fsm.md#10127-delivery-label--project-board-status-single-source-parity-must):** Makes the single active `delivery:*` label the source of truth and requires every linked ProjectV2 Status column to mirror it through configurable reconciliation.
+- **Amended [`RFC-001 Section 10.13`](./rfcs/rfc-001/04b-ci-pipelines-and-scorecard.md#1013-computed-roieffort-priority-score--context-aware-default-prioritization-must--should):** Makes computed `Priority Score = round(ROI / effort-days, 2)` the default backlog order while allowing context-fit alternative metrics with recorded rationale.
+- **Governance tooling (platform repo):** `@build-once-spa/governance` adds `reconcile-ticket-status` and `reconcile-priority-score` reconciliation, board-sync policy mapping, Priority Score schema/value enforcement, and scheduled workflow enforcement; `ai-context` and downstream pins were fanned out to `v2.36`.
+- **Updated version/count docs:** RFC-001 `v2.18`, manifest `v2.34 → v2.36` (`82 → 84` rules); README, AGENTS, manifest contract, codebase tour, tutorial, `llms.txt`, and RFC-005 manifest reference synced.
+
+---
+
 ## `v2.35` — Delivery Label ↔ Project Board Status Parity
+
+> **Release status:** never tagged; the parity rule shipped together with the Priority Score rule in [`v2.36`](#v236--delivery-label--project-board-status-parity--computed-priority-score-default-ordering).
 
 **Manifest:** `83` rules (`+1` `MUST` rule `RFC-001-DELIVERY-BOARD-STATUS-PARITY`; RFC-001 `v2.16 → v2.17`).
 
