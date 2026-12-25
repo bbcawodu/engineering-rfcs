@@ -59,6 +59,8 @@ For every new AI-assisted task, end the turn at **assign/claim ticket → concis
 
 Always verify manifest parity after any AI-assisted edit before opening a PR:
 
+When merging, renaming, or retiring a rule ID, follow the [Rule Lifecycle & Compatible Migration Contract](../reference/rfc-manifest-and-engine-contract.md#rule-lifecycle--compatible-migration-contract): keep canonical rules in `rules[]`, add one-hop `ruleAliases` with owner/reason/expiry metadata, leave historical tags/changelog/pinned links untouched, and validate with `build-once-gov rfc-rules validate --check-references`.
+
 ```bash
 node scripts/verify-manifest-parity.mjs --base origin/main
 ```
