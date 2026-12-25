@@ -17,7 +17,7 @@
 ## Problem Statement (BLUF)
 
 An empirical audit of our engineering RFCs (`RFC-001` through `RFC-006`) revealed an asymmetric agentic control plane:
-- **Testing** (`RFC-001 §10`: coverage floors, behavioral tests, wire servers) and **Governance** (`RFC-004` + `rfc-score` + 5-state Delivery FSM) are strong and mechanically enforced.
+- **Testing** (`RFC-001 §10`: coverage floors, behavioral tests, wire servers) and **Governance** (`RFC-004` + `rfc-score` + 5-phase (5-state) Delivery FSM + orthogonal tiered verification) are strong and mechanically enforced.
 - **Focused Context** (`RFC-006`) bounded always-loaded `L0` to `<= 16,384 B`, but lacked **per-task-class context profiles** selecting only the relevant `L2` modules.
 - **Guardrails** enforced two-zone `externalMutationPolicy` (`RFC-004 §3.3`), but lacked a **per-task-class least-privilege tool floor** restricting agents to the minimum toolset needed for the task.
 - **Observability** had only `2` prose mentions and zero structured session/cost telemetry logs, leaving ROI models unmeasured.
@@ -32,7 +32,7 @@ An empirical audit of our engineering RFCs (`RFC-001` through `RFC-006`) reveale
 | # | Control-Plane Domain | Baseline Evidence (Before RFC-007) | Target Parity Invariant (With RFC-007) | Executable Enforcement / CLI |
 | :-: | :--- | :--- | :--- | :--- |
 | **1** | **Testing** | Strong (`RFC-001 §10`: `80/75/80` floors, wire servers, E2E) | Maintained at parity; regression tests required for every control-plane gate | `build-once-gov coverage-gate`, `npm test` |
-| **2** | **Governance** | Strong (`RFC-004`, `66` manifest rules, 5-state Delivery FSM v2) | Maintained at parity with `RFC-007` manifest rules, `--compact` gates & lean stdio MCP (`§3.4`) | `build-once-gov rfc-score --compact`, `build-once-gov mcp` |
+| **2** | **Governance** | Strong (`RFC-004`, `78` manifest rules, 5-phase (5-state) Delivery FSM + orthogonal tiered verification v2) | Maintained at parity with `RFC-007` manifest rules, `--compact` gates & lean stdio MCP (`§3.4`) | `build-once-gov rfc-score --compact`, `build-once-gov mcp` |
 | **3** | **Focused Context** | Partial (`RFC-006` `L0 <= 16 KiB`, no per-task module profiles) | Task-class context profiles load only relevant `L2` modules (`§2`) | `build-once-agentic context check --report --profile <taskClass>` |
 | **4** | **Least-Privilege Guardrails** | Partial (two-zone mutation gate, no per-task tool floor) | Agents receive strictly the minimum floor of tools/MCPs per task class (`§3`) | Per-task tool profile manifest + MCP tool filter + skill parking |
 | **5** | **Observability** | Thin (`2` mentions, `0` structured session logs) | Append-only JSONL session & cost ledger + PR summary (`Chapter 02 §4`) | `build-once-agentic` session logger (`0` raw secrets/prompts) |

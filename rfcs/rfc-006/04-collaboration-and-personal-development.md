@@ -4,7 +4,7 @@
 
 **Claims for parallel agents, a standard handoff/handback format, AI-PR review etiquette, external-collaborator onboarding, human ownership of irreversible actions, and the personal-development loop.**
 
-[![RFC-006 v1.0](https://img.shields.io/badge/RFC--006-v1.0%20Section%204-0ea5e9.svg)](./README.md)
+[![RFC-006 v1.1](https://img.shields.io/badge/RFC--006-v1.1%20Section%204-0ea5e9.svg)](./README.md)
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#44-rule-mapping)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
@@ -26,7 +26,8 @@
 ## 4.1 Claims (`SHOULD`)
 
 - **One writer per working tree.** Parallel agents **SHOULD** use isolated `share`/`branch` workspaces (or separate worktrees), never the same checkout.
-- **`delivery:in-progress` is the claim** on a tracked issue ([`RFC-001 Section 10.12.5`](../rfc-001/04b-ci-pipelines-and-scorecard.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)); an unclaimed issue is fair game, a claimed issue is not.
+- **Creation ≠ work start (`MUST`):** Creating, planning, or upserting a backlog/triage ticket **MUST NOT** auto-assign an owner; leave it unassigned unless the human explicitly asks for assignment. When implementation actually begins—before writing code, creating a branch, opening a PR, or mutating task state—the executor **MUST** assign/claim the tracker issue (if already assigned to someone else, leave ownership unchanged and coordinate).
+- **`delivery:in-progress` is the claim** on a tracked issue ([`RFC-001 Section 10.12.5`](../rfc-001/04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)) alongside the assignee; an unclaimed/unassigned backlog issue is fair game, an actively owned/claimed issue is not. Do not add extra claim labels or mandatory "I am starting" comments.
 - Branches of open PRs owned by someone else are **pinned**: do not edit them; list them under *Never-do constraints* in the ledger.
 - Claims **SHOULD** be recorded in the ledger *In-flight work* section.
 
@@ -51,7 +52,7 @@ A handback to a human **SHOULD** happen only on real decisions: irreversible act
 - **Reviewer:** review the diff and the evidence, not the prose; ask for a failing test before a fix; treat AI advisory comments as non-blocking ([`FM-2`](../rfc-004/README.md#34-deterministic-hard-fail-ci-gates-only-must--fm-2)).
 - **External collaborators:** onboarding is the generated `AGENTS.md` ([Section 1](./01-context-pack-schema.md)) plus `CONTRIBUTING.md`; no private context required.
 - **Humans own canonical & published actions (`MUST` — Two-Zone `externalMutationPolicy`, `RFC-004 Section 3.3`):** Configure agentic mutation gating via `externalMutationPolicy` (`'canonical-gated'` default | `'pre-push-gated'` | `'strict-every-write'`):
-  - **Zone 1 — Hard Human Approval Every Time (`RFC-004-CANONICAL-PUBLIC-ARTIFACT-GATE` & `RFC-006-NO-UNAPPROVED-DEFAULT-PUSH`, `MUST`):** Agentic tools **MUST NEVER** push directly to `main`/`master`/`release/*` and **MUST NEVER** merge a PR on **any** remote repository—**public OR private**—without explicit user approval first (enforced mechanically via server-side Repository Rulesets plus versioned `.githooks/pre-push` / `.git/hooks/pre-push` guards, never bypassed with `--no-verify`). Agentic tools **MUST** also obtain explicit user approval before publishing npm/registry packages, pushing annotated release tags (`v*`) or GitHub Releases, deploying live websites/cloud infra, modifying repo rulesets/settings/IAM/visibility, creating new public repos or unrequested public issues, or creating publicly listed Gists (use **unlisted** Gists for PR visual evidence).
+  - **Zone 1 — Hard Human Approval Every Time (`RFC-004-EXPLICIT-ZONE1-CONSENT`, `MUST`):** Agentic tools **MUST NEVER** push directly to `main`/`master`/`release/*` (or any default/release branch) and **MUST NEVER** merge a PR on **any** remote repository—**public OR private**—without explicit, single-use, target-specific user approval in a fresh message first (enforced mechanically via server-side Repository Rulesets plus versioned `.githooks/pre-push` / `.git/hooks/pre-push` guards, never bypassed with `--no-verify`). Agentic tools **MUST** also obtain explicit user approval before publishing npm/registry packages, pushing annotated release tags (`v*`) or GitHub Releases, deploying live websites/cloud infra, modifying repo rulesets/settings/IAM/visibility, creating new public repos or unrequested public issues, publicly listed Gists (use **unlisted** Gists for PR visual evidence), or adding/removing human-only approval labels.
   - **Zone 2 — Scoped Proposal Staging (Pre-Authorized in default `'canonical-gated'`):** Within an active user-assigned task—only after local tests and `audit_publish_safety --strict` pass—agents may push non-default `feat/*`/`fix/*`/`docs/*`/`chore/*` branches, open/update unmerged PRs so CI verifies green, upload **unlisted** visual-evidence Gists, and sync `delivery:*` status on assigned tickets (`'pre-push-gated'` adds 1 batch approval before pushing branches; `'strict-every-write'` requires approval before every remote write).
   - **Explicit Approval Semantics (`MUST` — [`RFC-004 Section 3.3`](../rfc-004/README.md#33-human-accountability--irreversible-action-validation-gates-must)):** Zone 1 approval **MUST** be an explicit, single-use, target-specific user directive issued after the agent reports the exact action/target and verification status; it is void after any new commit, target change, or turn end. Agents **MUST NOT** infer approval from bug reports, *"finish"*/*"continue"*/*"looks good"*, approval of an earlier plan or different PR, green CI, or fan-out/rollout rules, and **MUST** end their turn at the Zone 2 handoff boundary instead of merging in the same run. `gh pr merge --auto`/`--admin` and `--no-verify` require the same per-action approval.
 
@@ -59,10 +60,8 @@ A handback to a human **SHOULD** happen only on real decisions: irreversible act
 
 | Rule ID | Tier | Check |
 | :--- | :---: | :--- |
-| `RFC-006-COLLAB-CLAIMS` | `SHOULD` | One writer per tree; `delivery:in-progress` claim; standard handoff fields; decisions logged |
-| `RFC-004-CANONICAL-PUBLIC-ARTIFACT-GATE` | `MUST` | Explicit, per-action user approval before mutating canonical/published public surfaces (npm, release tags, live deploys, repo rulesets/settings/IAM, public repos/Gists); configurable `externalMutationPolicy` |
-| `RFC-006-NO-UNAPPROVED-DEFAULT-PUSH` | `MUST` | Zero direct pushes to `main`/`master` and zero agent PR merges on any remote repo (public or private); no `--auto`/`--admin` bypass; enforced via rulesets + `pre-push` hooks |
-| `RFC-004-EXPLICIT-ZONE1-CONSENT` | `MUST` | Explicit, single-use, target-specific consent; approval void on new commit/target change; no inferred consent; mandatory stop at the Zone 2 handoff boundary |
+| `RFC-006-COLLAB-CLAIMS` | `SHOULD` | One writer per tree; create/plan tickets unassigned and assign at work start; `delivery:in-progress` claim; standard handoff fields; decisions logged |
+| `RFC-004-EXPLICIT-ZONE1-CONSENT` | `MUST` | Explicit, single-use, target-specific consent for Zone 1 actions (including no direct `main`/`master` push or agent PR merge on any remote repo, no `--auto`/`--admin`/`--no-verify` bypass, rulesets + `pre-push` hooks); approval void on new commit/target change; no inferred consent; mandatory stop at the Zone 2 handoff boundary |
 
 ## 4.5 Personal Development Loop (`SHOULD`)
 

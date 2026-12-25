@@ -1,12 +1,12 @@
 <div align="center">
 
-# RFC-006: Portable Agentic Context, Model-Switch Continuity, AI Cost Efficiency & Human-Agent Collaboration (v1.0)
+# RFC-006: Portable Agentic Context, Model-Switch Continuity, AI Cost Efficiency & Human-Agent Collaboration (v1.1)
 
 **Problem-first specification governing project development, personal development, and the agentic workflow itself — one layered context pack, generated vendor adapters, a durable handoff ledger, an 11-dimension cost model, and a collaboration protocol so work survives model switches, `/compact` cycles, and parallel agents.**
 
-[![RFC-006 v1.0](https://img.shields.io/badge/RFC--006-v1.0%20Active-0ea5e9.svg)](#1-problem-statement--requirement-map)
+[![RFC-006 v1.1](https://img.shields.io/badge/RFC--006-v1.1%20Active-0ea5e9.svg)](#1-problem-statement--requirement-map)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#4-tier-summary)
-[![Rules: 9 (2 MUST, 7 SHOULD)](https://img.shields.io/badge/Rules-2%20MUST%20%7C%207%20SHOULD-22c55e.svg)](../../rules/rfc-manifest.json)
+[![Rules: 6 (6 SHOULD)](https://img.shields.io/badge/Rules-6%20SHOULD-22c55e.svg)](../../rules/rfc-manifest.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚠️ Problems G1–G8 →**](#1-problem-statement--requirement-map) &nbsp;·&nbsp; [**⚖️ Options & ROI →**](#2-architectural-options--quantitative-comparison) &nbsp;·&nbsp; [**🧱 01 Context Pack →**](./01-context-pack-schema.md) &nbsp;·&nbsp; [**🔁 02 Model Switch →**](./02-model-switch-protocol.md) &nbsp;·&nbsp; [**💸 03 Cost Model →**](./03-cost-efficiency-model.md) &nbsp;·&nbsp; [**🤝 04 Collaboration →**](./04-collaboration-and-personal-development.md) &nbsp;·&nbsp; [**👥 Perspectives →**](#5-who-benefits-6-roles--researcher)
@@ -19,10 +19,10 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-006` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v1.0`) — all rules `SHOULD`; promotion of three rules to `MUST` is planned at manifest `v2.22` after ecosystem adoption |
+| **Status** | Active Specification (`v1.1`) — all RFC-006 rules `SHOULD`; assignment-at-work-start semantics aligned with `RFC-001` / `RFC-004` |
 | **Scope** | **Project development** (repos, CI, releases), **personal development** (the individual's learning loop and sustainable pace), and **the agentic workflow itself** (agents, models, handoffs, cost) |
 | **Enforcement** | [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-006-*`), `@build-once-spa/governance` (`context init\|sync\|check\|handoff`), generated `AGENTS.md` |
-| **Companion** | [`RFC-004`](../rfc-004/README.md) (AI governance, `v1.3`) and [`PM-002`](../../docs/post-mortems/PM-002-model-switch-context-loss.md) |
+| **Companion** | [`RFC-004`](../rfc-004/README.md) (AI governance, `v1.9`) and [`PM-002`](../../docs/post-mortems/PM-002-model-switch-context-loss.md) |
 
 ### Key Terms (Formal & Plain-Language Guide)
 
@@ -45,7 +45,7 @@ Measured on one real multi-repo workflow (`Est. Pending Benchmark` for anything 
 | ID | Concrete Problem (Measured) | Requirement It Drives | Where Specified |
 | :-: | :--- | :--- | :--- |
 | **G1** | Global rules file = `37,488` bytes. Loaded into a non-Gemini model it was cut with `<truncated 14490 bytes>`: **`38.7%`** of global rules (tail of Section 2, all of Environment/Efficiency, the Skills index) never reached the model. Delivered `~23.0 KB`. | Always-loaded core `<= 16,384` bytes; overflow moves to on-demand modules indexed in `L0`; deterministic budget check. | [Section 1 — Context Pack](./01-context-pack-schema.md) (`RFC-006-CONTEXT-BUDGET`) |
-| **G2** | Hand-maintained RFC pins drifted: `3` downstream `AGENTS.md` pin `RFC-001 v2.5` / `RFC-003 v1.5` (current `v2.13` / `v1.7`) with no `RFC-004`/`RFC-005`; platform `AGENTS.md` and the workspace rules pin `RFC-001 v2.6` / `RFC-004 v1.0` (current `v1.2`). **`4/5`** downstream `AGENTS.md` + the workspace file stale; `3` overlapping hand-synced copies (`37.5 KB`, `12.2 KB`, `15.2 KB`). | `AGENTS.md` is canonical and vendor adapters are **generated** with RFC versions read from the manifest, never hand-typed. | [Section 1](./01-context-pack-schema.md) (`RFC-006-SINGLE-SOURCE-ADAPTERS`, `RFC-006-RFC-VERSION-PIN`) |
+| **G2** | Hand-maintained RFC pins drifted: `3` downstream `AGENTS.md` pin `RFC-001 v2.5` / `RFC-003 v1.5` (current `v2.13` / `v1.7`) with no `RFC-004`/`RFC-005`; platform `AGENTS.md` and the workspace rules pin `RFC-001 v2.6` / `RFC-004 v1.0` (current `v1.2`). **`4/5`** downstream `AGENTS.md` + the workspace file stale; `3` overlapping hand-synced copies (`37.5 KB`, `12.2 KB`, `15.2 KB`). | `AGENTS.md` is canonical and vendor adapters are **generated** with RFC versions read from the manifest, never hand-typed. | [Section 1](./01-context-pack-schema.md) (`RFC-006-SINGLE-SOURCE-ADAPTERS`, `RFC-006-SINGLE-SOURCE-ADAPTERS`) |
 | **G3** | Open PR numbers, branches, board/field IDs, decisions, and known failures live only in chat summaries; they survive `3+` `/compact` cycles and model switches poorly. Reused scripts live in ephemeral `/tmp`. | Durable handoff ledger with `7` required sections, written at every session boundary; reused scripts promoted to typed tools. | [Section 2 — Model Switch](./02-model-switch-protocol.md) (`RFC-006-HANDOFF-LEDGER`) |
 | **G4** | Environment facts are rediscovered per model (`rg` absent, no `timeout` on macOS, `python3 = 3.9`, which commands need sandbox bypass, protected settings files). | `L3` environment-facts module; each fact carries `verifiedAt`; `> 30` days = warning. | [Section 1](./01-context-pack-schema.md), [Section 2](./02-model-switch-protocol.md) |
 | **G5** | Files and guides are named and phrased for one vendor; no model-agnostic role tiers. | Model-neutral wording; vendor quirks only in adapter modules; planner / executor / mechanical role tiers. | [Section 2](./02-model-switch-protocol.md), [Section 3](./03-cost-efficiency-model.md) |
@@ -84,26 +84,24 @@ flowchart LR
 
 | Chapter | Governs | Rule |
 | :--- | :--- | :--- |
-| [**01 — Context Pack Schema**](./01-context-pack-schema.md) | Layers `L0`–`L5`, byte budgets, adapters, pins | `RFC-006-CONTEXT-BUDGET`, `RFC-006-SINGLE-SOURCE-ADAPTERS`, `RFC-006-RFC-VERSION-PIN` |
-| [**02 — Model-Switch Protocol**](./02-model-switch-protocol.md) | Session boundaries, ledger, Context Echo | `RFC-006-HANDOFF-LEDGER` |
-| [**03 — Cost-Efficiency Model**](./03-cost-efficiency-model.md) | 11 cost dimensions, levers & measured optimization scan | `RFC-006-COST-LEDGER`, `RFC-006-MEASURED-OPTIMIZATION-SCAN` |
-| [**04 — Collaboration & Personal Development**](./04-collaboration-and-personal-development.md) | Claims, handoff format, review etiquette, learning loop | `RFC-006-COLLAB-CLAIMS` |
+| [**01 — Context Pack Schema**](./01-context-pack-schema.md) | Layers `L0`–`L5`, byte budgets, adapters, pins | `RFC-006-CONTEXT-BUDGET`, `RFC-006-SINGLE-SOURCE-ADAPTERS` (includes manifest-pinned RFC versions) |
+| [**02 — Model-Switch Protocol**](./02-model-switch-protocol.md) | Session boundaries, ledger, Context Echo | `RFC-006-HANDOFF-LEDGER`, `RFC-006-MULTI-TOOL-HANDOFF-ECHO` |
+| [**03 — Cost-Efficiency Model**](./03-cost-efficiency-model.md) | 11 cost dimensions, levers & measured optimization scan | `RFC-006-COST-LEDGER` (includes measured optimization scan) |
+| [**04 — Collaboration & Personal Development**](./04-collaboration-and-personal-development.md) | Claims, assign-at-start, handoff format, review etiquette, learning loop | `RFC-006-COLLAB-CLAIMS` |
 
 ---
 
 ## 4. Tier Summary
 
-| Rule ID | Tier (v1.0) | Section | Planned |
+| Rule ID | Tier (v1.1) | Section | Planned |
 | :--- | :---: | :---: | :--- |
-| `RFC-006-CONTEXT-BUDGET` | `SHOULD` | [1](./01-context-pack-schema.md) | `MUST` candidate at `v2.22` |
-| `RFC-006-SINGLE-SOURCE-ADAPTERS` | `SHOULD` | [1](./01-context-pack-schema.md) | `MUST` candidate at `v2.22` |
-| `RFC-006-RFC-VERSION-PIN` | `SHOULD` | [1](./01-context-pack-schema.md) | `MUST` candidate at `v2.22` |
+| `RFC-006-CONTEXT-BUDGET` | `SHOULD` | [1](./01-context-pack-schema.md) | stays `SHOULD` |
+| `RFC-006-SINGLE-SOURCE-ADAPTERS` | `SHOULD` | [1](./01-context-pack-schema.md) | stays `SHOULD` (also covers manifest-pinned RFC versions) |
 | `RFC-006-HANDOFF-LEDGER` | `SHOULD` | [2](./02-model-switch-protocol.md) | stays `SHOULD` |
-| `RFC-006-COST-LEDGER` | `SHOULD` | [3](./03-cost-efficiency-model.md) | stays `SHOULD` |
-| `RFC-006-MEASURED-OPTIMIZATION-SCAN` | `SHOULD` | [3.5](./03-cost-efficiency-model.md#35-proactive-optimization-scanning-across-measured-dimensions-should) | stays `SHOULD` |
+| `RFC-006-MULTI-TOOL-HANDOFF-ECHO` | `SHOULD` | [2.4](./02-model-switch-protocol.md) | stays `SHOULD` |
+| `RFC-006-COST-LEDGER` | `SHOULD` | [3](./03-cost-efficiency-model.md) | stays `SHOULD` (also covers measured optimization scan) |
 | `RFC-006-COLLAB-CLAIMS` | `SHOULD` | [4](./04-collaboration-and-personal-development.md) | stays `SHOULD` |
-| `RFC-004-CANONICAL-PUBLIC-ARTIFACT-GATE` | `MUST` | [4.3](./04-collaboration-and-personal-development.md#43-ai-pr-review-etiquette-onboarding--human-ownership-should) | active `MUST` |
-| `RFC-006-NO-UNAPPROVED-DEFAULT-PUSH` | `MUST` | [4.3](./04-collaboration-and-personal-development.md#43-ai-pr-review-etiquette-onboarding--human-ownership-should) | active `MUST` |
+| `RFC-004-EXPLICIT-ZONE1-CONSENT` | `MUST` | [4.3](./04-collaboration-and-personal-development.md#43-ai-pr-review-etiquette-onboarding--human-ownership-should) | canonical cross-RFC `MUST` (includes no-unapproved-default-push) |
 
 **Cost invariant:** never trade Tier 1 correctness (post-edit verification, privacy, human gates, deterministic CI) for savings.
 

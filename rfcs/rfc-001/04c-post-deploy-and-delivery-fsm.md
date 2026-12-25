@@ -1,10 +1,10 @@
 <div align="center">
 
-# RFC-001 / 04c: Post-Deploy Regression, 5-State Delivery FSM & Tiered Verification Ledger
+# RFC-001 / 04c: Post-Deploy Regression, 5-Phase (5-State) Delivery FSM & Orthogonal Tiered Verification
 
-**Sections 10.12–10.12.7 — Mandatory post-merge/post-deploy live-origin regression gates, the deterministic 5-state ticket delivery lifecycle FSM, the tiered verification trust hierarchy (`QA > dev > agentic`) with configurable pre-prod and post-prod floors, and single-source delivery label ↔ board status parity.**
+**Sections 10.12–10.12.7 — Mandatory post-merge/post-deploy live-origin regression gates (including all-run SHA audit), the deterministic 5-phase (5-state) ticket delivery lifecycle FSM, orthogonal tiered verification (`QA > dev > agentic`) with configurable pre-prod/post-prod floors and SHA-bound ledger, and single-source delivery label ↔ board status parity.**
 
-![RFC-001 v2.19](https://img.shields.io/badge/RFC--001-v2.19%20Active-0ea5e9.svg)
+![RFC-001 v2.20](https://img.shields.io/badge/RFC--001-v2.20%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-04c%20Delivery%20FSM-22c55e.svg)
 
@@ -40,7 +40,7 @@ Merging a Pull Request **MUST NOT** be treated as *"verified live."* Every deplo
    * **Populated, non-empty DOM hydration**,
    * **`0px` horizontal overflow** paired with the Element-Level Box-Containment Floor ([RFC-005 Section 2.4](../rfc-005/02-media-and-surface-contracts.md#24-deterministic-container-aware-display-matrix--element-level-box-containment-floor-must-for-user-facing-frontends)) across Mobile (`390px`), Tablet (`768px`), and Desktop (`1280px`/`1440px`) viewports, and
    * **Critical interactive & API smoke probes** proving end-to-end production health.
-5. **Complete All-Workflow-Run Audit for the Exact Merged SHA (`MUST` — `RFC-001-POST-MERGE-ALL-RUNS-AUDIT`):** After merge and deploy, inspect **every** workflow run for the exact merged commit SHA—required and non-required, `push`, `workflow_dispatch`, `issues`, preview, deploy, merge-gate, and ticket-sync workflows—recording each status/conclusion before reporting completion. Do not report *"verified"* from required checks alone, a single green deploy run, or the first successful workflow; triage any `failure`/`timed_out`/unexpected `skipped` run into a linked issue or fix, verify its rerun/rollback, and only then proceed toward `delivery:live-verified` (`PM-009`).
+5. **Complete All-Workflow-Run Audit for the Exact Merged SHA (`MUST` — `RFC-001-POST-DEPLOY-REGRESSION` Stage 5):** After merge and deploy, inspect **every** workflow run for the exact merged commit SHA—required and non-required, `push`, `workflow_dispatch`, `issues`, preview, deploy, merge-gate, and ticket-sync workflows—recording each status/conclusion before reporting completion. Do not report *"verified"* from required checks alone, a single green deploy run, or the first successful workflow; triage any `failure`/`timed_out`/unexpected `skipped` run into a linked issue or fix, verify its rerun/rollback, and only then proceed toward `delivery:live-verified` (`PM-009`). Repositories **MUST** also enforce `delete_branch_on_merge=true` plus an active `Protect main` ruleset (`.githooks/pre-push` fallback where needed) across every managed repo including mirrors, audited via `build-once-gov audit-repo-hygiene` (`PM-004`).
 
 ```mermaid
 flowchart LR
@@ -61,7 +61,9 @@ flowchart LR
 ##### Plain-Language Problem (For Engineers, Product Designers & QA)
 Native `Closes #N` closes an issue the instant a Pull Request merges to `main`. In real multi-repo teams, that creates a credibility gap: a ticket flips to *"Closed / Done"* even while post-merge `main` CI is red, an npm package publish failed, a CDN wrapper mirror is still serving yesterday's build, or the live production URL has a layout/console regression. Meanwhile, asking humans to manually drag Kanban cards drifts within days.
 
-The **Deterministic 5-State Ticket Delivery Lifecycle FSM** guarantees that any engineer, product designer, QA lead, or AI orchestrator can glance at a single issue badge and know with **100% certainty** whether a change is still in flight, merged-but-not-yet-live, broken post-merge, actively being fixed, or truly **verified live in production**.
+The **Deterministic 5-Phase (5-State) Ticket Delivery Lifecycle FSM** guarantees that any engineer, product designer, QA lead, or AI orchestrator can glance at a single issue badge and know with **100% certainty** whether a change is still in flight, merged-but-not-yet-live, broken post-merge, actively being fixed, or truly **verified live in production**.
+
+> **Orthogonal Model (`MUST`):** There are exactly **5 mutually exclusive lifecycle phases** (one active `delivery:*` label at a time) and **3 orthogonal, SHA-bound verification tiers** (`agentic`, `dev`, `qa`) with configurable stage floors recorded in the Verification Ledger / project fields. Verification tiers **MUST NOT** become separate disjoint `delivery:*` labels/states or extra lifecycle states; "5-phase" and "5-state" refer to the same five lifecycle labels below.
 
 ##### The Five Mutually Exclusive `delivery:*` States (`MUST`)
 Every tracked work item **MUST** carry **strictly one** active `delivery:*` label at any moment:
@@ -72,7 +74,7 @@ Every tracked work item **MUST** carry **strictly one** active `delivery:*` labe
 | **2** | **`delivery:merged-pending-prod`** | *"Code merged to `main`, NOT yet proven live in prod (or awaiting remaining verification tiers)."* | PR merged to `main`; awaiting post-merge `main` CI, package publish / static deploy, live-origin regression, and any required verification tiers above `agentic`. |
 | **3** | **`delivery:verification-failed`** | *"Merged code broke post-merge, publish, live prod, or a verification tier—auto-reopened for action."* | Deterministically entered whenever **any** post-merge gate or verification tier (`agentic`, `dev`, or `qa`) records a failure. **Automatically re-opens the work item** (if auto-closed on merge) and records the failing tier, verifier, workflow run URL, and failure class. |
 | **4** | **`delivery:remediating`** | *"A fix PR is actively open to resolve the post-merge failure."* | Automatically entered when a fix PR is opened referencing a `delivery:verification-failed` work item. Merging the fix PR transitions back to `delivery:merged-pending-prod`. |
-| **5** | **`delivery:live-verified`** | *"Verified live in production at or above the configured verification floor—safe for Done."* | Terminal **Live-in-Prod** state, stamped **only** when the repository's terminal gate passes **and** the SHA-bound Verification Ledger satisfies `delivery.verification.postProdFloor` (default `'agentic'`). Auto-closes the work item and records the verified live URL or package version + commit SHA. |
+| **5** | **`delivery:live-verified`** | *"Verified live in production at or above the configured verification floor—safe for Done."* | Terminal **Live-in-Prod** state, stamped **only** when the repository's terminal gate passes **and** the SHA-bound Verification Ledger satisfies `delivery.verification.postProdFloor` (default `'agentic'`, not necessarily all 3 tiers). Auto-closes the work item and records the verified live URL or package version + commit SHA. The Project `Verification` field is an advisory projection; the ledger is the source of truth. |
 
 ```mermaid
 stateDiagram-v2
@@ -107,6 +109,8 @@ stateDiagram-v2
 
 ##### Problem Statement
 Treating all verification as a single binary boolean conflates three fundamentally different trust levels: an automated CI/agent smoke check (`agentic`), an interactive developer check (`dev`), and an independent QA/product acceptance check (`qa`). Solo OSS repositories need frictionless automated completion, whereas production teams shipping regulated or consumer-facing apps need **all 3 tiers** before promoting to production and again after production deploy before marking a task Done.
+
+> **Orthogonality (`MUST`):** Verification tiers/floors are orthogonal progress state stored in the SHA-bound Verification Ledger and projected advisorily to the Project `Verification` field. They **MUST NOT** be split into disjoint `delivery:*` labels or states; the single-active-delivery-label invariant from §10.12.5 remains absolute. `delivery:live-verified` is stamped when the configured stage floor passes at the verified commit SHA (default `agentic`), not only when all three tiers run. Stage/floor configuration remains opt-in and must match the governance implementation semantics (including `qa`/`all` floor alias dominance).
 
 ##### Trust Hierarchy & Gold Standard (`MUST` when Tiered Verification is Enabled)
 1. **Canonical Verification Tiers (`QA > dev > agentic`):**

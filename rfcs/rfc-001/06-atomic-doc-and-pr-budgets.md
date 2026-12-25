@@ -2,9 +2,9 @@
 
 # RFC-001 Chapter 06 — Atomic Markdown File & Pull Request Size Budgets
 
-**Section 15 (v2.19) — Cognitive-load ceilings for single Markdown documentation files (`<= 2,500` words soft / `<= 5,000` words hard) and atomic GitHub Pull Requests (`warn 400` / `max 1,000` changed lines) so humans and AI agents maintain accurate mental models.**
+**Section 15 (v2.20) — Cognitive-load ceilings for single Markdown documentation files (`<= 2,500` words soft / `<= 5,000` words hard), atomic GitHub Pull Requests (`warn 300` / `max 750` changed lines; `spa-app` preset warn `560`) and atomic tasks (`<= 1` engineering-day soft cap) so humans and AI agents maintain accurate mental models.**
 
-[![RFC-001 v2.19](https://img.shields.io/badge/RFC--001-v2.19%20Section%2015-0ea5e9.svg)](./README.md)
+[![RFC-001 v2.20](https://img.shields.io/badge/RFC--001-v2.20%20Section%2015-0ea5e9.svg)](./README.md)
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#151-atomic-markdown-file-word-budget-should)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
@@ -43,13 +43,13 @@
 
 ## 15.2 Atomic Pull Request Diff Budget (`SHOULD`)
 
-- Authored Pull Requests **SHOULD** target **`<= 400` changed lines** (`warnLines: 400`) and **SHOULD NOT** exceed **`1,000` changed lines** (`maxLines: 1000`; enforced via `RFC-001-PR-DIFF-BUDGET` and `@build-once-spa/governance check-pr`).
+- Authored Pull Requests **SHOULD** target **`<= 300` changed lines** (`warnLines: 300`, down from `400`) and **SHOULD NOT** exceed **`750` changed lines** (`maxLines: 750`, down from `1,000`; enforced via `RFC-001-PR-DIFF-BUDGET` and `@build-once-spa/governance check-pr`). The `spa-app` preset soft warning is **`warnLines: 560`** (rounded from `562.5`, down from `750`) and inherits the **`750`** hard ceiling. Count only authored human-reviewed diff lines and preserve existing exclusions.
 - **Automatic Exclusions:** Lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `Cargo.lock`), generated build artifacts (`dist/`, `dist-lib/`, `dist-packages/`), and `__baselines__/**`.
-- **Auditable Escape Hatch:** When an atomic mechanical migration or vendored schema import cannot be cleanly sliced below `1,000` lines, apply the `chore:large-diff-approved` label with a 1-line justification in the PR `## Description` (reviewed during the next `RFC-004 Section 4.5` Goodhart audit).
+- **Auditable Escape Hatch:** When an atomic mechanical migration or vendored schema import cannot be cleanly sliced below `750` lines, apply the human-only `chore:large-diff-approved` label with a 1-line justification in the PR `## Description` (agents never self-apply it; reviewed during the next `RFC-004 Section 4.5` Goodhart audit).
 
 ### 15.2.1 Human Readability Priority in Changesets (`SHOULD`)
 
-- **Problem:** A small diff line count alone does not guarantee reviewability. Hand-minified single-line CSS/HTML/JSON strings inside `.ts` files, formatting churn mixed into behavioral logic, and jargon-first PR or `.changeset/*.md` headers force reviewers to decode noise instead of verifying intent—even when the PR stays under `400` lines.
+- **Problem:** A small diff line count alone does not guarantee reviewability. Hand-minified single-line CSS/HTML/JSON strings inside `.ts` files, formatting churn mixed into behavioral logic, and jargon-first PR or `.changeset/*.md` headers force reviewers to decode noise instead of verifying intent—even when the PR stays under `300` lines.
 - **Normative Standard (`RFC-001-CHANGESET-HUMAN-READABILITY`):** Every changeset artifact (authored source diffs, Pull/Merge Request descriptions, and `.changeset/*.md` release notes) **SHOULD** prioritize human comprehension first:
   1. **Multi-Line Readable Source Over Hand-Minification:** Never hand-minify CSS, HTML, or JSON into single-line walls inside `.ts` source files to save bundle bytes or line counts; rely on build-time compiler/bundler stripping (`removeComments`, minifiers) so humans read clean, multi-line diffs.
   2. **Plain-English Narrative Lead:** Lead every PR description and `.changeset/*.md` entry with a concise *"What Changed & Why It Matters"* explanation before internal ticket or rule IDs.
@@ -60,11 +60,11 @@
 
 ## 15.3 Lossless Modular Decomposition Over Semantic Truncation (`SHOULD`)
 
-- **Anti-Goodhart Clause on All Size Budgets (`RFC-001-LOSSLESS-MODULAR-DECOMPOSITION`):** When modifying code, documentation, or pull requests to comply with atomic size limits (`<= 150` / `<= 250` LOC for source files, `<= 2,500` / `<= 5,000` words for Markdown docs, or `<= 400` / `<= 1,000` changed lines for PRs), authors and AI agents **MUST NOT** truncate, delete nuance/examples/stated baselines, compress explanations into cryptic shorthand, or strip JSDoc/type clarity solely to satisfy a numeric threshold.
+- **Anti-Goodhart Clause on All Size Budgets (`RFC-001-LOSSLESS-MODULAR-DECOMPOSITION`):** When modifying code, documentation, or pull requests to comply with atomic size limits (`<= 150` / `<= 250` LOC for source files, `<= 2,500` / `<= 5,000` words for Markdown docs, or `<= 300` / `<= 750` changed lines for PRs), authors and AI agents **MUST NOT** truncate, delete nuance/examples/stated baselines, compress explanations into cryptic shorthand, or strip JSDoc/type clarity solely to satisfy a numeric threshold.
 - **Required Remedy — Break Out Into Linked Files:** Whenever legitimate domain substance outgrows a single file or changeset budget, preserve **100% of semantic meaning** by decomposing into cohesive, cross-linked files:
   - **Documentation:** Keep a scannable hub `README.md` with executive framing and extract deep reference contracts, walkthroughs, or annexes into dedicated spoke docs (`docs/<topic>.md`, `CONTRIBUTING.md`, numbered RFC sub-chapters) connected by clickable relative links and `Where to Go Next` footers.
   - **Source Code:** Extract cohesive single-responsibility sub-modules re-exported cleanly through a barrel `index.ts` so callers experience zero breaking changes while every module remains readable and self-documenting.
-  - **Pull Requests:** Slice multi-concern work into dependency-ordered atomic PRs rather than dropping tests, docs, or edge-case handling to fit under `1,000` lines.
+  - **Pull Requests:** Slice multi-concern work into dependency-ordered atomic PRs rather than dropping tests, docs, or edge-case handling to fit under `750` lines.
 - Only prune genuine duplication or empty filler—never domain substance.
 
 ---
@@ -76,10 +76,18 @@
 | Metric | Before (Unbounded Docs & PRs) | After (`Section 15` Atomic Budgets) | Conservative Delta |
 | :--- | :--- | :--- | :--- |
 | **Single Markdown File Ceiling** | Up to `6,712` words (`16` files `> 2,500w`) | `<= 2,500w` soft / `<= 5,000w` hard | Faster cold-reader comprehension & lower AI token load (`Est. Pending Benchmark`) |
-| **Authored PR Diff Size** | `7/15` PRs `> 1,000` added lines (up to `+5,086`) | `<= 400` warn / `<= 1,000` hard (excl. lockfiles) | Shorter review latency & smaller rollback blast radius (`~40–90 eng-hrs/yr`, *Est. Pending Benchmark*) |
+| **Authored PR Diff Size** | `7/15` PRs `> 1,000` added lines (up to `+5,086`) | `<= 300` warn / `<= 750` hard (excl. lockfiles; `spa-app` warn `560`) | Shorter review latency & smaller rollback blast radius (`~40–90 eng-hrs/yr`, *Est. Pending Benchmark*) |
 
 > [!NOTE]
-> **Where *Not* to Adopt:** Do not artificially fragment a cohesive 2,600-word tutorial mid-example solely to chase a number, and never split a single breaking API rename across two unbuildable PRs—use `chore:large-diff-approved` when atomicity requires it.
+> **Where *Not* to Adopt:** Do not artificially fragment a cohesive tutorial mid-example solely to chase a number, and never split a single breaking API rename across two unbuildable PRs—use `chore:large-diff-approved` when atomicity requires it.
+
+---
+
+## 15.5 Atomic Task Engineering-Day Soft Cap (`SHOULD` — `RFC-001-ATOMIC-TASK-EFFORT-CAP`)
+
+- **Effort Cap & Vocabulary (`SHOULD`):** Estimate human effort before creating or accepting an atomic task using the planning heuristic **`~8` focused human engineer-hours = one engineering day** (`<= 0.5d`, `<= 1d`, `> 1d → split`). If an atomic task exceeds **one engineering day**, split it by default into cohesive, independently graspable, handoff-ready sub-issues under a parent epic/sub-issue structure; epics may remain estimate-optional. Re-estimate as understanding improves and use ranges when uncertain.
+- **Indivisible-Work Exception:** Only genuinely indivisible work—for example a single breaking schema/contract migration or an atomic cross-repo contract landing—may exceed the cap, with a written rationale, owner, and follow-up split/expiry plan. Never fragment work into unbuildable or semantically incoherent PRs merely to hit a number.
+- **Advisory & Anti-Ceremony Guardrails:** Treat this as a `SHOULD` planning trigger and **warn-first** checklist advisory—never a hard CI gate, false-precision numeric promise, or mandatory estimate on every backlog idea. Agents may propose sub-issue breakdowns but **MUST NOT** auto-split, close, or retitle existing tickets without explicit human approval; keep project-board effort labels/fields aligned with the schedule vocabulary and board rollout tracked in `#154`.
 
 ---
 
