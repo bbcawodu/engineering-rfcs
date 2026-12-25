@@ -27,17 +27,19 @@ Choose one of two clean operating patterns:
 
 ## 2. Deterministic End-of-Session Teardown
 
-When you finish a work session, stop idle local daemons cleanly so RAM and ports stay uncluttered:
+When you finish a work session, stop idle agent-owned daemons cleanly so RAM and ports stay uncluttered, following the durable contract in [`RFC-004 Section 4.8`](../rfcs/rfc-004/04b-workstation-and-reference-hygiene.md#48-workstation--dev-workflow-startupteardown-hygiene-should--rfc-004-workstation-teardown-hygiene):
 
 1. Exit your active interactive TUI (`Ctrl+C` or `/exit`).
 2. Confirm any open branches, PR links, and next steps are logged in `HANDOFF.md`.
-3. Run the local teardown helper (stops `ollama serve` and `opencode serve`; `gemini` CLI is stateless and exits automatically):
+3. Run your owning repo/tool/runbook's durable `status` → `teardown` contract (never an ephemeral `/tmp` script), stopping only daemons you intentionally started and failing safely. Typical idempotent checks:
 
 ```bash
-/tmp/split.sh teardown
+pgrep -fl "opencode serve|ollama" || true
+opencode service stop 2>/dev/null || true
+# Stop ollama only if you intentionally started it for this session
 ```
 
-Both local daemons restart on demand on your next session via `/tmp/split.sh start` or a single `opencode run` call.
+Keep shell profiles minimal and single-source, never blindly kill unrelated processes or disable OS/security updaters, and treat local startup/process metrics as advisory only. `gemini` CLI is stateless and exits automatically; intentional daemons restart on demand next session.
 
 ---
 
@@ -52,6 +54,8 @@ Both local daemons restart on demand on your next session via `/tmp/split.sh sta
 ---
 
 ## 4. Mandatory Pre-Commit Verification
+
+For every new AI-assisted task, end the turn at **assign/claim ticket → concise plan → END TURN** and begin implementation only after a fresh explicit user directive approving that plan/ticket ([`RFC-004 Section 3.3`](../rfcs/rfc-004/README.md#33-human-accountability--irreversible-action-validation-gates-must)). Link concrete references with exact clickable Markdown links in responses, handoffs, and durable docs ([`RFC-004 Section 4.9`](../rfcs/rfc-004/04b-workstation-and-reference-hygiene.md#49-clickable-reference-hygiene-must--rfc-004-clickable-reference-hygiene)).
 
 Always verify manifest parity after any AI-assisted edit before opening a PR:
 

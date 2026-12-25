@@ -4,7 +4,7 @@
 
 **Sections 12 and 13 — Concrete Before/After refactors and binary PR/AI review checklist.**
 
-![RFC-001 v2.12](https://img.shields.io/badge/RFC--001-v2.12%20Active-0ea5e9.svg)
+![RFC-001 v2.19](https://img.shields.io/badge/RFC--001-v2.12%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Chapter](https://img.shields.io/badge/Chapter-05%20Checklist-22c55e.svg)
 
@@ -104,6 +104,9 @@ Use this binary checklist in every PR review, refactor plan, or AI agent prompt 
 - [ ] Deployable SPAs, demos, and cross-repo mirrors execute the **Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate ([Chapter 04: Section 10.12](./04b-ci-pipelines-and-scorecard.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must))**: post-merge `main` gate green, `<origin>/version.json` SHA parity polling matched, deep-link HTML fallback verified, and live headless Chromium smoke passed (`0` console/page errors, `0` HTTP `>= 400` assets, hydrated DOM, `0px` desktop/mobile overflow, interactive probes green).
 - [ ] Tracked issues advance through the **Deterministic 5-State Ticket Delivery Lifecycle FSM ([Chapter 04: Section 10.12.5](./04b-ci-pipelines-and-scorecard.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must))**: strictly `1` active mutually exclusive CI-driven `delivery:*` label (`delivery:in-progress` → `delivery:merged-pending-prod` → `delivery:verification-failed` [auto-reopening `#N` + run URL] / `delivery:remediating` → `delivery:live-verified` with verified live URL or package version + commit SHA).
 - [ ] Ticket-first atomic issue created or claimed in the repository where the code lives **before** opening the PR and linked with `Closes #<N>` (or a human-applied narrow exemption for an urgent hotfix / infra or multi-repo slice tracked via `Refs #<N>`; agents never self-apply `chore:no-ticket`/`hotfix` to routine PRs).
+- [ ] Plan/ticket gate honored for new agent tasks: assign/claim ticket → concise plan → **END TURN**; implementation began only after a fresh explicit user directive approving that plan/ticket (`RFC-004 Section 3.3`).
+- [ ] Clickable references used for issues/PRs, files, RFC sections, commits, and URLs in responses/handoffs/durable docs; no bare `#N` or fabricated links (`RFC-004 Section 4.9`).
+- [ ] Workstation hygiene respected: minimal single-source profiles, intentional bounded daemons, durable `status`/`teardown` contract outside `/tmp`, local advisory metrics only (`RFC-004 Section 4.8`).
 
 ### Invariant Governance, Efficiency Heuristics & Granular Repo Sync ([Overview Section 14.1](./README.md#141-active-amendment-v25-invariant-based-governance-predicate-calibration-post-departure-guardrails--granular-repo-sync))
 - [ ] Every newly introduced rule explicitly declares whether it is a **Hard Structural Invariant (`MUST`, mechanically verified)**, a **Soft Heuristic (`SHOULD`, cohesion/efficiency review trigger)**, or **Provisional** (preventing Goodhart's Law and premature `0 → 1` lock-in).
