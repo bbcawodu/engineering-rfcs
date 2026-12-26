@@ -1,0 +1,38 @@
+<div align="center">
+
+# Post-Mortem & Goodhart Audit Directory
+
+**Blameless incident analyses and CI-blind escape remediations (`RFC-004 §4.5`) tracing green-proxy gaps to upstream invariant fixes.**
+
+[![RFC-004 §4.5](https://img.shields.io/badge/RFC--004-Section%204.5-0ea5e9.svg)](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)
+[![Template](https://img.shields.io/badge/Template-POST__MORTEM-6366f1.svg)](./POST_MORTEM_TEMPLATE.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
+
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📄 Template →**](./POST_MORTEM_TEMPLATE.md) &nbsp;·&nbsp; [**📑 Index →**](#recorded-post-mortems) &nbsp;·&nbsp; [**🤖 RFC-004 →**](../../rfcs/rfc-004/README.md)
+
+</div>
+
+---
+
+## Recorded Post-Mortems
+
+| ID | Summary | Source |
+| :--- | :--- | :--- |
+| **Template** | Standard blameless Goodhart & CI-blind escape template | [POST_MORTEM_TEMPLATE.md](./POST_MORTEM_TEMPLATE.md) |
+| **PM-001** | UI styling & slider regression wave | [PM-001](./PM-001-ui-styling-and-slider-regression-wave.md) |
+| **PM-002** | Model-switch context loss & truncation | [PM-002](./PM-002-model-switch-context-loss.md) |
+| **PM-003** | Multi-endpoint PR visual-evidence escape | [PM-003](./PM-003-multi-endpoint-pr-visual-evidence-escape.md) |
+| **PM-004** | Canonical root mirror & repo hygiene drift | [PM-004](./PM-004-canonical-root-mirror-and-repo-hygiene-drift.md) |
+| **PM-005** | Authenticated SaaS UI drift & CDN negative cache | [PM-005](./PM-005-authenticated-saas-console-ui-drift-and-cdn-negative-cache.md) |
+| **PM-006** | Downstream shell drift & custom-domain ACME window | [PM-006](./PM-006-downstream-shell-drift-and-custom-domain-www-acme-window.md) |
+| **PM-007** | Inferred merge consent & rollout gate bypass | [PM-007](./PM-007-inferred-merge-consent-and-rollout-gate-bypass.md) |
+| **PM-008** | Ticketless PR drift & blanket exemption | [PM-008](./PM-008-ticketless-pr-drift-and-blanket-exemption.md) |
+| **PM-009** | External identity claims, composition root & post-merge audit | [PM-009](./PM-009-external-identity-claims-composition-root-and-post-merge-audit.md) |
+| **PM-010** | Recurring missing visual evidence on dependency bumps | [PM-010](./PM-010-recurring-missing-visual-evidence-dependency-bumps.md) |
+
+---
+
+## Where to Go Next
+
+- **Author a New Post-Mortem:** Start from [POST_MORTEM_TEMPLATE.md](./POST_MORTEM_TEMPLATE.md).
+- **Review Invariant Policy:** Read [RFC-004 §4.5](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence).

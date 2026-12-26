@@ -240,7 +240,7 @@ Across **all** language ecosystems, **strongly prefer statically/strongly typed 
 
 | Ecosystem | Strongly-Typed-First Default (`SHOULD`) | Narrowly Scoped Exceptions |
 | :--- | :--- | :--- |
-| **JavaScript / Node.js** | Strict erasable TypeScript (`*.ts`, including `scripts/*.ts` run natively on Node `>= 22.18` via built-in type-stripping with zero build step and checked by `npm run typecheck`, zero `: any` / `as any` / `@ts-*` escapes). | Thin `package.json#bin` entry shims where Node's loader requires a JS entrypoint (e.g., `bin/cli.mjs` delegating to compiled `dist/`), or third-party config files whose loader cannot consume `.ts`. |
+| **JavaScript / Node.js** | Strict erasable TypeScript (`*.ts`, including `scripts/*.ts` run natively on Node `>= 22.18` via built-in type-stripping with zero build step and checked by `npm run typecheck`, zero `: any` / `as any` / `@ts-*` escapes). Unnecessary `.js`, `.mjs`, and `.cjs` files are prohibited; every retained JS file MUST be strictly necessary with a documented rationale (`RFC-001-STRONGLY-TYPED-FIRST`). | Thin `package.json#bin` entry shims where Node's loader requires a JS entrypoint (e.g., `bin/cli.mjs` delegating to compiled `dist/`), or third-party config/legacy adapters whose loader genuinely cannot consume `.ts`. |
 | **Python** | Full PEP 484/604 static type annotations (`from __future__ import annotations`, explicit parameter & return types, `dataclass` / `TypedDict` / `Protocol`), checked via `mypy --strict` or `pyright`. | Throwaway interactive notebooks or `< 25` line one-off scratch snippets outside shared repositories. |
 | **Shell / Ops Automation** | Replace untyped Bash/zsh with typed TypeScript, Python (strictly annotated), Go, or Rust CLIs as soon as logic exceeds simple command chaining (`> ~30` lines, or any JSON parsing, branching, retries, or network API calls). | Thin `<= 30`-line wrapper scripts purely chaining CLI invocations or setting environment/PATH plumbing. |
 | **General Cross-Stack Rule** | Whenever a strongly typed option is practical with zero/minimal friction, default to it so contract bugs fail at compile/typecheck time rather than in CI or production. | Legacy runtimes unable to support strict typing (e.g., Node `< 22.18` without a build step) or disposable `< 2 week` spikes. |
@@ -253,6 +253,11 @@ CI runners, clean checkouts, and external contributors clone one repository at a
 #### Normative Rule (`MUST`)
 * Authored scripts, build/test configurations, CI workflows, and source modules **MUST NOT** reference sibling repositories via relative parent-directory traversal (`../<sibling-repo>/...`, `../../<sibling-repo>/...`) or workstation-specific home paths (`/Users/...`, `/home/...`, `C:\Users\...`).
 * **Cross-Repo CLI Execution (`MUST`):** Invoke shared tooling exclusively via declared `devDependencies`/`dependencies` and package-resolved binaries (`npx @scope/cli`, `npm exec`, or `./node_modules/.bin/<cli>`), backed by an injectable npm registry when consuming pre-release or private builds.
+
+### 7.9 Runtime Version Floor & Latest Feasible Versions (`SHOULD` — `RFC-001-RUNTIME-VERSION-FLOOR-AND-LATEST`)
+
+* **Single-Source Committed Floor (`SHOULD`):** Every managed repository **SHOULD** declare its minimum runtime version consistently in `.nvmrc` and `package.json#engines` (or matching toolchain manifest) rather than relying on developer-local globals.
+* **Latest Feasible Baseline With Constrained-Device Exceptions (`SHOULD`):** Workspaces and dependencies **SHOULD** track the latest feasible LTS/stable runtime and package versions unless pinned to an older target by a documented compatibility constraint (such as Smart TV ES2017 / legacy WebView caps or AWS Lambda runtime support windows) with owner and review cadence.
 * **Allowed Narrow Exceptions:** Checked-in test fixtures (`__tests__/`, `tests/`, `__fixtures__/`), historical post-mortems/changelogs, or explicit repository-level `lint.siblingPaths.allowedFiles` allowlist entries reviewed with a documented reason (for example, local workstation installer scripts).
 
 ```ts
