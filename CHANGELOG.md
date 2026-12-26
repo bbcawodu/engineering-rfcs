@@ -13,6 +13,17 @@
 
 ---
 
+## `v2.40` — Human-Visible Message Channel for Plans, Progress, Provenance & Approvals
+
+**Manifest:** `78` active rules (no new rule IDs; rubrics tightened for `RFC-004-PLAN-TICKET-GATE` and `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`; RFC-004 `v1.10 → v1.11`; `15` aliases unchanged; schema `1.1`).
+
+- **Problem:** RFC-004 §4.11 and §3.3 required progress updates, provenance, and a concise plan, but did not state that the assistant's user-visible message is the only channel the human is guaranteed to see. In harnesses where tool calls, command output, diffs, and file writes are invisible to the user, an agent could inspect/claim tickets, edit `HANDOFF.md`, run commands, and end on a tool call while the human saw neither the plan nor the evidence. The manifest rubric also conflicted with §3.3 on claim-before-plan timing.
+- **Amended [`RFC-004 Section 4.11`](./rfcs/rfc-004/04c-agent-instructions-observability-and-tooling.md#411-minimal-agent-progress-observability--pedagogical-narration-floor-should--rfc-004-progress-observability-and-pedagogy):** Added the `MUST` **Human-Visible Channel Default** (assume tool calls/output/diffs/file writes are invisible unless the harness contract explicitly guarantees otherwise; plans, checkpoints, `Commands/Method`, verification results, blockers, and approval questions MUST appear in the user-visible response; file/tool-log-only compliance does not count; valid/invalid examples) and tightened Goodhart/progress wording so observable evidence cannot remain only in invisible logs.
+- **Amended [`RFC-004 Section 3.3`](./rfcs/rfc-004/README.md#33-human-accountability--irreversible-action-validation-gates-must):** Clarified that the concise Plan/Ticket Gate plan and explicit approval question MUST be in the user-visible message; writing to `HANDOFF.md` or another file persists the plan but does not satisfy it. Reconciled sequence: plan (unassigned) → END TURN with user-visible approval question → after approval assign/claim → implement.
+- **Manifest v2.40:** updated `RFC-004-PLAN-TICKET-GATE` (fixed claim-before-plan conflict) and `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY` rubrics/why/fixSuggestion; RFC-004 `v1.10 → v1.11`; synced README/AGENTS/CONTRIBUTING/CODEBASE_TOUR/docs/llms/checklist references; 78 rules and 15 aliases unchanged; no tag/pin fan-out without fresh approval.
+
+---
+
 ## `v2.39` — Persisted Merge-Queue/Local-Install Tail Gates & Method Provenance Handoff Gates
 
 **Manifest:** `78` active rules (no new rule IDs; rubrics tightened for `RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES`, `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`, and `RFC-006-SINGLE-SOURCE-ADAPTERS`; RFC-004 `v1.9 → v1.10`, RFC-006 `v1.1 → v1.2`; `15` aliases unchanged; schema `1.1`).
