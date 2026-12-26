@@ -19,6 +19,7 @@
 
 - **Problem:** Progress/provenance rules required checkpoints and `Commands/Method`, but the exact output shape varied across tools: checkpoints did not consistently show the command(s) being run, why they were run, the result/evidence, and the next step, nor a completion end-state summary (changes, verification, remaining approvals/gaps).
 - **Amended [`RFC-004 Section 4.11`](./rfcs/rfc-004/04c-agent-instructions-observability-and-tooling.md#411-minimal-agent-progress-observability--pedagogical-narration-floor-should--rfc-004-progress-observability-and-pedagogy):** added the `MUST` **Visible Work-Log Baseline** for multi-step work—at each meaningful checkpoint state checkpoint/phase, **Running** commands + **Why**, **Result/evidence**, **Next**; at completion provide end-state summary; concise, omit raw logs/secrets/hidden reasoning; exempt trivial single-step reads; added valid/invalid examples.
+- **Script-link rule:** interpreter/script invocations require a clickable link to the executed script file plus a short summary of what it does (persisted scripts, not opaque heredocs).
 - **Manifest v2.41:** updated `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY` rubric/why/fixSuggestion and docUrl to `v2.41`; synced README/AGENTS/CONTRIBUTING/CODEBASE_TOUR/docs/llms/checklist/changelog references; 78 rules/15 aliases unchanged; no tag/pin fan-out without fresh approval.
 
 ---
