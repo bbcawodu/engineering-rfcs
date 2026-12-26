@@ -147,14 +147,9 @@ flowchart LR
 - **Provider-Derived Claims (`MUST` — `RFC-004-EXTERNAL-CLAIM-VALIDATION`):** External identity/protocol claims (`OIDC sub`/`aud`, cloud trust principals, registry metadata) **MUST** be derived from or validated against provider configuration or live provider metadata (e.g., GitHub `actions/oidc/customization/sub`, live STS/OIDC discovery, registry metadata) rather than assumed legacy formats. Where immutable and legacy formats can both occur, synthesize the format required by the target repository/account (pass numeric repository/owner IDs explicitly, validate numeric shape) and test the assumed subject against provider metadata during planning or a non-blocking preflight.
 - **Evidence & Failure Mode:** A pre-merge green IAM assertion that only re-checks the code's own assumed string is not proof; record whether the repository requires immutable subject claims before wiring trust policies, and stop/report if live STS rejects a token rather than weakening trust to wildcard subjects.
 
-### 3.10 Portable PDF Alongside Markdown (`MUST` — `RFC-004-PORTABLE-PDF-ALONGSIDE-MARKDOWN`)
+### 3.10 Clean-Room Behavioral Invariant Verification (`MUST` — `RFC-004-CLEAN-ROOM-INVARIANT-VERIFICATION`)
 
-- **Sibling PDF Contract (`MUST`):** Whenever an agent creates a new Markdown document (inside a Git repository or in an ad-hoc non-repo directory such as Desktop) or edits an existing Markdown file whose portable `.pdf` companion belongs alongside it, the agent **MUST** emit or refresh the sibling `.pdf` using the `markdown-to-pdf-docs` skill (`md_to_pdf.py` / headless Chromium print-CSS renderer) before declaring the task complete (inside Git, emit the sibling `.pdf` or configured `dist-docs/` PDF artifact and never commit ad-hoc binary clutter when the repo explicitly excludes binaries).
-- **Direct Link & Zero Fabrication:** Present clickable links to both the Markdown file and its generated sibling `.pdf` cleanly flush-left in the user-visible response; never claim a `.pdf` was generated without observing exit code `0` and verifying the file on disk.
-
-### 3.11 Clean-Room Behavioral Invariant Verification (`MUST` — `RFC-004-CLEAN-ROOM-INVARIANT-VERIFICATION`)
-
-- **No Prose-Only Behavioral Rules (`MUST`):** Promoting or hardening any cross-harness agent behavior invariant (`plan gate`, `progress checkpoints`, `sibling PDF`, or global context install) **MUST** ship alongside an automated clean-room transfer regression test in the owning tooling package verifying installed L0 adapters, global modules, skills, and rule resolution from an empty non-repository working directory (plus opt-in dual-mode live harness smoke evaluation).
+- **No Prose-Only Behavioral Rules (`MUST`):** Promoting or hardening any cross-harness agent behavior invariant (`plan gate`, `progress checkpoints`, or global context install) **MUST** ship alongside an automated clean-room transfer regression test in the owning tooling package verifying installed L0 adapters, global modules, skills, and rule resolution from an empty non-repository working directory (plus opt-in dual-mode live harness smoke evaluation).
 - **Rationale:** Prose updates alone can pass repo-local unit tests while failing completely when invoked from an empty non-repo folder (such as Desktop).
 
 ### 4. Tier 2 Soft Heuristics (`SHOULD` — Strong Defaults)
