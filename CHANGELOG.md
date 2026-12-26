@@ -5,11 +5,25 @@
 **Versioned release history for pinned downstream CI manifest tags (`--ref v2.6` → `v2.7` → `v2.8` → `v2.9` → `v2.10` → `v2.11` → `v2.12` → `v2.13` → `v2.14` → `v2.15` → `v2.16` → `v2.17` → `v2.18` → `v2.19` → `v2.20` → `v2.21` → `v2.22` → `v2.23`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Latest Manifest: v2.38](https://img.shields.io/badge/Manifest-v2.38%20(78%20Rules)-22c55e.svg)](#v238--invariant-wave-rule-consolidation--new-tab-documentation-links)
+[![Latest Manifest: v2.39](https://img.shields.io/badge/Manifest-v2.39%20(78%20Rules)-22c55e.svg)](#v239--persisted-merge-queuelocal-install-tail-gates--method-provenance-handoff-gates)
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**🤖 RFC-004 →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005 →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md)
 
 </div>
+
+---
+
+## `v2.39` — Persisted Merge-Queue/Local-Install Tail Gates & Method Provenance Handoff Gates
+
+**Manifest:** `78` active rules (no new rule IDs; rubrics tightened for `RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES`, `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`, and `RFC-006-SINGLE-SOURCE-ADAPTERS`; RFC-004 `v1.9 → v1.10`, RFC-006 `v1.1 → v1.2`; `15` aliases unchanged; schema `1.1`).
+
+- **Problem:** The v2.38 pin fan-out reported multi-target PRs ready without persisting a dependency-ordered merge queue and omitted the approval-gated local install/installed-state verification tail step; derived ranking answers omitted progress checkpoints and observable method/command provenance—even with the rules loaded in context. No deterministic gate validated either artifact.
+- **Amended [`RFC-004 Section 4.10`](./rfcs/rfc-004/04c-agent-instructions-observability-and-tooling.md#410-explicit-executable-instructions-ordered-handoffs--safe-merge-queues-should--rfc-004-explicit-instructions-and-merge-queues):** Added the queue-before-ready handoff gate (persist the ordered queue in the canonical handoff artifact before reporting multi-target fan-out ready; minimal pre-handoff checklist; valid/invalid examples; anti-ceremony exemptions) and the local-propagation tail gate (after pin/context fan-out merges and exact-SHA checks pass, run `install:local` when a workstation is in scope or report it pending approval, then verify installed copies match canonical output).
+- **Amended [`RFC-004 Section 4.11`](./rfcs/rfc-004/04c-agent-instructions-observability-and-tooling.md#411-minimal-agent-progress-observability--pedagogical-narration-floor-should--rfc-004-progress-observability-and-pedagogy):** Added the Method & Command Provenance clause for derived answers, rankings, audits, diagnostics, verification claims, and handoffs (`Commands/Method`, `Progress/Checkpoints`), with valid/invalid examples and preserved observable-only/no-hidden-reasoning/anti-ceremony guardrails.
+- **Amended [`RFC-006 Section 1.3`](./rfcs/rfc-006/01-context-pack-schema.md#13-single-source-adapters--version-pins-should):** Defined the full `source → generated dist/* → installed workstation adapters/skills/hooks` chain and deterministic local installed-state verification (`npm run install:check`) that never fails remote CI without a workstation.
+- **Governance tooling (platform):** One offline deterministic handoff artifact gate (`validateHandoffArtifacts` exported from governance; CLI surface `build-once-agentic context handoff --check <path> --require all|merge-queue|provenance` / `--template`) with semantic valid/invalid fixture tests; PR-body `Merge Queue` / `Commands/Method` / `Progress/Checkpoints` sections context-triggered via `changesetPolicy.conditionalPrBodySections`, rendered dynamically by `render-checklist`, and enforced by `check-changeset` only when changed files/labels match (no always-present PR-template fields); `ai-context` folds installed-state drift into `install.ts --check` (`npm run install:check`).
+- **Personal context:** `ai-context` personal sources updated and generated `dist/*` regenerated; tag/pin fan-out remains fresh-approval-gated (`#142`). No tag/pin fan-out occurred with this manifest update.
+- **Rollout companions:** [Platform#214](https://github.com/build-once-spa/Build-Once-SPA-Platform/issues/214), [Platform#215](https://github.com/build-once-spa/Build-Once-SPA-Platform/issues/215).
 
 ---
 

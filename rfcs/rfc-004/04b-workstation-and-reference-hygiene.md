@@ -4,7 +4,7 @@
 
 **Sections 4.8–4.9 — Durable workstation startup/teardown hygiene with local advisory metrics, and clickable exact-reference hygiene across responses, handoffs, and durable docs.**
 
-[![RFC-004 v1.9](https://img.shields.io/badge/RFC--004-v1.9%20Active-0ea5e9.svg)](./README.md)
+[![RFC-004 v1.10](https://img.shields.io/badge/RFC--004-v1.10%20Active-0ea5e9.svg)](./README.md)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#48-workstation--dev-workflow-startupteardown-hygiene-should--rfc-004-workstation-teardown-hygiene)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 

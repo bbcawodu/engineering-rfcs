@@ -1,10 +1,10 @@
 <div align="center">
 
-# RFC-006: Portable Agentic Context, Model-Switch Continuity, AI Cost Efficiency & Human-Agent Collaboration (v1.1)
+# RFC-006: Portable Agentic Context, Model-Switch Continuity, AI Cost Efficiency & Human-Agent Collaboration (v1.2)
 
 **Problem-first specification governing project development, personal development, and the agentic workflow itself — one layered context pack, generated vendor adapters, a durable handoff ledger, an 11-dimension cost model, and a collaboration protocol so work survives model switches, `/compact` cycles, and parallel agents.**
 
-[![RFC-006 v1.1](https://img.shields.io/badge/RFC--006-v1.1%20Active-0ea5e9.svg)](#1-problem-statement--requirement-map)
+[![RFC-006 v1.2](https://img.shields.io/badge/RFC--006-v1.2%20Active-0ea5e9.svg)](#1-problem-statement--requirement-map)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#4-tier-summary)
 [![Rules: 6 (6 SHOULD)](https://img.shields.io/badge/Rules-6%20SHOULD-22c55e.svg)](../../rules/rfc-manifest.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
@@ -19,10 +19,10 @@
 | :--- | :--- |
 | **RFC ID** | `RFC-006` |
 | **Author** | Bradley Awodu |
-| **Status** | Active Specification (`v1.1`) — all RFC-006 rules `SHOULD`; assignment-at-work-start semantics aligned with `RFC-001` / `RFC-004` |
+| **Status** | Active Specification (`v1.2`) — all RFC-006 rules `SHOULD`; assignment-at-work-start semantics aligned with `RFC-001` / `RFC-004` |
 | **Scope** | **Project development** (repos, CI, releases), **personal development** (the individual's learning loop and sustainable pace), and **the agentic workflow itself** (agents, models, handoffs, cost) |
 | **Enforcement** | [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-006-*`), `@build-once-spa/governance` (`context init\|sync\|check\|handoff`), generated `AGENTS.md` |
-| **Companion** | [`RFC-004`](../rfc-004/README.md) (AI governance, `v1.9`) and [`PM-002`](../../docs/post-mortems/PM-002-model-switch-context-loss.md) |
+| **Companion** | [`RFC-004`](../rfc-004/README.md) (AI governance, `v1.10`) and [`PM-002`](../../docs/post-mortems/PM-002-model-switch-context-loss.md) |
 
 ### Key Terms (Formal & Plain-Language Guide)
 
@@ -93,7 +93,7 @@ flowchart LR
 
 ## 4. Tier Summary
 
-| Rule ID | Tier (v1.1) | Section | Planned |
+| Rule ID | Tier (v1.2) | Section | Planned |
 | :--- | :---: | :---: | :--- |
 | `RFC-006-CONTEXT-BUDGET` | `SHOULD` | [1](./01-context-pack-schema.md) | stays `SHOULD` |
 | `RFC-006-SINGLE-SOURCE-ADAPTERS` | `SHOULD` | [1](./01-context-pack-schema.md) | stays `SHOULD` (also covers manifest-pinned RFC versions) |

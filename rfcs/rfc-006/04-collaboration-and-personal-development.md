@@ -4,7 +4,7 @@
 
 **Claims for parallel agents, a standard handoff/handback format, AI-PR review etiquette, external-collaborator onboarding, human ownership of irreversible actions, and the personal-development loop.**
 
-[![RFC-006 v1.1](https://img.shields.io/badge/RFC--006-v1.1%20Section%204-0ea5e9.svg)](./README.md)
+[![RFC-006 v1.2](https://img.shields.io/badge/RFC--006-v1.2%20Section%204-0ea5e9.svg)](./README.md)
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#44-rule-mapping)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
