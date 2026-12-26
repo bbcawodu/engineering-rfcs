@@ -13,6 +13,16 @@
 
 ---
 
+## `v2.41` — Visible Work-Log Baseline Across Agentic Tools
+
+**Manifest:** `78` active rules (no new rule IDs; rubric tightened for `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`; RFC-004 `v1.11 → v1.12`; `15` aliases unchanged; schema `1.1`).
+
+- **Problem:** Progress/provenance rules required checkpoints and `Commands/Method`, but the exact output shape varied across tools: checkpoints did not consistently show the command(s) being run, why they were run, the result/evidence, and the next step, nor a completion end-state summary (changes, verification, remaining approvals/gaps).
+- **Amended [`RFC-004 Section 4.11`](./rfcs/rfc-004/04c-agent-instructions-observability-and-tooling.md#411-minimal-agent-progress-observability--pedagogical-narration-floor-should--rfc-004-progress-observability-and-pedagogy):** added the `MUST` **Visible Work-Log Baseline** for multi-step work—at each meaningful checkpoint state checkpoint/phase, **Running** commands + **Why**, **Result/evidence**, **Next**; at completion provide end-state summary; concise, omit raw logs/secrets/hidden reasoning; exempt trivial single-step reads; added valid/invalid examples.
+- **Manifest v2.41:** updated `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY` rubric/why/fixSuggestion and docUrl to `v2.41`; synced README/AGENTS/CONTRIBUTING/CODEBASE_TOUR/docs/llms/checklist/changelog references; 78 rules/15 aliases unchanged; no tag/pin fan-out without fresh approval.
+
+---
+
 ## `v2.40` — Human-Visible Message Channel for Plans, Progress, Provenance & Approvals
 
 **Manifest:** `78` active rules (no new rule IDs; rubrics tightened for `RFC-004-PLAN-TICKET-GATE` and `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`; RFC-004 `v1.10 → v1.11`; `15` aliases unchanged; schema `1.1`).
