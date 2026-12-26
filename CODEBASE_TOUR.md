@@ -5,7 +5,7 @@
 **A 15-minute guided map of all 7 active RFC suites, the 78-rule executable manifest, post-mortem ratchets, and automated CI gates.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Manifest: v2.41 (78 Rules)](https://img.shields.io/badge/Manifest-v2.41%20(78%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
+[![Manifest: v2.42 (78 Rules)](https://img.shields.io/badge/Manifest-v2.42%20(78%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
 [![Active RFCs: 7](https://img.shields.io/badge/Active%20RFCs-7-22c55e.svg)](./README.md)
 
 **Jump to:** &nbsp; [**📖 README →**](./README.md) &nbsp;·&nbsp; [**📚 Docs Hub →**](./docs/README.md) &nbsp;·&nbsp; [**🤖 AI Playbook →**](./docs/how-to/ai-assisted-development.md) &nbsp;·&nbsp; [**📘 Manifest Contract →**](./docs/reference/rfc-manifest-and-engine-contract.md)
@@ -19,7 +19,7 @@
 | Directory / File | Role | Start Here |
 | :--- | :--- | :--- |
 | `rfcs/rfc-001/` .. `rfcs/rfc-007/` | Normative problem-first specifications across coding, delivery, security, AI, UX, context, and control planes | [RFC-001 Hub](./rfcs/rfc-001/README.md) · [RFC-007 Hub](./rfcs/rfc-007/README.md) |
-| `rules/rfc-manifest.json` | Machine-readable registry of `78` executable rules pinned at `v2.41` | [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) |
+| `rules/rfc-manifest.json` | Machine-readable registry of `78` executable rules pinned at `v2.42` | [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) |
 | `scripts/verify-manifest-parity.mjs` | Zero-dependency Node script enforcing schema validity and `FM-5` RFC-to-manifest parity | [`verify-manifest-parity.mjs`](./scripts/verify-manifest-parity.mjs) |
 | `docs/post-mortems/` | Real operational failure analyses (`PM-001` through `PM-010`) and reusable template | [PM-010](./docs/post-mortems/PM-010-recurring-missing-visual-evidence-dependency-bumps.md) |
 | `docs/TECH_STACK_ONBOARDING.md` | Cross-stack onboarding reference for new engineers | [Tech Stack Onboarding](./docs/TECH_STACK_ONBOARDING.md) |

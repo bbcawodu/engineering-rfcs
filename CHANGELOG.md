@@ -13,6 +13,16 @@
 
 ---
 
+## `v2.42` — Pre-Execution Plan Step Summary
+
+**Manifest:** `78` active rules (no new rule IDs; rubrics tightened for `RFC-004-PLAN-TICKET-GATE` and `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`; RFC-004 `v1.12 → v1.13`; `15` aliases unchanged; schema `1.1`).
+
+- **Problem:** The plan/ticket gate required a concise plan + approval question, and the work-log baseline required checkpoint updates, but neither required a user-visible summary of every planned step before execution began. Agents could start tool calls after planning with only a high-level plan, leaving the human unable to see the full intended sequence before actions ran.
+- **Amended [`RFC-004 Section 3.3`](./rfcs/rfc-004/README.md#33-human-accountability--irreversible-action-validation-gates-must) and [`Section 4.11`](./rfcs/rfc-004/04c-agent-instructions-observability-and-tooling.md#411-minimal-agent-progress-observability--pedagogical-narration-floor-should--rfc-004-progress-observability-and-pedagogy):** added the `MUST` **Pre-Execution Plan Step Summary**—once planning completes and before the first execution action, the user-visible gate response MUST include a concise, semi-detailed ordered bullet list of all planned steps (targets, prerequisites, verification/stop conditions, expected outputs); no tool call, branch, code edit, or mutation may occur before the summary is shown; if the plan materially changes, post an updated summary before the next action; trivial single-step reads are exempt and the summary stays proportional.
+- **Manifest v2.42:** updated `RFC-004-PLAN-TICKET-GATE` and `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY` rubric/why/fixSuggestion and docUrls to `v2.42`; synced README/AGENTS/CONTRIBUTING/CODEBASE_TOUR/docs/llms/checklist/changelog references; 78 rules/15 aliases unchanged; no tag/pin fan-out without fresh approval.
+
+---
+
 ## `v2.41` — Visible Work-Log Baseline Across Agentic Tools
 
 **Manifest:** `78` active rules (no new rule IDs; rubric tightened for `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`; RFC-004 `v1.11 → v1.12`; `15` aliases unchanged; schema `1.1`).
