@@ -13,6 +13,15 @@
 
 ---
 
+## Unreleased — No Hardcoded Sibling-Repository Paths (`RFC-001 §7.8`, `#93`)
+
+**Manifest:** `79` active rules (added `RFC-001-NO-SIBLING-REPO-PATHS`; `15` aliases unchanged; schema `1.1`). Release tag remains at `v2.42` until a human-approved release tag is cut.
+
+- **Problem:** Authored scripts, configs, and CI workflows that reference sibling checkouts via `../<sibling>/...` or workstation-specific home paths pass locally by accident and fail on clean CI clones while bypassing published package binaries.
+- **Amended [`RFC-001 Section 7.8`](./rfcs/rfc-001/03-readability-and-conventions.md#78-no-hardcoded-sibling-repository-paths--package-resolved-clis-must) and [`Chapter 05 Checklist`](./rfcs/rfc-001/05-checklist-and-anti-patterns.md#granularity-topology-naming--control-flow):** Added the `MUST` ban on hardcoded relative/workstation sibling-repository paths in favor of declared dependencies and package-resolved binaries (`npx @scope/cli`), paired with explicit `lint.siblingPaths.allowedFiles` exceptions for approved local scripts.
+
+---
+
 ## `v2.42` — Pre-Execution Plan Step Summary
 
 **Manifest:** `78` active rules (no new rule IDs; rubrics tightened for `RFC-004-PLAN-TICKET-GATE` and `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`; RFC-004 `v1.12 → v1.13`; `15` aliases unchanged; schema `1.1`).

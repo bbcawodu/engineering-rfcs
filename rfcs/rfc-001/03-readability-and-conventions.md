@@ -245,6 +245,24 @@ Across **all** language ecosystems, **strongly prefer statically/strongly typed 
 | **Shell / Ops Automation** | Replace untyped Bash/zsh with typed TypeScript, Python (strictly annotated), Go, or Rust CLIs as soon as logic exceeds simple command chaining (`> ~30` lines, or any JSON parsing, branching, retries, or network API calls). | Thin `<= 30`-line wrapper scripts purely chaining CLI invocations or setting environment/PATH plumbing. |
 | **General Cross-Stack Rule** | Whenever a strongly typed option is practical with zero/minimal friction, default to it so contract bugs fail at compile/typecheck time rather than in CI or production. | Legacy runtimes unable to support strict typing (e.g., Node `< 22.18` without a build step) or disposable `< 2 week` spikes. |
 
+### 7.8 No Hardcoded Sibling-Repository Paths & Package-Resolved CLIs (`MUST`)
+
+#### Problem Statement
+CI runners, clean checkouts, and external contributors clone one repository at a time rather than a developer's local parent workspace folder. Authored scripts, config files, and GitHub/GitLab workflow definitions that invoke executables or import assets through hardcoded relative sibling traversal (`../sibling-platform-repo/packages/cli/bin/cli.mjs`) or workstation-specific absolute paths (`/Users/<user>/.../sibling-repo`) pass locally by accident and fail immediately in CI or on any other machine while bypassing published package contracts.
+
+#### Normative Rule (`MUST`)
+* Authored scripts, build/test configurations, CI workflows, and source modules **MUST NOT** reference sibling repositories via relative parent-directory traversal (`../<sibling-repo>/...`, `../../<sibling-repo>/...`) or workstation-specific home paths (`/Users/...`, `/home/...`, `C:\Users\...`).
+* **Cross-Repo CLI Execution (`MUST`):** Invoke shared tooling exclusively via declared `devDependencies`/`dependencies` and package-resolved binaries (`npx @scope/cli`, `npm exec`, or `./node_modules/.bin/<cli>`), backed by an injectable npm registry when consuming pre-release or private builds.
+* **Allowed Narrow Exceptions:** Checked-in test fixtures (`__tests__/`, `tests/`, `__fixtures__/`), historical post-mortems/changelogs, or explicit repository-level `lint.siblingPaths.allowedFiles` allowlist entries reviewed with a documented reason (for example, local workstation installer scripts).
+
+```ts
+// Non-compliant: assumes a sibling checkout next to this repo on disk
+execFileSync('node', ['../sibling-platform-repo/packages/cli/bin/cli.mjs', 'lint']);
+
+// Compliant: resolves the pinned package installed in node_modules
+execFileSync('npx', ['@scope/cli', 'lint']);
+```
+
 ---
 
 ## 8. Control Flow, State Invariants & Defensive Programming
