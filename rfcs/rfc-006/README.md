@@ -22,7 +22,7 @@
 | **Status** | Active Specification (`v1.2`) — all RFC-006 rules `SHOULD`; assignment-at-work-start semantics aligned with `RFC-001` / `RFC-004` |
 | **Scope** | **Project development** (repos, CI, releases), **personal development** (the individual's learning loop and sustainable pace), and **the agentic workflow itself** (agents, models, handoffs, cost) |
 | **Enforcement** | [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`RFC-006-*`), `@build-once-spa/governance` (`context init\|sync\|check\|handoff`), generated `AGENTS.md` |
-| **Companion** | [`RFC-004`](../rfc-004/README.md) (AI governance, `v1.11`) and [`PM-002`](../../docs/post-mortems/PM-002-model-switch-context-loss.md) |
+| **Companion** | [`RFC-004`](../rfc-004/README.md) (AI governance, `v1.12`) and [`PM-002`](../../docs/post-mortems/PM-002-model-switch-context-loss.md) |
 
 ### Key Terms (Formal & Plain-Language Guide)
 
