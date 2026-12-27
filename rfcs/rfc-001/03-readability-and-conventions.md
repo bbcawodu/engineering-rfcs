@@ -24,12 +24,20 @@ Full domain slices and backend services **SHOULD** follow the canonical director
 * **Filesystem-to-Package Bijection (`SHOULD` — Tier 2 Soft Heuristic; `MUST` for Multi-Package npm Repos):** Multi-package repositories publishing granular npm packages **MUST** mirror their exact published package graph directly on the filesystem via real npm workspaces (`packages/<pkg-dir>/package.json` + `packages/<pkg-dir>/src/`) rather than projecting virtual packages from a flat `src/` tree via build-time file-slicing or regex import-rewriting scripts. Every file path (e.g., `packages/ui-catalog/src/account/SbcAuthGate.ts`) then immediately declares its owning atomic package (`@openwebclient/ui-catalog`), enables native TypeScript dependency-boundary enforcement, and eliminates brittle source-map rewriting.
 * **True Publishable Package Roots (`MUST`):** Place a standalone `package.json`, `tsconfig.json`, and `README.md` at each workspace package root under `packages/<pkg>/`, and keep root `src/` (if retained for umbrella backward compatibility) strictly as thin re-export barrels.
 
+#### Feature / Domain-Level Type Modules (`types.ts` / `types/`) (`SHOULD`, Leaf Purity & Mutual Exclusion `MUST` — `RFC-001-DOMAIN-TYPE-MODULES`)
+* **Conditional Promotion Ladder (`SHOULD`):** Organize TypeScript domain interfaces and discriminated unions at any feature, slice, or layer folder level using three graduated tiers instead of ad-hoc `*Types.ts` filenames (e.g., `fooTypes.ts`):
+  1. **Inline (`0` shared exported types):** Pure styling, static presets, or a single private file-local helper type stay inline — never create empty boilerplate `types.ts` files.
+  2. **Single `<folder>/types.ts` (`<= 150 LOC`):** When a folder defines shared or exported domain contracts (e.g., consumed by `>= 2` sibling modules or part of its public barrel contract), declare them in `<folder>/types.ts` and re-export them from `<folder>/index.ts` (`export type { ... } from './types.ts';`).
+  3. **Domain `<folder>/types/` Directory (`> 150 LOC`):** When contracts outgrow `150` LOC or span distinct sub-domains, promote to `<folder>/types/<domain>.ts` + `<folder>/types/index.ts`, re-exported via parent `<folder>/index.ts`, and delete `<folder>/types.ts`.
+* **Mutual Exclusion (`MUST`):** Never keep both `<folder>/types.ts` and `<folder>/types/` in the same directory (`RFC-001-NO-SIBLING-SHIMS`).
+* **Leaf-Only Purity (`MUST`):** `types.ts` and `types/*.ts` **MUST** contain only `type`, `interface`, and `import type` declarations — zero runtime functions, executable constants, classes, or side effects — preventing circular runtime initialization and guaranteeing zero bundle overhead.
+
 #### A. Client Vertical-Slice / Feature Package Topology
 ```text
 <FeatureOrDomainSlice>/
 ├── index.ts                     # Public barrel or self-registering plugin factory (explicit exports)
 ├── package.json                 # Package boundary & explicit dependency manifest
-├── types/                       # (or types.ts if < 80 LOC) Interfaces, discriminated unions, profiles
+├── types/                       # (or types.ts <= 150 LOC; also at nested feature/layer folders declaring shared types)
 ├── enums.ts                     # Closed string/numeric enums (zero magic strings)
 ├── constants/                   # Immutable presets, defaults, keys, API URLs, capability profiles
 ├── state/                       # Initial state & safe no-op capability defaults

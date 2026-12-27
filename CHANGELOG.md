@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.47` — Feature & Domain-Level Type Modules (`RFC-001 §7.1`, `#103`)
+
+**Manifest:** `94` active rules (`28` mechanical / `66` semantic; `RFC-001-DOMAIN-TYPE-MODULES` added; `15` aliases unchanged; schema `1.1`).
+
+- **Updated [`RFC-001 Chapter 03 §7.1`](./rfcs/rfc-001/03-readability-and-conventions.md#feature--domain-level-type-modules-typests--types-should-leaf-purity--mutual-exclusion-must--rfc-001-domain-type-modules):** Specified the conditional feature/layer type module ladder (`inline` -> `<folder>/types.ts` `<= 150 LOC` -> `<folder>/types/` `> 150 LOC`), barrel re-exports, `*Types.ts` retirement, mutual exclusion (`types.ts` vs `types/`), and leaf-only purity (`MUST` — zero runtime code/side effects).
+- **Added manifest rule `RFC-001-DOMAIN-TYPE-MODULES`** (`tier: "SHOULD"`, `section: "§7.1"`).
+
+---
+
 ## `v2.46` — Promote Mechanical AST & Structural Compliance Rules
 
 **Manifest:** `93` active rules (`28` mechanical / `65` semantic, up from `17` / `84`; `RFC-001-NO-SIBLING-REPO-PATHS` & `RFC-001-STRONGLY-TYPED-FIRST` promoted from `semantic` to `ast`, plus `9` new mechanical `astRule` checks paired with `@build-once-spa/governance@0.18.0`; `15` aliases unchanged; schema `1.1`).
