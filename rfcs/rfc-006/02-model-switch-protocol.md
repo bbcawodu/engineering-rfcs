@@ -26,7 +26,7 @@
 
 ## 2.1 Session-Boundary Triggers (`SHOULD`)
 
-The ledger **SHOULD** be written or refreshed at each boundary:
+The ledger **SHOULD** be written or refreshed at each boundary **and whenever active work leaves the ledger > 24 hours stale between completed waves** (`RFC-006-HANDOFF-LEDGER`):
 
 | Trigger | Action |
 | :--- | :--- |

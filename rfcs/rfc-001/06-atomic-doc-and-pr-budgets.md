@@ -2,7 +2,7 @@
 
 # RFC-001 Chapter 06 — Atomic Markdown File & Pull Request Size Budgets
 
-**Section 15 (v2.20) — Cognitive-load ceilings for single Markdown documentation files (`<= 2,500` words soft / `<= 5,000` words hard), atomic GitHub Pull Requests (`warn 300` / `max 750` changed lines; `spa-app` preset warn `560`) and atomic tasks (`<= 1` engineering-day soft cap) so humans and AI agents maintain accurate mental models.**
+**Section 15 (v2.21) — Cognitive-load ceilings for single Markdown documentation files (`<= 1,750` words soft / `<= 3,500` words hard), atomic GitHub Pull Requests (`warn 300` / `max 750` changed lines; `spa-app` preset warn `560`) and atomic tasks (`<= 1` engineering-day soft cap), plus curated landing READMEs and living package-doc sync.**
 
 [![RFC-001 v2.20](https://img.shields.io/badge/RFC--001-v2.20%20Section%2015-0ea5e9.svg)](./README.md)
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#151-atomic-markdown-file-word-budget-should)
@@ -35,8 +35,8 @@
 
 ## 15.1 Atomic Markdown File Word Budget (`SHOULD`)
 
-- Individual authored Markdown files (`README.md`, `DEMO.md`, `CONTRIBUTING.md`, `docs/**/*.md`, `rfcs/**/*.md`) **SHOULD** stay at or below **`2,500` words** (soft target) and **SHOULD NOT** exceed **`5,000` words** (hard ceiling; enforced via `RFC-001-DOC-WORD-BUDGET` and `@build-once-spa/governance` `max-words` engine).
-- When a file approaches `2,500` words, split it into a concise hub `README.md` plus focused sub-chapters linked via clickable `Section N — Topic` anchors and **"Where to Go Next"** footers—preserving existing inbound anchors where backwards compatibility applies ([Chapter 03 — Section 7.4](./03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-should)).
+- Individual authored Markdown files (`README.md`, `DEMO.md`, `CONTRIBUTING.md`, `docs/**/*.md`, `rfcs/**/*.md`) **SHOULD** stay at or below **`1,750` words** (soft target, ~30% tighter than `2,500`) and **SHOULD NOT** exceed **`3,500` words** (hard ceiling, down from `5,000`; enforced via `RFC-001-DOC-WORD-BUDGET` and `@build-once-spa/governance` `max-words` engine; CLI default cutover tracked separately so existing docs split cleanly without surprise CI breakage).
+- When a file approaches `1,750` words, split it into a concise hub `README.md` plus focused sub-chapters linked via clickable `Section N — Topic` anchors and **"Where to Go Next"** footers—preserving existing inbound anchors where backwards compatibility applies ([Chapter 03 — Section 7.4](./03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-should)).
 - **Explicit Exemptions:** Append-only release histories (`CHANGELOG.md`), machine-generated API reference dumps (`dist-docs/`, `portable-knowledge.md`), archived snapshots (`archive/**`), and test fixtures.
 
 ---
@@ -60,7 +60,7 @@
 
 ## 15.3 Lossless Modular Decomposition Over Semantic Truncation (`SHOULD`)
 
-- **Anti-Goodhart Clause on All Size Budgets (`RFC-001-LOSSLESS-MODULAR-DECOMPOSITION`):** When modifying code, documentation, or pull requests to comply with atomic size limits (`<= 150` / `<= 250` LOC for source files, `<= 2,500` / `<= 5,000` words for Markdown docs, or `<= 300` / `<= 750` changed lines for PRs), authors and AI agents **MUST NOT** truncate, delete nuance/examples/stated baselines, compress explanations into cryptic shorthand, or strip JSDoc/type clarity solely to satisfy a numeric threshold.
+- **Anti-Goodhart Clause on All Size Budgets (`RFC-001-LOSSLESS-MODULAR-DECOMPOSITION`):** When modifying code, documentation, or pull requests to comply with atomic size limits (`<= 150` / `<= 250` LOC for source files, `<= 1,750` / `<= 3,500` words for Markdown docs, or `<= 300` / `<= 750` changed lines for PRs), authors and AI agents **MUST NOT** truncate, delete nuance/examples/stated baselines, compress explanations into cryptic shorthand, or strip JSDoc/type clarity solely to satisfy a numeric threshold.
 - **Required Remedy — Break Out Into Linked Files:** Whenever legitimate domain substance outgrows a single file or changeset budget, preserve **100% of semantic meaning** by decomposing into cohesive, cross-linked files:
   - **Documentation:** Keep a scannable hub `README.md` with executive framing and extract deep reference contracts, walkthroughs, or annexes into dedicated spoke docs (`docs/<topic>.md`, `CONTRIBUTING.md`, numbered RFC sub-chapters) connected by clickable relative links and `Where to Go Next` footers.
   - **Source Code:** Extract cohesive single-responsibility sub-modules re-exported cleanly through a barrel `index.ts` so callers experience zero breaking changes while every module remains readable and self-documenting.
@@ -75,7 +75,7 @@
 
 | Metric | Before (Unbounded Docs & PRs) | After (`Section 15` Atomic Budgets) | Conservative Delta |
 | :--- | :--- | :--- | :--- |
-| **Single Markdown File Ceiling** | Up to `6,712` words (`16` files `> 2,500w`) | `<= 2,500w` soft / `<= 5,000w` hard | Faster cold-reader comprehension & lower AI token load (`Est. Pending Benchmark`) |
+| **Single Markdown File Ceiling** | Up to `6,712` words (`16` files `> 2,500w`) | `<= 1,750w` soft / `<= 3,500w` hard | Faster cold-reader comprehension & lower AI token load (`Est. Pending Benchmark`) |
 | **Authored PR Diff Size** | `7/15` PRs `> 1,000` added lines (up to `+5,086`) | `<= 300` warn / `<= 750` hard (excl. lockfiles; `spa-app` warn `560`) | Shorter review latency & smaller rollback blast radius (`~40–90 eng-hrs/yr`, *Est. Pending Benchmark*) |
 
 > [!NOTE]
@@ -88,6 +88,17 @@
 - **Effort Cap & Vocabulary (`SHOULD`):** Estimate human effort before creating or accepting an atomic task using the planning heuristic **`~8` focused human engineer-hours = one engineering day** (`<= 0.5d`, `<= 1d`, `> 1d → split`). If an atomic task exceeds **one engineering day**, split it by default into cohesive, independently graspable, handoff-ready sub-issues under a parent epic/sub-issue structure; epics may remain estimate-optional. Re-estimate as understanding improves and use ranges when uncertain.
 - **Indivisible-Work Exception:** Only genuinely indivisible work—for example a single breaking schema/contract migration or an atomic cross-repo contract landing—may exceed the cap, with a written rationale, owner, and follow-up split/expiry plan. Never fragment work into unbuildable or semantically incoherent PRs merely to hit a number.
 - **Advisory & Anti-Ceremony Guardrails:** Treat this as a `SHOULD` planning trigger and **warn-first** checklist advisory—never a hard CI gate, false-precision numeric promise, or mandatory estimate on every backlog idea. Agents may propose sub-issue breakdowns but **MUST NOT** auto-split, close, or retitle existing tickets without explicit human approval; keep project-board effort labels/fields aligned with the schedule vocabulary and board rollout tracked in `#154`.
+
+---
+
+## 15.6 Curated Directory Landing READMEs (`SHOULD` — `RFC-001-DIRECTORY-LANDING-README`)
+
+- **Navigation Where Appropriate (`SHOULD`):** Browsable documentation directories and curated top-level module collections (`docs/post-mortems/`, `rfcs/`, `packages/*/`) **SHOULD** ship a concise landing `README.md` indexing contents with relative links and a short summary.
+- **Anti-Boilerplate Boundary:** Do **NOT** require `README.md` files inside source helper subfolders (`utils/`, `__tests__/`, `dist/`) or empty directories; apply only where human navigation materially benefits.
+
+## 15.7 Living Package & Site Docs Sync (`SHOULD` — `RFC-001-LIVING-PACKAGE-DOCS-SYNC`)
+
+- **Surface & Link Freshness (`SHOULD`):** Package and site `README.md` / `DEMO.md` files **SHOULD** stay synchronized with current exported public APIs, subpaths, and CLI commands, and remove or update dangling symbol/file references whenever public contracts change.
 
 ---
 
