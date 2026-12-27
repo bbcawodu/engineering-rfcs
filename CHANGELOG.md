@@ -13,6 +13,17 @@
 
 ---
 
+## `v2.50` — Feature-First Browser SPA `src/` Topology & Directory Landing README Policy (`#367`, `#159`)
+
+**Manifest:** `100` active rules (`45` mechanical / `55` semantic, up from `43` / `55`; `+2` new `ast` rules; `15` aliases unchanged; schema `1.1`).
+
+- **Added [`RFC-001 §7.1.1 — Browser SPA Application src/ Topology`](./rfcs/rfc-001/03-readability-and-conventions.md#711-browser-spa-application-src-topology):** Codifies the feature-first browser SPA source tree (`app/`, `routes/`, `features/`, `components/`, `shared/`, optional `assets/`, `__tests__/`, `__fixtures__/`, root `index.ts` + `main.ts`), layer responsibilities and placement decision tree, naming/import rules (one-way `app → routes → features → components → shared`, feature façades, route isolation, barrel/colocation rules), and the opt-in `lint.structure.spaSrcTopology` policy (`off` default → `audit` → `enforce`).
+- **Added two mechanical `ast` rules:** `RFC-001-SPA-SRC-TOPOLOGY` (`MUST`, `astRule: spa-src-topology`, `§7.1`) for the closed top-level allowlist, entry files, and route/feature barrels; and `RFC-001-SPA-LAYER-BOUNDARIES` (`SHOULD`, `astRule: spa-layer-boundaries`, `§7.1`) for one-way layer imports, route isolation, feature façade imports, and shared-kernel purity.
+- **Clarified directory landing README applicability (`#159`):** Amended [`RFC-001 §15.6`](./rfcs/rfc-001/06-atomic-doc-and-pr-budgets.md#156-curated-directory-landing-readmes-should--rfc-001-directory-landing-readme) to require concise landing READMEs for user-browsable documentation collections and hubs (`docs/` quadrants, `docs/post-mortems/`, RFC/ADR indexes, curated module/package collections) while explicitly exempting generated, leaf-asset, archive, test/fixture, helper, empty, and trivial one-file folders. [`docs/post-mortems/README.md`](./docs/post-mortems/README.md) serves as the exemplar landing index; refreshed the `RFC-001-DIRECTORY-LANDING-README` `why`/`fixSuggestion`.
+- **Updated checklist, READMEs, enforcement matrix & pins:** Added SPA topology/layer-boundary and landing-README checklist items in [`RFC-001 Chapter 05`](./rfcs/rfc-001/05-checklist-and-anti-patterns.md), updated RFC-001 hub/README/reference/tutorial/tour docs and badges to `v2.50` (`100` rules: `45` mechanical / `55` semantic), extended manifest parity tests for the new rules, and refreshed the mechanical-vs-semantic enforcement matrix (`45` static / `12` sibling-CLI / `21` runtime / `22` semantic).
+
+---
+
 ## `v2.49` — 9-Ticket Mechanical AST Batch (`43` Mechanical Rules; `#358`, `#359`, `#152`, `#150`, `#156`, `#179`, `#174`, `#173`, `#165`)
 
 **Manifest:** `98` active rules (`43` mechanical / `55` semantic, up from `33` / `61`; `+4` new `ast` rules, `+6` promoted from `semantic` to `ast`; `15` aliases unchanged; schema `1.1`).

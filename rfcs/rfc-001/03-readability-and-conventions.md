@@ -87,6 +87,93 @@ Full domain slices and backend services **SHOULD** follow the canonical director
 │   └── __tests__/unit/          # Mirroring controllers/, services/, utils/ 1:1
 ```
 
+#### 7.1.1 Browser SPA Application `src/` Topology (`RFC-001-SPA-SRC-TOPOLOGY` / `RFC-001-SPA-LAYER-BOUNDARIES`)
+
+**Problem & Intuition:** Browser SPAs that grow organically accumulate competing homes for the same responsibilities—bootstrap and shell code at the root, binders split between `views/` and `controllers/`, renderers in both `components/` and `views/`, and ad-hoc domain folders. A contributor has to guess where new code belongs, one feature change sprawls across global layers, and cycles or accidental cross-feature coupling creep in. This topology keeps the number of top-level choices small enough to answer four placement questions in order: boot/shell → `app/`; screen/URL → `routes/`; domain behavior → `features/<domain>/`; shared UI or kernel → `components/` or `shared/`. Every layer is optional until needed—never create empty boilerplate folders, and small single-screen apps use only `app/`, one `routes/` screen, the one or two real `features/`, and `shared/`.
+
+**Canonical Tree (`RFC-001-SPA-SRC-TOPOLOGY`):**
+
+```text
+<app>/src/
+├── index.ts                 # public barrel — explicit exports only
+├── main.ts                  # thin browser bootstrap (imports app/; test-exempt)
+├── app/                     # composition root & app shell
+│   ├── app.ts               # mount/create app, providers, dependency wiring
+│   ├── appRender.ts         # root shell render (if string-rendered SPA)
+│   ├── appHelpers.ts
+│   ├── routes.ts            # URL → route table (or app/router.ts)
+│   ├── router/              # optional history/route matcher helpers
+│   ├── controllers/         # app-wide shell bindings only (e.g. global event delegates)
+│   ├── theme/               # theme + display-matrix bridge glue (optional)
+│   └── __tests__/
+├── routes/                  # one folder per route/screen; thin composition layer
+│   └── <route-name>/        # e.g. routes/home/, routes/systems/, routes/details/
+│       ├── index.ts         # route barrel
+│       ├── <name>View.ts    # screen renderer/view (or render<Name>.ts)
+│       ├── <name>Controller.ts  # route-specific DOM bindings (only if needed)
+│       └── __tests__/
+├── features/<domain>/       # vertical domain slices; self-contained
+│   ├── index.ts             # public façade (only entry other layers may import)
+│   ├── components/          # feature UI/rendering (optional)
+│   ├── controllers/         # feature binders/commands/keyboard/input (optional)
+│   ├── state/               # slice/store/reducers/actions/selectors (optional)
+│   ├── api/                 # feature transport/probes/clients (optional)
+│   ├── data/                # feature static datasets/catalogs/copy (optional)
+│   ├── types.ts | types/    # leaf-only contracts (RFC-001-DOMAIN-TYPE-MODULES)
+│   ├── styles/              # feature-specific style modules (optional)
+│   └── __tests__/
+├── components/              # reusable app-wide presentational UI/render helpers (domain-agnostic)
+├── shared/                  # cross-cutting kernel — imports external packages/built-ins only
+│   ├── api/                 # generic HTTP/transport/probe clients
+│   ├── state/               # optional shared store/selectors (device/theme/session/notifications)
+│   ├── platform/            # browser/device/storage/media capability adapters
+│   ├── config/              # explicit defaults, feature flags, specs
+│   ├── data/                # global static catalogs/glossaries/presets
+│   ├── styles/              # design tokens + global/base CSS-in-TS modules
+│   ├── types.ts | types/    # leaf-only contracts (RFC-001-DOMAIN-TYPE-MODULES)
+│   ├── utils/               # pure helpers
+│   └── __tests__/
+├── assets/                  # optional static app assets (artwork, fonts, icons)
+├── __tests__/               # cross-layer integration/contract tests only
+└── __fixtures__/            # shared test fixtures only
+```
+
+**Layer Responsibilities & Placement Decision Tree:**
+
+| Layer / File | Owns | May Import |
+| :--- | :--- | :--- |
+| `app/` | Composition root, shell render, providers/wiring, URL→route table, app-wide bindings/theme bridge | `routes/`, `features/`, `components/`, `shared/` |
+| `routes/<route-name>/` | One screen/URL: route view, route-specific controller, route tests | `features/`, `components/`, `shared/` (never sibling routes) |
+| `features/<domain>/` | Self-contained domain UI, state, controllers, API, data, types, styles + `index.ts` façade | `components/`, `shared/` (never another feature's internals) |
+| `components/` | Reusable presentational UI/render helpers with zero domain knowledge | `shared/` |
+| `shared/` | Cross-cutting kernel (`api`, `state`, `platform`, `config`, `data`, `styles`, `types`, `utils`) | External packages/built-ins only |
+| `main.ts` | Thin browser bootstrap; build/HTML entry configs point here | `app/` only |
+| `index.ts` | Public barrel; explicit re-exports only | Nothing executable |
+| `assets/`, `__tests__/`, `__fixtures__/` | Optional static assets, cross-layer integration/contract tests, shared test fixtures | Per their test/asset role |
+
+```text
+New code?
+├─ Bootstraps/mounts the app or wires shell/routes/providers? → app/
+├─ Renders a URL/screen and composes features?                → routes/<route-name>/
+├─ Owns domain behavior/state/UI for one business capability? → features/<domain>/
+├─ Reusable presentational UI with zero domain knowledge?     → components/
+└─ Cross-cutting transport/platform/config/data/styles/types/utils? → shared/<layer>/
+```
+
+**Placement, Naming & Import Rules (`MUST` for the closed allowlist, entries, barrels and one-way imports; `SHOULD` for internal file naming):**
+- **Closed Top-Level Allowlist:** Direct children of a configured SPA `src/` root are only `app/`, `routes/`, `features/`, `components/`, `shared/`, optional `assets/`, `__tests__/`, `__fixtures__/`, plus root files `index.ts` and `main.ts`. No other root files or ad-hoc directories.
+- **Single Entry + Barrel:** `src/main.ts` is browser bootstrap only (mounts `app/`); `src/index.ts` is the public barrel; build/HTML entry configs point at `main.ts`.
+- **One Screen Per Route Folder:** `routes/<route-name>/` owns that screen's view, route-specific controller (only if needed), and tests; route folders do not import sibling route folders. Route and feature folders are kebab-case; files use camelCase/PascalCase per [Section 7.2 — Naming Grammar](#72-naming-grammar-must-for-boundaries-should-for-internal-helpers).
+- **Feature Façade:** Every `features/<domain>/` has `index.ts`; other layers import only via that façade (no deep paths into another feature). Feature internals reuse the same sublayer names (`components/`, `controllers/`, `state/`, `api/`, `data/`, `types.ts` or `types/`, `styles/`).
+- **Dependency Direction (`RFC-001-SPA-LAYER-BOUNDARIES`):** `app/** → routes/** → features/** → components/** → shared/**`; lower layers never import higher ones; `features` never import each other's internals (cross-feature composition happens in `routes/` or `app/`); `shared` imports only external packages/built-ins (and its own submodules); `main.ts → app/` only; `index.ts` re-exports only. Import specifiers follow [Section 7.6 — Module Import Specifier Policy](#76-module-import-specifier-policy-must--should).
+- **Colocation & Types:** 1:1 mirrored unit tests `<dir>/__tests__/<name>.test.ts` stay next to their modules; barrels (`index.ts`) exist in every non-root TS directory; no sibling shims (`RFC-001-NO-SIBLING-SHIMS` unchanged); shared contracts use the leaf-only `types.ts` / `types/` ladder in [Section 7.1 — Feature / Domain-Level Type Modules](#feature--domain-level-type-modules-typests--types-should-leaf-purity--mutual-exclusion-must--rfc-001-domain-type-modules).
+- **Naming Grammar:** Retention of existing [Section 7.2](#72-naming-grammar-must-for-boundaries-should-for-internal-helpers) verbs—`create*` factories, `select*` selectors, `bind*`/`*Controller` controllers, `render*`/`*View` view/render modules, `*Data`/`*Styles` pure catalogs.
+
+**Opt-In Enforcement & Migration Policy (`RFC-001-SPA-SRC-TOPOLOGY` `MUST` / `RFC-001-SPA-LAYER-BOUNDARIES` `SHOULD`):**
+- **Config Contract:** Mechanical lint is opt-in through `lint.structure.spaSrcTopology` on `@build-once-spa/governance`: `mode: 'off' | 'audit' | 'enforce'` (default `'off'`), `roots` (default `['src']`), `allowedRootDirs` (default `['app', 'routes', 'features', 'components', 'shared', 'assets', '__tests__', '__fixtures__']`), and `allowedRootFiles` (default `['index.ts', 'main.ts']`).
+- **Mode Semantics:** `off` keeps non-opted repositories green; `audit` reports findings without failing `lint`/`quality:check` for migration PRs; `enforce` exits non-zero with deterministic `file:line` findings carrying the rule IDs. `RFC-001-SPA-SRC-TOPOLOGY` (`MUST`, engine `ast`, `astRule: spa-src-topology`) validates the closed top-level allowlist, `index.ts` + `main.ts` presence, and per-route/per-feature `index.ts` barrels; `RFC-001-SPA-LAYER-BOUNDARIES` (`SHOULD`, engine `ast`, `astRule: spa-layer-boundaries`) validates the one-way import matrix, route isolation, and feature façade imports. Mirrored tests and barrels delegate to existing `RFC-001-GRANULAR-COLOCATED-UNIT-TESTS` and `RFC-001-BARREL-EXPORTS` checks.
+- **Adoption & Exceptions:** Adopt in slices—enable `audit`, relocate files, then switch to `enforce` once findings reach zero—preserving existing route URLs, exports, tests, build targets, and visuals (pure source-tree relocation, never behavior redesign). Narrow documented exceptions live in `allowedRootDirs`/`allowedRootFiles` or a `rfc-allow` annotation tied to a linked sunset issue. This policy applies only to opted-in browser SPA roots, not backend services or non-SPA packages, and adds no framework/builder/runtime dependency.
+
 ### 7.2 Naming Grammar (`MUST` for Boundaries, `SHOULD` for Internal Helpers)
 
 Architectural boundary symbols (`select*`, `is*`/`getIs*`, `mock*`, `create*` factories) **MUST** follow the naming grammar below; internal stylistic verb prefixes (`watchThen*`, `initDeps*`) **SHOULD** follow it where they improve scanability without pedantic verbosity:

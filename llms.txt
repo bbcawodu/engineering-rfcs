@@ -1,6 +1,6 @@
 # Engineering RFCs
 
-> Org-agnostic, problem-first engineering specifications (RFC-001 through RFC-007) compiled into an executable 84-rule manifest (`v2.45`).
+> Org-agnostic, problem-first engineering specifications (RFC-001 through RFC-007) compiled into an executable 100-rule manifest (`v2.50`).
 
 ## Primary Entrypoints
 - [README](./README.md): Executive overview and active RFC index
@@ -10,7 +10,7 @@
 - [AI-Assisted Development Playbook](./docs/how-to/ai-assisted-development.md): Single-entrypoint workflow, 3-tier routing, and teardown
 
 ## Machine-Readable Contracts & Scripts
-- [RFC Manifest](./rules/rfc-manifest.json): 84 executable rules pinned at v2.45
+- [RFC Manifest](./rules/rfc-manifest.json): 100 executable rules pinned at v2.50
 - [Manifest Contract Reference](./docs/reference/rfc-manifest-and-engine-contract.md): Schema, 5 engines, and exit codes
 - [Parity Gate Script](./scripts/verify-manifest-parity.ts): Local and CI manifest-parity validator
 - [Tech Stack Onboarding](./docs/TECH_STACK_ONBOARDING.md): Cross-stack onboarding reference
