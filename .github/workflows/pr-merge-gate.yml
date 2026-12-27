@@ -26,6 +26,6 @@ jobs:
       typecheck-command: ''
       lint-command: ''
       build-command: ''
-      test-command: ''
-      extra-command: ''
-      gov-cli: npx --yes @build-once-spa/governance@0.16.0
+      test-command: 'npm test'
+      extra-command: 'npx --yes @build-once-spa/governance@0.20.0 check-doc-budget && npx --yes @build-once-spa/governance@0.20.0 context check'
+      gov-cli: npx --yes @build-once-spa/governance@0.20.0

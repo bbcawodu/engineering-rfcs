@@ -24,7 +24,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22.18.0'
+          node-version-file: '.nvmrc'
 
       - name: Verify every active RFC and normative PR diff maps to rules/rfc-manifest.json
         env:
@@ -32,7 +32,7 @@ jobs:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            node scripts/verify-manifest-parity.mjs --base "origin/${{ github.base_ref }}"
+            node scripts/verify-manifest-parity.ts --base "origin/${{ github.base_ref }}"
           else
-            node scripts/verify-manifest-parity.mjs
+            node scripts/verify-manifest-parity.ts
           fi

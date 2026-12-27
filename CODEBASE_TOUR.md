@@ -2,10 +2,10 @@
 
 # Engineering RFCs — Deep Codebase Tour
 
-**A 15-minute guided map of all 7 active RFC suites, the 78-rule executable manifest, post-mortem ratchets, and automated CI gates.**
+**A 15-minute guided map of all 7 active RFC suites, the 98-rule executable manifest (`43` static mechanical, `55` semantic), post-mortem ratchets, and automated CI gates.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Manifest: v2.42 (78 Rules)](https://img.shields.io/badge/Manifest-v2.42%20(78%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
+[![Manifest: v2.49 (98 Rules)](https://img.shields.io/badge/Manifest-v2.49%20(98%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
 [![Active RFCs: 7](https://img.shields.io/badge/Active%20RFCs-7-22c55e.svg)](./README.md)
 
 **Jump to:** &nbsp; [**📖 README →**](./README.md) &nbsp;·&nbsp; [**📚 Docs Hub →**](./docs/README.md) &nbsp;·&nbsp; [**🤖 AI Playbook →**](./docs/how-to/ai-assisted-development.md) &nbsp;·&nbsp; [**📘 Manifest Contract →**](./docs/reference/rfc-manifest-and-engine-contract.md)
@@ -16,11 +16,13 @@
 
 ## 1. Repository Map at a Glance
 
+Why start here? New contributors and AI tools waste hours guessing where binding rules end and examples begin. Think of this map as a **building directory**: prose specifications explain *why* a rule exists, the executable manifest *(machine-readable JSON catalog of enforceable checks)* turns rules into CI gates, and post-mortem ratchets *(permanent automated checks added after real incidents)* stop past failures from returning.
+
 | Directory / File | Role | Start Here |
 | :--- | :--- | :--- |
-| `rfcs/rfc-001/` .. `rfcs/rfc-007/` | Normative problem-first specifications across coding, delivery, security, AI, UX, context, and control planes | [RFC-001 Hub](./rfcs/rfc-001/README.md) · [RFC-007 Hub](./rfcs/rfc-007/README.md) |
-| `rules/rfc-manifest.json` | Machine-readable registry of `78` executable rules pinned at `v2.42` | [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) |
-| `scripts/verify-manifest-parity.mjs` | Zero-dependency Node script enforcing schema validity and `FM-5` RFC-to-manifest parity | [`verify-manifest-parity.mjs`](./scripts/verify-manifest-parity.mjs) |
+| `rfcs/rfc-001/` .. `rfcs/rfc-007/` | Normative *(binding `MUST`/`SHOULD`)* problem-first specifications across coding, delivery, security, AI, UX, context, and control planes | [RFC-001 Hub](./rfcs/rfc-001/README.md) · [RFC-007 Hub](./rfcs/rfc-007/README.md) |
+| `rules/rfc-manifest.json` | Machine-readable registry of `98` executable rules (`43` static mechanical, `55` semantic + `15` aliases) pinned at `v2.49` | [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) |
+| `scripts/verify-manifest-parity.ts` | Zero-dependency TypeScript script enforcing schema validity and `FM-5` RFC-to-manifest parity | [`verify-manifest-parity.ts`](./scripts/verify-manifest-parity.ts) |
 | `docs/post-mortems/` | Real operational failure analyses (`PM-001` through `PM-010`) and reusable template | [PM-010](./docs/post-mortems/PM-010-recurring-missing-visual-evidence-dependency-bumps.md) |
 | `docs/TECH_STACK_ONBOARDING.md` | Cross-stack onboarding reference for new engineers | [Tech Stack Onboarding](./docs/TECH_STACK_ONBOARDING.md) |
 | `docs/{tutorials,how-to,reference,explanation}/` | Diataxis guides, AI operator playbook, and manifest contract | [Docs Hub](./docs/README.md) |
@@ -45,7 +47,7 @@
 ## 3. How to Navigate Like a Maintainer
 
 1. **Debugging a failing CI rule?** Search its rule ID in [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) and follow `docUrl` directly to the normative clause.
-2. **Proposing a standard change?** Follow [Tutorial 01](./docs/tutorials/01-author-and-verify-an-executable-rfc-rule.md) and run `node scripts/verify-manifest-parity.mjs --base origin/main`.
+2. **Proposing a standard change?** Follow [Tutorial 01](./docs/tutorials/01-author-and-verify-an-executable-rfc-rule.md) and run `node scripts/verify-manifest-parity.ts --base origin/main`.
 3. **Investigating why a rule exists?** Check `docs/post-mortems/` (`PM-001`..`PM-010`) for the concrete failure that birthed it.
 
 ---

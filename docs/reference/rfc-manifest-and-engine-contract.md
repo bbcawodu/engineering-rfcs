@@ -2,11 +2,11 @@
 
 # Reference — RFC Manifest & Parity Engine Contract
 
-**Authoritative schema, rule-lifecycle/migration contract, evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.42`, 78 rules).**
+**Authoritative schema *(required JSON field contract)*, rule-lifecycle/migration contract, evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.49`, `98` executable rules: `43` static mechanical, `55` semantic + `15` aliases).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Diataxis: Reference](https://img.shields.io/badge/Diataxis-Reference-6366f1.svg)](../README.md)
-[![Manifest: v2.42](https://img.shields.io/badge/Manifest-v2.42%20(78%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Manifest: v2.49 (98 Rules)](https://img.shields.io/badge/Manifest-v2.49%20(98%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
 
 **Jump to:** &nbsp; [**📚 Docs Hub →**](../README.md) &nbsp;·&nbsp; [**🧭 Codebase Tour →**](../../CODEBASE_TOUR.md) &nbsp;·&nbsp; [**🧪 Tutorial →**](../tutorials/01-author-and-verify-an-executable-rfc-rule.md) &nbsp;·&nbsp; [**🧠 Architecture →**](../explanation/architecture-and-domain-model.md)
 
@@ -16,7 +16,7 @@
 
 ## 1. `rules/rfc-manifest.json` Rule Schema
 
-Every entry in `rules[]` inside [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) is validated by [`scripts/verify-manifest-parity.mjs`](../../scripts/verify-manifest-parity.mjs):
+Every entry in `rules[]` inside [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) is validated by [`scripts/verify-manifest-parity.ts`](../../scripts/verify-manifest-parity.ts):
 
 | Field | Type | Required | Allowed Values / Range | Merge & Semantics |
 | :--- | :--- | :---: | :--- | :--- |
@@ -29,7 +29,7 @@ Every entry in `rules[]` inside [`rules/rfc-manifest.json`](../../rules/rfc-mani
 | `fixSuggestion` | `string` | Yes | Non-empty actionable remediation | Printed alongside violations in compact reports |
 | `docUrl` | `string` | Yes | Durable URL + `#anchor` to the normative clause | Direct traceability link back to the normative clause; preserve historical pinned URLs |
 | `lifecycle` | `'active' \| 'deprecated'` | No | Defaults to `active` | Deprecated rules require `deprecation: { since, reason, owner, supersededBy?, reviewBy?, expiresAt? }`; expired metadata fails validation |
-| `pattern` | `string` | When `engine = "pattern"` | Valid JS RegExp (`m` flag) | Compiled by `verify-manifest-parity.mjs` to catch invalid regexes |
+| `pattern` | `string` | When `engine = "pattern"` | Valid JS RegExp (`m` flag) | Compiled by `verify-manifest-parity.ts` to catch invalid regexes |
 
 ### Top-Level Migration Fields (`RfcManifest`)
 
@@ -57,10 +57,10 @@ Rule IDs are a permanent public contract. Never recycle a retired ID for a new o
 
 | Engine | What It Evaluates | Example Rule Class |
 | :--- | :--- | :--- |
-| `ast` | TypeScript / JS syntax tree structures | Zero `any`, no raw `fetch`, no empty `catch {}` |
+| `ast` | TypeScript / JS **syntax tree** *(parsed code structure)* checks | Zero `any`, no raw `fetch`, no empty `catch {}` |
 | `file-metric` | File/function/PR quantitative ceilings | Soft `150` LOC / hard `250` LOC, word budgets |
-| `pattern` | Line or multiline regex scans | Placeholder stubs, banned global patterns |
-| `graph` | Cross-module import & dependency boundaries | Layer isolation, barrel enforcement |
+| `pattern` | Line or multiline **regex** *(text-matching pattern)* scans | Placeholder stubs, banned global patterns |
+| `graph` | Cross-module import & dependency **DAG** *(directed acyclic graph)* boundaries | Layer isolation, barrel enforcement |
 | `semantic` | Workflow, checklist, or human-verified contracts | Post-mortem cadence, visual evidence, handoff ledgers |
 
 ---

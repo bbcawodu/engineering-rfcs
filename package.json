@@ -1,0 +1,21 @@
+{
+  "name": "engineering-rfcs",
+  "version": "2.49.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal, org-agnostic, problem-first engineering RFC specifications and executable rule manifest.",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "verify:parity": "node scripts/verify-manifest-parity.ts",
+    "test": "node --test \"scripts/**/__tests__/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "npx --yes @build-once-spa/governance@0.20.0 lint",
+    "context:sync": "npx --yes @build-once-spa/governance@0.20.0 context sync",
+    "context:check": "npx --yes @build-once-spa/governance@0.20.0 context check",
+    "doc:budget": "npx --yes @build-once-spa/governance@0.20.0 check-doc-budget",
+    "quality:check": "npx --yes @build-once-spa/governance@0.20.0 check-quality"
+  },
+  "license": "MIT"
+}

@@ -26,12 +26,14 @@
 
 ## 2.1 Session-Boundary Triggers (`SHOULD`)
 
-The ledger **SHOULD** be written or refreshed at each boundary **and whenever active work leaves the ledger > 24 hours stale between completed waves** (`RFC-006-HANDOFF-LEDGER`):
+The ledger **SHOULD** be written or refreshed at each boundary, on material changes, **and within maximum staleness bounds (`<= 24 hours` during active waves, `<= 48 hours` hard staleness ceiling across ongoing work)** (`RFC-006-HANDOFF-LEDGER`, `astRule: "handoff-freshness"`):
 
 | Trigger | Action |
 | :--- | :--- |
 | Model switch | Refresh ledger **before** switching; new model reads it first |
 | `/compact` or context summarization | Refresh ledger before compacting |
+| Material change (PR opened/merged, branch/base change, architectural decision, blocker/failure) | Refresh ledger in-flight work, decisions, and known failures |
+| Maximum staleness window (`> 24h` active wave / `> 48h` ceiling) | Refresh ledger before continuing wave or closing session |
 | Handback to a human | Refresh ledger; list pending decisions with owner |
 | End of session | Refresh ledger; list next steps |
 | Subagent launch | Pass a minimal self-contained brief (see [Section 3](./03-cost-efficiency-model.md)); log claims in the ledger |
@@ -56,7 +58,7 @@ Default path `.ai/handoff.md` (git-ignored or outside git; **never** in L0):
 6. **Next steps** — ordered, each independently actionable.
 7. **Never-do constraints** — pinned PR branches, protected files, irreversible actions requiring human approval.
 
-The ledger **MUST NOT** contain secrets or absolute local paths ([`RFC-004 Section 3.2`](../rfc-004/README.md#32-data-privacy-secret--ip-isolation-boundary-must)).
+The ledger **MUST NOT** contain secrets or absolute local paths ([`RFC-004 Section 3.2`](../rfc-004/README.md#32-data-privacy-secret--ip-isolation-boundary-must)) and **SHOULD** stay fresh across material changes within the `24h` active-wave / `48h` ceiling staleness window (`handoff-freshness`).
 
 ## 2.3 Context Echo & Model Neutrality (`SHOULD`)
 
@@ -76,7 +78,7 @@ When switching coding harnesses mid-session (e.g., Antigravity -> Freebuff, Open
 
 | Rule ID | Tier | Check |
 | :--- | :---: | :--- |
-| `RFC-006-HANDOFF-LEDGER` | `SHOULD` | Ledger exists with all 7 sections at boundaries; excluded from L0 |
+| `RFC-006-HANDOFF-LEDGER` | `SHOULD` | Ledger exists with all 7 sections at boundaries/material changes, within `24h`/`48h` freshness bounds (`handoff-freshness`), excluded from L0 |
 | `RFC-006-MULTI-TOOL-HANDOFF-ECHO` | `SHOULD` | Multi-tool handoffs fail closed on privacy egress mismatches and emit a verifiable Turn-1 Context Echo digest |
 
 ## 2.6 Before vs After (Assumptions: `$135/hr`)

@@ -31,7 +31,7 @@ Every normative clause in this repository begins with an observable failure mode
 
 ## Step 2 — Check Whether an Existing Rule Already Covers It
 
-Before adding rule #74 to [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json), search existing rule IDs to prevent **Goodhart's Law bloat** *(formal: metric gaming caused by redundant or proxy rules; plain language: adding extra checklists that slow teams down without preventing real bugs)*.
+Before adding a new rule to [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json), search the `98` existing rule IDs (`43` static mechanical, `55` semantic in `v2.49`) to prevent **Goodhart's Law bloat** *(formal: metric gaming caused by redundant or proxy rules; plain language: adding extra checklists that slow teams down without preventing real bugs)*.
 
 ```bash
 node -e 'const m=JSON.parse(require("fs").readFileSync("rules/rfc-manifest.json","utf8")); console.log(m.rules.map(r=>r.id).join("
@@ -61,16 +61,16 @@ When you add a `MUST` or `SHOULD` line inside `rfcs/rfc-00X/*.md`, add its paire
 
 ## Step 4 — Run the Parity Gate Locally
 
-Execute [`scripts/verify-manifest-parity.mjs`](../../scripts/verify-manifest-parity.mjs) against `origin/main` to verify JSON schema validity, unique rule IDs, valid regex patterns, zero orphan RFC directories, and strict RFC-to-manifest parity:
+Execute [`scripts/verify-manifest-parity.ts`](../../scripts/verify-manifest-parity.ts) against `origin/main` to verify JSON schema validity, unique rule IDs, valid regex patterns, zero orphan RFC directories, and strict RFC-to-manifest parity:
 
 ```bash
-node scripts/verify-manifest-parity.mjs --base origin/main
+node scripts/verify-manifest-parity.ts --base origin/main
 ```
 
 Expected output:
 
 ```text
-[PASS] RFC-to-Manifest Parity Gate passed (7 RFC directories mapped across 78 rules).
+[PASS] RFC-to-Manifest Parity Gate passed (7 RFC directories mapped across 98 rules).
 ```
 
 If you intentionally edited normative prose for typo/formatting fixes without adding a new rule, document `[manifest-exempt: editorial wording cleanup only]` in your PR description.
