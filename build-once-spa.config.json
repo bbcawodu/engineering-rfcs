@@ -1,4 +1,44 @@
 {
+  "lint": {
+    "strictHygiene": {
+      "mode": "enforce"
+    },
+    "structure": {
+      "mode": "enforce",
+      "sourceRoots": ["scripts"],
+      "requireMirroredUnitTests": true,
+      "coverageScopeAudit": true,
+      "coverageIncludes": ["scripts/**"],
+      "subpathAbsoluteImports": true,
+      "compositionRootDefaults": true,
+      "livingDocsSync": true,
+      "assignAtStart": true,
+      "clickableReferences": true,
+      "explicitMergeQueues": true,
+      "livingVisualDocs": true
+    }
+  },
+  "docBudget": {
+    "maxWords": 3500
+  },
+  "aiContext": {
+    "extends": [],
+    "sourceDir": ".ai",
+    "coreFile": "core.md",
+    "modulesDir": "modules",
+    "environmentFile": "modules/environment.md",
+    "targets": [
+      { "kind": "agents-md", "path": "AGENTS.md" },
+      { "kind": "claude-md", "path": "CLAUDE.md" },
+      { "kind": "gemini-md", "path": "GEMINI.md" }
+    ],
+    "budgets": {
+      "alwaysLoadedBytes": 16384
+    },
+    "rfc": {
+      "manifestPath": "rules/rfc-manifest.json"
+    }
+  },
   "changesetPolicy": {
     "requiredTemplateSections": [
       "Linked Issue / Ticket",
@@ -21,8 +61,8 @@
       "enabled": false
     },
     "diffSizeBudget": {
-      "warnLines": 400,
-      "maxLines": 1000,
+      "warnLines": 300,
+      "maxLines": 750,
       "exemptLabels": ["chore:large-diff-approved"],
       "excludeGlobs": ["**/*.md"]
     }
@@ -37,13 +77,13 @@
         "typecheckCommand": "",
         "lintCommand": "",
         "buildCommand": "",
-        "testCommand": "",
-        "extraCommand": "",
-        "govCli": "npx --yes @build-once-spa/governance@0.16.0"
+        "testCommand": "npm test",
+        "extraCommand": "npx --yes @build-once-spa/governance@0.20.0 check-doc-budget && npx --yes @build-once-spa/governance@0.20.0 context check",
+        "govCli": "npx --yes @build-once-spa/governance@0.20.0"
       },
       "ticketSync": {
         "enabled": true,
-        "govCli": "npx --yes @build-once-spa/governance@0.16.0",
+        "govCli": "npx --yes @build-once-spa/governance@0.20.0",
         "includeParentRollup": true,
         "includePrDelivery": true
       }

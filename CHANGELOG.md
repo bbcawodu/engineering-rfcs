@@ -13,6 +13,26 @@
 
 ---
 
+## `v2.49` — 9-Ticket Mechanical AST Batch (`43` Mechanical Rules; `#358`, `#359`, `#152`, `#150`, `#156`, `#179`, `#174`, `#173`, `#165`)
+
+**Manifest:** `98` active rules (`43` mechanical / `55` semantic, up from `33` / `61`; `+4` new `ast` rules, `+6` promoted from `semantic` to `ast`; `15` aliases unchanged; schema `1.1`).
+
+- **Added 4 static mechanical `ast` rules:**
+  - `RFC-001-GRANULAR-COLOCATED-UNIT-TESTS` (`ast`: `granular-colocated-unit-tests`, `MUST`, `§10`) — 1:1 `<dir>/__tests__/<module>.test.ts` mirroring under `sourceRoots` with deterministic exemptions (`index.ts`, `types.ts`, `types/*.ts`, `*.d.ts`, `main.ts`, pure static `*Data.ts`/`*Styles.ts`, plus `allowedFiles`/`allowedDirs`).
+  - `RFC-001-COVERAGE-SCOPE-COMPLETENESS` (`ast`: `coverage-scope-completeness`, `MUST`, `§10`) — `coverage.includes` must cover every active non-CLI source root under `sourceRoots` (omitted directories fail closed unless documented).
+  - `RFC-001-SUBPATH-ABSOLUTE-IMPORTS` (`ast`: `subpath-absolute-imports`, `SHOULD`, `§7.1`) — allows `./` and single-level `../` (`maxRelativeDepth: 1`), flags `../../` or deeper parent traversals, standardizes cross-layer imports on Node `package.json` `"imports"` (`#<layer>/...`) & `@scope/pkg`, forbids compiler-only `tsconfig.json` `paths`/`baseUrl`, and documents `dist-legacy/` browser/npm compatibility guardrails ([`RFC-001 Chapter 03 §7.1 / §7.6`](./rfcs/rfc-001/03-readability-and-conventions.md#76-module-import-specifier-policy-must--should)).
+  - `RFC-001-ASSIGN-AT-WORK-START` (`ast`: `assign-at-work-start`, `MUST`, `§10.4`) — tickets and issue templates default unassigned unless explicitly requested, assign/claim at implementation start, and never overwrite an existing assignee ([`RFC-001 §10.4`](./rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must), [`RFC-006 §4.1`](./rfcs/rfc-006/04-collaboration-and-personal-development.md#41-claims-should)).
+- **Promoted 6 rules from `semantic` to static mechanical `ast` enforcement:**
+  - `RFC-004-COMPOSITION-ROOT-DEFAULTS` (`composition-root-defaults`) — repo-wide env/config/repo-default boundary audit beyond `controllers/`.
+  - `RFC-001-LIVING-PACKAGE-DOCS-SYNC` (`living-package-docs-sync`).
+  - `RFC-006-HANDOFF-LEDGER` (`handoff-freshness`) — tightened [`RFC-006 §2.2`](./rfcs/rfc-006/02-model-switch-protocol.md#22-handoff-ledger-seven-required-sections-should) with material-change triggers and `24h`/`48h` maximum staleness bounds.
+  - `RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES` (`explicit-merge-queue`).
+  - `RFC-004-CLICKABLE-REFERENCE-HYGIENE` (`clickable-reference-hygiene`).
+  - `RFC-005-LIVING-VISUAL-DOCS` (`living-visual-docs`).
+- **Updated enforcement boundary matrix:** Synced [`docs/reference/mechanical-vs-semantic-enforcement.md`](./docs/reference/mechanical-vs-semantic-enforcement.md) across `98` rules (`43` Static Mechanical, `12` Sibling-CLI, `21` Runtime/Harness, `22` Inherently Semantic).
+
+---
+
 ## `v2.48` — Full Static Mechanical Ceiling (`33` Mechanical Rules + Verification Matrix, `#105`)
 
 **Manifest:** `94` active rules (`33` mechanical / `61` semantic, up from `28` / `66`; `15` aliases unchanged; schema `1.1`).

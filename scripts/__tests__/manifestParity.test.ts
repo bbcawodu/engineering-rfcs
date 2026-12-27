@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, it } from 'node:test';
+import { evaluateManifestParity, parseBaseRef } from '../manifestParity.ts';
+
+function createValidRule(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    id: 'RFC-001-SAMPLE',
+    rfc: 'RFC-001',
+    tier: 'MUST',
+    engine: 'ast',
+    weight: 10,
+    why: 'Prevents silent boundary bugs.',
+    fixSuggestion: 'Use strict typing.',
+    docUrl: 'https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-001/README.md',
+    ...overrides,
+  };
+}
+
+describe('parseBaseRef', () => {
+  it('prefers --base flag over RFC_PARITY_BASE env var', () => {
+    assert.equal(parseBaseRef(['--base', 'origin/main'], 'origin/fallback'), 'origin/main');
+    assert.equal(parseBaseRef([], 'origin/fallback'), 'origin/fallback');
+    assert.equal(parseBaseRef([], ''), '');
+  });
+});
+
+describe('evaluateManifestParity', () => {
+  it('flags orphan RFC folders and unmapped normative additions unless exempt', () => {
+    const manifest = { rules: [createValidRule()] };
+    const orphan = evaluateManifestParity({
+      manifest,
+      rfcFolders: ['RFC-001', 'RFC-007'],
+      changedFiles: [],
+      addedNormativeLines: [],
+    });
+    assert.equal(orphan.ok, false);
+    assert.ok(orphan.errors.some((e) => e.includes('Orphan RFC directory')));
+
+    const unmapped = evaluateManifestParity({
+      manifest,
+      rfcFolders: ['RFC-001'],
+      changedFiles: ['rfcs/rfc-001/README.md'],
+      addedNormativeLines: ['+ New rule MUST hold.'],
+    });
+    assert.equal(unmapped.ok, false);
+
+    const exempt = evaluateManifestParity({
+      manifest,
+      rfcFolders: ['RFC-001'],
+      changedFiles: ['rfcs/rfc-001/README.md'],
+      addedNormativeLines: ['+ Editorial MUST wording.'],
+      prBody: '[manifest-exempt: editorial clarification]',
+    });
+    assert.equal(exempt.ok, true);
+  });
+
+  it('emits advisory warning when non-normative RFC prose changes without manifest edits', () => {
+    const result = evaluateManifestParity({
+      manifest: { rules: [createValidRule()] },
+      rfcFolders: ['RFC-001'],
+      changedFiles: ['rfcs/rfc-001/README.md'],
+      addedNormativeLines: [],
+    });
+    assert.equal(result.ok, true);
+    assert.equal(result.warnings.length, 1);
+  });
+
+  it('validates the live repository rules/rfc-manifest.json against rfcs/ folders', () => {
+    const repoRoot = path.resolve('.');
+    const manifest: unknown = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8'));
+    const rfcFolders = fs
+      .readdirSync(path.join(repoRoot, 'rfcs'), { withFileTypes: true })
+      .filter((d) => d.isDirectory() && /^rfc-\d+$/i.test(d.name))
+      .map((d) => d.name.toUpperCase());
+
+    const result = evaluateManifestParity({
+      manifest,
+      rfcFolders,
+      changedFiles: [],
+      addedNormativeLines: [],
+    });
+    assert.equal(result.ok, true, result.errors.join('\n'));
+    assert.equal(result.rfcCount, 7);
+    assert.ok(result.ruleCount >= 98);
+  });
+});

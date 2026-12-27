@@ -26,7 +26,7 @@
 ## 4.1 Claims (`SHOULD`)
 
 - **One writer per working tree.** Parallel agents **SHOULD** use isolated `share`/`branch` workspaces (or separate worktrees), never the same checkout.
-- **Creation ≠ work start (`MUST`):** Creating, planning, or upserting a backlog/triage ticket **MUST NOT** auto-assign an owner; leave it unassigned unless the human explicitly asks for assignment. When implementation actually begins—before writing code, creating a branch, opening a PR, or mutating task state—the executor **MUST** assign/claim the tracker issue (if already assigned to someone else, leave ownership unchanged and coordinate).
+- **Creation ≠ work start (`MUST` — `RFC-001-ASSIGN-AT-WORK-START`):** Creating, planning, or upserting a backlog/triage ticket—and issue templates—**MUST** default unassigned unless the human explicitly asks for assignment. When implementation actually begins—before writing code, creating a branch, opening a PR, or mutating task state—the executor **MUST** assign/claim the tracker issue if unassigned (if already assigned to someone else, leave ownership unchanged and coordinate; never overwrite an existing assignee).
 - **`delivery:in-progress` is the claim** on a tracked issue ([`RFC-001 Section 10.12.5`](../rfc-001/04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)) alongside the assignee; an unclaimed/unassigned backlog issue is fair game, an actively owned/claimed issue is not. Do not add extra claim labels or mandatory "I am starting" comments.
 - Branches of open PRs owned by someone else are **pinned**: do not edit them; list them under *Never-do constraints* in the ledger.
 - Claims **SHOULD** be recorded in the ledger *In-flight work* section.
@@ -60,6 +60,7 @@ A handback to a human **SHOULD** happen only on real decisions: irreversible act
 
 | Rule ID | Tier | Check |
 | :--- | :---: | :--- |
+| `RFC-001-ASSIGN-AT-WORK-START` | `MUST` | Tickets and templates default unassigned unless explicitly requested; assign/claim at implementation start; never overwrite existing assignee |
 | `RFC-006-COLLAB-CLAIMS` | `SHOULD` | One writer per tree; create/plan tickets unassigned and assign at work start; `delivery:in-progress` claim; standard handoff fields; decisions logged |
 | `RFC-004-EXPLICIT-ZONE1-CONSENT` | `MUST` | Explicit, single-use, target-specific consent for Zone 1 actions (including no direct `main`/`master` push or agent PR merge on any remote repo, no `--auto`/`--admin`/`--no-verify` bypass, rulesets + `pre-push` hooks); approval void on new commit/target change; no inferred consent; mandatory stop at the Zone 2 handoff boundary |
 

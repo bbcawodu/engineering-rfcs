@@ -133,7 +133,7 @@ Instead, `@build-once-spa/governance` (`>= 0.1.1`) uses **one least-privilege Gi
 1. Open GitHub → Profile Avatar → **Settings** → left sidebar **Developer settings** → **GitHub Apps** → **New GitHub App**.
 2. Configure minimal fields:
    - **GitHub App name:** Unique descriptive name (`<= 34` chars, e.g. `build-once-spa-governance-bot`).
-   - **Homepage URL:** Repository URL (`https://github.com/build-once-spa/Build-Once-SPA-Platform`).
+   - **Homepage URL:** Repository URL ([build-once-spa/Build-Once-SPA-Platform](https://github.com/build-once-spa/Build-Once-SPA-Platform)).
    - **Webhook:** Uncheck **Active** (not needed—Actions triggers workflows directly).
    - **Repository permissions:** **Issues → Read and write** and **Pull requests → Read-only** (leave Contents/Actions/Admin set to **No access**).
    - **Where can this GitHub App be installed?:** Select **Any account** so the same App can be installed on your personal account AND all GitHub organizations (`build-once-spa`, `openwebclient`).

@@ -25,7 +25,7 @@
 ## Verification Gate (Run Before Every Commit)
 
 ```bash
-node scripts/verify-manifest-parity.mjs --base origin/main
+node scripts/verify-manifest-parity.ts --base origin/main
 ```
 
 ---

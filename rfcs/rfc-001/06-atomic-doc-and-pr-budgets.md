@@ -98,7 +98,7 @@
 
 ## 15.7 Living Package & Site Docs Sync (`SHOULD` — `RFC-001-LIVING-PACKAGE-DOCS-SYNC`)
 
-- **Surface & Link Freshness (`SHOULD`):** Package and site `README.md` / `DEMO.md` files **SHOULD** stay synchronized with current exported public APIs, subpaths, and CLI commands, and remove or update dangling symbol/file references whenever public contracts change.
+- **Surface & Link Freshness (`SHOULD`):** Package and site `README.md` / `DEMO.md` files **SHOULD** stay synchronized with current exported public APIs, subpaths, and CLI commands, and remove or update dangling symbol/file references whenever public contracts change (mechanically enforced via `RFC-001-LIVING-PACKAGE-DOCS-SYNC`).
 
 ---
 
