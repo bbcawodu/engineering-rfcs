@@ -83,6 +83,28 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.ok(result.ruleCount >= 98);
+    assert.equal(result.ruleCount, 100);
+    assert.equal((manifest as { version?: string }).version, 'v2.50');
+  });
+
+  it('registers both v2.50 SPA topology rules as mechanical ast mappings on RFC-001 §7.1', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; docUrl: string }[];
+    };
+    const expected = [
+      { id: 'RFC-001-SPA-SRC-TOPOLOGY', tier: 'MUST', astRule: 'spa-src-topology' },
+      { id: 'RFC-001-SPA-LAYER-BOUNDARIES', tier: 'SHOULD', astRule: 'spa-layer-boundaries' },
+    ];
+    for (const entry of expected) {
+      const rule = manifest.rules.find((candidate) => candidate.id === entry.id);
+      assert.ok(rule, `missing rule ${entry.id}`);
+      assert.equal(rule.rfc, 'RFC-001');
+      assert.equal(rule.section, '§7.1');
+      assert.equal(rule.tier, entry.tier);
+      assert.equal(rule.engine, 'ast');
+      assert.equal(rule.astRule, entry.astRule);
+      assert.ok(rule.docUrl.includes('03-readability-and-conventions.md#711-browser-spa-application-src-topology'));
+    }
   });
 });

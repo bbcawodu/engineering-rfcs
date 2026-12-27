@@ -93,8 +93,8 @@
 
 ## 15.6 Curated Directory Landing READMEs (`SHOULD` — `RFC-001-DIRECTORY-LANDING-README`)
 
-- **Navigation Where Appropriate (`SHOULD`):** Browsable documentation directories and curated top-level module collections (`docs/post-mortems/`, `rfcs/`, `packages/*/`) **SHOULD** ship a concise landing `README.md` indexing contents with relative links and a short summary.
-- **Anti-Boilerplate Boundary:** Do **NOT** require `README.md` files inside source helper subfolders (`utils/`, `__tests__/`, `dist/`) or empty directories; apply only where human navigation materially benefits.
+- **Applicability Rule (`SHOULD`):** User-browsable documentation collections and hubs **SHOULD** ship a concise landing `README.md`: `docs/` quadrants (`docs/explanation/`, `docs/how-to/`, `docs/reference/`, `docs/tutorials/`), `docs/post-mortems/`, RFC/ADR indexes (`rfcs/`, `adr/`), curated top-level package/module collections (`packages/*/`), and complex source-domain directories (`src/<domain>/README.md`) where a parent hub does not already cover navigation. Each landing page states the directory's purpose, an index of contents with relative links, brief how-to-use/contribute guidance, and a `Where to Go Next` footer where appropriate—without duplicating child prose. Exemplar: [`docs/post-mortems/README.md`](../../docs/post-mortems/README.md) indexes the template and recorded post-mortems instead of restating them.
+- **Explicit Exemptions (Anti-Boilerplate Boundary):** Do **NOT** require landing READMEs in leaf asset/static folders, generated outputs (`dist/`, `dist-docs/`, `dist-packages/`, `node_modules/`), archives, test/fixture folders (`__tests__/`, `__fixtures__/`), source helper subfolders (`utils/`, `hooks/`), empty directories, or trivial one-file folders already linked from a parent hub README. Mechanical `directory-landing-readme` checks flag only applicable documentation/hub directories and support narrow reason-bearing exemptions; roll out warn-first and start with one exemplar before fanning out.
 
 ## 15.7 Living Package & Site Docs Sync (`SHOULD` — `RFC-001-LIVING-PACKAGE-DOCS-SYNC`)
 

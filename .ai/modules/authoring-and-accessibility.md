@@ -29,3 +29,5 @@ description: Problem-first RFC authoring, quantitative cost/structural metrics, 
 ## Public Hygiene (`MUST`)
 - Use relative links (`./file.md`), centered `<div align="center">` heroes with `**Jump to:**` anchors, zero hardcoded local paths, zero secrets, and zero proprietary former-employer identifiers.
 - Keep `rfcs/rfc-001/` org-agnostic (never reference specific downstream application repository names).
+- Enforce RFC-001 §7.1.1 feature-first browser SPA `src/` topology (`RFC-001-SPA-SRC-TOPOLOGY`, `RFC-001-SPA-LAYER-BOUNDARIES`) when a repo opts into `lint.structure.spaSrcTopology` (`off` default → `audit` → `enforce`).
+- Follow RFC-001 §15.6 directory landing README applicability (`RFC-001-DIRECTORY-LANDING-README`): concise `README.md` in browsable docs/hubs (`docs/quadrants`, `docs/post-mortems/`, `rfcs/`, curated package/domain collections) and no boilerplate in generated, leaf-asset, test/fixture, helper, empty, or trivial folders.
