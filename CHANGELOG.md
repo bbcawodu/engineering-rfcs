@@ -13,6 +13,16 @@
 
 ---
 
+## `v2.45` — Parallel Independent Execution (`RFC-006 §3.6`), Azure & WSS Cloud Capabilities (`RFC-002/003`), & Wave 1 Workflows (`#99`, `#98`, `#95`)
+
+**Manifest:** `84` active rules (`RFC-006-PARALLEL-INDEPENDENT-EXECUTION` added; `RFC-002-CLOUD-AGNOSTIC-BOUNDARY` & `RFC-003-PROVIDER-AGNOSTIC-SECURITY-PORTS` expanded for Microsoft Azure + `RealtimeWssPort`; `15` aliases unchanged; schema `1.1`).
+
+- **Added [`RFC-006 Section 3.6`](./rfcs/rfc-006/03-cost-efficiency-model.md#36-parallel-execution-of-independent-tasks-should--rfc-006-parallel-independent-execution):** Codifies 3 concurrency layers (tool-call batching, concurrent local/CI verification checks, write-isolated & quota-positive subagent fan-out) alongside 5 explicit non-parallel safety exclusions (`#99`).
+- **Expanded [`RFC-002 Chapter 02`](./rfcs/rfc-002/02-cloud-capability-contracts.md) & [`RFC-003 Chapter 03`](./rfcs/rfc-003/03-provider-agnostic-security-capabilities.md):** Added Microsoft Azure delivery adapters (Static Web Apps / Storage `$web` + Front Door + Entra ID OIDC), backend HTTPS/Cosmos DB/Key Vault adapters, and vendor-neutral `RealtimeWssPort` (`wss://` via Azure Web PubSub & local RFC-6455 wire test server) (`#98`).
+- **Upgraded governance CI workflows (`#95`):** Upgraded `.github/workflows/pr-merge-gate.yml` to `@build-once-spa/governance@0.16.0`, added `.github/workflows/ticket-sync.yml` & `repoScaffolds`, and aligned `AGENTS.md`/`llms.txt` to `v2.45`.
+
+---
+
 ## Unreleased — No Hardcoded Sibling-Repository Paths (`RFC-001 §7.8`, `#93`)
 
 **Manifest:** `79` active rules (added `RFC-001-NO-SIBLING-REPO-PATHS`; `15` aliases unchanged; schema `1.1`). Release tag remains at `v2.42` until a human-approved release tag is cut.

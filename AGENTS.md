@@ -2,7 +2,7 @@
 
 # AGENTS.md — Engineering RFCs
 
-**AI agent operating contract for authoring, amending, and synchronizing RFC-001 (v2.20), RFC-002 (v1.5), RFC-003 (v1.7), RFC-004 (v1.13), RFC-005 (v1.7), RFC-006 (v1.1), and RFC-007 (v1.0) across the `v2.42` executable manifest (78 active rules + 15 one-hop rule aliases).**
+**AI agent operating contract for authoring, amending, and synchronizing RFC-001 (v2.20), RFC-002 (v1.7), RFC-003 (v1.9), RFC-004 (v1.13), RFC-005 (v1.7), RFC-006 (v1.2), and RFC-007 (v1.0) across the `v2.45` executable manifest (84 active rules + 15 one-hop rule aliases).**
 
 **Jump to:** &nbsp; [**🏠 RFC Hub →**](./README.md) &nbsp;·&nbsp; [**🤖 RFC-004: AI Governance →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005: Product Spec →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧠 RFC-006: Agentic Context →**](./rfcs/rfc-006/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**📐 RFC-001 →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002 →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003 →**](./rfcs/rfc-003/README.md)
 

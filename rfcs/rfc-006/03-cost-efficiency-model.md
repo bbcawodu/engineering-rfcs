@@ -8,7 +8,7 @@
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#33-ai-cost-ledger-should)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
-**Jump to:** &nbsp; [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**📊 11 Dimensions →**](#31-the-eleven-cost-dimensions) &nbsp;·&nbsp; [**🎚️ Levers →**](#32-levers) &nbsp;·&nbsp; [**🧾 Cost Ledger →**](#33-ai-cost-ledger-should) &nbsp;·&nbsp; [**🔎 Optimization Scan →**](#35-proactive-optimization-scanning-across-measured-dimensions-should) &nbsp;·&nbsp; [**🤝 Section 4 →**](./04-collaboration-and-personal-development.md)
+**Jump to:** &nbsp; [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**📊 11 Dimensions →**](#31-the-eleven-cost-dimensions) &nbsp;·&nbsp; [**🎚️ Levers →**](#32-levers) &nbsp;·&nbsp; [**🧾 Cost Ledger →**](#33-ai-cost-ledger-should) &nbsp;·&nbsp; [**🔎 Optimization Scan →**](#35-proactive-optimization-scanning-across-measured-dimensions-should) &nbsp;·&nbsp; [**⚡ Parallel Execution →**](#36-parallel-execution-of-independent-tasks-should--rfc-006-parallel-independent-execution) &nbsp;·&nbsp; [**🤝 Section 4 →**](./04-collaboration-and-personal-development.md)
 
 </div>
 
@@ -84,6 +84,25 @@ AI coding agents and governance/agentic CLIs (`RFC-006-COST-LEDGER`) **SHOULD** 
   - **Path A — Numerically Grounded (`evidenceKind: 'measured'`):** Cite the actual measured value versus its budget or baseline (`Optimization Note [<dimension>]: <measured metric> -> <lever> (<expected delta>)`).
   - **Path B — Non-Numerical / Unmeasured -> Explicit Human-Inspection Handoff (`evidenceKind: 'human-inspection-required'`):** Whenever an optimization opportunity (e.g., UX flow clarity, abstraction ergonomics, readability, architectural boundary, or a not-yet-instrumented hotspot) **cannot be grounded in honest numerical evidence**, tooling and agents **MUST NOT** fabricate proxy numbers, silently drop the insight, or execute the change autonomously—they **MUST** hand the candidate off explicitly for user inspection (consolidated under `RFC-006-COST-LEDGER`) (`Human-Inspection Candidate [<domain>]: <qualitative observation & why numerical grounding is unavailable> -> <what the human should inspect/decide>`, plus an optional instrumentation suggestion if the dimension should become measurable later).
   - Emit **zero** boilerplate on turns where measured dimensions are healthy and no real qualitative handoff candidate exists, never auto-mutate protected settings or out-of-scope infrastructure without approval, and never trade Tier 1 correctness for savings.
+
+## 3.6 Parallel Execution of Independent Tasks (`SHOULD` — `RFC-006-PARALLEL-INDEPENDENT-EXECUTION`)
+
+Agents and workspace automation **SHOULD** run genuinely independent operations concurrently across three layers instead of serializing them:
+
+1. **Tool-Call Batching:** Issue independent file reads, searches, disjoint file edits, and read-only commands together in a single turn so every avoided serial turn eliminates a full conversation-context replay.
+2. **Verification & CI Check Concurrency:** Execute independent local checks (`typecheck`, `lint`, unit suites, doc budgets — e.g., via `build-once-gov run-parallel`) and independent CI DAG jobs concurrently whenever they share no mutable targets or ordering dependency.
+3. **Write-Isolated Subagent Fan-Out:** Parallelize across subagents only when slices are write-isolated (disjoint files or isolated `share`/`branch` worktrees) and net-positive on token/quota cost (`Section 3.1` #6).
+
+**Explicit Non-Parallel Safety Boundaries (Keep Sequential When Any Hold):**
+- **Shared mutable state:** Never parallelize edits or commands racing on the same file, `.git/index.lock`, `dist/`, `node_modules/`, or lockfiles.
+- **Overlapping external PR/CI mutations:** Avoid simultaneous `git push` + `gh pr edit` on the same PR when `cancel-in-progress` concurrency groups can cancel active runs.
+- **Strict DAG dependencies:** Keep build stages ordered sequentially (`sync` -> `bundle` -> `check`, library build -> consumer test) while parallelizing *within* each stage.
+- **Trivial quota amplification:** Do not spawn parallel subagents for small reads or lookups that finish cheaper via direct parallel tool calls.
+- **Zone 1 human-consented actions (`RFC-004 §3.3`):** Merges, default-branch pushes, release tags, publishes, live deploys, and workstation installs remain sequential and explicitly consented.
+
+| Rule ID | Tier | Check |
+| :--- | :---: | :--- |
+| `RFC-006-PARALLEL-INDEPENDENT-EXECUTION` | `SHOULD` | Independent tool calls, local/CI verification checks, and write-isolated work run concurrently while respecting shared-state, CI-race, DAG, quota, and Zone 1 exclusions |
 
 ---
 

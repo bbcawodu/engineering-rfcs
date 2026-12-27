@@ -26,5 +26,30 @@
       "exemptLabels": ["chore:large-diff-approved"],
       "excludeGlobs": ["**/*.md"]
     }
+  },
+  "repoScaffolds": {
+    "workflows": {
+      "mergeGate": {
+        "enabled": true,
+        "configPath": "build-once-spa.config.json",
+        "runInstall": false,
+        "nodeVersion": "22.18.0",
+        "typecheckCommand": "",
+        "lintCommand": "",
+        "buildCommand": "",
+        "testCommand": "",
+        "extraCommand": "",
+        "govCli": "npx --yes @build-once-spa/governance@0.16.0"
+      },
+      "ticketSync": {
+        "enabled": true,
+        "govCli": "npx --yes @build-once-spa/governance@0.16.0",
+        "includeParentRollup": true,
+        "includePrDelivery": true
+      }
+    },
+    "prTemplate": {
+      "enabled": false
+    }
   }
 }
