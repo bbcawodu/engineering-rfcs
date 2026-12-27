@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.46` — Promote Mechanical AST & Structural Compliance Rules
+
+**Manifest:** `93` active rules (`28` mechanical / `65` semantic, up from `17` / `84`; `RFC-001-NO-SIBLING-REPO-PATHS` & `RFC-001-STRONGLY-TYPED-FIRST` promoted from `semantic` to `ast`, plus `9` new mechanical `astRule` checks paired with `@build-once-spa/governance@0.18.0`; `15` aliases unchanged; schema `1.1`).
+
+- **Promoted existing rules to mechanical `ast` enforcement:** `RFC-001-NO-SIBLING-REPO-PATHS` (`astRule: "sibling-paths"`) and `RFC-001-STRONGLY-TYPED-FIRST` (`astRule: "no-unsafe-cast"`).
+- **Added 9 executable `astRule` checks:** `RFC-001-NO-NON-NULL` (`no-non-null`), `RFC-001-BARREL-EXPORTS` (`barrel-exports`), `RFC-001-NO-SIBLING-SHIMS` (`no-sibling-shims`), `RFC-001-ONE-CLASS-PER-FILE` (`one-class-per-file`), `RFC-001-COHESIVE-DIR-BOUNDARIES` (`cohesive-dir-boundaries`), `RFC-001-STRICT-TSCONFIG` (`strict-tsconfig`), `RFC-001-COLOCATED-UNIT-TESTS` (`colocated-unit-tests`), `RFC-005-NO-INLINE-STYLES` (`no-inline-styles`), and `RFC-005-THEME-TOKENS` (`theme-tokens`).
+
+---
+
 ## `v2.45` — Parallel Independent Execution (`RFC-006 §3.6`), Azure & WSS Cloud Capabilities (`RFC-002/003`), & Wave 1 Workflows (`#99`, `#98`, `#95`)
 
 **Manifest:** `84` active rules (`RFC-006-PARALLEL-INDEPENDENT-EXECUTION` added; `RFC-002-CLOUD-AGNOSTIC-BOUNDARY` & `RFC-003-PROVIDER-AGNOSTIC-SECURITY-PORTS` expanded for Microsoft Azure + `RealtimeWssPort`; `15` aliases unchanged; schema `1.1`).
