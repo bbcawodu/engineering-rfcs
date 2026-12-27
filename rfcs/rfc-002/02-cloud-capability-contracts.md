@@ -2,13 +2,13 @@
 
 # RFC-002 / 02: Provider-Agnostic Delivery & Infrastructure Capability Contracts
 
-**Section 2.5 — Vendor-neutral capability ports for Static Hosting + CDN, Ephemeral Preview Channels, Private Object Storage, DNS/TLS, and Federated CI Identity, with first-class AWS, GCP (Firebase Hosting Spark `$0` baseline), Cloudflare, and GitHub Pages adapters.**
+**Section 2.5 — Vendor-neutral capability ports for Static Hosting + CDN, Ephemeral Preview Channels, Private Object Storage, DNS/TLS, and Federated CI Identity, with first-class AWS, GCP (Firebase Hosting Spark `$0` baseline), Microsoft Azure, Cloudflare, and GitHub Pages adapters.**
 
-![RFC-002 v1.6](https://img.shields.io/badge/RFC--002-v1.6%20Active-0ea5e9.svg)
+![RFC-002 v1.7](https://img.shields.io/badge/RFC--002-v1.7%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
-![Multi-Cloud](https://img.shields.io/badge/Adapters-AWS%20%7C%20GCP%20%7C%20Cloudflare-22c55e.svg)
+![Multi-Cloud](https://img.shields.io/badge/Adapters-AWS%20%7C%20GCP%20%7C%20Azure%20%7C%20Cloudflare-22c55e.svg)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**← RFC-002 Core**](./README.md) &nbsp;·&nbsp; [**Capability Contracts →**](#1-five-delivery--ci-capability-contracts-must--should) &nbsp;·&nbsp; [**Provider Adapter Matrix →**](#2-multi-cloud-delivery-adapter-matrix-aws--gcp--cloudflare--github-pages) &nbsp;·&nbsp; [**Cost & Free-Tier Baseline →**](#3-cost--free-tier-comparison-including-firebase-hosting-spark-0-baseline) &nbsp;·&nbsp; [**🛡️ RFC-003 Cloud Security Ports →**](../rfc-003/03-provider-agnostic-security-capabilities.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**← RFC-002 Core**](./README.md) &nbsp;·&nbsp; [**Capability Contracts →**](#1-five-delivery--ci-capability-contracts-must--should) &nbsp;·&nbsp; [**Provider Adapter Matrix →**](#2-multi-cloud-delivery-adapter-matrix-aws--gcp--azure--cloudflare--github-pages) &nbsp;·&nbsp; [**Cost & Free-Tier Baseline →**](#3-cost--free-tier-comparison-including-firebase-hosting-spark-0-baseline) &nbsp;·&nbsp; [**🛡️ RFC-003 Cloud Security Ports →**](../rfc-003/03-provider-agnostic-security-capabilities.md)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 Naming a single cloud vendor's services (`S3`, `CloudFront`, `ACM`, `CodeArtifact`) directly inside normative delivery contracts turns operational vendor restrictions—such as AWS CloudFront account gating, regional quota denials, or enterprise cloud mandates—into **hard project blockers**, while coupling CLIs, smoke tests, and documentation to one provider's APIs.
 
-This chapter establishes **five provider-agnostic delivery and CI infrastructure capability contracts** (complemented by three stateful/cryptographic security contracts in [RFC-003 Chapter 03](../rfc-003/03-provider-agnostic-security-capabilities.md), totaling **8 canonical cloud capabilities**). Application code, build pipelines, and `@build-once-spa/deploy-cli` **MUST** target these capability contracts, while AWS, GCP (Firebase Hosting Spark / Cloud CDN), Cloudflare, and GitHub Pages plug in as **interchangeable thin adapters**.
+This chapter establishes **five provider-agnostic delivery and CI infrastructure capability contracts** (complemented by four stateful, cryptographic, and real-time security contracts in [RFC-003 Chapter 03](../rfc-003/03-provider-agnostic-security-capabilities.md), totaling **9 canonical cloud capabilities**). Application code, build pipelines, and `@build-once-spa/deploy-cli` **MUST** target these capability contracts, while AWS, GCP (Firebase Hosting Spark / Cloud CDN), Microsoft Azure (Static Web Apps / Storage `$web` + Front Door), Cloudflare, and GitHub Pages plug in as **interchangeable thin adapters**.
 
 ---
 
@@ -53,18 +53,18 @@ Every PR preview adapter **MUST** satisfy:
 
 ---
 
-## 2. Multi-Cloud Delivery Adapter Matrix (`AWS` | `GCP` | `Cloudflare` | `GitHub Pages`)
+## 2. Multi-Cloud Delivery Adapter Matrix (`AWS` | `GCP` | `Azure` | `Cloudflare` | `GitHub Pages`)
 
 AWS is **one adapter** among equals—never a hardcoded architectural requirement:
 
-| Capability Port | GCP Adapter *(Firebase Hosting Spark Default)* | AWS Adapter *(Reference CDK)* | Cloudflare Adapter | GitHub Pages / Self-Hosted |
-| :--- | :--- | :--- | :--- | :--- |
-| **`StaticHostingAndCdnPort`** | **Firebase Hosting** (global Fastly/GCP CDN, atomic release history & 1-click rollback) or Cloud CDN + URL Map | S3 Private Bucket + CloudFront OAC + CloudFront JS 2.0 | Cloudflare Pages / Workers Sites | GitHub Pages (`404.html` + `.nojekyll`) / Nginx or Caddy |
-| **`EphemeralPreviewChannelPort`** | **Firebase Hosting Preview Channels** (`firebase hosting:channel:deploy pr-<n> --expires 14d`, built-in auto-expiry & `noindex`) | CloudFront `/previews/pr-<n>/` + cookie gate + S3 lifecycle | Cloudflare Pages branch/PR preview deployments + Access | Subpath preview branch or PR artifact |
-| **`ObjectArtifactStoragePort`** | Cloud Storage (Uniform Bucket-Level Access + lifecycle rules) / Firebase Hosting release store | S3 (`BLOCK_ALL` + lifecycle expiry) | Cloudflare R2 (private binding + lifecycle) | GitHub Actions artifact store / S3-compatible MinIO |
-| **`DnsAndTlsCertificatePort`** | Firebase Hosting managed custom domain + auto SSL / Cloud DNS | Route 53 + ACM (`us-east-1`) | Cloudflare DNS + Universal SSL | Custom domain CNAME + Let's Encrypt |
-| **`CiFederatedIdentityPort`** | **GCP Workload Identity Federation (WIF)** via `google-github-actions/auth` | AWS IAM OIDC Provider + Permission Boundary | Cloudflare OIDC / scoped API token | GitHub Actions OIDC (`id-token: write`) |
-| **Package Registry (`§2.4`)** | GCP Artifact Registry (npm) or `npmjs.org` OIDC | AWS CodeArtifact (`CodeArtifactRegistryConstruct`) or `npmjs.org` OIDC | `npmjs.org` OIDC Trusted Publishing | `npmjs.org` OIDC / Verdaccio (local) |
+| Capability Port | GCP Adapter *(Firebase Hosting Spark Default)* | AWS Adapter *(Reference CDK)* | Microsoft Azure Adapter | Cloudflare Adapter | GitHub Pages / Self-Hosted |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`StaticHostingAndCdnPort`** | **Firebase Hosting** (global Fastly/GCP CDN, atomic release history & 1-click rollback) or Cloud CDN + URL Map | S3 Private Bucket + CloudFront OAC + CloudFront JS 2.0 | **Azure Static Web Apps** or **Storage `$web` + Azure Front Door** (immutable `/releases/<sha>/` + SPA fallback) | Cloudflare Pages / Workers Sites | GitHub Pages (`404.html` + `.nojekyll`) / Nginx or Caddy |
+| **`EphemeralPreviewChannelPort`** | **Firebase Hosting Preview Channels** (`firebase hosting:channel:deploy pr-<n> --expires 14d`, built-in auto-expiry & `noindex`) | CloudFront `/previews/pr-<n>/` + cookie gate + S3 lifecycle | **Static Web Apps PR Staging** or Front Door `/previews/pr-<n>/` + `X-Robots-Tag: noindex` + Blob lifecycle | Cloudflare Pages branch/PR preview deployments + Access | Subpath preview branch or PR artifact |
+| **`ObjectArtifactStoragePort`** | Cloud Storage (Uniform Bucket-Level Access + lifecycle rules) / Firebase Hosting release store | S3 (`BLOCK_ALL` + lifecycle expiry) | **Azure Blob Storage** (private container + Front Door origin identity + lifecycle policy) | Cloudflare R2 (private binding + lifecycle) | GitHub Actions artifact store / S3-compatible MinIO |
+| **`DnsAndTlsCertificatePort`** | Firebase Hosting managed custom domain + auto SSL / Cloud DNS | Route 53 + ACM (`us-east-1`) | **Azure DNS + Front Door / Static Web Apps Managed TLS** (HTTP->HTTPS + HSTS) | Cloudflare DNS + Universal SSL | Custom domain CNAME + Let's Encrypt |
+| **`CiFederatedIdentityPort`** | **GCP Workload Identity Federation (WIF)** via `google-github-actions/auth` | AWS IAM OIDC Provider + Permission Boundary | **Microsoft Entra ID Workload Identity Federation** (`azure/login` OIDC, zero static secrets) | Cloudflare OIDC / scoped API token | GitHub Actions OIDC (`id-token: write`) |
+| **Package Registry (`§2.4`)** | GCP Artifact Registry (npm) or `npmjs.org` OIDC | AWS CodeArtifact (`CodeArtifactRegistryConstruct`) or `npmjs.org` OIDC | **Azure Artifacts** (OIDC / scoped feed) or `npmjs.org` OIDC | `npmjs.org` OIDC Trusted Publishing | `npmjs.org` OIDC / Verdaccio (local) |
 
 ---
 
@@ -72,12 +72,12 @@ AWS is **one adapter** among equals—never a hardcoded architectural requiremen
 
 *Baseline: 5 static SPA websites/portfolios with custom domains, HTTPS, preview channels, and `<= 50k` monthly visits.*
 
-| Dimension | AWS S3 + CloudFront Adapter | GCP Firebase Hosting Spark (`$0` Free Baseline) | Cloudflare Pages Free |
-| :--- | :--- | :--- | :--- |
-| **Account / Access Friction** | Subject to AWS CloudFront account verification / approval gates | Instant self-serve project creation; zero CloudFront gating | Instant self-serve |
-| **Included Free Tier** | Free-tier caps + billing card required; `$0.05–$1.50/mo` typical static floor | **`$0/mo` Spark plan** (`10 GB` storage, `360 MB/day` transfer, free SSL, custom domains, built-in preview channels) | Unlimited static requests (`500` builds/mo, free SSL) |
-| **Native Rollback & Preview Expiry** | Custom CDK S3 prefix + lifecycle + CloudFront invalidation | Built-in `firebase hosting:rollback` and `--expires 14d` preview channels | Built-in instant rollback + preview URLs |
-| **When to Choose** | Enterprise AWS landing zones with existing CloudFront/CDK governance | Zero-cost `$0` multi-site static hosting with instant GCP WIF & rollback | High-bandwidth static sites on Cloudflare DNS |
+| Dimension | AWS S3 + CloudFront Adapter | GCP Firebase Hosting Spark (`$0` Free Baseline) | Microsoft Azure Static Web Apps (`$0` Free Plan) | Cloudflare Pages Free |
+| :--- | :--- | :--- | :--- | :--- |
+| **Account / Access Friction** | Subject to AWS CloudFront account verification / approval gates | Instant self-serve project creation; zero CloudFront gating | Self-serve Azure subscription + Entra ID OIDC setup | Instant self-serve |
+| **Included Free Tier** | Free-tier caps + billing card required; `$0.05–$1.50/mo` typical static floor | **`$0/mo` Spark plan** (`10 GB` storage, `360 MB/day` transfer, free SSL, custom domains, built-in preview channels) | **`$0/mo` Free tier** (`100 GB`/mo bandwidth, `250 MB` app size, free SSL, custom domains, `3` PR staging environments) | Unlimited static requests (`500` builds/mo, free SSL) |
+| **Native Rollback & Preview Expiry** | Custom CDK S3 prefix + lifecycle + CloudFront invalidation | Built-in `firebase hosting:rollback` and `--expires 14d` preview channels | Atomic environment swaps (`$web`/Front Door) & automatic PR-close staging cleanup | Built-in instant rollback + preview URLs |
+| **When to Choose** | Enterprise AWS landing zones with existing CloudFront/CDK governance | Zero-cost `$0` multi-site static hosting with instant GCP WIF & rollback | Enterprise Microsoft / Entra ID ecosystems & integrated Azure API/WSS stacks | High-bandwidth static sites on Cloudflare DNS |
 
 > **Thin Native Adapter Discipline (`SHOULD`):** Keep each provider's IaC/deploy adapter thin (`@build-once-spa/deploy-cli` hosting adapter interface) rather than building a leaky lowest-common-denominator abstraction that weakens provider-native IAM or cache controls.
 

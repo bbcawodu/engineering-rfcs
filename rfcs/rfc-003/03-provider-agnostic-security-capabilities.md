@@ -2,13 +2,13 @@
 
 # RFC-003 / 03: Provider-Agnostic Security & Persistence Capability Contracts
 
-**Section 2.7 — Vendor-neutral backend capability ports for TTL Document/KV Persistence, Hardware-Backed Cryptographic KMS, and Secret Management, mapping AWS Serverless (Reference Adapter), GCP (Cloud Run + Firestore + Cloud KMS + Secret Manager), Cloudflare, and Self-Hosted runtimes.**
+**Section 2.7 — Vendor-neutral backend capability ports for TTL Document/KV Persistence, Hardware-Backed Cryptographic KMS, Secret Management, and Authenticated Realtime WSS Transport, mapping AWS Serverless (Reference Adapter), GCP, Microsoft Azure (Functions/Container Apps + Cosmos DB + Key Vault + Web PubSub), Cloudflare, and Self-Hosted runtimes.**
 
-![RFC-003 v1.8](https://img.shields.io/badge/RFC--003-v1.8%20Active-0ea5e9.svg)
+![RFC-003 v1.9](https://img.shields.io/badge/RFC--003-v1.9%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
-![Multi-Cloud](https://img.shields.io/badge/Adapters-AWS%20%7C%20GCP%20%7C%20Cloudflare-22c55e.svg)
+![Multi-Cloud](https://img.shields.io/badge/Adapters-AWS%20%7C%20GCP%20%7C%20Azure%20%7C%20Cloudflare-22c55e.svg)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**← RFC-003 Core**](./README.md) &nbsp;·&nbsp; [**Capability Contracts →**](#1-three-security--persistence-capability-contracts-must--should) &nbsp;·&nbsp; [**Provider Adapter Matrix →**](#2-multi-cloud-security-plane-adapter-matrix) &nbsp;·&nbsp; [**Thin Native IaC Rule →**](#3-why-thin-native-iac-adapters-beat-leaky-multi-cloud-wrappers-should) &nbsp;·&nbsp; [**🚀 RFC-002 Delivery Ports →**](../rfc-002/02-cloud-capability-contracts.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**← RFC-003 Core**](./README.md) &nbsp;·&nbsp; [**Capability Contracts →**](#1-four-security-persistence--realtime-wss-contracts-must--should) &nbsp;·&nbsp; [**Provider Adapter Matrix →**](#2-multi-cloud-security-plane-adapter-matrix) &nbsp;·&nbsp; [**Thin Native IaC Rule →**](#3-why-thin-native-iac-adapters-beat-leaky-multi-cloud-wrappers-should) &nbsp;·&nbsp; [**🚀 RFC-002 Delivery Ports →**](../rfc-002/02-cloud-capability-contracts.md)
 
 </div>
 
@@ -18,11 +18,11 @@
 
 Hardcoding `aws-sdk` DynamoDB, AWS KMS, and AWS Secrets Manager calls inside domain security services (RFC 8628 device activation, OAuth 2.1 refresh-token family revocation, concurrency stream leases, and partner token vaults) prevents running the security plane on GCP, Cloudflare, or local deterministic wire servers—and forces costly rewrites when cloud economics or enterprise mandates shift.
 
-This chapter defines the **3 stateful and cryptographic backend capability contracts** (capabilities 6–8 alongside the 5 delivery/CI capabilities in [RFC-002 Chapter 02](../rfc-002/02-cloud-capability-contracts.md)). Domain security services **MUST** consume these TypeScript ports via Dependency Injection (`RFC-001 §6`), while AWS Serverless remains the **Reference Production Adapter** alongside GCP, Cloudflare, and self-hosted adapters.
+This chapter defines the **4 stateful, cryptographic, and real-time backend capability contracts** (capabilities 6–9 alongside the 5 delivery/CI capabilities in [RFC-002 Chapter 02](../rfc-002/02-cloud-capability-contracts.md)). Domain security services **MUST** consume these TypeScript ports via Dependency Injection (`RFC-001 §6`), while AWS Serverless remains the **Reference Production Adapter** alongside GCP, Microsoft Azure, Cloudflare, and self-hosted adapters.
 
 ---
 
-## 1. Three Security & Persistence Capability Contracts (`MUST` / `SHOULD`)
+## 1. Four Security, Persistence & Realtime WSS Contracts (`MUST` / `SHOULD`)
 
 ### 1.1 `DocumentAndTtlKvStorePort` (`document DB`)
 Every persistence adapter backing auth tokens, device codes, stream leases, or partner vaults **MUST** satisfy:
@@ -44,29 +44,36 @@ Every runtime secret/configuration adapter **MUST** satisfy:
 - **Recursive Audit Redaction (`MUST`):** Secret values, tokens, cookies, passwords, and ciphertexts are recursively redacted from all structured logs and error telemetry before emission.
 - **Rotation Without Redeploy (`SHOULD`):** Secret rotation is observable via TTL cache refresh or version aliases without rebuilding the application artifact.
 
+### 1.4 `RealtimeWssPort` (`WSS`)
+Every authenticated bidirectional WebSocket (`wss://`) transport adapter supporting session revocation, device activation pushes, or live playback sync **MUST** satisfy:
+- **Fail-Closed Token/URL Negotiation (`MUST`):** Client `wss://` connection negotiation issues short-lived user/device-scoped signed credentials after authenticating via `AsymmetricSigner` or managed identity, rejecting invalid or expired tokens before upgrade/publish.
+- **Bounded Lifecycle & Backpressure (`MUST`):** Enforces explicit `connect`, `disconnect`, `heartbeat`, and channel/group broadcast bounds (max frame bytes and per-connection queue caps) with automatic idle cleanup.
+- **Local RFC-6455 Wire Determinism (`SHOULD`):** Provides a deterministic local Node.js RFC-6455 WSS wire server adapter alongside cloud adapters (such as Azure Web PubSub) so handshake, auth rejection, heartbeat, and broadcast tests run offline with zero cloud spend.
+
 ---
 
 ## 2. Multi-Cloud Security-Plane Adapter Matrix
 
-AWS Serverless is the **Reference Production Adapter** (retained for `openclient-security-plane`), with first-class parity mappings for GCP, Cloudflare, and Self-Hosted environments:
+AWS Serverless is the **Reference Production Adapter** (retained for `openclient-security-plane`), with first-class parity mappings for GCP, Microsoft Azure, Cloudflare, and Self-Hosted environments:
 
-| Capability Port | AWS Adapter *(Reference Production)* | GCP Adapter | Cloudflare / Edge Adapter | Self-Hosted / Local Wire Adapter |
-| :--- | :--- | :--- | :--- | :--- |
-| **`DocumentAndTtlKvStorePort`** | DynamoDB Single-Table + `LeadingKeys` ABAC + native TTL | **Firestore** (Native/Datastore TTL policies + IAM / Security Rules) or Memorystore | Durable Objects / D1 / KV with TTL | PostgreSQL (RLS + TTL job) / Redis / In-Memory Map |
-| **`CryptographicKmsPort` (`AsymmetricSigner`)** | AWS KMS `ECC_NIST_P256` (`kms:Sign` only) | **GCP Cloud KMS** Asymmetric Sign (`EC_SIGN_P256_SHA256`) | WebCrypto HSM / External KMS RPC | HashiCorp Vault Transit / `node:crypto` P-256 double |
-| **`CryptographicKmsPort` (`EnvelopeCipher`)** | Separate rotated AWS KMS Symmetric Key | Separate rotated **GCP Cloud KMS** Symmetric Key | Vault Transit / KMS-backed envelope key | Vault Transit / `node:crypto` AES-256-GCM double |
-| **`SecretAndConfigVaultPort`** | AWS Secrets Manager / SSM Parameter Store (`SecureString`) | **GCP Secret Manager** (versioned IAM-scoped access) | Cloudflare Workers Secrets | HashiCorp Vault / `.env` (local dev only, gitignored) |
-| **Async Events + DLQ (`EventPublisher`)** | DynamoDB Stream → SNS → SQS DLQ | Eventarc → **Cloud Pub/Sub** + Dead-Letter Topic | Cloudflare Queues + DLQ | Redis Streams / RabbitMQ + DLQ |
-| **Compute & API Edge** | API Gateway HTTP API v2 + ARM64 Node.js 24 Lambda | **Cloud Run** (scale-to-zero) / Cloud Functions + API Gateway | Cloudflare Workers | Node.js HTTP server / Container |
-| **CI Identity (`RFC-002 §2.5`)** | GitHub OIDC + IAM Permission Boundary | **GCP Workload Identity Federation (WIF)** | Cloudflare OIDC / scoped token | Short-lived OIDC / local CLI |
+| Capability Port | AWS Adapter *(Reference Production)* | GCP Adapter | Microsoft Azure Adapter | Cloudflare / Edge Adapter | Self-Hosted / Local Wire Adapter |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`DocumentAndTtlKvStorePort`** | DynamoDB Single-Table + `LeadingKeys` ABAC + native TTL | **Firestore** (Native/Datastore TTL policies + IAM / Security Rules) or Memorystore | **Azure Cosmos DB NoSQL** (serverless partition keys + native TTL + ETag concurrency) | Durable Objects / D1 / KV with TTL | PostgreSQL (RLS + TTL job) / Redis / In-Memory Map |
+| **`CryptographicKmsPort` (`AsymmetricSigner`)** | AWS KMS `ECC_NIST_P256` (`kms:Sign` only) | **GCP Cloud KMS** Asymmetric Sign (`EC_SIGN_P256_SHA256`) | **Azure Key Vault** Asymmetric `EC P-256` (`sign` RBAC via Managed Identity) | WebCrypto HSM / External KMS RPC | HashiCorp Vault Transit / `node:crypto` P-256 double |
+| **`CryptographicKmsPort` (`EnvelopeCipher`)** | Separate rotated AWS KMS Symmetric Key | Separate rotated **GCP Cloud KMS** Symmetric Key | Separate rotated **Azure Key Vault** Key / Managed HSM envelope cipher | Vault Transit / KMS-backed envelope key | Vault Transit / `node:crypto` AES-256-GCM double |
+| **`SecretAndConfigVaultPort`** | AWS Secrets Manager / SSM Parameter Store (`SecureString`) | **GCP Secret Manager** (versioned IAM-scoped access) | **Azure Key Vault Secrets** (`Key Vault Secrets User` RBAC + TTL cache) | Cloudflare Workers Secrets | HashiCorp Vault / `.env` (local dev only, gitignored) |
+| **`RealtimeWssPort` (`wss://`)** | API Gateway WebSockets + Lambda authorizer | **Cloud Run** WebSockets / Pub/Sub gateway | **Azure Web PubSub** (or SignalR Serverless) WSS + Managed Identity | Cloudflare Durable Objects WebSockets | Node.js local **RFC-6455 WSS** wire server / Caddy TLS |
+| **Async Events + DLQ (`EventPublisher`)** | DynamoDB Stream → SNS → SQS DLQ | Eventarc → **Cloud Pub/Sub** + Dead-Letter Topic | **Azure Event Grid / Service Bus** + Dead-Letter Queue | Cloudflare Queues + DLQ | Redis Streams / RabbitMQ + DLQ |
+| **Compute & API Edge (`HTTPS`)** | API Gateway HTTP API v2 + ARM64 Node.js 24 Lambda | **Cloud Run** (scale-to-zero) / Cloud Functions + API Gateway | **Azure Functions v4 / Container Apps** (`TLS 1.3`, strict CORS & caps) | Cloudflare Workers | Node.js HTTP server / Container |
+| **CI Identity (`RFC-002 §2.5`)** | GitHub OIDC + IAM Permission Boundary | **GCP Workload Identity Federation (WIF)** | **Microsoft Entra ID Workload Identity Federation** (`OAuth/OIDC`) | Cloudflare OIDC / scoped token | Short-lived OIDC / local CLI |
 
 ---
 
 ## 3. Why Thin Native IaC Adapters Beat Leaky Multi-Cloud Wrappers (`SHOULD`)
 
-- **Domain Code = 100% Portable (`MUST`):** Handlers, controllers, OAuth 2.1 replay detectors, concurrency lease evaluators, and partner vault refreshers import **only** the portable TypeScript ports above—zero `@aws-sdk/*` or `@google-cloud/*` imports outside `adapters/`.
-- **Infrastructure Code = Thin Native Provider Modules (`SHOULD`):** Write least-privilege IAM, KMS key policies, and OIDC trust boundaries in each cloud's native IaC (`AWS CDK`, `Terraform/Pulumi GCP module`, or `wrangler.toml`) rather than a generic cross-cloud IAM wrapper that inevitably degrades into `Resource: "*"` wildcards.
-- **Zero Idle Billing Floor (`SHOULD`):** Every provider adapter targets scale-to-zero compute (Lambda / Cloud Run / Workers) and pay-per-request TTL storage (`0` idle NAT Gateways or always-on auth VMs).
+- **Domain Code = 100% Portable (`MUST`):** Handlers, controllers, OAuth 2.1 replay detectors, concurrency lease evaluators, and partner vault refreshers import **only** the portable TypeScript ports above—zero `@aws-sdk/*`, `@google-cloud/*`, or `@azure/*` imports outside `adapters/`.
+- **Infrastructure Code = Thin Native Provider Modules (`SHOULD`):** Write least-privilege IAM, KMS key policies, and OIDC trust boundaries in each cloud's native IaC (`AWS CDK`, `Azure Bicep`, `Terraform/Pulumi GCP module`, or `wrangler.toml`) rather than a generic cross-cloud IAM wrapper that inevitably degrades into `Resource: "*"` wildcards.
+- **Zero Idle Billing Floor (`SHOULD`):** Every provider adapter targets scale-to-zero compute (Lambda / Cloud Run / Azure Functions or Container Apps / Workers) and pay-per-request TTL storage (`0` idle NAT Gateways or always-on auth VMs).
 
 ---
 
