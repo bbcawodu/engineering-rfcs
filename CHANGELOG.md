@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.48` — Full Static Mechanical Ceiling (`33` Mechanical Rules + Verification Matrix, `#105`)
+
+**Manifest:** `94` active rules (`33` mechanical / `61` semantic, up from `28` / `66`; `15` aliases unchanged; schema `1.1`).
+
+- **Promoted 5 rules to static mechanical enforcement** paired with `@build-once-spa/governance@0.20.0`: `RFC-001-DOMAIN-TYPE-MODULES` (`ast`: `domain-type-modules`), `RFC-001-RUNTIME-VERSION-FLOOR-AND-LATEST` (`ast`: `runtime-version-floor`), `RFC-001-WORKFLOW-STAGE-DAG` (`ast`: `workflow-stage-dag`), `RFC-001-DIRECTORY-LANDING-README` (`ast`: `directory-landing-readme`), and `RFC-001-DOC-WORD-BUDGET` (`file-metric`: `max-words`, threshold `3500`).
+- **Published the explicit enforcement boundary matrix:** Added [`docs/reference/mechanical-vs-semantic-enforcement.md`](./docs/reference/mechanical-vs-semantic-enforcement.md) enumerating all `94` rules across Static Mechanical (`33`), Sibling-CLI Mechanical (`13`), Runtime/Hardware/Harness (`22`), and Inherently Semantic/Human-Judgment (`26`) tiers and why.
+
+---
+
 ## `v2.47` — Feature & Domain-Level Type Modules (`RFC-001 §7.1`, `#103`)
 
 **Manifest:** `94` active rules (`28` mechanical / `66` semantic; `RFC-001-DOMAIN-TYPE-MODULES` added; `15` aliases unchanged; schema `1.1`).
