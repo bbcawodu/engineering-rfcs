@@ -83,8 +83,41 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 111);
-    assert.equal((manifest as { version?: string }).version, 'v2.56');
+    assert.equal(result.ruleCount, 113);
+    assert.equal((manifest as { version?: string }).version, 'v2.57');
+  });
+
+  it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: {
+        id: string;
+        rfc: string;
+        section: string;
+        tier: string;
+        engine: string;
+        astRule?: string;
+        rubric?: string;
+        docUrl: string;
+      }[];
+    };
+    const hygiene = manifest.rules.find((candidate) => candidate.id === 'RFC-001-RUNTIME-ENGINE-HYGIENE');
+    assert.ok(hygiene, 'missing RFC-001-RUNTIME-ENGINE-HYGIENE');
+    assert.equal(hygiene.rfc, 'RFC-001');
+    assert.equal(hygiene.section, '§4.9');
+    assert.equal(hygiene.tier, 'MUST');
+    assert.equal(hygiene.engine, 'hybrid');
+    assert.ok(hygiene.rubric?.includes('3-Class Package Engine Matrix'));
+    assert.ok(hygiene.docUrl.includes('#49-build--runtime-engine-selection-guide--3-class-policy-must--should'));
+
+    const upperBound = manifest.rules.find((candidate) => candidate.id === 'RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND');
+    assert.ok(upperBound, 'missing RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND');
+    assert.equal(upperBound.rfc, 'RFC-001');
+    assert.equal(upperBound.section, '§4.9');
+    assert.equal(upperBound.tier, 'MUST');
+    assert.equal(upperBound.engine, 'ast');
+    assert.equal(upperBound.astRule, 'no-pure-js-engine-upper-bound');
+    assert.ok(upperBound.docUrl.includes('#49-build--runtime-engine-selection-guide--3-class-policy-must--should'));
   });
 
   it('registers v2.56 anti-generic-bucket and domain-owned co-location rules on RFC-001 §4.7 and §4.8', () => {

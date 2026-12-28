@@ -2,12 +2,12 @@
 
 # Reference — What Can vs. Cannot Be Mechanically Checked (and Why)
 
-**Complete verification classification of all 111 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.56`): 55 static `rfc-score` checks, 13 sibling-CLI/hybrid mechanical gates (12 `semantic` + 1 `hybrid`), 21 runtime/hardware/harness checks, and 22 semantic/human-judgment invariants.**
+**Complete verification classification of all 113 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.57`): 56 static `rfc-score` checks, 14 sibling-CLI/hybrid mechanical gates (12 `semantic` + 2 `hybrid`), 21 runtime/hardware/harness checks, and 22 semantic/human-judgment invariants.**
 
-[![Manifest: v2.56](https://img.shields.io/badge/Manifest-v2.56%20(111%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
-[![Static Mechanical: 55](https://img.shields.io/badge/Static%20Mechanical-55-22c55e.svg)](#tier-1--static-mechanical-checks-rfc-score-55-rules)
+[![Manifest: v2.57](https://img.shields.io/badge/Manifest-v2.57%20(113%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Static Mechanical: 56](https://img.shields.io/badge/Static%20Mechanical-56-22c55e.svg)](#tier-1--static-mechanical-checks-rfc-score-56-rules)
 
-**Jump to:** &nbsp; [**← Docs Hub**](../README.md) &nbsp;·&nbsp; [**Tier 1: Static (`55`) →**](#tier-1--static-mechanical-checks-rfc-score-55-rules) &nbsp;·&nbsp; [**Tier 2: Sibling CLI / Hybrid (`13`) →**](#tier-2--mechanically-enforced-by-sibling-clis--hybrid-gates-13-rules) &nbsp;·&nbsp; [**Tier 3: Runtime/Harness (`21`) →**](#tier-3--runtime-hardware--agent-harness-enforced-21-rules) &nbsp;·&nbsp; [**Tier 4: Semantic (`22`) →**](#tier-4--inherently-semantic--human-judgment-22-rules) &nbsp;·&nbsp; [**Where to Go Next →**](#where-to-go-next)
+**Jump to:** &nbsp; [**← Docs Hub**](../README.md) &nbsp;·&nbsp; [**Tier 1: Static (`56`) →**](#tier-1--static-mechanical-checks-rfc-score-56-rules) &nbsp;·&nbsp; [**Tier 2: Sibling CLI / Hybrid (`14`) →**](#tier-2--mechanically-enforced-by-sibling-clis--hybrid-gates-14-rules) &nbsp;·&nbsp; [**Tier 3: Runtime/Harness (`21`) →**](#tier-3--runtime-hardware--agent-harness-enforced-21-rules) &nbsp;·&nbsp; [**Tier 4: Semantic (`22`) →**](#tier-4--inherently-semantic--human-judgment-22-rules) &nbsp;·&nbsp; [**Where to Go Next →**](#where-to-go-next)
 
 </div>
 
@@ -15,20 +15,20 @@
 
 ## Why Separate Mechanical vs. Semantic Enforcement?
 
-Mechanical gates fail closed with deterministic exit codes only when the evidence is unambiguous in syntax, file layout, APIs, or live browsers. Forcing static regex or AST heuristics onto architectural tradeoffs, visual taste, or instructional clarity creates false positives and incentivizes Goodhart gaming ([`RFC-004 Section 4.5`](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)). Every rule in `v2.56` sits in the strongest falsifiable tier that avoids noise:
+Mechanical gates fail closed with deterministic exit codes only when the evidence is unambiguous in syntax, file layout, APIs, or live browsers. Forcing static regex or AST heuristics onto architectural tradeoffs, visual taste, or instructional clarity creates false positives and incentivizes Goodhart gaming ([`RFC-004 Section 4.5`](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)). Every rule in `v2.57` sits in the strongest falsifiable tier that avoids noise:
 
 | Enforcement Tier | Rule Count | Primary Verifier | Why This Tier Fits |
 | :--- | :---: | :--- | :--- |
-| **Tier 1: Static File / AST (`rfc-score`)** | **55** | `build-once-gov lint` & `rfc-score` (`ast`, `file-metric`, `pattern`, `graph`) | Observable directly from local TypeScript AST, JSON configs, YAML graphs, file counts, or word counts with near-zero false positives. |
-| **Tier 2: Sibling CLI & Hybrid Gates** | **13** | `check-changeset`, `check-doc-budget`, `context check`, `ticket-delivery`, `ticket-create-validate`, `reconcile-*` | Requires PR metadata, issue tracker APIs, rendered `AGENTS.md` byte budgets, or `spec/product-spec.json` parity rather than single-file ASTs (`12` CLI + `1` `hybrid` combining deterministic triggers with semantic rationale review). |
+| **Tier 1: Static File / AST (`rfc-score`)** | **56** | `build-once-gov lint` & `rfc-score` (`ast`, `file-metric`, `pattern`, `graph`) | Observable directly from local TypeScript AST, JSON configs, YAML graphs, file counts, or word counts with near-zero false positives. |
+| **Tier 2: Sibling CLI & Hybrid Gates** | **14** | `check-changeset`, `check-doc-budget`, `context check`, `ticket-delivery`, `ticket-create-validate`, `reconcile-*` | Requires PR metadata, issue tracker APIs, rendered `AGENTS.md` byte budgets, or `spec/product-spec.json` parity rather than single-file ASTs (`12` CLI + `2` `hybrid` combining deterministic triggers with semantic rationale review). |
 | **Tier 3: Runtime / Hardware / Harness** | **21** | Headless Chromium E2E, CDK/wire tests, pre-tool harness hooks, clean-room evals | Requires executing real DOM layout math, Smart TV DRM/MSE state machines, HTTP ingress checks, or interactive agent turn boundaries. |
 | **Tier 4: Semantic / Human Judgment** | **22** | Human review + non-blocking `--ai-advisory` (`FM-2`) | Evaluates domain boundaries, pedagogical prose quality, quantitative framing, and architectural ROI rather than syntax. |
 
 ---
 
-## Tier 1 — Static Mechanical Checks (`rfc-score`, 55 Rules)
+## Tier 1 — Static Mechanical Checks (`rfc-score`, 56 Rules)
 
-All `55` static rules run deterministically inside `build-once-gov rfc-score` across 4 static engines:
+All `56` static rules run deterministically inside `build-once-gov rfc-score` across 4 static engines:
 
 - **TypeScript AST & Boundary Isolation (`19` rules, `ast`):** `RFC-001-TS-NO-ANY`, `RFC-001-TS-NO-SUPPRESSION`, `RFC-001-NO-DOUBLE-CAST`, `RFC-001-ZERO-PLATFORM-LEAK`, `RFC-001-SELECTOR-ONLY-STATE`, `RFC-001-NO-EMPTY-CATCH`, `RFC-001-NO-CONTROLLER-ENV`, `RFC-001-SEMANTIC-READABILITY`, `RFC-001-STRONGLY-TYPED-FIRST`, `RFC-001-NO-NON-NULL`, `RFC-001-NO-SIBLING-REPO-PATHS`, `RFC-001-BARREL-EXPORTS`, `RFC-001-NO-SIBLING-SHIMS`, `RFC-001-ONE-CLASS-PER-FILE`, `RFC-001-COHESIVE-DIR-BOUNDARIES`, `RFC-001-STRICT-TSCONFIG`, `RFC-001-COLOCATED-UNIT-TESTS`, `RFC-005-NO-INLINE-STYLES`, `RFC-005-THEME-TOKENS`.
 - **Static Repo Structure (`4` rules, `ast` — `v2.48`):** `RFC-001-DOMAIN-TYPE-MODULES` (`domain-type-modules`), `RFC-001-RUNTIME-VERSION-FLOOR-AND-LATEST` (`runtime-version-floor`), `RFC-001-WORKFLOW-STAGE-DAG` (`workflow-stage-dag`), `RFC-001-DIRECTORY-LANDING-README` (`directory-landing-readme`).
@@ -38,6 +38,7 @@ All `55` static rules run deterministically inside `build-once-gov rfc-score` ac
 - **Arrow-First Lexical Functions (`1` rule, `ast` — `v2.54`):** `RFC-001-PREFER-ARROW-FUNCTIONS` (`prefer-arrow-functions`, continuous `0.0 -> 1.0` strictness domain + `allowedCases` exceptions).
 - **Deterministic Module Placement (`1` rule, `ast` — `v2.55`):** `RFC-001-DETERMINISTIC-MODULE-PLACEMENT` (`deterministic-module-placement`, 5-axis lifecycle partition + runtime contract placement).
 - **Anti-Generic-Bucket Boundary (`1` rule, `ast` — `v2.56`):** `RFC-001-NO-GENERIC-BUCKETS` (`no-generic-buckets`, catch-all package/top-level dir boundary with rationale allowlist or thin polymorphic registry predicate).
+- **Pure-JS Engine Upper-Bound Ban (`1` rule, `ast` — `v2.57`):** `RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND` (`no-pure-js-engine-upper-bound`, forbids hard upper `engines.node` bounds on pure-JS/TS packages unless wrapping native C++/ABI `gypfile` addons).
 - **Line, Word, Pattern & Dependency-Graph Checks (`12` rules):**
   - `file-metric` (`3`): `RFC-001-MODULARITY-CEILING` (`max-loc`), `RFC-001-MODULARITY-TARGET` (`max-loc`), `RFC-001-DOC-WORD-BUDGET` (`max-words`, `3,500`, promoted in `v2.48`).
   - `pattern` (`6`): `RFC-001-NO-COVERAGE-AUTOUPDATE`, `RFC-002-NO-FILE-LINK-DEPS`, `RFC-003-NO-WILDCARD-IAM`, `RFC-003-NO-RAW-FETCH-UI`, `RFC-003-ES2017-ERROR-CAUSE`, `RFC-004-NO-PLACEHOLDER-STUBS`.
@@ -45,11 +46,11 @@ All `55` static rules run deterministically inside `build-once-gov rfc-score` ac
 
 ---
 
-## Tier 2 — Mechanically Enforced by Sibling CLIs & Hybrid Gates (`13` Rules)
+## Tier 2 — Mechanically Enforced by Sibling CLIs & Hybrid Gates (`14` Rules)
 
 These sit in sibling CLIs (`engine: "semantic"` or `"hybrid"` in `rfc-manifest.json`) because single-file AST scans lack PR/tracker/compiled context — dedicated CLI subcommands and reusable workflows evaluate deterministic rules (with `hybrid` pairing mechanical triggers with human/semantic rationale review):
 
-- **PR Changeset & Ticket Gates (`check-changeset`, `ticket-create-validate`):** `RFC-001-TICKET-FIRST-MANDATORY`, `RFC-001-PR-DIFF-BUDGET`, `RFC-001-ATOMIC-TASK-EFFORT-CAP` (`hybrid`, `ticket-create-validate` / `reusable-ticket-sync.yml` + `## Indivisible Rationale`), `RFC-004-PRIVACY-AND-NO-FABRICATION`, `RFC-005-PR-VISUAL-EVIDENCE`, `RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`.
+- **PR Changeset & Ticket Gates (`check-changeset`, `ticket-create-validate`):** `RFC-001-TICKET-FIRST-MANDATORY`, `RFC-001-PR-DIFF-BUDGET`, `RFC-001-ATOMIC-TASK-EFFORT-CAP` (`hybrid`, `ticket-create-validate` / `reusable-ticket-sync.yml` + `## Indivisible Rationale`), `RFC-001-RUNTIME-ENGINE-HYGIENE` (`hybrid`, 3-Class Build & Runtime Engine Selection Policy across `engines`/`devEngines`/`.nvmrc`, CI floor tests, even-LTS alignment, native API bump justification & Class A `node:*` ban — `v2.57`), `RFC-004-PRIVACY-AND-NO-FABRICATION`, `RFC-005-PR-VISUAL-EVIDENCE`, `RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`.
 - **Context Pack Gates (`build-once-agentic context`):** `RFC-006-CONTEXT-BUDGET` (`<= 16,384` B L0), `RFC-006-SINGLE-SOURCE-ADAPTERS` (`context check`).
 - **Delivery FSM & Project Board Parity (`ticket-delivery`, `reconcile-*`):** `RFC-001-DELIVERY-LIFECYCLE-FSM`, `RFC-001-DELIVERY-BOARD-STATUS-PARITY`, `RFC-001-PRIORITY-SCORE-DEFAULT-ORDER`.
 - **Live & Product Spec Contracts:** `RFC-001-POST-DEPLOY-REGRESSION` (paired with live-origin verifier scripts), `RFC-005-PRODUCT-SPEC-CONTRACT` (evaluated deterministically inside `evaluateProductSpecFindings` whenever `spec/product-spec.json` exists).

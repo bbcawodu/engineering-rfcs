@@ -372,7 +372,7 @@ CI runners, clean checkouts, and external contributors clone one repository at a
 
 ### 7.9 Runtime Version Floor & Latest Feasible Versions (`SHOULD` — `RFC-001-RUNTIME-VERSION-FLOOR-AND-LATEST`)
 
-* **Single-Source Committed Floor (`SHOULD`):** Every managed repository **SHOULD** declare its minimum runtime version consistently in `.nvmrc` and `package.json#engines` (or matching toolchain manifest) rather than relying on developer-local globals.
+* **Single-Source Committed Floor (`SHOULD`):** Every managed repository **SHOULD** declare its minimum runtime version consistently in `.nvmrc` and `package.json#engines` (or matching toolchain manifest) rather than relying on developer-local globals, following the 3-Class Engine Selection Policy in [Chapter 01: Section 4.9](./01-architecture-and-isolation.md#49-build--runtime-engine-selection-guide--3-class-policy-must--should) (`RFC-001-RUNTIME-ENGINE-HYGIENE`, `RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND`).
 * **Latest Feasible Baseline With Constrained-Device Exceptions (`SHOULD`):** Workspaces and dependencies **SHOULD** track the latest feasible LTS/stable runtime and package versions unless pinned to an older target by a documented compatibility constraint (such as Smart TV ES2017 / legacy WebView caps or AWS Lambda runtime support windows) with owner and review cadence.
 * **Allowed Narrow Exceptions:** Checked-in test fixtures (`__tests__/`, `tests/`, `__fixtures__/`), historical post-mortems/changelogs, or explicit repository-level `lint.siblingPaths.allowedFiles` allowlist entries reviewed with a documented reason (for example, local workstation installer scripts).
 

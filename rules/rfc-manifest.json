@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.56",
+  "version": "v2.57",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.24 (including 5-axis deterministic module & package placement protocol + static graph cohesion checks, anti-generic-bucket boundary & domain-owned asset co-location via dependency-inverted polymorphic providers, feature-first browser SPA src topology + one-way layer boundaries AST enforcement, granular narrowest-subpath imports + strict import type + wildcard/self-barrel bans, directory landing READMEs, ticket-first + assign-at-work-start AST enforcement + granular 1:1 co-located unit tests + coverage-scope completeness + subpath/absolute import boundaries + <= 3 pt / <= 1d composite blast-radius ladder & PR-budget calibration + parameterized governance, dependency-ordered fail-closed workflow stage DAGs, 5-phase delivery FSM + orthogonal tiered verification/floors, 300/750 PR budgets, all-run post-merge audits, delivery label-board parity, living package-docs sync, and computed ROI/Effort Priority Score ordering), RFC-002 v1.7 (multi-cloud delivery contracts including AWS, GCP, Microsoft Azure, Cloudflare, and GitHub Pages), RFC-003 v1.9 (provider-agnostic security, KMS, secrets, HTTPS compute, and RealtimeWssPort across AWS, GCP, Microsoft Azure, Cloudflare, and Self-Hosted), RFC-004 v1.13 (including API/CLI-first web gates, explicit per-action Zone 1 consent + default-branch restrictions, universal plan/ticket gate across repo and non-repo multi-step tasks, consumer reference hygiene, clickable references with new-tab-first documentation links & AST validation, workstation hygiene, queue-before-ready persisted merge queues with AST validation + global module install tail gates, human-visible message channel for plans/progress/provenance/approvals, MUST Running/Why/Result/Next checkpoints, observable method/command provenance and pedagogical narration, high-verbosity harness default via polymorphic config mechanisms with protected-settings prompt fallback, provider-validated claims, repo-wide composition-root defaults AST boundary/profile-aware docs, universal skills/tools/tasks inventory and usage-audit loop unified over the canonical polymorphic harness registry), RFC-005 v1.7 (including effectively-UI dependency bump visual evidence, guided accessibility/glossary/tour/persona/inert-control consolidation, and living visual documentation freshness with AST metadata validation), RFC-006 v1.2 (single-source adapters with manifest pins including installed workstation adapters/skills/modules/hooks verification, polymorphic harness adapter contract across generated adapters, unified skills loading, and protected vs writable config layers, handoff ledger with material-change triggers and 24h/48h freshness AST checks, cost ledger + measured optimization scan, parallel independent execution, claims/assign-at-start), and RFC-007 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance (v2.56: 55 static mechanical / 1 hybrid / 55 semantic across 111 active rules + 15 aliases), package release/publish PR inclusion in merge queues.",
+  "description": "Machine-readable RFC-001 v2.24 (including 5-axis deterministic module & package placement protocol + static graph cohesion checks, anti-generic-bucket boundary & domain-owned asset co-location via dependency-inverted polymorphic providers, 3-class build & runtime engine selection policy + pure-JS upper-bound ban, feature-first browser SPA src topology + one-way layer boundaries AST enforcement, granular narrowest-subpath imports + strict import type + wildcard/self-barrel bans, directory landing READMEs, ticket-first + assign-at-work-start AST enforcement + granular 1:1 co-located unit tests + coverage-scope completeness + subpath/absolute import boundaries + <= 3 pt / <= 1d composite blast-radius ladder & PR-budget calibration + parameterized governance, dependency-ordered fail-closed workflow stage DAGs, 5-phase delivery FSM + orthogonal tiered verification/floors, 300/750 PR budgets, all-run post-merge audits, delivery label-board parity, living package-docs sync, and computed ROI/Effort Priority Score ordering), RFC-002 v1.7 (multi-cloud delivery contracts including AWS, GCP, Microsoft Azure, Cloudflare, and GitHub Pages), RFC-003 v1.9 (provider-agnostic security, KMS, secrets, HTTPS compute, and RealtimeWssPort across AWS, GCP, Microsoft Azure, Cloudflare, and Self-Hosted), RFC-004 v1.13 (including API/CLI-first web gates, explicit per-action Zone 1 consent + default-branch restrictions, universal plan/ticket gate across repo and non-repo multi-step tasks, consumer reference hygiene, clickable references with new-tab-first documentation links & AST validation, workstation hygiene, queue-before-ready persisted merge queues with AST validation + global module install tail gates, human-visible message channel for plans/progress/provenance/approvals, MUST Running/Why/Result/Next checkpoints, observable method/command provenance and pedagogical narration, high-verbosity harness default via polymorphic config mechanisms with protected-settings prompt fallback, provider-validated claims, repo-wide composition-root defaults AST boundary/profile-aware docs, universal skills/tools/tasks inventory and usage-audit loop unified over the canonical polymorphic harness registry), RFC-005 v1.7 (including effectively-UI dependency bump visual evidence, guided accessibility/glossary/tour/persona/inert-control consolidation, and living visual documentation freshness with AST metadata validation), RFC-006 v1.2 (single-source adapters with manifest pins including installed workstation adapters/skills/modules/hooks verification, polymorphic harness adapter contract across generated adapters, unified skills loading, and protected vs writable config layers, handoff ledger with material-change triggers and 24h/48h freshness AST checks, cost ledger + measured optimization scan, parallel independent execution, claims/assign-at-start), and RFC-007 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance (v2.57: 56 static mechanical / 2 hybrid / 55 semantic across 113 active rules + 15 aliases), package release/publish PR inclusion in merge queues.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -2560,6 +2560,60 @@
       "graphRule": "domain-owned-co-location",
       "why": "Centralizing skills, templates, or schemas into a single non-domain bucket causes sprawl and upside-down references to packages outside the bucket's dependency graph.",
       "fixSuggestion": "Co-locate cross-cutting assets with their closest owning domain package, compose upward via dependency-inverted polymorphic provider interfaces, eliminate out-of-graph upside-down references, and bound single non-domain bucket sprawl under `off | warn | enforce`."
+    },
+    {
+      "id": "RFC-001-RUNTIME-ENGINE-HYGIENE",
+      "rfc": "RFC-001",
+      "section": "§4.9",
+      "title": "Enforce 3-Class Build & Runtime Engine Selection Policy across engines, devEngines, .nvmrc, CI floor tests, and browser/edge target hygiene",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.57/rfcs/rfc-001/01-architecture-and-isolation.md#49-build--runtime-engine-selection-guide--3-class-policy-must--should",
+      "tier": "MUST",
+      "weight": 8,
+      "appliesTo": [
+        "package.json",
+        "packages/*/package.json",
+        ".nvmrc",
+        "tsconfig.json",
+        "packages/*/tsconfig.json",
+        ".github/workflows/*.yml",
+        "**/*.ts",
+        "**/*.mts"
+      ],
+      "exclude": [
+        "**/*.d.ts",
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/dist-lib/**",
+        "**/dist-legacy/**",
+        "**/__tests__/**",
+        "tests/**"
+      ],
+      "engine": "hybrid",
+      "implementedBy": "@build-once-spa/governance (rfc-score / check-changeset)",
+      "rubric": "Verify 3-Class Package Engine Matrix & 6 selection factors (RFC-001 §4.9): (a) separate published consumer `engines` from repo dev/CI toolchain (`devEngines` + `.nvmrc`); (b) forbid hard upper bounds on pure-JS/TS packages; (c) align Node floors to active/maintenance even-numbered LTS releases and forbid odd-major floors (`21`/`23`/`25`); (d) raise floors only to eliminate polyfills or require native APIs (`fetch`/`WebStreams`, `require(esm)`, native `.ts` execution) — not V8 speed; (e) test every declared `engines.node` minimum floor in CI (untested floor = broken contract); (f) enforce ES target, `browserslist`, and zero `node:*` imports in Class A browser/edge/TV runtime packages.",
+      "why": "Conflating published runtime `engines` with repo `devEngines`, pinning odd-major Node floors, skipping CI floor tests, or leaking `node:*` imports into browser/edge packages breaks downstream installs and runtime compatibility.",
+      "fixSuggestion": "Classify each package as Class A (Browser/Edge/Isomorphic), Class B (Node CLI/Plugin/Server), or Class C (Private App/Root); separate `engines` from `devEngines` + `.nvmrc`, use tested even-LTS floors, ban `node:*` in Class A, and justify floor bumps via native APIs or polyfill removal."
+    },
+    {
+      "id": "RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND",
+      "rfc": "RFC-001",
+      "section": "§4.9",
+      "title": "Forbid hard upper Node engine bounds on pure-JS/TS packages unless wrapping native C++/ABI gypfile addons",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.57/rfcs/rfc-001/01-architecture-and-isolation.md#49-build--runtime-engine-selection-guide--3-class-policy-must--should",
+      "tier": "MUST",
+      "weight": 8,
+      "appliesTo": [
+        "package.json",
+        "packages/*/package.json"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**"
+      ],
+      "engine": "ast",
+      "astRule": "no-pure-js-engine-upper-bound",
+      "why": "Declaring hard upper bounds (`<23`, `<=22`, `22.x`, `^22`) in `engines.node` on pure-JS/TS packages breaks downstream installs whenever consumers upgrade to newer Node LTS releases.",
+      "fixSuggestion": "Use open lower-bound semver ranges (`>=20.0.0`, `>=22.18.0`) in `engines.node` for pure-JS/TS packages, reserving hard upper bounds strictly for packages with native C++/ABI `gypfile` addons (`binding.gyp`)."
     }
   ],
   "ruleAliases": [

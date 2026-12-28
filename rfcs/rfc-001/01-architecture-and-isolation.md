@@ -154,6 +154,23 @@ Centralizing cross-cutting assets (such as AI/operator `skills`, code/doc `templ
 * **Dependency-Inverted Polymorphic Composition (`SHOULD`):** Compose domain-owned assets upward into aggregators, registries, or CLIs through dependency-inverted polymorphic provider interfaces (the consumer defines a narrow provider contract; each domain package exports a conforming provider registered at the composition root).
 * **No Upside-Down Out-of-Graph References & Bounded Sprawl (`SHOULD`, `off | warn | enforce`):** Static graph checks (`domain-owned-co-location`) flag upside-down references targeting packages outside the owning package's declared dependency graph and enforce configurable bounds on single non-domain bucket sprawl.
 
+### 4.9 Build & Runtime Engine Selection Guide & 3-Class Policy (`MUST` / `SHOULD`)
+
+Misconfigured `package.json#engines` fields break downstream installs, block Node LTS upgrades, or leak `node:*` APIs into browser and TV bundles. Every package **MUST** govern build and runtime targets via six factors and the 3-Class Matrix (`RFC-001-RUNTIME-ENGINE-HYGIENE`, `RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND`):
+
+1. **Runtime (`engines`) vs. Dev/CI (`devEngines` + `.nvmrc`) Separation (`MUST`):** `engines` declares the *minimum supported consumer runtime*; `devEngines` and `.nvmrc` pin the *repo build/CI toolchain* (e.g., Node `>= 22.18` for native `.ts`). Never bump consumer `engines` merely to match dev tooling.
+2. **No Upper Bounds on Pure-JS/TS (`MUST` — `RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND`):** Pure-JS/TS packages **MUST NOT** set upper bounds (`<23`, `<=22`, `22.x`, `^22`) in `engines.node`; use open `>=` floors. Reserve upper bounds strictly for native C++/ABI `gypfile` addons (`binding.gyp`).
+3. **Even-LTS Alignment & Zero Odd-Major Floors (`MUST`):** Align Node floors to active/maintenance even LTS lines (`20`, `22`, `24`). Odd-major releases (`21`, `23`, `25`) **MUST NOT** appear in `engines.node`.
+4. **Justified Floor Bumps Only (`SHOULD`):** Raise `engines.node` only to remove polyfills or require native APIs (`fetch`/`WebStreams`, `require(esm)`, native `.ts`)—never for V8 speed alone.
+5. **Untested Floor = Broken Contract (`MUST`):** Every declared `engines.node` floor **MUST** execute in CI.
+6. **Browser/Edge/TV Hygiene (`MUST` / `SHOULD`):** Browser, edge, and TV packages **MUST** forbid `node:*` runtime imports and **SHOULD** align `tsconfig.json#target` and `browserslist` to the lowest supported WebView/browser.
+
+| Class | Scope | `engines.node` Floor & Bound | `devEngines` / `.nvmrc` | Target, `browserslist` & Imports |
+| :--- | :--- | :--- | :--- | :--- |
+| **Class A: Browser / Edge / Isomorphic** | UI components, client SDKs, pure-TS utils | Omit or open `>=` even-LTS (`0` upper bounds) | Repo LTS pin for build/test only | ES2017–ES2022+ `target` + `browserslist`; zero `node:*` imports |
+| **Class B: Node CLI / Plugin / Server** | CLIs, bundler plugins, governance tools, APIs | Open `>=` even-LTS matching native APIs; upper bound **only** if `gypfile` C++ addon | `.nvmrc` + `devEngines.runtime` matching CI floor | Node ESM `NodeNext`/`ES2022+`; tested at floor in CI |
+| **Class C: Private Apps & Roots** | Deployable SPAs, composers, private roots (`"private": true`) | Matches repo toolchain (`>=22.18.0`); no pure-JS upper bounds | `.nvmrc` + `devEngines` (`onFail: "error"`) in CI | App `browserslist` + build-once runtime bundle |
+
 ---
 
 ## 5. Abstraction Level & Granularity Specification
