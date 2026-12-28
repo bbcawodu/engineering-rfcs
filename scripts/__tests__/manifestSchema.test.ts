@@ -26,9 +26,9 @@ describe('isRecord', () => {
 });
 
 describe('validateManifestSchema', () => {
-  it('accepts valid rules and one-hop ruleAliases', () => {
+  it('accepts valid rules including hybrid engine and one-hop ruleAliases', () => {
     const manifest = {
-      rules: [createValidRule()],
+      rules: [createValidRule(), createValidRule({ id: 'RFC-001-HYBRID', engine: 'hybrid', tier: 'SHOULD' })],
       ruleAliases: [
         {
           id: 'RFC-001-OLD-SAMPLE',

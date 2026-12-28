@@ -2,7 +2,7 @@
 export type RfcRuleTier = 'MUST' | 'SHOULD' | 'MAY';
 
 /** Supported evaluation engine identifiers declared by manifest rules. */
-export type RfcRuleEngine = 'ast' | 'file-metric' | 'pattern' | 'graph' | 'semantic';
+export type RfcRuleEngine = 'ast' | 'file-metric' | 'pattern' | 'graph' | 'hybrid' | 'semantic';
 
 /** Lifecycle state of a manifest rule entry. */
 export type RuleLifecycle = 'active' | 'deprecated';

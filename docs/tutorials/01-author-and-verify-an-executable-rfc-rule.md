@@ -31,7 +31,7 @@ Every normative clause in this repository begins with an observable failure mode
 
 ## Step 2 — Check Whether an Existing Rule Already Covers It
 
-Before adding a new rule to [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json), search the `100` existing rule IDs (`45` static mechanical, `55` semantic in `v2.50`) to prevent **Goodhart's Law bloat** *(formal: metric gaming caused by redundant or proxy rules; plain language: adding extra checklists that slow teams down without preventing real bugs)*.
+Before adding a new rule to [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json), search the `100` existing rule IDs (`45` static mechanical, `1` hybrid, `54` semantic in `v2.50`) to prevent **Goodhart's Law bloat** *(formal: metric gaming caused by redundant or proxy rules; plain language: adding extra checklists that slow teams down without preventing real bugs)*.
 
 ```bash
 node -e 'const m=JSON.parse(require("fs").readFileSync("rules/rfc-manifest.json","utf8")); console.log(m.rules.map(r=>r.id).join("

@@ -2,7 +2,7 @@
 
 # RFC-001 Chapter 06 — Atomic Markdown File & Pull Request Size Budgets
 
-**Section 15 (v2.21) — Cognitive-load ceilings for single Markdown documentation files (`<= 1,750` words soft / `<= 3,500` words hard), atomic GitHub Pull Requests (`warn 300` / `max 750` changed lines; `spa-app` preset warn `560`) and atomic tasks (`<= 1` engineering-day soft cap), plus curated landing READMEs and living package-doc sync.**
+**Section 15 (v2.21) — Cognitive-load ceilings for single Markdown documentation files (`<= 1,750` words soft / `<= 3,500` words hard), atomic GitHub Pull Requests (`warn 300` / `max 750` changed lines; `spa-app` preset warn `560`) and atomic tasks (`<= 3` effort points / `<= 1` engineering-day soft cap via the Composite Blast-Radius Ladder & PR-Budget Calibration), plus curated landing READMEs and living package-doc sync.**
 
 [![RFC-001 v2.20](https://img.shields.io/badge/RFC--001-v2.20%20Section%2015-0ea5e9.svg)](./README.md)
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#151-atomic-markdown-file-word-budget-should)
@@ -85,9 +85,15 @@
 
 ## 15.5 Atomic Task Engineering-Day Soft Cap (`SHOULD` — `RFC-001-ATOMIC-TASK-EFFORT-CAP`)
 
-- **Effort Cap & Vocabulary (`SHOULD`):** Estimate human effort before creating or accepting an atomic task using the planning heuristic **`~8` focused human engineer-hours = one engineering day** (`<= 0.5d`, `<= 1d`, `> 1d → split`). If an atomic task exceeds **one engineering day**, split it by default into cohesive, independently graspable, handoff-ready sub-issues under a parent epic/sub-issue structure; epics may remain estimate-optional. Re-estimate as understanding improves and use ranges when uncertain.
-- **Indivisible-Work Exception:** Only genuinely indivisible work—for example a single breaking schema/contract migration or an atomic cross-repo contract landing—may exceed the cap, with a written rationale, owner, and follow-up split/expiry plan. Never fragment work into unbuildable or semantically incoherent PRs merely to hit a number.
-- **Advisory & Anti-Ceremony Guardrails:** Treat this as a `SHOULD` planning trigger and **warn-first** checklist advisory—never a hard CI gate, false-precision numeric promise, or mandatory estimate on every backlog idea. Agents may propose sub-issue breakdowns but **MUST NOT** auto-split, close, or retitle existing tickets without explicit human approval; keep project-board effort labels/fields aligned with the schedule vocabulary and board rollout tracked in `#154`.
+- **Composite Blast-Radius Ladder (`SHOULD`, Configurable Defaults):** Size work items before creating or accepting them using three measurable axes—effort points (`<= 3` pts `S`/`M` ≈ `<= 1` engineering day / `~8` focused hours), affected repository count, and acceptance criteria (ACs) or rollout phases—evaluated mechanically by `@build-once-spa/governance` (`ticket-create-validate` / `reusable-ticket-sync.yml`, `engine: "hybrid"`):
+  - **Task / Bug (`type:task` / `type:bug`):** `<= 3` effort points (`S` / `M`), `1–2` repos, `<= 8` ACs.
+  - **Story Promotion Trigger (`type:story`):** `effortPoints > 3` (`L` / `5 pts`) **OR** `repos >= 3` **OR** `acceptanceCriteria >= 9` → emit **`TASK_EXCEEDS_SOFT_CAP`** advisory recommending decomposition into `<= 3 pt` atomic tasks.
+  - **Epic Promotion Trigger (`type:epic`):** `effortPoints > 5` (`XL` / `8+ pts`) **OR** `repos >= 5` **OR** `phases >= 2` → emit **`TASK_SHOULD_BE_EPIC`** advisory recommending Story/sub-issue decomposition.
+- **PR-Budget Calibration Loop (`SHOULD`):** Calibrate issue sizing against downstream PR diff size ([Section 15.2](#152-atomic-pull-request-diff-budget-should)): flag **`TASK_SIZING_CALIBRATION_DRIFT`** when rolling `30`-day `type:task` merged PRs exceeding `750` LOC or requiring `chore:large-diff-approved` exceed **`20%`** (configurable thresholds).
+- **Goodhart & Anti-Ceremony Guardrails (`MUST` / `SHOULD`):**
+  - **Warn-First Advisory:** Keep ladder and calibration checks **warn-first** by default (`SHOULD` planning triggers, never a hard merge-blocking CI gate or mandatory estimate on unstarted backlog ideas).
+  - **`## Indivisible Rationale` Exemption:** Genuinely indivisible work (single breaking schema/contract migration, atomic cross-repo contract landing) may exceed the cap when documented under `## Indivisible Rationale` recording `reason`, `owner`, and `review/expiry`; never fragment work into unbuildable or semantically incoherent PRs.
+  - **Human Ownership Boundary:** Agents may propose Story/sub-issue breakdowns but **MUST NOT** auto-split, close, or retitle existing tickets without explicit human approval; keep project-board effort fields aligned with `Section 10.13` (`#154`).
 
 ---
 

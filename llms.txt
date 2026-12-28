@@ -11,6 +11,6 @@
 
 ## Machine-Readable Contracts & Scripts
 - [RFC Manifest](./rules/rfc-manifest.json): 100 executable rules pinned at v2.50
-- [Manifest Contract Reference](./docs/reference/rfc-manifest-and-engine-contract.md): Schema, 5 engines, and exit codes
+- [Manifest Contract Reference](./docs/reference/rfc-manifest-and-engine-contract.md): Schema, 6 engines, and exit codes
 - [Parity Gate Script](./scripts/verify-manifest-parity.ts): Local and CI manifest-parity validator
 - [Tech Stack Onboarding](./docs/TECH_STACK_ONBOARDING.md): Cross-stack onboarding reference

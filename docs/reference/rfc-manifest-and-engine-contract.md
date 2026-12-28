@@ -2,7 +2,7 @@
 
 # Reference — RFC Manifest & Parity Engine Contract
 
-**Authoritative schema *(required JSON field contract)*, rule-lifecycle/migration contract, evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.50`, `100` executable rules: `45` static mechanical, `55` semantic + `15` aliases).**
+**Authoritative schema *(required JSON field contract)*, rule-lifecycle/migration contract, evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.50`, `100` executable rules: `45` static mechanical, `1` hybrid, `54` semantic + `15` aliases).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Diataxis: Reference](https://img.shields.io/badge/Diataxis-Reference-6366f1.svg)](../README.md)
@@ -23,7 +23,7 @@ Every entry in `rules[]` inside [`rules/rfc-manifest.json`](../../rules/rfc-mani
 | `id` | `string` | Yes | Unique uppercase ID (e.g. `RFC-001-FILE-LOC`) | Primary key; duplicates fail CI immediately |
 | `rfc` | `string` | Yes | `RFC-001` .. `RFC-007` | Must map to an active `rfcs/rfc-00N/` directory |
 | `tier` | `string` | Yes | `MUST`, `SHOULD`, `MAY` | `MUST` blocks merge (`rfc-score` fails); `SHOULD` deducts weighted score |
-| `engine` | `string` | Yes | `ast`, `file-metric`, `pattern`, `graph`, `semantic` | Selects which governance evaluator executes the rule |
+| `engine` | `string` | Yes | `ast`, `file-metric`, `pattern`, `graph`, `hybrid`, `semantic` | Selects which governance evaluator executes the rule |
 | `weight` | `number` | Yes | `> 0` positive integer | Score penalty applied per violation by `rfc-score` |
 | `why` | `string` | Yes | Non-empty plain-English explanation | Printed in CLI/CI diagnostics so fixes teach intent |
 | `fixSuggestion` | `string` | Yes | Non-empty actionable remediation | Printed alongside violations in compact reports |
@@ -53,7 +53,7 @@ Rule IDs are a permanent public contract. Never recycle a retired ID for a new o
 
 ---
 
-## 2. Five Enforcement Engines
+## 2. Six Enforcement Engines
 
 | Engine | What It Evaluates | Example Rule Class |
 | :--- | :--- | :--- |
@@ -61,6 +61,7 @@ Rule IDs are a permanent public contract. Never recycle a retired ID for a new o
 | `file-metric` | File/function/PR quantitative ceilings | Soft `150` LOC / hard `250` LOC, word budgets |
 | `pattern` | Line or multiline **regex** *(text-matching pattern)* scans | Placeholder stubs, banned global patterns |
 | `graph` | Cross-module import & dependency **DAG** *(directed acyclic graph)* boundaries | Layer isolation, barrel enforcement |
+| `hybrid` | Deterministic sibling-CLI/workflow checks paired with semantic/human review | Composite Blast-Radius Ladder & 30d PR-Budget Calibration (`ticket-create-validate` / `reusable-ticket-sync.yml` + `## Indivisible Rationale`) |
 | `semantic` | Workflow, checklist, or human-verified contracts | Post-mortem cadence, visual evidence, handoff ledgers |
 
 ---

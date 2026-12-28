@@ -107,4 +107,21 @@ describe('evaluateManifestParity', () => {
       assert.ok(rule.docUrl.includes('03-readability-and-conventions.md#711-browser-spa-application-src-topology'));
     }
   });
+
+  it('promotes RFC-001-ATOMIC-TASK-EFFORT-CAP to hybrid enforcement on RFC-001 §15.5', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string; rubric?: string }[];
+    };
+    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-ATOMIC-TASK-EFFORT-CAP');
+    assert.ok(rule, 'missing rule RFC-001-ATOMIC-TASK-EFFORT-CAP');
+    assert.equal(rule.rfc, 'RFC-001');
+    assert.equal(rule.section, '§15.5');
+    assert.equal(rule.tier, 'SHOULD');
+    assert.equal(rule.engine, 'hybrid');
+    assert.ok(rule.docUrl.includes('06-atomic-doc-and-pr-budgets.md#155-atomic-task-engineering-day-soft-cap-should--rfc-001-atomic-task-effort-cap'));
+    assert.ok(rule.rubric?.includes('TASK_EXCEEDS_SOFT_CAP'));
+    assert.ok(rule.rubric?.includes('TASK_SHOULD_BE_EPIC'));
+    assert.ok(rule.rubric?.includes('TASK_SIZING_CALIBRATION_DRIFT'));
+  });
 });
