@@ -83,8 +83,38 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 107);
-    assert.equal((manifest as { version?: string }).version, 'v2.54');
+    assert.equal(result.ruleCount, 109);
+    assert.equal((manifest as { version?: string }).version, 'v2.55');
+  });
+
+  it('registers v2.55 deterministic module placement and cohesion rules on RFC-001 §4.6', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: {
+        id: string;
+        rfc: string;
+        section: string;
+        tier: string;
+        engine: string;
+        astRule?: string;
+        graphRule?: string;
+      }[];
+    };
+    const placement = manifest.rules.find((candidate) => candidate.id === 'RFC-001-DETERMINISTIC-MODULE-PLACEMENT');
+    assert.ok(placement, 'missing RFC-001-DETERMINISTIC-MODULE-PLACEMENT');
+    assert.equal(placement.rfc, 'RFC-001');
+    assert.equal(placement.section, '§4.6');
+    assert.equal(placement.tier, 'MUST');
+    assert.equal(placement.engine, 'ast');
+    assert.equal(placement.astRule, 'deterministic-module-placement');
+
+    const cohesion = manifest.rules.find((candidate) => candidate.id === 'RFC-001-PLACEMENT-COHESION');
+    assert.ok(cohesion, 'missing RFC-001-PLACEMENT-COHESION');
+    assert.equal(cohesion.rfc, 'RFC-001');
+    assert.equal(cohesion.section, '§4.6');
+    assert.equal(cohesion.tier, 'SHOULD');
+    assert.equal(cohesion.engine, 'graph');
+    assert.equal(cohesion.graphRule, 'placement-cohesion');
   });
 
   it('registers RFC-001-PREFER-ARROW-FUNCTIONS as a v2.54 ast rule on RFC-001 §5.4', () => {

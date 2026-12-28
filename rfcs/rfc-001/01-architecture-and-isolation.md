@@ -125,6 +125,18 @@ Three complementary structural invariants prevent bundle bloat, init cycles, acc
    * Packed tarballs audited via `npm pack --dry-run --json` **MUST NOT** ship raw `src/` directories (without an explicit pure-TS opt-in), tests, fixtures (`__fixtures__/`), sourcemaps, local ledgers (`HANDOFF*`, `*.log`), or credentials/env files (`.env*`, `*.pem`, `*.key`, `.npmrc`, `*.local.*`).
    * Monorepo-only development conditions (such as `@openclient/source`) **MUST** be stripped from staged `package.json` `"exports"` and `"imports"` during release publish staging so published manifests point solely to shipped `./dist/*` files.
 
+### 4.6 Deterministic Module & Package Placement Protocol (`MUST` / `SHOULD`)
+
+Ad-hoc module placement leaks build/test helpers into production client bundles, induces dependency cycles, and strands orphan utilities in the wrong package wave. Every new or relocated module **MUST** pass the following **5-Axis Decision Procedure** in order:
+
+| Axis | Allowed Domain / Rule | Normative Constraint |
+| :--- | :--- | :--- |
+| **1. Lifecycle Partition** | `prod-runtime` \| `build-time` \| `dev-test-ci` | **`MUST` (`RFC-001-DETERMINISTIC-MODULE-PLACEMENT`):** `dev-test-ci` and `build-time` modules **MUST NOT** live in `prod-runtime` packages or barrels (for example, place a test-harness or manifest-check helper in an upstream build/test governance package, never in a production client/runtime package). |
+| **2. Runtime Environment Contract** | `isomorphic-pure` \| `browser-dom` \| `node-cli` \| `cloud-iac` | **`MUST`:** Target packages **MUST** share or subsume the module's host API contract so `node:*` FS/process or IaC imports never contaminate `isomorphic-pure` or `browser-dom` bundles. |
+| **3. Consumer Reach (DAG LCA)** | Lowest Common Ancestor in multi-repo dependency DAG | **`SHOULD`:** Place shared code at the lowest common ancestor package serving all consumers without reverse DAG edges or forcing unrelated siblings onto a leaf consumer. |
+| **4. Dependency Hull (Gravity Rule)** | Lowest topological wave with minimal import superset | **`SHOULD`:** Drop each module to the lowest topological wave whose declared dependency set is a minimal superset of the module's imports, avoiding upward drift into heavier runtime layers. |
+| **5. Graph Cohesion & Bundle Delta** | Intra-package edge connectivity & bundle ceiling | **`SHOULD` (`RFC-001-PLACEMENT-COHESION`, static graph check):** Detect `0`-edge disconnected islands (zero inbound and zero outbound intra-package edges to the package's graph) and block dev or unrelated modules from bumping production bundle ceilings. |
+
 ---
 
 ## 5. Abstraction Level & Granularity Specification
