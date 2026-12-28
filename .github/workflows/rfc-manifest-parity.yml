@@ -1,4 +1,4 @@
-name: RFC-to-Manifest Parity Gate
+name: Manifest Parity
 
 on:
   pull_request:

@@ -1,4 +1,4 @@
-name: Signal-Gated Goodhart & Post-Mortem Invariant Audit
+name: Goodhart Audit
 
 on:
   schedule:
@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   signal-gated-goodhart-audit:
-    name: Evaluate Goodhart Audit Signal (RFC-004 §4.5)
+    name: Goodhart Audit Signal
     runs-on: ubuntu-latest
     steps:
       - name: Query org regressions & merged PR throughput and gate audit issue creation
