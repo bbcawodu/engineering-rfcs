@@ -83,8 +83,33 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 101);
-    assert.equal((manifest as { version?: string }).version, 'v2.51');
+    assert.equal(result.ruleCount, 102);
+    assert.equal((manifest as { version?: string }).version, 'v2.52');
+  });
+
+  it('registers RFC-001-GRANULAR-SUBPATH-IMPORTS as a mechanical ast rule on RFC-001 §7.6', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: {
+        id: string;
+        rfc: string;
+        section: string;
+        tier: string;
+        engine: string;
+        astRule?: string;
+        weight: number;
+        docUrl: string;
+      }[];
+    };
+    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-GRANULAR-SUBPATH-IMPORTS');
+    assert.ok(rule, 'missing rule RFC-001-GRANULAR-SUBPATH-IMPORTS');
+    assert.equal(rule.rfc, 'RFC-001');
+    assert.equal(rule.section, '§7.6');
+    assert.equal(rule.tier, 'MUST');
+    assert.equal(rule.engine, 'ast');
+    assert.equal(rule.astRule, 'granular-subpath-imports');
+    assert.equal(rule.weight, 10);
+    assert.ok(rule.docUrl.includes('03-readability-and-conventions.md#76-module-import-specifier-policy-must--should'));
   });
 
   it('registers RFC-004-VERBOSITY-HIGH-DEFAULT on RFC-004 §4.11', () => {
