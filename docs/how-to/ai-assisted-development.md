@@ -66,7 +66,7 @@ node scripts/verify-manifest-parity.ts --base origin/main
 ```
 
 > [!IMPORTANT]
-> Never let an AI agent tag `v*`, push directly to `main`, or merge a PR. Tagging a new manifest version is a `Zone 1` human gate because every downstream repository pins an exact tag.
+> Never let an AI agent tag `v*`, push directly to `main`, or merge a PR. Tagging a new manifest version is a `Zone 1` human gate because every downstream repository pins an exact tag. After merging manifest updates to `main`, check release-tag freshness (`git describe --tags --abbrev=0 origin/main` vs. `rules/rfc-manifest.json` `version`) before running downstream `context sync`.
 
 ---
 
@@ -76,7 +76,7 @@ AI can draft prose quickly, but architectural judgment atrophies if you outsourc
 
 1. **Write the failure mode yourself first:** Before prompting any model, write two bullets naming the exact bug, outage, or drift that motivated the rule.
 2. **Demand falsifiability:** Reject any drafted rule you cannot test with a concrete pass/fail example.
-3. **Run a Goodhart check before adding:** Ask whether tightening or deleting an existing rule fixes the root cause better than adding another entry to the `100`-rule manifest (`v2.50`).
+3. **Run a Goodhart check before adding:** Ask whether tightening or deleting an existing rule fixes the root cause better than adding another entry to the `106`-rule manifest (`v2.53`).
 4. **Trace one real repo by hand:** Run `rfc-score` on one downstream repo and inspect how your rule evaluates a real file.
 5. **Audit plain-English clarity:** Read the first occurrence of every technical term aloud; if a new engineer cannot parse it in 10 seconds, rewrite it.
 

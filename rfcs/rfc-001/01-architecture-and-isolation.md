@@ -110,6 +110,21 @@ For modular client ecosystems (media players, editors, multi-surface shells) com
   * Every watcher registration returns an explicit teardown handle that **MUST** be captured and invoked unconditionally in `destroy()`.
 * **Named Functions for Debuggability (`SHOULD`):** Use named function expressions (`function validateEpisodeSlug()`, `async function _injectDependencies()`) inside watchers, middleware, and async callbacks so production stack traces identify the exact failing step instead of `(anonymous)`.
 
+### 4.5 Explicit Package Boundaries, Barrel Elimination & Clean Tarball Hygiene (`MUST`)
+
+Three complementary structural invariants prevent bundle bloat, init cycles, accidental deep-import coupling, and leaked test/source artifacts in published npm packages:
+
+1. **No Internal-Only `index.ts` Barrels (`MUST` — `RFC-001-NO-INTERNAL-BARRELS`):**
+   * Internal-only `index.ts` / `index.mts` barrel files are **PROHIBITED** inside packages and applications.
+   * An `index.ts` file is permitted **only** when it is explicitly declared as a public entrypoint in its owning `package.json` `"exports"` map (or listed in a reviewed configuration allowlist). Intra-package imports **MUST** target direct leaf modules (`./foo.ts`), never internal folder barrels (`./sub/index.ts`).
+2. **Explicit Subpath Exports & Ban on Wildcard `"./*"` Exports (`MUST` — `RFC-001-EXPLICIT-PACKAGE-BOUNDARIES`):**
+   * Publishable (non-private) packages **MUST** declare explicit `"exports"` entrypoints and subpaths.
+   * Catch-all wildcard export keys (`"./*"`, `"./**"`, `"./dist/*"`) are **PROHIBITED** because they expose arbitrary compiled internals under `dist/` and make internal file reorganization a breaking change. Cross-package imports **MUST** use declared `"exports"` subpaths only.
+3. **Fail-Closed `package.json` `"files"` & Clean npm Tarballs (`MUST` — `RFC-001-CLEAN-NPM-TARBALL`):**
+   * Every non-private package **MUST** declare an explicit `"files"` allowlist in `package.json` paired with negative exclusions for test/build artifacts (`!dist/**/__tests__/**`, `!dist/**/__fixtures__/**`, `!dist/**/*.test.*`, `!dist/**/*.spec.*`, `!dist/**/*.tsbuildinfo`, `!dist/**/*.map` unless an explicit `inlineSources` opt-in is configured).
+   * Packed tarballs audited via `npm pack --dry-run --json` **MUST NOT** ship raw `src/` directories (without an explicit pure-TS opt-in), tests, fixtures (`__fixtures__/`), sourcemaps, local ledgers (`HANDOFF*`, `*.log`), or credentials/env files (`.env*`, `*.pem`, `*.key`, `.npmrc`, `*.local.*`).
+   * Monorepo-only development conditions (such as `@openclient/source`) **MUST** be stripped from staged `package.json` `"exports"` and `"imports"` during release publish staging so published manifests point solely to shipped `./dist/*` files.
+
 ---
 
 ## 5. Abstraction Level & Granularity Specification
