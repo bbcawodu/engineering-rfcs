@@ -179,6 +179,21 @@ When identical domain accessors or transformations repeat across symmetrical sta
 
 ---
 
+### 5.4 Arrow-First Functions, Explicit Structural Exceptions & Continuous Filter Domain (`SHOULD` — `RFC-001-PREFER-ARROW-FUNCTIONS`)
+
+Standard `function` declarations/expressions bind `this` dynamically at the call site, expose implicit `arguments`, can be called with `new`, and hoist out of source order—making execution depend on *how* a helper is invoked instead of solely its lexical inputs. Defaulting to lexical arrow functions (`const fn = (...) => ...`) eliminates dynamic `this` binding, reinforces `Section 7.5` causal ordering (temporal dead zone), and preserves stack-trace `.name` inference via `const` bindings.
+
+1. **Recommended Syntax (`SHOULD`):** Prefer lexical arrow functions (`const name = (...) => ...` and `export const name = (...) => ...`) for pure functions, callbacks, services, selectors, and helpers.
+2. **Explicit Structural Exceptions (`allowedCases` — `MUST` preserve when opted in):** Standard `function` / method syntax **MUST** stay permitted for:
+   * `classMethods` (prototype sharing instead of per-instance closures — critical for Smart TV / Web Component memory budgets),
+   * `generators` (`function*` and `async function*`),
+   * `overloads` (TypeScript multi-signature function overload declarations),
+   * `assertsPredicates` (`asserts x is T` assertion signatures),
+   * `explicitThisParam` (functions declaring an explicit TypeScript `this:` parameter),
+   * `legacyCompatGlobs` (configured ES2017 / legacy host compatibility shims).
+3. **Continuous Filter Domain (`strictness: 0.0 -> 1.0`):** Rather than an all-or-nothing toggle, automated AST lint maps a continuous `[0, 1]` strictness parameter (backed by `createContinuousQuantizer`) onto cumulative enforcement tiers paired with `scope: 'changed-lines' | 'new-files' | 'all'`:
+   * `0.00` (Advisory telemetry only), `0.25` (Ban inline `FunctionExpression` callbacks), `0.50` (`+` internal helper `FunctionDeclaration`s), `0.75` (`+` exported `FunctionDeclaration`s outside `allowedCases`), `1.00` (`+` require inline `rfc-allow` justification even on `explicitThisParam`).
+
 ---
 
 ## 9. Build-Once, Environment-Agnostic & Operational Invariants
