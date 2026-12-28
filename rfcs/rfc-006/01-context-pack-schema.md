@@ -62,12 +62,26 @@ flowchart TD
 - Repo-scoped outputs **SHOULD** contain no absolute local paths (macOS or Windows user-home directories) and no secret-like tokens ([`RFC-004 Section 3.2`](../rfc-004/README.md#32-data-privacy-secret--ip-isolation-boundary-must)).
 - Wording **SHOULD** be model-neutral; vendor quirks live only in clearly named adapter modules.
 
+- **Single Canonical Polymorphic Harness Adapter Contract (`SHOULD` / `MUST` for unified skills & protected config boundaries):** One canonical harness registry (`build-once-agentic config`) governs all supported harnesses (`agy`, `gemini-cli`, `opencode`, `claude-code`, `codex`, `cursor`, `copilot`) across three coordinated surfaces so paths and settings never drift per vendor:
+  1. **Generated Adapters:** `build-once-agentic context sync` emits each harness's instruction adapter from the single `.ai/` source with the generated header and manifest-pinned RFC version.
+  2. **Unified `SKILL.md` Skills Loading (`MUST`):** `build-once-agentic skills` **MUST** resolve and load portable `SKILL.md` packages through the same canonical polymorphic harness registry used for harness config discovery, mining, and setting—never via separate hardcoded per-harness directory maps.
+  3. **Protected vs. Writable Configuration Layers (`SHOULD` / `MUST`):** Non-protected writable harness settings **SHOULD** be reconciled automatically (for example ensuring `verbosity = high` via `build-once-agentic config ensure-verbosity` per [`RFC-004 Section 4.11`](../rfc-004/04c-agent-instructions-observability-and-tooling.md#411-minimal-agent-progress-observability--pedagogical-narration-floor-should--rfc-004-progress-observability-and-pedagogy)), whereas protected CLI settings (`CORE-ATTEMPT-READ-74` boundary, such as `~/.gemini/antigravity-cli/settings.json` or `~/.gemini/config/config.json`) **MUST NOT** be read or modified by agents; automation fails closed at the protected layer and prompts the user with the UI/slash-command or user-CLI instruction.
+
+| Harness Surface | Writable / Generated? | Canonical Mechanism | Protected Boundary Behavior |
+| :--- | :---: | :--- | :--- |
+| Instruction Adapters (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.cursor/rules/*`, `.github/copilot-instructions.md`) | Generated (never hand-edited) | `build-once-agentic context sync` / `check` | Drift fails `context check` |
+| Portable `SKILL.md` Skills (`agy`, `gemini-cli`, `opencode`, `claude-code`, `codex`, `cursor`, `copilot`) | Managed via registry | `build-once-agentic skills` (same registry as `config`) | Read-only index; zero private path assumptions |
+| Non-Protected Harness Config (e.g., writable project/tool config) | Writable via polymorphic config | `build-once-agentic config ensure-verbosity` | Sets `verbosity = high` safely |
+| Protected CLI Settings (e.g., `~/.gemini/antigravity-cli/settings.json`, `~/.gemini/config/config.json`) | **Protected (`MUST NOT` read/edit)** | `CORE-ATTEMPT-READ-74` guard | Stops & prompts user with UI/slash-command/CLI step |
+
 ## 1.4 Rule Mapping
 
 | Rule ID | Tier | Check |
 | :--- | :---: | :--- |
 | `RFC-006-CONTEXT-BUDGET` | `SHOULD` | L0 bytes `<= 16,384` |
 | `RFC-006-SINGLE-SOURCE-ADAPTERS` | `SHOULD` | Adapters equal generated output; no hand edits; RFC pins match the manifest version; installed copies verified locally (`install:check`) after approval-gated `install:local` |
+| `RFC-004-VERBOSITY-HIGH-DEFAULT` | `SHOULD` | High harness verbosity ensured via `build-once-agentic config ensure-verbosity` for writable config; protected CLI settings untouched with explicit user prompt |
+| `RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT` | `SHOULD` | Portable `SKILL.md` loading (`build-once-agentic skills`) unified on the canonical polymorphic harness registry (`build-once-agentic config`) |
 
 ## 1.5 Before vs After (Assumptions: 6 repos, solo + agents, `$135/hr`)
 

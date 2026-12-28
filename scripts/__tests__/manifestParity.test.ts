@@ -83,8 +83,24 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 100);
-    assert.equal((manifest as { version?: string }).version, 'v2.50');
+    assert.equal(result.ruleCount, 101);
+    assert.equal((manifest as { version?: string }).version, 'v2.51');
+  });
+
+  it('registers RFC-004-VERBOSITY-HIGH-DEFAULT on RFC-004 §4.11', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; weight: number; docUrl: string; rubric?: string }[];
+    };
+    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-004-VERBOSITY-HIGH-DEFAULT');
+    assert.ok(rule, 'missing rule RFC-004-VERBOSITY-HIGH-DEFAULT');
+    assert.equal(rule.rfc, 'RFC-004');
+    assert.equal(rule.section, '§4.11');
+    assert.equal(rule.tier, 'SHOULD');
+    assert.equal(rule.engine, 'semantic');
+    assert.equal(rule.weight, 4);
+    assert.ok(rule.docUrl.includes('04c-agent-instructions-observability-and-tooling.md#411-minimal-agent-progress-observability--pedagogical-narration-floor-should--rfc-004-progress-observability-and-pedagogy'));
+    assert.ok(rule.rubric?.includes('build-once-agentic config ensure-verbosity'));
   });
 
   it('registers both v2.50 SPA topology rules as mechanical ast mappings on RFC-001 §7.1', () => {
