@@ -3,7 +3,9 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readParityEnv } from './config/index.ts';
+import { evaluateDocParity } from './docParity.ts';
 import { evaluateManifestParity, parseBaseRef } from './manifestParity.ts';
+import { isRecord } from './manifestSchema.ts';
 
 const ROOT = process.cwd();
 const MANIFEST_PATH = path.join(ROOT, 'rules', 'rfc-manifest.json');
@@ -62,9 +64,26 @@ function main(): void {
   });
 
   for (const warning of result.warnings) console.log(warning);
-  if (!result.ok) {
+
+  const docPaths = [
+    'README.md',
+    'CODEBASE_TOUR.md',
+    'docs/README.md',
+    'docs/explanation/architecture-and-domain-model.md',
+    'docs/reference/mechanical-vs-semantic-enforcement.md',
+    'docs/reference/rfc-manifest-and-engine-contract.md',
+  ];
+  const manifestVersion = isRecord(manifest) && typeof manifest['version'] === 'string' ? manifest['version'] : '';
+  const targets = docPaths
+    .filter((rel) => fs.existsSync(path.join(ROOT, rel)))
+    .map((rel) => ({ path: rel, content: fs.readFileSync(path.join(ROOT, rel), 'utf8') }));
+
+  const docParity = evaluateDocParity({ manifestVersion, manifestRuleCount: result.ruleCount, targets });
+  const allErrors = [...result.errors, ...docParity.errors];
+
+  if (!result.ok || !docParity.ok) {
     console.error('[FAIL] RFC-to-Manifest Parity Gate failed:');
-    for (const err of result.errors) console.error(`  - ${err}`);
+    for (const err of allErrors) console.error(`  - ${err}`);
     process.exit(1);
   }
 

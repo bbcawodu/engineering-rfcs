@@ -83,8 +83,29 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 102);
-    assert.equal((manifest as { version?: string }).version, 'v2.52');
+    assert.equal(result.ruleCount, 106);
+    assert.equal((manifest as { version?: string }).version, 'v2.53');
+  });
+
+  it('registers all four v2.53 mechanical ast rules cleanly on RFC-001', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; tier: string; engine: string; astRule?: string }[];
+    };
+    const expected: ReadonlyArray<readonly [string, string]> = [
+      ['RFC-001-NO-INTERNAL-BARRELS', 'no-undeclared-barrel-file'],
+      ['RFC-001-EXPLICIT-PACKAGE-BOUNDARIES', 'explicit-package-boundaries'],
+      ['RFC-001-CLEAN-NPM-TARBALL', 'clean-npm-tarball'],
+      ['RFC-001-NO-UNNECESSARY-JS-FILES', 'no-unnecessary-js-files'],
+    ];
+    for (const [id, astRule] of expected) {
+      const found = manifest.rules.find((candidate) => candidate.id === id);
+      assert.ok(found, `missing rule ${id}`);
+      assert.equal(found.rfc, 'RFC-001');
+      assert.equal(found.tier, 'MUST');
+      assert.equal(found.engine, 'ast');
+      assert.equal(found.astRule, astRule);
+    }
   });
 
   it('registers RFC-001-GRANULAR-SUBPATH-IMPORTS as a mechanical ast rule on RFC-001 §7.6', () => {
