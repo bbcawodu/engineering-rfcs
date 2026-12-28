@@ -1,4 +1,4 @@
-const VALID_ENGINES = new Set(['ast', 'file-metric', 'pattern', 'graph', 'semantic']);
+const VALID_ENGINES = new Set(['ast', 'file-metric', 'pattern', 'graph', 'hybrid', 'semantic']);
 const VALID_TIERS = new Set(['MUST', 'SHOULD', 'MAY']);
 
 /** Narrows an unknown value to a plain non-array object record. */
