@@ -83,8 +83,41 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 109);
-    assert.equal((manifest as { version?: string }).version, 'v2.55');
+    assert.equal(result.ruleCount, 111);
+    assert.equal((manifest as { version?: string }).version, 'v2.56');
+  });
+
+  it('registers v2.56 anti-generic-bucket and domain-owned co-location rules on RFC-001 §4.7 and §4.8', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: {
+        id: string;
+        rfc: string;
+        section: string;
+        tier: string;
+        engine: string;
+        astRule?: string;
+        graphRule?: string;
+        docUrl: string;
+      }[];
+    };
+    const buckets = manifest.rules.find((candidate) => candidate.id === 'RFC-001-NO-GENERIC-BUCKETS');
+    assert.ok(buckets, 'missing RFC-001-NO-GENERIC-BUCKETS');
+    assert.equal(buckets.rfc, 'RFC-001');
+    assert.equal(buckets.section, '§4.7');
+    assert.equal(buckets.tier, 'SHOULD');
+    assert.equal(buckets.engine, 'ast');
+    assert.equal(buckets.astRule, 'no-generic-buckets');
+    assert.ok(buckets.docUrl.includes('#47-domain-named-packages--anti-generic-bucket-boundary-should--rfc-001-no-generic-buckets'));
+
+    const colocation = manifest.rules.find((candidate) => candidate.id === 'RFC-001-DOMAIN-OWNED-CO-LOCATION');
+    assert.ok(colocation, 'missing RFC-001-DOMAIN-OWNED-CO-LOCATION');
+    assert.equal(colocation.rfc, 'RFC-001');
+    assert.equal(colocation.section, '§4.8');
+    assert.equal(colocation.tier, 'SHOULD');
+    assert.equal(colocation.engine, 'graph');
+    assert.equal(colocation.graphRule, 'domain-owned-co-location');
+    assert.ok(colocation.docUrl.includes('#48-domain-owned-asset-co-location--dependency-inverted-composition-should--rfc-001-domain-owned-co-location'));
   });
 
   it('registers v2.55 deterministic module placement and cohesion rules on RFC-001 §4.6', () => {

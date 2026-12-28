@@ -137,6 +137,23 @@ Ad-hoc module placement leaks build/test helpers into production client bundles,
 | **4. Dependency Hull (Gravity Rule)** | Lowest topological wave with minimal import superset | **`SHOULD`:** Drop each module to the lowest topological wave whose declared dependency set is a minimal superset of the module's imports, avoiding upward drift into heavier runtime layers. |
 | **5. Graph Cohesion & Bundle Delta** | Intra-package edge connectivity & bundle ceiling | **`SHOULD` (`RFC-001-PLACEMENT-COHESION`, static graph check):** Detect `0`-edge disconnected islands (zero inbound and zero outbound intra-package edges to the package's graph) and block dev or unrelated modules from bumping production bundle ceilings. |
 
+### 4.7 Domain-Named Packages & Anti-Generic-Bucket Boundary (`SHOULD` — `RFC-001-NO-GENERIC-BUCKETS`)
+
+Generic catch-all package and top-level directory names (`utils`, `helpers`, `common`, `shared`, `misc`, `core`, `skills`, `general`) obscure ownership boundaries and become magnetic junk drawers that pull unrelated dependencies into every consumer's transitive graph.
+
+* **Domain-Named Boundaries (`SHOULD`):** Name packages and top-level repository/package directories after the concrete domain capability they own (e.g., `telemetry-sdk`, `media-playback`, `schema-validation`) rather than generic catch-all buckets.
+* **Configurable Enforcement & Explicit Exemptions (`off | warn | enforce`):** Automated AST lint (`no-generic-buckets`) flags catch-all package and top-level directory names unless one of two explicit contracts holds:
+  1. **Rationale-Backed Allowlist:** Configured explicitly with a non-empty `rationale` (plus owner/review cadence) — for example, a documented cross-cutting kernel such as `src/shared/` inside an opted-in [Section 7.1.1 Browser SPA `src/` topology](./03-readability-and-conventions.md#711-browser-spa-application-src-topology) or a slice-internal `utils/` subfolder.
+  2. **Thin Polymorphic Registry / Index Predicate:** The entrypoint passes a pure, thin polymorphic registry or re-export index predicate (declaring interface contracts and delegating registration to domain-owned providers with zero accumulated domain implementations).
+
+### 4.8 Domain-Owned Asset Co-Location & Dependency-Inverted Composition (`SHOULD` — `RFC-001-DOMAIN-OWNED-CO-LOCATION`)
+
+Centralizing cross-cutting assets (such as AI/operator `skills`, code/doc `templates`, or validation `schemas`) into a single non-domain bucket detaches them from the code that evolves them, forces upside-down references into downstream packages outside the bucket's dependency graph, and concentrates unrelated domains into one brittle directory.
+
+* **Closest Domain Owner Co-Location (`SHOULD`):** Co-locate cross-cutting assets (`skills`, `templates`, `schemas`) directly alongside the closest domain package or slice that owns the underlying contract and verification suite.
+* **Dependency-Inverted Polymorphic Composition (`SHOULD`):** Compose domain-owned assets upward into aggregators, registries, or CLIs through dependency-inverted polymorphic provider interfaces (the consumer defines a narrow provider contract; each domain package exports a conforming provider registered at the composition root).
+* **No Upside-Down Out-of-Graph References & Bounded Sprawl (`SHOULD`, `off | warn | enforce`):** Static graph checks (`domain-owned-co-location`) flag upside-down references targeting packages outside the owning package's declared dependency graph and enforce configurable bounds on single non-domain bucket sprawl.
+
 ---
 
 ## 5. Abstraction Level & Granularity Specification
