@@ -83,8 +83,22 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 106);
-    assert.equal((manifest as { version?: string }).version, 'v2.53');
+    assert.equal(result.ruleCount, 107);
+    assert.equal((manifest as { version?: string }).version, 'v2.54');
+  });
+
+  it('registers RFC-001-PREFER-ARROW-FUNCTIONS as a v2.54 ast rule on RFC-001 §5.4', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string }[];
+    };
+    const found = manifest.rules.find((candidate) => candidate.id === 'RFC-001-PREFER-ARROW-FUNCTIONS');
+    assert.ok(found, 'missing RFC-001-PREFER-ARROW-FUNCTIONS');
+    assert.equal(found.rfc, 'RFC-001');
+    assert.equal(found.section, '§5.4');
+    assert.equal(found.tier, 'SHOULD');
+    assert.equal(found.engine, 'ast');
+    assert.equal(found.astRule, 'prefer-arrow-functions');
   });
 
   it('registers all four v2.53 mechanical ast rules cleanly on RFC-001', () => {

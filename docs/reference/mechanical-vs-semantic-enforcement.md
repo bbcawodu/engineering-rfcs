@@ -2,12 +2,12 @@
 
 # Reference — What Can vs. Cannot Be Mechanically Checked (and Why)
 
-**Complete verification classification of all 106 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.53`): 50 static `rfc-score` checks, 13 sibling-CLI/hybrid mechanical gates (12 `semantic` + 1 `hybrid`), 21 runtime/hardware/harness checks, and 22 semantic/human-judgment invariants.**
+**Complete verification classification of all 107 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.54`): 51 static `rfc-score` checks, 13 sibling-CLI/hybrid mechanical gates (12 `semantic` + 1 `hybrid`), 21 runtime/hardware/harness checks, and 22 semantic/human-judgment invariants.**
 
-[![Manifest: v2.53](https://img.shields.io/badge/Manifest-v2.53%20(106%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
-[![Static Mechanical: 50](https://img.shields.io/badge/Static%20Mechanical-50-22c55e.svg)](#tier-1--static-mechanical-checks-rfc-score-50-rules)
+[![Manifest: v2.54](https://img.shields.io/badge/Manifest-v2.54%20(107%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Static Mechanical: 51](https://img.shields.io/badge/Static%20Mechanical-51-22c55e.svg)](#tier-1--static-mechanical-checks-rfc-score-51-rules)
 
-**Jump to:** &nbsp; [**← Docs Hub**](../README.md) &nbsp;·&nbsp; [**Tier 1: Static (`50`) →**](#tier-1--static-mechanical-checks-rfc-score-50-rules) &nbsp;·&nbsp; [**Tier 2: Sibling CLI / Hybrid (`13`) →**](#tier-2--mechanically-enforced-by-sibling-clis--hybrid-gates-13-rules) &nbsp;·&nbsp; [**Tier 3: Runtime/Harness (`21`) →**](#tier-3--runtime-hardware--agent-harness-enforced-21-rules) &nbsp;·&nbsp; [**Tier 4: Semantic (`22`) →**](#tier-4--inherently-semantic--human-judgment-22-rules) &nbsp;·&nbsp; [**Where to Go Next →**](#where-to-go-next)
+**Jump to:** &nbsp; [**← Docs Hub**](../README.md) &nbsp;·&nbsp; [**Tier 1: Static (`51`) →**](#tier-1--static-mechanical-checks-rfc-score-51-rules) &nbsp;·&nbsp; [**Tier 2: Sibling CLI / Hybrid (`13`) →**](#tier-2--mechanically-enforced-by-sibling-clis--hybrid-gates-13-rules) &nbsp;·&nbsp; [**Tier 3: Runtime/Harness (`21`) →**](#tier-3--runtime-hardware--agent-harness-enforced-21-rules) &nbsp;·&nbsp; [**Tier 4: Semantic (`22`) →**](#tier-4--inherently-semantic--human-judgment-22-rules) &nbsp;·&nbsp; [**Where to Go Next →**](#where-to-go-next)
 
 </div>
 
@@ -15,26 +15,27 @@
 
 ## Why Separate Mechanical vs. Semantic Enforcement?
 
-Mechanical gates fail closed with deterministic exit codes only when the evidence is unambiguous in syntax, file layout, APIs, or live browsers. Forcing static regex or AST heuristics onto architectural tradeoffs, visual taste, or instructional clarity creates false positives and incentivizes Goodhart gaming ([`RFC-004 Section 4.5`](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)). Every rule in `v2.53` sits in the strongest falsifiable tier that avoids noise:
+Mechanical gates fail closed with deterministic exit codes only when the evidence is unambiguous in syntax, file layout, APIs, or live browsers. Forcing static regex or AST heuristics onto architectural tradeoffs, visual taste, or instructional clarity creates false positives and incentivizes Goodhart gaming ([`RFC-004 Section 4.5`](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)). Every rule in `v2.54` sits in the strongest falsifiable tier that avoids noise:
 
 | Enforcement Tier | Rule Count | Primary Verifier | Why This Tier Fits |
 | :--- | :---: | :--- | :--- |
-| **Tier 1: Static File / AST (`rfc-score`)** | **50** | `build-once-gov lint` & `rfc-score` (`ast`, `file-metric`, `pattern`, `graph`) | Observable directly from local TypeScript AST, JSON configs, YAML graphs, file counts, or word counts with near-zero false positives. |
+| **Tier 1: Static File / AST (`rfc-score`)** | **51** | `build-once-gov lint` & `rfc-score` (`ast`, `file-metric`, `pattern`, `graph`) | Observable directly from local TypeScript AST, JSON configs, YAML graphs, file counts, or word counts with near-zero false positives. |
 | **Tier 2: Sibling CLI & Hybrid Gates** | **13** | `check-changeset`, `check-doc-budget`, `context check`, `ticket-delivery`, `ticket-create-validate`, `reconcile-*` | Requires PR metadata, issue tracker APIs, rendered `AGENTS.md` byte budgets, or `spec/product-spec.json` parity rather than single-file ASTs (`12` CLI + `1` `hybrid` combining deterministic triggers with semantic rationale review). |
 | **Tier 3: Runtime / Hardware / Harness** | **21** | Headless Chromium E2E, CDK/wire tests, pre-tool harness hooks, clean-room evals | Requires executing real DOM layout math, Smart TV DRM/MSE state machines, HTTP ingress checks, or interactive agent turn boundaries. |
 | **Tier 4: Semantic / Human Judgment** | **22** | Human review + non-blocking `--ai-advisory` (`FM-2`) | Evaluates domain boundaries, pedagogical prose quality, quantitative framing, and architectural ROI rather than syntax. |
 
 ---
 
-## Tier 1 — Static Mechanical Checks (`rfc-score`, 50 Rules)
+## Tier 1 — Static Mechanical Checks (`rfc-score`, 51 Rules)
 
-All `50` static rules run deterministically inside `build-once-gov rfc-score` across 4 static engines:
+All `51` static rules run deterministically inside `build-once-gov rfc-score` across 4 static engines:
 
 - **TypeScript AST & Boundary Isolation (`19` rules, `ast`):** `RFC-001-TS-NO-ANY`, `RFC-001-TS-NO-SUPPRESSION`, `RFC-001-NO-DOUBLE-CAST`, `RFC-001-ZERO-PLATFORM-LEAK`, `RFC-001-SELECTOR-ONLY-STATE`, `RFC-001-NO-EMPTY-CATCH`, `RFC-001-NO-CONTROLLER-ENV`, `RFC-001-SEMANTIC-READABILITY`, `RFC-001-STRONGLY-TYPED-FIRST`, `RFC-001-NO-NON-NULL`, `RFC-001-NO-SIBLING-REPO-PATHS`, `RFC-001-BARREL-EXPORTS`, `RFC-001-NO-SIBLING-SHIMS`, `RFC-001-ONE-CLASS-PER-FILE`, `RFC-001-COHESIVE-DIR-BOUNDARIES`, `RFC-001-STRICT-TSCONFIG`, `RFC-001-COLOCATED-UNIT-TESTS`, `RFC-005-NO-INLINE-STYLES`, `RFC-005-THEME-TOKENS`.
 - **Static Repo Structure (`4` rules, `ast` — `v2.48`):** `RFC-001-DOMAIN-TYPE-MODULES` (`domain-type-modules`), `RFC-001-RUNTIME-VERSION-FLOOR-AND-LATEST` (`runtime-version-floor`), `RFC-001-WORKFLOW-STAGE-DAG` (`workflow-stage-dag`), `RFC-001-DIRECTORY-LANDING-README` (`directory-landing-readme`).
 - **SPA Topology & Layer Boundaries (`2` rules, `ast` — `v2.50`):** `RFC-001-SPA-SRC-TOPOLOGY` (`spa-src-topology`, `MUST`), `RFC-001-SPA-LAYER-BOUNDARIES` (`spa-layer-boundaries`, `SHOULD`).
 - **Mechanical Batch (`11` rules, `ast` — `v2.49` + `v2.52`):** `RFC-001-GRANULAR-COLOCATED-UNIT-TESTS`, `RFC-001-COVERAGE-SCOPE-COMPLETENESS`, `RFC-001-SUBPATH-ABSOLUTE-IMPORTS`, `RFC-001-ASSIGN-AT-WORK-START`, `RFC-004-COMPOSITION-ROOT-DEFAULTS`, `RFC-001-LIVING-PACKAGE-DOCS-SYNC`, `RFC-006-HANDOFF-LEDGER`, `RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES`, `RFC-004-CLICKABLE-REFERENCE-HYGIENE`, `RFC-005-LIVING-VISUAL-DOCS`, `RFC-001-GRANULAR-SUBPATH-IMPORTS`.
 - **Package Boundary & Barrel Hygiene (`4` rules, `ast` — `v2.53`):** `RFC-001-NO-INTERNAL-BARRELS` (`no-undeclared-barrel-file`), `RFC-001-EXPLICIT-PACKAGE-BOUNDARIES` (`explicit-package-boundaries`), `RFC-001-CLEAN-NPM-TARBALL` (`clean-npm-tarball`), `RFC-001-NO-UNNECESSARY-JS-FILES` (`no-unnecessary-js-files`).
+- **Arrow-First Lexical Functions (`1` rule, `ast` — `v2.54`):** `RFC-001-PREFER-ARROW-FUNCTIONS` (`prefer-arrow-functions`, continuous `0.0 -> 1.0` strictness domain + `allowedCases` exceptions).
 - **Line, Word, Pattern & Dependency-Graph Checks (`10` rules):**
   - `file-metric` (`3`): `RFC-001-MODULARITY-CEILING` (`max-loc`), `RFC-001-MODULARITY-TARGET` (`max-loc`), `RFC-001-DOC-WORD-BUDGET` (`max-words`, `3,500`, promoted in `v2.48`).
   - `pattern` (`6`): `RFC-001-NO-COVERAGE-AUTOUPDATE`, `RFC-002-NO-FILE-LINK-DEPS`, `RFC-003-NO-WILDCARD-IAM`, `RFC-003-NO-RAW-FETCH-UI`, `RFC-003-ES2017-ERROR-CAUSE`, `RFC-004-NO-PLACEHOLDER-STUBS`.

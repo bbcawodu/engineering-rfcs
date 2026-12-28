@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.53",
+  "version": "v2.54",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.22 (including feature-first browser SPA src topology + one-way layer boundaries AST enforcement, granular narrowest-subpath imports + strict import type + wildcard/self-barrel bans, directory landing READMEs, ticket-first + assign-at-work-start AST enforcement + granular 1:1 co-located unit tests + coverage-scope completeness + subpath/absolute import boundaries + <= 3 pt / <= 1d composite blast-radius ladder & PR-budget calibration + parameterized governance, dependency-ordered fail-closed workflow stage DAGs, 5-phase delivery FSM + orthogonal tiered verification/floors, 300/750 PR budgets, all-run post-merge audits, delivery label-board parity, living package-docs sync, and computed ROI/Effort Priority Score ordering), RFC-002 v1.7 (multi-cloud delivery contracts including AWS, GCP, Microsoft Azure, Cloudflare, and GitHub Pages), RFC-003 v1.9 (provider-agnostic security, KMS, secrets, HTTPS compute, and RealtimeWssPort across AWS, GCP, Microsoft Azure, Cloudflare, and Self-Hosted), RFC-004 v1.13 (including API/CLI-first web gates, explicit per-action Zone 1 consent + default-branch restrictions, universal plan/ticket gate across repo and non-repo multi-step tasks, consumer reference hygiene, clickable references with new-tab-first documentation links & AST validation, workstation hygiene, queue-before-ready persisted merge queues with AST validation + global module install tail gates, human-visible message channel for plans/progress/provenance/approvals, MUST Running/Why/Result/Next checkpoints, observable method/command provenance and pedagogical narration, high-verbosity harness default via polymorphic config mechanisms with protected-settings prompt fallback, provider-validated claims, repo-wide composition-root defaults AST boundary/profile-aware docs, universal skills/tools/tasks inventory and usage-audit loop unified over the canonical polymorphic harness registry), RFC-005 v1.7 (including effectively-UI dependency bump visual evidence, guided accessibility/glossary/tour/persona/inert-control consolidation, and living visual documentation freshness with AST metadata validation), RFC-006 v1.2 (single-source adapters with manifest pins including installed workstation adapters/skills/modules/hooks verification, polymorphic harness adapter contract across generated adapters, unified skills loading, and protected vs writable config layers, handoff ledger with material-change triggers and 24h/48h freshness AST checks, cost ledger + measured optimization scan, parallel independent execution, claims/assign-at-start), and RFC-007 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance (v2.53: 50 static mechanical / 1 hybrid / 55 semantic across 106 active rules + 15 aliases), package release/publish PR inclusion in merge queues.",
+  "description": "Machine-readable RFC-001 v2.22 (including feature-first browser SPA src topology + one-way layer boundaries AST enforcement, granular narrowest-subpath imports + strict import type + wildcard/self-barrel bans, directory landing READMEs, ticket-first + assign-at-work-start AST enforcement + granular 1:1 co-located unit tests + coverage-scope completeness + subpath/absolute import boundaries + <= 3 pt / <= 1d composite blast-radius ladder & PR-budget calibration + parameterized governance, dependency-ordered fail-closed workflow stage DAGs, 5-phase delivery FSM + orthogonal tiered verification/floors, 300/750 PR budgets, all-run post-merge audits, delivery label-board parity, living package-docs sync, and computed ROI/Effort Priority Score ordering), RFC-002 v1.7 (multi-cloud delivery contracts including AWS, GCP, Microsoft Azure, Cloudflare, and GitHub Pages), RFC-003 v1.9 (provider-agnostic security, KMS, secrets, HTTPS compute, and RealtimeWssPort across AWS, GCP, Microsoft Azure, Cloudflare, and Self-Hosted), RFC-004 v1.13 (including API/CLI-first web gates, explicit per-action Zone 1 consent + default-branch restrictions, universal plan/ticket gate across repo and non-repo multi-step tasks, consumer reference hygiene, clickable references with new-tab-first documentation links & AST validation, workstation hygiene, queue-before-ready persisted merge queues with AST validation + global module install tail gates, human-visible message channel for plans/progress/provenance/approvals, MUST Running/Why/Result/Next checkpoints, observable method/command provenance and pedagogical narration, high-verbosity harness default via polymorphic config mechanisms with protected-settings prompt fallback, provider-validated claims, repo-wide composition-root defaults AST boundary/profile-aware docs, universal skills/tools/tasks inventory and usage-audit loop unified over the canonical polymorphic harness registry), RFC-005 v1.7 (including effectively-UI dependency bump visual evidence, guided accessibility/glossary/tour/persona/inert-control consolidation, and living visual documentation freshness with AST metadata validation), RFC-006 v1.2 (single-source adapters with manifest pins including installed workstation adapters/skills/modules/hooks verification, polymorphic harness adapter contract across generated adapters, unified skills loading, and protected vs writable config layers, handoff ledger with material-change triggers and 24h/48h freshness AST checks, cost ledger + measured optimization scan, parallel independent execution, claims/assign-at-start), and RFC-007 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance (v2.54: 51 static mechanical / 1 hybrid / 55 semantic across 107 active rules + 15 aliases), package release/publish PR inclusion in merge queues.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -2424,6 +2424,28 @@
       "astRule": "no-unnecessary-js-files",
       "why": "Unnecessary untyped JS scripts bypass tsc typechecking even when Node >= 22.18 executes .ts natively without compilation.",
       "fixSuggestion": "Convert .js/.mjs/.cjs modules and scripts to strict erasable TypeScript (.ts) or document explicit runtime-loader shims in an allowlist."
+    },
+    {
+      "id": "RFC-001-PREFER-ARROW-FUNCTIONS",
+      "rfc": "RFC-001",
+      "section": "§5.4",
+      "title": "Prefer lexical arrow functions configured via continuous strictness domain with structural exceptions",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.54/rfcs/rfc-001/01-architecture-and-isolation.md#54-arrow-first-functions-explicit-structural-exceptions--continuous-filter-domain-should--rfc-001-prefer-arrow-functions",
+      "tier": "SHOULD",
+      "weight": 6,
+      "appliesTo": [
+        "**/*.ts",
+        "**/*.mts"
+      ],
+      "exclude": [
+        "**/*.d.ts",
+        "**/__tests__/**",
+        "tests/**"
+      ],
+      "engine": "ast",
+      "astRule": "prefer-arrow-functions",
+      "why": "Standard function declarations/expressions bind `this` dynamically at call sites, carry implicit `arguments`, and hoist out of source order.",
+      "fixSuggestion": "Use `const fn = (...) => ...` for pure functions and callbacks; preserve standard syntax only for `allowedCases` (classMethods, generators, overloads, assertsPredicates, explicitThisParam, legacyCompatGlobs) under `lint.functions.strictness`."
     }
   ],
   "ruleAliases": [
