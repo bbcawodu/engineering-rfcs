@@ -76,7 +76,7 @@ AI can draft prose quickly, but architectural judgment atrophies if you outsourc
 
 1. **Write the failure mode yourself first:** Before prompting any model, write two bullets naming the exact bug, outage, or drift that motivated the rule.
 2. **Demand falsifiability:** Reject any drafted rule you cannot test with a concrete pass/fail example.
-3. **Run a Goodhart check before adding:** Ask whether tightening or deleting an existing rule fixes the root cause better than adding another entry to the `109`-rule manifest (`v2.55`).
+3. **Run a Goodhart check before adding:** Ask whether tightening or deleting an existing rule fixes the root cause better than adding another entry to the `111`-rule manifest (`v2.56`).
 4. **Trace one real repo by hand:** Run `rfc-score` on one downstream repo and inspect how your rule evaluates a real file.
 5. **Audit plain-English clarity:** Read the first occurrence of every technical term aloud; if a new engineer cannot parse it in 10 seconds, rewrite it.
 
