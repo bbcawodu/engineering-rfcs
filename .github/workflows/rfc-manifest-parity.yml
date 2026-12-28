@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   manifest-parity:
-    name: Enforce RFC-to-Manifest Mapping (RFC-001 §10.5 FM-5)
+    name: Manifest Parity
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
