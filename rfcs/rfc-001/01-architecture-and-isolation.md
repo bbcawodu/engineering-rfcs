@@ -164,6 +164,7 @@ Misconfigured `package.json#engines` fields break downstream installs, block Nod
 4. **Justified Floor Bumps Only (`SHOULD`):** Raise `engines.node` only to remove polyfills or require native APIs (`fetch`/`WebStreams`, `require(esm)`, native `.ts`)—never for V8 speed alone.
 5. **Untested Floor = Broken Contract (`MUST`):** Every declared `engines.node` floor **MUST** execute in CI.
 6. **Browser/Edge/TV Hygiene (`MUST` / `SHOULD`):** Browser, edge, and TV packages **MUST** forbid `node:*` runtime imports and **SHOULD** align `tsconfig.json#target` and `browserslist` to the lowest supported WebView/browser.
+7. **Dependency Specifier Guidance (Advisory):** Libraries are advised to use caret (`^`) `dependencies` (avoiding diamond bloat and singleton collisions) paired with `peerDependencies`; private apps rely on committed lockfiles (`npm ci`), with static direct pins optional. Any check stays disabled by default.
 
 | Class | Scope | `engines.node` Floor & Bound | `devEngines` / `.nvmrc` | Target, `browserslist` & Imports |
 | :--- | :--- | :--- | :--- | :--- |
