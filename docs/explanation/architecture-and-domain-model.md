@@ -17,7 +17,7 @@
 
 Traditional engineering guidelines fail in predictable ways: prose lives in wikis disconnected from CI, developers and AI tools copy outdated patterns, and teams accumulate rules without retiring obsolete ones.
 
-This repository treats specifications as **versioned, testable artifacts**. Every **normative** *(binding `MUST`/`SHOULD`)* RFC (`RFC-001` through `RFC-007`) pairs human-readable rationale with machine-checked entries in the **executable manifest** ([`rules/rfc-manifest.json`](../../rules/rfc-manifest.json), `v2.62`: `122` rules — `60` static mechanical, `5` hybrid, and `57` semantic) pinned by immutable Git tags (`v2.62`).
+This repository treats specifications as **versioned, testable artifacts**. Every **normative** *(binding `MUST`/`SHOULD`)* RFC (`RFC-001` through `RFC-007`) pairs human-readable rationale with machine-checked entries in the **executable manifest** ([`rules/rfc-manifest.json`](../../rules/rfc-manifest.json), `v2.62`: `124` rules — `60` static mechanical, `5` hybrid, and `59` semantic) pinned by immutable Git tags (`v2.62`).
 
 ---
 
