@@ -309,5 +309,6 @@ Standard `function` declarations/expressions bind `this` dynamically at the call
 
 ## Where to Go Next
 
+- **See Also (Non-Normative):** [**🧭 Unit of Abstraction & Boundary of Control (L1–L5) →**](../../docs/explanation/unit-of-abstraction-and-boundary-of-control.md)
 - **Progress:** **Chapter 1 of 5 complete** (Isolation, Granularity & Build-Once Runtime).
 - **Navigation:** [**← Back to RFC-001 Overview**](./README.md) &nbsp;·&nbsp; [**01b Graph & Boundaries (Advisory) →**](./01b-graph-simplification-and-package-boundaries.md) &nbsp;·&nbsp; [**Next: Chapter 02 — DI, Capability Contracts & Backend →**](./02-backend-middleware-di.md) &nbsp;·&nbsp; [**Skip to PR Checklist (Ch. 05) →**](./05-checklist-and-anti-patterns.md)
