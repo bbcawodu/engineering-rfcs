@@ -85,6 +85,7 @@ AWS is **one adapter** among equals—never a hardcoded architectural requiremen
 
 ## Where to Go Next
 
+- **See Also (Non-Normative):** [**🧭 Unit of Abstraction & Boundary of Control (L1–L5) →**](../../docs/explanation/unit-of-abstraction-and-boundary-of-control.md)
 - **Back to RFC-002 Core:** [**← RFC-002: Build-Once Runtime Base-Path & Edge Routing**](./README.md)
 - **Companion Security Capabilities (Capabilities 6–8):** [**🛡️ RFC-003 Chapter 03 — Provider-Agnostic Security & Persistence Ports →**](../rfc-003/03-provider-agnostic-security-capabilities.md)
 - **All Engineering RFCs:** [**🏠 Engineering RFC Hub →**](../../README.md)
