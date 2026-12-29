@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 115);
-    assert.equal((manifest as { version?: string }).version, 'v2.61');
+    assert.equal(result.ruleCount, 122);
+    assert.equal((manifest as { version?: string }).version, 'v2.62');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -327,5 +327,28 @@ describe('evaluateManifestParity', () => {
     assert.equal(rule.weight, 6);
     assert.ok(rule.docUrl.includes('01-architecture-and-isolation.md#410-shared-core--isolated-harness-first---consumer-fan-out-should--rfc-001-shared-core-harness-first'));
     assert.ok(rule.rubric?.includes('isolated reference harness'));
+  });
+
+  it('registers all 7 v2.62 Distinguished-Engineer invariants from issue #147', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; engine: string; astRule?: string }[];
+    };
+    const expected: readonly [string, string, string, string | undefined][] = [
+      ['RFC-001-NO-REFLECT-ANY-ESCAPE', 'RFC-001', 'ast', 'no-reflect-any-escape'],
+      ['RFC-001-NO-DUCK-TYPE-CLONES', 'RFC-001', 'hybrid', undefined],
+      ['RFC-001-EXHAUSTIVE-TYPED-REGISTRIES', 'RFC-001', 'ast', 'exhaustive-typed-registries'],
+      ['RFC-001-REAL-API-TEST-FIDELITY', 'RFC-001', 'hybrid', undefined],
+      ['RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE', 'RFC-001', 'ast', 'workspace-dep-and-dir-hygiene'],
+      ['RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS', 'RFC-005', 'hybrid', undefined],
+      ['RFC-001-NO-SYNONYM-ALIASES', 'RFC-001', 'ast', 'no-synonym-aliases'],
+    ];
+    for (const [id, rfc, engine, astRule] of expected) {
+      const rule = manifest.rules.find((candidate) => candidate.id === id);
+      assert.ok(rule, `missing rule ${id}`);
+      assert.equal(rule.rfc, rfc);
+      assert.equal(rule.engine, engine);
+      if (astRule) assert.equal(rule.astRule, astRule);
+    }
   });
 });

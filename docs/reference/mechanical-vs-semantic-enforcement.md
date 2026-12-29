@@ -2,10 +2,10 @@
 
 # Reference — What Can vs. Cannot Be Mechanically Checked (and Why)
 
-**Complete verification classification of all 115 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.61`): 56 static `rfc-score` checks, 14 sibling-CLI/hybrid mechanical gates (12 `semantic` + 2 `hybrid`), 21 runtime/hardware/harness checks, and 24 semantic/human-judgment invariants.**
+**Complete verification classification of all 122 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.62`): 60 static `rfc-score` checks, 17 sibling-CLI/hybrid mechanical gates (12 `semantic` + 5 `hybrid`), 21 runtime/hardware/harness checks, and 24 semantic/human-judgment invariants.**
 
-[![Manifest: v2.61](https://img.shields.io/badge/Manifest-v2.61%20(115%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
-[![Static Mechanical: 56](https://img.shields.io/badge/Static%20Mechanical-56-22c55e.svg)](#tier-1--static-mechanical-checks-rfc-score-56-rules)
+[![Manifest: v2.62](https://img.shields.io/badge/Manifest-v2.62%20(122%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Static Mechanical: 60](https://img.shields.io/badge/Static%20Mechanical-60-22c55e.svg)](#tier-1--static-mechanical-checks-rfc-score-56-rules)
 
 **Jump to:** &nbsp; [**← Docs Hub**](../README.md) &nbsp;·&nbsp; [**Tier 1: Static (`56`) →**](#tier-1--static-mechanical-checks-rfc-score-56-rules) &nbsp;·&nbsp; [**Tier 2: Sibling CLI / Hybrid (`14`) →**](#tier-2--mechanically-enforced-by-sibling-clis--hybrid-gates-14-rules) &nbsp;·&nbsp; [**Tier 3: Runtime/Harness (`21`) →**](#tier-3--runtime-hardware--agent-harness-enforced-21-rules) &nbsp;·&nbsp; [**Tier 4: Semantic (`22`) →**](#tier-4--inherently-semantic--human-judgment-22-rules) &nbsp;·&nbsp; [**Where to Go Next →**](#where-to-go-next)
 
@@ -15,12 +15,12 @@
 
 ## Why Separate Mechanical vs. Semantic Enforcement?
 
-Mechanical gates fail closed with deterministic exit codes only when the evidence is unambiguous in syntax, file layout, APIs, or live browsers. Forcing static regex or AST heuristics onto architectural tradeoffs, visual taste, or instructional clarity creates false positives and incentivizes Goodhart gaming ([`RFC-004 Section 4.5`](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)). Every rule in `v2.61` sits in the strongest falsifiable tier that avoids noise:
+Mechanical gates fail closed with deterministic exit codes only when the evidence is unambiguous in syntax, file layout, APIs, or live browsers. Forcing static regex or AST heuristics onto architectural tradeoffs, visual taste, or instructional clarity creates false positives and incentivizes Goodhart gaming ([`RFC-004 Section 4.5`](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)). Every rule in `v2.62` sits in the strongest falsifiable tier that avoids noise:
 
 | Enforcement Tier | Rule Count | Primary Verifier | Why This Tier Fits |
 | :--- | :---: | :--- | :--- |
-| **Tier 1: Static File / AST (`rfc-score`)** | **56** | `build-once-gov lint` & `rfc-score` (`ast`, `file-metric`, `pattern`, `graph`) | Observable directly from local TypeScript AST, JSON configs, YAML graphs, file counts, or word counts with near-zero false positives. |
-| **Tier 2: Sibling CLI & Hybrid Gates** | **14** | `check-changeset`, `check-doc-budget`, `context check`, `ticket-delivery`, `ticket-create-validate`, `reconcile-*` | Requires PR metadata, issue tracker APIs, rendered `AGENTS.md` byte budgets, or `spec/product-spec.json` parity rather than single-file ASTs (`12` CLI + `2` `hybrid` combining deterministic triggers with semantic rationale review). |
+| **Tier 1: Static File / AST (`rfc-score`)** | **60** | `build-once-gov lint` & `rfc-score` (`ast`, `file-metric`, `pattern`, `graph`) | Observable directly from local TypeScript AST, JSON configs, YAML graphs, file counts, or word counts with near-zero false positives. |
+| **Tier 2: Sibling CLI & Hybrid Gates** | **17** | `check-changeset`, `check-doc-budget`, `context check`, `ticket-delivery`, `ticket-create-validate`, `reconcile-*` | Requires PR metadata, issue tracker APIs, rendered `AGENTS.md` byte budgets, or `spec/product-spec.json` parity rather than single-file ASTs (`12` CLI + `5` `hybrid` combining deterministic triggers with semantic rationale review). |
 | **Tier 3: Runtime / Hardware / Harness** | **21** | Headless Chromium E2E, CDK/wire tests, pre-tool harness hooks, clean-room evals | Requires executing real DOM layout math, Smart TV DRM/MSE state machines, HTTP ingress checks, or interactive agent turn boundaries. |
 | **Tier 4: Semantic / Human Judgment** | **23** | Human review + non-blocking `--ai-advisory` (`FM-2`) | Evaluates domain boundaries, pedagogical prose quality, quantitative framing, and architectural ROI rather than syntax. |
 

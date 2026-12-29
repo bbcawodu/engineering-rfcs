@@ -384,6 +384,19 @@ execFileSync('node', ['../sibling-platform-repo/packages/cli/bin/cli.mjs', 'lint
 execFileSync('npx', ['@scope/cli', 'lint']);
 ```
 
+### 7.10 Exhaustive Typed Registries, Constant Maps & Single-Scheme Storage Keys (`MUST` — `RFC-001-EXHAUSTIVE-TYPED-REGISTRIES`)
+
+Route, loader, handler, and component registries typed as `Partial<Record<UnionId, ...>>` or `Record<string, ...>` allow missing handlers and typoed keys to pass `tsc` silently.
+
+* **Exhaustive Maps (`MUST`):** Finite domain registries (`*Routes`, `*Loaders`, `*Registry`, `*Handlers`, `*Views`) **MUST** use exhaustive `Record<UnionId, ...>` or `satisfies Record<UnionId, ...>` rather than `Partial<Record<...>>` or loose `Record<string, ...>` (`exhaustive-typed-registries`).
+* **Frozen Constant Contracts (`MUST`):** Exported `*_EVENTS`, `*_TAGS`, `*_ROUTES`, and single-scheme `STORAGE_KEYS` maps **MUST** use `as const` (or `Object.freeze({ ... } as const)`).
+* **Exemptions:** Open-ended user/API dictionaries (`Record<string, JsonValue>`) in `serializers/`, `parsers/`, and `tests/`.
+
+### 7.11 No Pure Identity Synonym Aliases or 1:1 Pass-Through Wrappers (`SHOULD` — `RFC-001-NO-SYNONYM-ALIASES`)
+
+* **Ban Identity Synonyms (`SHOULD`):** App and downstream layers **SHOULD NOT** re-export pure identity type synonyms (`export type AppFoo = SharedFoo;`) or 1:1 pass-through wrapper functions that forward identical parameters unchanged (`no-synonym-aliases`).
+* **Exemptions:** Type aliases that specialize generics (`AppRouteMatch<WorkbenchRouteDefinition>`), wrappers that bind defaults or adapt types, and `@deprecated` SemVer migration aliases with a removal target.
+
 ---
 
 ## 8. Control Flow, State Invariants & Defensive Programming
