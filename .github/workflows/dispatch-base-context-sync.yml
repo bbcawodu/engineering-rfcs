@@ -1,0 +1,73 @@
+name: Dispatch Base Context Sync
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'RFC tag to dispatch (defaults to ref_name)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Verify manifest parity and tests
+        run: |
+          node scripts/verify-manifest-parity.ts
+          npm test
+
+  dispatch:
+    name: Dispatch Sync Event
+    needs: verify
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Mint GitHub App token
+        id: app-token
+        if: ${{ secrets.GOV_APP_ID != '' && secrets.GOV_APP_PRIVATE_KEY != '' }}
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.GOV_APP_ID }}
+          private-key: ${{ secrets.GOV_APP_PRIVATE_KEY }}
+          owner: build-once-spa
+          repositories: Build-Once-SPA-Platform
+
+      - name: Dispatch rfc-manifest-released event
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.SYNC_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Missing GitHub App token (GOV_APP_ID/GOV_APP_PRIVATE_KEY) or SYNC_TOKEN"
+            exit 1
+          fi
+          TAG="${INPUT_TAG:-$GITHUB_REF_NAME}"
+          SHA="${GITHUB_SHA}"
+          SHA256="$(sha256sum rules/rfc-manifest.json | awk '{print $1}')"
+          MANIFEST_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${TAG}/rules/rfc-manifest.json"
+          gh api repos/build-once-spa/Build-Once-SPA-Platform/dispatches \
+            -f event_type=rfc-manifest-released \
+            -f "client_payload[tag]=$TAG" \
+            -f "client_payload[sha]=$SHA" \
+            -f "client_payload[sha256]=$SHA256" \
+            -f "client_payload[manifest_url]=$MANIFEST_URL"
