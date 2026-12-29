@@ -78,8 +78,8 @@
         "lintCommand": "",
         "buildCommand": "",
         "testCommand": "npm test",
-        "extraCommand": "npx --yes @build-once-spa/governance@0.34.0 check-doc-budget && npx --yes @build-once-spa/governance@0.34.0 context check",
-        "govCli": "npx --yes @build-once-spa/governance@0.34.0"
+        "extraCommand": "npx --yes @build-once-spa/governance@0.39.0 check-doc-budget && npx --yes @build-once-spa/governance@0.39.0 context check",
+        "govCli": "npx --yes @build-once-spa/governance@0.39.0"
       },
       "prPolicy": {
         "enabled": true,
@@ -87,11 +87,11 @@
         "nodeVersion": "22.18.0",
         "runInstall": false,
         "requireTicket": true,
-        "govCli": "npx --yes @build-once-spa/governance@0.34.0"
+        "govCli": "npx --yes @build-once-spa/governance@0.39.0"
       },
       "ticketSync": {
         "enabled": true,
-        "govCli": "npx --yes @build-once-spa/governance@0.34.0",
+        "govCli": "npx --yes @build-once-spa/governance@0.39.0",
         "includeParentRollup": true,
         "includePrDelivery": true
       }
