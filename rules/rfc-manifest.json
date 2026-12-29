@@ -2316,7 +2316,7 @@
       "id": "RFC-001-GRANULAR-SUBPATH-IMPORTS",
       "rfc": "RFC-001",
       "section": "§7.6",
-      "title": "Mandate narrowest-subpath imports, strict import type, and ban wildcard namespace/external re-exports and intra-slice self-barrel imports",
+      "title": "Mandate narrowest-subpath imports, strict import type, and ban all wildcard namespace imports, wildcard re-exports, and intra-slice self-barrel imports",
       "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-001/03-readability-and-conventions.md#76-module-import-specifier-policy-must--should",
       "tier": "MUST",
       "weight": 10,
@@ -2334,8 +2334,8 @@
       ],
       "engine": "ast",
       "astRule": "granular-subpath-imports",
-      "why": "Root-barrel imports, wildcard namespace imports (`import * as ns`) and external wildcard mega-barrels (`export *`), runtime imports of type-only contracts, and intra-slice self-barrel imports (`./index.ts`) cause >20 KB gzip bundle bloat, unnecessary compiler/AST transitive pulls, and circular initialization pressure.",
-      "fixSuggestion": "Import from the narrowest declared `package.json` `exports` subpath (`prefer-subpath-import`), replace `import * as ns` and `export * from '<external-pkg>'` with explicit named symbols (`no-namespace-import` / `no-wildcard-reexport`, honoring allowlists like `node:*` and `typescript`), enforce `import type` for type-only symbols (`strict-type-only-imports`), and import direct sibling files (`./foo.ts`) intra-slice while preserving `features/<name>/index.ts` barrels for cross-feature boundaries (`no-self-barrel-import`)."
+      "why": "Root-barrel imports, wildcard namespace imports (`import * as ns`), wildcard re-exports (`export *` / `export type *` on both local `./`/`../`/`#` barrels and external packages), runtime imports of type-only contracts, and intra-slice self-barrel imports (`./index.ts`) cause >20 KB gzip bundle bloat, silent public API leakage, symbol collisions, transitive compiler graph bloat, and circular initialization pressure.",
+      "fixSuggestion": "Import from the narrowest declared `package.json` `exports` subpath (`prefer-subpath-import`), replace `import * as ns` and all `export * from '...'` / `export type * from '...'` re-exports (both local `./`/`../`/`#` barrels and external packages) with explicit named `export { ... }` / `export type { ... }` declarations (`no-namespace-import` / `no-wildcard-reexport`, honoring import allowlists like `node:*` and `typescript`), enforce `import type` for type-only symbols (`strict-type-only-imports`), and import direct sibling files (`./foo.ts`) intra-slice while preserving `features/<name>/index.ts` barrels for cross-feature boundaries (`no-self-barrel-import`)."
     },
     {
       "id": "RFC-001-NO-INTERNAL-BARRELS",

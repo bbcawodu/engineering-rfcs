@@ -313,7 +313,7 @@ export function extractGamepadActions(
 
 ### 7.6 Module Import Specifier Policy (`MUST` / `SHOULD`)
 
-**Problem & Intuition:** Root-barrel (`import { ... } from '@scope/pkg'`) and wildcard namespace imports (`import * as ns from '@scope/pkg'`) pull unrelated transitive modules into consumer graphs—causing `> 20 KB` gzip bundle bloat, unnecessary TypeScript/AST compiler work, and circular initialization pressure. `RFC-001-SUBPATH-ABSOLUTE-IMPORTS` validates `../` traversal depth and `package.json` `"imports"` mappings, and `RFC-001-BARREL-EXPORTS` requires domain barrels, so this section adds four complementary granular-import rules (`RFC-001-GRANULAR-SUBPATH-IMPORTS`) that reconcile barrel exports with narrowest-subpath tree-shaking.
+**Problem & Intuition:** Root-barrel (`import { ... } from '@scope/pkg'`), wildcard namespace imports (`import * as ns from '@scope/pkg'`), and wildcard re-exports (`export * from '...'` / `export type * from '...'`) pull unrelated transitive modules into consumer graphs—causing `> 20 KB` gzip bundle bloat, silent public API leakage, symbol collisions, unnecessary TypeScript/AST compiler work, and circular initialization pressure. `RFC-001-SUBPATH-ABSOLUTE-IMPORTS` validates `../` traversal depth and `package.json` `"imports"` mappings, and `RFC-001-BARREL-EXPORTS` requires domain barrels, so this section adds four complementary granular-import rules (`RFC-001-GRANULAR-SUBPATH-IMPORTS`) that reconcile barrel exports with narrowest-subpath tree-shaking.
 
 Choosing between relative, subpath, and package imports depends on the **module boundary** and **runtime target** (Node ESM + published TypeScript libraries vs. bundled apps):
 
@@ -331,9 +331,9 @@ Choosing between relative, subpath, and package imports depends on the **module 
 Automated AST lint (`RFC-001-GRANULAR-SUBPATH-IMPORTS`, configurable `mode: 'error'`, `scope: 'new-files' | 'all'`) enforces four rules together:
 
 1. **Cross-Package Narrowest Subpath (`prefer-subpath-import`, `MUST`):** When an imported package declares granular subpaths in `package.json` `"exports"` (e.g., `@openwebclient/primitives/env`, `@openwebclient/ui-kit/lazy-registry`, `@build-once-spa/governance/config`), consumers **MUST** import from the narrowest subpath defining the symbol rather than the package root `.` barrel.
-2. **No Wildcard Namespace Imports or External Wildcard Re-Exports (`no-namespace-import` & `no-wildcard-reexport`, `MUST NOT`):**
+2. **No Wildcard Namespace Imports or Wildcard Re-Exports (`no-namespace-import` & `no-wildcard-reexport`, `MUST NOT`):**
    * `import * as ns from '<pkg>'` is **PROHIBITED** except on explicit allowlists (Node built-ins `node:*`, `typescript`, or documented dynamic UI group loaders). Use explicit named imports (`import { a, b } from '<pkg>/<subpath>';`).
-   * `export * from '<external-pkg>'` mega-barrel re-exports are **PROHIBITED**; re-export explicit named symbols from declared subpaths so static analyzers and bundlers never pull opaque upstream graphs.
+   * **All** wildcard re-exports (`export * from '...'` and `export type * from '...'`) are **PROHIBITED**—for **both** local intra-package `./`, `../`, and `#` barrels **and** external packages. Declare explicit named `export { ... }` and `export type { ... }` lists everywhere so static analyzers, bundlers, and reviewers eliminate silent public API leakage, symbol collisions, and transitive compiler graph bloat.
 3. **Strict `import type` for Type-Only Symbols (`strict-type-only-imports`, `MUST`):** Specifiers used exclusively in TypeScript type positions **MUST** use `import type` (or inline `type` modifiers under `verbatimModuleSyntax`). Type-only contract packages (such as Tier-1 `@build-once-spa/contracts` and Tier-2 `@openwebclient/data-types`) then produce **`0 B` runtime dependency edges** and strip cleanly under Node native type-stripping.
 4. **Intra-Slice vs. Cross-Slice Import Resolution (`no-undeclared-barrel-file` / `RFC-001-NO-INTERNAL-BARRELS`, `MUST`):**
    * **Cross-package:** Import the narrowest declared `package.json` `"exports"` subpath (never `"./*"` catch-all exports).
