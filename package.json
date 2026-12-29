@@ -1,6 +1,6 @@
 {
   "name": "engineering-rfcs",
-  "version": "2.57.0",
+  "version": "2.60.0",
   "private": true,
   "type": "module",
   "description": "Personal, org-agnostic, problem-first engineering RFC specifications and executable rule manifest.",
