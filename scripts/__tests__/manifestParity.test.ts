@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 113);
-    assert.equal((manifest as { version?: string }).version, 'v2.57');
+    assert.equal(result.ruleCount, 114);
+    assert.equal((manifest as { version?: string }).version, 'v2.60');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -295,5 +295,21 @@ describe('evaluateManifestParity', () => {
     assert.ok(rule.rubric?.includes('TASK_EXCEEDS_SOFT_CAP'));
     assert.ok(rule.rubric?.includes('TASK_SHOULD_BE_EPIC'));
     assert.ok(rule.rubric?.includes('TASK_SIZING_CALIBRATION_DRIFT'));
+  });
+
+  it('registers RFC-001-BUG-REGRESSION-TEST as a v2.60 SHOULD rule on RFC-001 §10.4', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; weight: number; docUrl: string; rubric?: string }[];
+    };
+    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-BUG-REGRESSION-TEST');
+    assert.ok(rule, 'missing rule RFC-001-BUG-REGRESSION-TEST');
+    assert.equal(rule.rfc, 'RFC-001');
+    assert.equal(rule.section, '§10.4');
+    assert.equal(rule.tier, 'SHOULD');
+    assert.equal(rule.engine, 'semantic');
+    assert.equal(rule.weight, 6);
+    assert.ok(rule.docUrl.includes('04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must'));
+    assert.ok(rule.rubric?.includes('fail on the unpatched build'));
   });
 });

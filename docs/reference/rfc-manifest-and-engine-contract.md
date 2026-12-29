@@ -2,11 +2,11 @@
 
 # Reference — RFC Manifest & Parity Engine Contract
 
-**Authoritative schema *(required JSON field contract)*, rule-lifecycle/migration contract, evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.57`, `113` executable rules: `56` static mechanical, `2` hybrid, `55` semantic + `15` aliases).**
+**Authoritative schema *(required JSON field contract)*, rule-lifecycle/migration contract, evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.60`, `114` executable rules: `56` static mechanical, `2` hybrid, `56` semantic + `15` aliases).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Diataxis: Reference](https://img.shields.io/badge/Diataxis-Reference-6366f1.svg)](../README.md)
-[![Manifest: v2.57 (113 Rules)](https://img.shields.io/badge/Manifest-v2.57%20(113%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Manifest: v2.60 (114 Rules)](https://img.shields.io/badge/Manifest-v2.60%20(114%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
 
 **Jump to:** &nbsp; [**📚 Docs Hub →**](../README.md) &nbsp;·&nbsp; [**🧭 Codebase Tour →**](../../CODEBASE_TOUR.md) &nbsp;·&nbsp; [**🧪 Tutorial →**](../tutorials/01-author-and-verify-an-executable-rfc-rule.md) &nbsp;·&nbsp; [**🧠 Architecture →**](../explanation/architecture-and-domain-model.md)
 
