@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   merge-gate:
+    name: Checks
     uses: build-once-spa/Build-Once-SPA-Platform/.github/workflows/reusable-pr-merge-gate.yml@main
     with:
       config-path: build-once-spa.config.json
@@ -27,6 +28,6 @@ jobs:
       lint-command: ''
       build-command: ''
       test-command: 'npm test'
-      extra-command: 'npx --yes @build-once-spa/governance@0.34.0 check-doc-budget && npx --yes @build-once-spa/governance@0.34.0 context check'
+      extra-command: 'npx --yes @build-once-spa/governance@0.39.0 check-doc-budget && npx --yes @build-once-spa/governance@0.39.0 context check'
       run-pr-gate: false
-      gov-cli: npx --yes @build-once-spa/governance@0.34.0
+      gov-cli: npx --yes @build-once-spa/governance@0.39.0
