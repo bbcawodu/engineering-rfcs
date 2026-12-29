@@ -81,6 +81,14 @@
         "extraCommand": "npx --yes @build-once-spa/governance@0.32.0 check-doc-budget && npx --yes @build-once-spa/governance@0.32.0 context check",
         "govCli": "npx --yes @build-once-spa/governance@0.32.0"
       },
+      "prPolicy": {
+        "enabled": true,
+        "configPath": "build-once-spa.config.json",
+        "nodeVersion": "22.18.0",
+        "runInstall": false,
+        "requireTicket": true,
+        "govCli": "npx --yes @build-once-spa/governance@0.32.0"
+      },
       "ticketSync": {
         "enabled": true,
         "govCli": "npx --yes @build-once-spa/governance@0.32.0",

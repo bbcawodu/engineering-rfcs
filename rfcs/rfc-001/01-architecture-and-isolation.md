@@ -267,4 +267,4 @@ Standard `function` declarations/expressions bind `this` dynamically at the call
 ## Where to Go Next
 
 - **Progress:** **Chapter 1 of 5 complete** (Isolation, Granularity & Build-Once Runtime).
-- **Navigation:** [**← Back to RFC-001 Overview**](./README.md) &nbsp;·&nbsp; [**Next: Chapter 02 — DI, Capability Contracts & Backend →**](./02-backend-middleware-di.md) &nbsp;·&nbsp; [**Skip to PR Checklist (Ch. 05) →**](./05-checklist-and-anti-patterns.md)
+- **Navigation:** [**← Back to RFC-001 Overview**](./README.md) &nbsp;·&nbsp; [**01b Graph & Boundaries (Advisory) →**](./01b-graph-simplification-and-package-boundaries.md) &nbsp;·&nbsp; [**Next: Chapter 02 — DI, Capability Contracts & Backend →**](./02-backend-middleware-di.md) &nbsp;·&nbsp; [**Skip to PR Checklist (Ch. 05) →**](./05-checklist-and-anti-patterns.md)
