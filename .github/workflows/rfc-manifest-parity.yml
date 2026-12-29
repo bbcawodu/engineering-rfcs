@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   manifest-parity:
-    name: Manifest Parity
+    name: Verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

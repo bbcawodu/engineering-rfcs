@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   merge-gate:
+    name: Checks
     uses: build-once-spa/Build-Once-SPA-Platform/.github/workflows/reusable-pr-merge-gate.yml@main
     with:
       config-path: build-once-spa.config.json
