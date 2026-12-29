@@ -18,8 +18,10 @@ jobs:
   pr-policy-gate:
     uses: build-once-spa/Build-Once-SPA-Platform/.github/workflows/reusable-pr-merge-gate.yml@main
     with:
+      config-path: build-once-spa.config.json
       node-version-file: .nvmrc
-      run-install: true
+      node-version: '22.18.0'
+      run-install: false
       typecheck-command: ''
       lint-command: ''
       build-command: ''
@@ -27,4 +29,4 @@ jobs:
       run-quality-check: false
       run-pr-gate: true
       require-ticket: true
-      gov-cli: npm exec --no -- build-once-gov
+      gov-cli: npx --yes @build-once-spa/governance@0.32.0
