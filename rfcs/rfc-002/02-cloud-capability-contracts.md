@@ -2,13 +2,13 @@
 
 # RFC-002 / 02: Provider-Agnostic Delivery & Infrastructure Capability Contracts
 
-**Section 2.5 — Vendor-neutral capability ports for Static Hosting + CDN, Ephemeral Preview Channels, Private Object Storage, DNS/TLS, and Federated CI Identity, with first-class AWS, GCP (Firebase Hosting Spark `$0` baseline), Microsoft Azure, Cloudflare, and GitHub Pages adapters.**
+**Section 2.5 — Vendor-neutral capability ports for Static Hosting + CDN, Ephemeral Preview Channels, Private Object Storage, DNS/TLS, Federated CI Identity, and Container Workloads (`ContainerWorkloadPort`), with first-class AWS, GCP (Firebase Hosting Spark `$0` baseline / Cloud Run), Microsoft Azure, Cloudflare, GitHub Pages, and L4-over-L3 Kubernetes conformance adapters.**
 
 ![RFC-002 v1.7](https://img.shields.io/badge/RFC--002-v1.7%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Multi-Cloud](https://img.shields.io/badge/Adapters-AWS%20%7C%20GCP%20%7C%20Azure%20%7C%20Cloudflare-22c55e.svg)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**← RFC-002 Core**](./README.md) &nbsp;·&nbsp; [**Capability Contracts →**](#1-five-delivery--ci-capability-contracts-must--should) &nbsp;·&nbsp; [**Provider Adapter Matrix →**](#2-multi-cloud-delivery-adapter-matrix-aws--gcp--azure--cloudflare--github-pages) &nbsp;·&nbsp; [**Cost & Free-Tier Baseline →**](#3-cost--free-tier-comparison-including-firebase-hosting-spark-0-baseline) &nbsp;·&nbsp; [**🛡️ RFC-003 Cloud Security Ports →**](../rfc-003/03-provider-agnostic-security-capabilities.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**← RFC-002 Core**](./README.md) &nbsp;·&nbsp; [**Capability Contracts →**](#1-six-delivery-ci--container-workload-capability-contracts-must--should) &nbsp;·&nbsp; [**Provider Adapter Matrix →**](#2-multi-cloud-delivery-adapter-matrix-aws--gcp--azure--cloudflare--github-pages) &nbsp;·&nbsp; [**Cost & Free-Tier Baseline →**](#3-cost--free-tier-comparison-including-firebase-hosting-spark-0-baseline) &nbsp;·&nbsp; [**L4-over-L3 K8s Matrix →**](#4-l4-over-l3-kubernetes-conformance-matrix-must--should) &nbsp;·&nbsp; [**Design Decisions →**](#5-design-decisions--trade-offs-must) &nbsp;·&nbsp; [**🛡️ RFC-003 Cloud Security Ports →**](../rfc-003/03-provider-agnostic-security-capabilities.md)
 
 </div>
 
@@ -18,11 +18,11 @@
 
 Naming a single cloud vendor's services (`S3`, `CloudFront`, `ACM`, `CodeArtifact`) directly inside normative delivery contracts turns operational vendor restrictions—such as AWS CloudFront account gating, regional quota denials, or enterprise cloud mandates—into **hard project blockers**, while coupling CLIs, smoke tests, and documentation to one provider's APIs.
 
-This chapter establishes **five provider-agnostic delivery and CI infrastructure capability contracts** (complemented by four stateful, cryptographic, and real-time security contracts in [RFC-003 Chapter 03](../rfc-003/03-provider-agnostic-security-capabilities.md), totaling **9 canonical cloud capabilities**). Application code, build pipelines, and `@build-once-spa/deploy-cli` **MUST** target these capability contracts, while AWS, GCP (Firebase Hosting Spark / Cloud CDN), Microsoft Azure (Static Web Apps / Storage `$web` + Front Door), Cloudflare, and GitHub Pages plug in as **interchangeable thin adapters**.
+This chapter establishes **six provider-agnostic delivery, CI, and container workload capability contracts** (complemented by five stateful, cryptographic, and real-time security contracts in [RFC-003 Chapter 03](../rfc-003/03-provider-agnostic-security-capabilities.md)). Application code, build pipelines, and `@build-once-spa/deploy-cli` **MUST** target these capability contracts, while AWS, GCP (Firebase Hosting Spark / Cloud CDN / Cloud Run), Microsoft Azure (Static Web Apps / Storage `$web` + Front Door / Container Apps), Cloudflare, GitHub Pages, and Kubernetes L3 conformance adapters plug in as **interchangeable thin adapters**.
 
 ---
 
-## 1. Five Delivery & CI Capability Contracts (`MUST` / `SHOULD`)
+## 1. Six Delivery, CI & Container Workload Capability Contracts (`MUST` / `SHOULD`)
 
 ### 1.1 `StaticHostingAndCdnPort` (`hosting+CDN`)
 Every static SPA hosting adapter **MUST** satisfy the following portable contract:
@@ -51,6 +51,15 @@ Every PR preview adapter **MUST** satisfy:
 - **Keyless OIDC Federation (`MUST`):** CI/CD pipelines **MUST** authenticate to cloud providers and package registries via short-lived OIDC tokens (`id-token: write`) scoped to `repo:<org>/<repo>:ref:refs/heads/<branch>`—prohibiting long-lived static `AKIA*` keys, JSON service-account key files, or static personal tokens in CI secrets.
 - **Least-Privilege Permission Boundaries (`MUST`):** Federated deploy roles are bounded to the exact hosting project/site/bucket or registry scope required by that pipeline.
 
+### 1.6 `ContainerWorkloadPort` (`container workload` / `L4 PaaS`)
+Every L4 container runtime adapter **MUST** satisfy the following cloud-agnostic contract without leaking Kubernetes `PodSpec`, `Deployment`, or cloud-vendor-specific APIs (`ECS TaskDefinition`, `Cloud Run Service`, `AKS`) into application manifests:
+- **Compute & Artifact Identity (`MUST`):** Declares bounded CPU/memory requests and hard limits, an immutable container image digest (`@sha256:...`), exposed container port(s), and non-secret configuration bindings (secrets flow strictly via `StatefulResourceClaimPort` / `SecretAndConfigVaultPort`).
+- **Ingress & Routing (`MUST`):** Declares host and path-prefix HTTP(S) routing, automated TLS termination, split-cache / BFF headers, and explicit CORS bounds.
+- **Autoscaling (`MUST`):** Declares bounded `minReplicas` and `maxReplicas` (supporting `minReplicas: 0` scale-to-zero where the target adapter supports it) plus CPU, memory, or request-concurrency scaling targets.
+- **Health Probes (`MUST`):** Declares explicit `liveness`, `readiness`, and `startup` probes (`path`, `port`, `periodSeconds`, `timeoutSeconds`, `failureThreshold`) so zero-downtime rollouts never route traffic to unready instances.
+- **Rollout Strategy & Rollback (`MUST` / `SHOULD`):** Enforces rolling update bounds (`maxSurge`, `maxUnavailable`), optional canary/blue-green traffic-split weights, and atomic `rollbackToRelease(targetReleaseId | commitSha)`.
+- **Ephemeral Preview Lifecycle (`SHOULD`):** Publishes isolated per-PR container previews (`pr-<n>`) with `X-Robots-Tag: noindex, nofollow`, bounded TTL, and automated teardown on `pull_request: [closed]`.
+
 ---
 
 ## 2. Multi-Cloud Delivery Adapter Matrix (`AWS` | `GCP` | `Azure` | `Cloudflare` | `GitHub Pages`)
@@ -65,6 +74,7 @@ AWS is **one adapter** among equals—never a hardcoded architectural requiremen
 | **`DnsAndTlsCertificatePort`** | Firebase Hosting managed custom domain + auto SSL / Cloud DNS | Route 53 + ACM (`us-east-1`) | **Azure DNS + Front Door / Static Web Apps Managed TLS** (HTTP->HTTPS + HSTS) | Cloudflare DNS + Universal SSL | Custom domain CNAME + Let's Encrypt |
 | **`CiFederatedIdentityPort`** | **GCP Workload Identity Federation (WIF)** via `google-github-actions/auth` | AWS IAM OIDC Provider + Permission Boundary | **Microsoft Entra ID Workload Identity Federation** (`azure/login` OIDC, zero static secrets) | Cloudflare OIDC / scoped API token | GitHub Actions OIDC (`id-token: write`) |
 | **Package Registry (`§2.4`)** | GCP Artifact Registry (npm) or `npmjs.org` OIDC | AWS CodeArtifact (`CodeArtifactRegistryConstruct`) or `npmjs.org` OIDC | **Azure Artifacts** (OIDC / scoped feed) or `npmjs.org` OIDC | `npmjs.org` OIDC Trusted Publishing | `npmjs.org` OIDC / Verdaccio (local) |
+| **`ContainerWorkloadPort`** | **Cloud Run** / GKE Autopilot | **ECS Fargate** / App Runner / EKS | **Azure Container Apps** / AKS | Cloudflare Containers / Workers | Kubernetes L3 Conformance Adapter (`Deployment` + `HTTPRoute` + `HPA`) / Caddy |
 
 ---
 
@@ -80,6 +90,35 @@ AWS is **one adapter** among equals—never a hardcoded architectural requiremen
 | **When to Choose** | Enterprise AWS landing zones with existing CloudFront/CDK governance | Zero-cost `$0` multi-site static hosting with instant GCP WIF & rollback | Enterprise Microsoft / Entra ID ecosystems & integrated Azure API/WSS stacks | High-bandwidth static sites on Cloudflare DNS |
 
 > **Thin Native Adapter Discipline (`SHOULD`):** Keep each provider's IaC/deploy adapter thin (`@build-once-spa/deploy-cli` hosting adapter interface) rather than building a leaky lowest-common-denominator abstraction that weakens provider-native IAM or cache controls.
+
+---
+
+## 4. L4-over-L3 Kubernetes Conformance Matrix (`MUST` / `SHOULD`)
+
+When targeting an L3 Kubernetes cluster, platform adapters **MUST** compile L4 capability ports (`ContainerWorkloadPort` and [RFC-003 `StatefulResourceClaimPort`](../rfc-003/03-provider-agnostic-security-capabilities.md#15-statefulresourceclaimport-stateful-claim--l4-over-l3)) into the following normative L3 Kubernetes primitives:
+
+| L4 Capability Port | L4 Concern | L3 Kubernetes Primitive | Conformance Tier | Normative Mapping Rules |
+| :--- | :--- | :--- | :--- | :--- |
+| **`ContainerWorkloadPort`** | Compute, probes, rollout bounds | `Deployment` (`apps/v1`) | **Required (`MUST`)** | Maps `@sha256` image digest, CPU/memory requests+limits, `livenessProbe`/`readinessProbe`/`startupProbe`, and `RollingUpdate` (`maxSurge`, `maxUnavailable`). |
+| **`ContainerWorkloadPort`** | Internal service discovery | `Service` (`v1`, `ClusterIP`) | **Required (`MUST`)** | Exposes deterministic cluster-internal DNS and target port; `LoadBalancer` services are avoided in favor of Gateway API. |
+| **`ContainerWorkloadPort`** | Ingress, path routing, TLS, canary weights | Gateway API `HTTPRoute` (`gateway.networking.k8s.io/v1`) | **Required (`MUST`)** | Binds host/path prefixes, TLS termination on `Gateway`, split-cache headers, and weighted `backendRefs` for canary/preview routing. |
+| **`ContainerWorkloadPort`** | Bounded horizontal autoscaling | `HorizontalPodAutoscaler` (`autoscaling/v2`) | **Required (`MUST`)** | Enforces `minReplicas`..`maxReplicas` bounds on CPU/memory/RPS; `KEDA ScaledObject` is **Optional (`MAY`)** for scale-to-zero (`0..N`). |
+| **`ContainerWorkloadPort`** | Voluntary disruption protection | `PodDisruptionBudget` (`policy/v1`) | **Required (`MUST`)** | Mandatory for production workloads with `minReplicas >= 2` (`minAvailable` or `maxUnavailable` > 0). |
+| **`ContainerWorkloadPort` / `StatefulResourceClaimPort`** | Namespace & pod network isolation | `NetworkPolicy` (`networking.k8s.io/v1`) | **Required (`MUST`)** | Default-deny ingress/egress with explicit allow rules from `Gateway` ingress and to claimed stateful endpoints. |
+| **`StatefulResourceClaimPort`** | Managed DB, cache, object store | Crossplane `Claim` (`*.crossplane.io` / XRD) | **Required (`MUST`)** | Provisions managed cloud/cluster data planes with explicit `deletionPolicy` (`Retain` in prod, `Delete` in previews) and backup/PITR specs. |
+| **`StatefulResourceClaimPort` / `SecretAndConfigVaultPort`** | Secret references without Git plaintext | `ExternalSecret` (`external-secrets.io/v1beta1`) | **Required (`MUST`)** | Syncs short-lived references from provider secret vaults into workload-scoped `Secret` objects with TTL refresh. |
+| **`StatefulResourceClaimPort` / `CiFederatedIdentityPort`** | Keyless workload identity binding | `ServiceAccount` (`v1`) + OIDC / IRSA / WIF | **Required (`MUST`)** | Binds least-privilege cloud IAM / ABAC roles to the pod identity; static cloud keys in `Secret`s are **forbidden (`MUST NOT`)**. |
+| **`ContainerWorkloadPort`** | Progressive delivery / vertical sizing | `Argo Rollouts` / `VerticalPodAutoscaler` | **Optional (`SHOULD`/`MAY`)** | Additive L3 extensions when automated metric-gated canary analysis or VPA recommendations are required. |
+
+---
+
+## 5. Design Decisions & Trade-Offs (`MUST`)
+
+- **Why Capability Ports Instead of Kubernetes CRDs or Vendor APIs (`MUST`):** Abstracting L4 workloads and stateful dependencies behind `ContainerWorkloadPort` and `StatefulResourceClaimPort` prevents Kubernetes `PodSpec`/`Deployment`/`HTTPRoute` schemas, Crossplane XRDs, or cloud-vendor APIs (`ECS`, `Cloud Run`, `AKS`) from leaking into application manifests. Teams can target managed L4 PaaS (`Cloud Run`, `Container Apps`) for fast iteration and switch to an L3 Kubernetes conformance adapter without rewriting application contracts.
+- **Trade-Off 1 — Least-Common-Denominator Portability vs. Escape-Hatch Extensibility:** Capability ports intentionally model the portable L4 contract (`~90%` of application workloads). When a workload genuinely requires L3 cluster primitives (sidecar meshes, `DaemonSet`s, GPU scheduling, custom `NetworkPolicy` tuning), engineers drop one layer cleanly inside isolated `adapters/` or `infra/` modules rather than polluting L4 application schemas with vendor-specific escape hatches.
+- **Trade-Off 2 — Compile-Time Port Conformance vs. Runtime Admission Rejection:** Validating compute bounds, health probes, rollout strategies, ownership `deletionPolicy`, and workload-identity bindings against TypeScript/JSON Schema port contracts during CI catches misconfigurations before `kubectl apply` or in-cluster admission webhooks (`OPA`/`Kyverno`) reject a deployment at runtime.
+- **Trade-Off 3 — Thin Native Adapters vs. Leaky Multi-Cloud Wrappers:** Keeping Crossplane XRDs, AWS CDK constructs, and Azure Bicep modules inside thin provider adapters preserves provider-native least-privilege IAM and avoids generic wrappers that degrade into `Resource: "*"` wildcards.
+- **Canonical Layering Anchor:** See [**Unit of Abstraction & Boundary of Control (`engineering-rfcs#150`)**](../../docs/explanation/unit-of-abstraction-and-boundary-of-control.md) for the full L1–L5 Compute/Infra hierarchy governing when to stay at L4 versus dropping to L3.
 
 ---
 

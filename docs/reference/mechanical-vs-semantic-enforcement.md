@@ -2,9 +2,9 @@
 
 # Reference — What Can vs. Cannot Be Mechanically Checked (and Why)
 
-**Complete verification classification of all 122 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.62`): 60 static `rfc-score` checks, 17 sibling-CLI/hybrid mechanical gates (12 `semantic` + 5 `hybrid`), 21 runtime/hardware/harness checks, and 24 semantic/human-judgment invariants.**
+**Complete verification classification of all 124 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.62`): 60 static `rfc-score` checks, 17 sibling-CLI/hybrid mechanical gates (12 `semantic` + 5 `hybrid`), 21 runtime/hardware/harness checks, and 26 semantic/human-judgment invariants.**
 
-[![Manifest: v2.62](https://img.shields.io/badge/Manifest-v2.62%20(122%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Manifest: v2.62](https://img.shields.io/badge/Manifest-v2.62%20(124%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
 [![Static Mechanical: 60](https://img.shields.io/badge/Static%20Mechanical-60-22c55e.svg)](#tier-1--static-mechanical-checks-rfc-score-56-rules)
 
 **Jump to:** &nbsp; [**← Docs Hub**](../README.md) &nbsp;·&nbsp; [**Tier 1: Static (`56`) →**](#tier-1--static-mechanical-checks-rfc-score-56-rules) &nbsp;·&nbsp; [**Tier 2: Sibling CLI / Hybrid (`14`) →**](#tier-2--mechanically-enforced-by-sibling-clis--hybrid-gates-14-rules) &nbsp;·&nbsp; [**Tier 3: Runtime/Harness (`21`) →**](#tier-3--runtime-hardware--agent-harness-enforced-21-rules) &nbsp;·&nbsp; [**Tier 4: Semantic (`22`) →**](#tier-4--inherently-semantic--human-judgment-22-rules) &nbsp;·&nbsp; [**Where to Go Next →**](#where-to-go-next)

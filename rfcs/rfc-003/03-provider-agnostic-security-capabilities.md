@@ -2,13 +2,13 @@
 
 # RFC-003 / 03: Provider-Agnostic Security & Persistence Capability Contracts
 
-**Section 2.7 — Vendor-neutral backend capability ports for TTL Document/KV Persistence, Hardware-Backed Cryptographic KMS, Secret Management, and Authenticated Realtime WSS Transport, mapping AWS Serverless (Reference Adapter), GCP, Microsoft Azure (Functions/Container Apps + Cosmos DB + Key Vault + Web PubSub), Cloudflare, and Self-Hosted runtimes.**
+**Section 2.7 — Vendor-neutral backend capability ports for TTL Document/KV Persistence, Hardware-Backed Cryptographic KMS, Secret Management, Authenticated Realtime WSS Transport, and Stateful Resource Claims (`StatefulResourceClaimPort`), mapping AWS Serverless (Reference Adapter), GCP, Microsoft Azure, Cloudflare, and L4-over-L3 Kubernetes conformance adapters.**
 
 ![RFC-003 v1.9](https://img.shields.io/badge/RFC--003-v1.9%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Multi-Cloud](https://img.shields.io/badge/Adapters-AWS%20%7C%20GCP%20%7C%20Azure%20%7C%20Cloudflare-22c55e.svg)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**← RFC-003 Core**](./README.md) &nbsp;·&nbsp; [**Capability Contracts →**](#1-four-security-persistence--realtime-wss-contracts-must--should) &nbsp;·&nbsp; [**Provider Adapter Matrix →**](#2-multi-cloud-security-plane-adapter-matrix) &nbsp;·&nbsp; [**Thin Native IaC Rule →**](#3-why-thin-native-iac-adapters-beat-leaky-multi-cloud-wrappers-should) &nbsp;·&nbsp; [**🚀 RFC-002 Delivery Ports →**](../rfc-002/02-cloud-capability-contracts.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**← RFC-003 Core**](./README.md) &nbsp;·&nbsp; [**Capability Contracts →**](#1-five-security-persistence-wss--stateful-claim-contracts-must--should) &nbsp;·&nbsp; [**Provider Adapter Matrix →**](#2-multi-cloud-security-plane-adapter-matrix) &nbsp;·&nbsp; [**Thin Native IaC & Design Decisions →**](#3-why-thin-native-iac-adapters-beat-leaky-multi-cloud-wrappers-should) &nbsp;·&nbsp; [**🚀 RFC-002 Delivery & K8s Matrix →**](../rfc-002/02-cloud-capability-contracts.md)
 
 </div>
 
@@ -18,11 +18,11 @@
 
 Hardcoding `aws-sdk` DynamoDB, AWS KMS, and AWS Secrets Manager calls inside domain security services (RFC 8628 device activation, OAuth 2.1 refresh-token family revocation, concurrency stream leases, and partner token vaults) prevents running the security plane on GCP, Cloudflare, or local deterministic wire servers—and forces costly rewrites when cloud economics or enterprise mandates shift.
 
-This chapter defines the **4 stateful, cryptographic, and real-time backend capability contracts** (capabilities 6–9 alongside the 5 delivery/CI capabilities in [RFC-002 Chapter 02](../rfc-002/02-cloud-capability-contracts.md)). Domain security services **MUST** consume these TypeScript ports via Dependency Injection (`RFC-001 §6`), while AWS Serverless remains the **Reference Production Adapter** alongside GCP, Microsoft Azure, Cloudflare, and self-hosted adapters.
+This chapter defines the **5 stateful, cryptographic, real-time, and managed-claim backend capability contracts** alongside the 6 delivery/compute capabilities in [RFC-002 Chapter 02](../rfc-002/02-cloud-capability-contracts.md). Domain security services **MUST** consume these TypeScript ports via Dependency Injection (`RFC-001 §6`), while AWS Serverless remains the **Reference Production Adapter** alongside GCP, Microsoft Azure, Cloudflare, and L4-over-L3 Kubernetes conformance adapters.
 
 ---
 
-## 1. Four Security, Persistence & Realtime WSS Contracts (`MUST` / `SHOULD`)
+## 1. Five Security, Persistence, WSS & Stateful Claim Contracts (`MUST` / `SHOULD`)
 
 ### 1.1 `DocumentAndTtlKvStorePort` (`document DB`)
 Every persistence adapter backing auth tokens, device codes, stream leases, or partner vaults **MUST** satisfy:
@@ -50,6 +50,15 @@ Every authenticated bidirectional WebSocket (`wss://`) transport adapter support
 - **Bounded Lifecycle & Backpressure (`MUST`):** Enforces explicit `connect`, `disconnect`, `heartbeat`, and channel/group broadcast bounds (max frame bytes and per-connection queue caps) with automatic idle cleanup.
 - **Local RFC-6455 Wire Determinism (`SHOULD`):** Provides a deterministic local Node.js RFC-6455 WSS wire server adapter alongside cloud adapters (such as Azure Web PubSub) so handshake, auth rejection, heartbeat, and broadcast tests run offline with zero cloud spend.
 
+### 1.5 `StatefulResourceClaimPort` (`stateful claim` / `L4-over-L3`)
+Every adapter provisioning managed stateful dependencies for an L4 workload **MUST** satisfy:
+- **Canonical Resource Classes (`MUST`):** Supports requesting `database` (relational/NoSQL), `cache` (TTL/KV/Redis-compatible), `objectStore` (private bucket/blob), and `secretReference` (bound into `SecretAndConfigVaultPort`) without leaking cloud-vendor resource schemas or Kubernetes CRDs into application manifests.
+- **Explicit Ownership & Lifecycle Policy (`MUST`):** Every claim declares an owning service/domain, environment tier, and explicit `deletionPolicy` (`Retain` **MUST** be enforced for production claims to prevent accidental data loss; `Delete` is permitted only for ephemeral preview/test claims).
+- **Backup & Retention Contracts (`MUST`):** Production `database` and `objectStore` claims declare automated backup schedules, point-in-time recovery (PITR) windows, and snapshot retention durations.
+- **Workload-Identity Binding (`MUST`):** Grants least-privilege access exclusively to the claiming workload's federated identity (`ServiceAccount` OIDC / IRSA / GCP WIF / Azure Managed Identity) with partition/prefix ABAC and zero static credentials or `Resource: "*"` wildcards.
+
+> **L4-over-L3 Kubernetes Mapping:** On Kubernetes, `StatefulResourceClaimPort` compiles to Crossplane `Claim`s (`*.crossplane.io`), `ExternalSecret`s (`external-secrets.io/v1beta1`), workload `ServiceAccount`s with OIDC/IRSA bindings, and default-deny `NetworkPolicy` egress rules—see the normative [**L4-over-L3 Kubernetes Conformance Matrix**](../rfc-002/02-cloud-capability-contracts.md#4-l4-over-l3-kubernetes-conformance-matrix-must--should).
+
 ---
 
 ## 2. Multi-Cloud Security-Plane Adapter Matrix
@@ -66,6 +75,7 @@ AWS Serverless is the **Reference Production Adapter** (retained for `openclient
 | **Async Events + DLQ (`EventPublisher`)** | DynamoDB Stream → SNS → SQS DLQ | Eventarc → **Cloud Pub/Sub** + Dead-Letter Topic | **Azure Event Grid / Service Bus** + Dead-Letter Queue | Cloudflare Queues + DLQ | Redis Streams / RabbitMQ + DLQ |
 | **Compute & API Edge (`HTTPS`)** | API Gateway HTTP API v2 + ARM64 Node.js 24 Lambda | **Cloud Run** (scale-to-zero) / Cloud Functions + API Gateway | **Azure Functions v4 / Container Apps** (`TLS 1.3`, strict CORS & caps) | Cloudflare Workers | Node.js HTTP server / Container |
 | **CI Identity (`RFC-002 §2.5`)** | GitHub OIDC + IAM Permission Boundary | **GCP Workload Identity Federation (WIF)** | **Microsoft Entra ID Workload Identity Federation** (`OAuth/OIDC`) | Cloudflare OIDC / scoped token | Short-lived OIDC / local CLI |
+| **`StatefulResourceClaimPort`** | CDK / Crossplane `Claim` (RDS, DynamoDB, S3, Secrets Manager + IRSA) | Crossplane / Terraform (Cloud SQL, Firestore, GCS, Secret Manager + WIF) | Crossplane / Bicep (Azure PostgreSQL, Cosmos DB, Blob, Key Vault + Managed Identity) | Wrangler bindings (D1, R2, KV + Workers Secrets) | Kubernetes L3 Conformance Adapter (Crossplane `Claim` + `ExternalSecret` + `ServiceAccount` OIDC + `NetworkPolicy`) |
 
 ---
 
@@ -74,6 +84,7 @@ AWS Serverless is the **Reference Production Adapter** (retained for `openclient
 - **Domain Code = 100% Portable (`MUST`):** Handlers, controllers, OAuth 2.1 replay detectors, concurrency lease evaluators, and partner vault refreshers import **only** the portable TypeScript ports above—zero `@aws-sdk/*`, `@google-cloud/*`, or `@azure/*` imports outside `adapters/`.
 - **Infrastructure Code = Thin Native Provider Modules (`SHOULD`):** Write least-privilege IAM, KMS key policies, and OIDC trust boundaries in each cloud's native IaC (`AWS CDK`, `Azure Bicep`, `Terraform/Pulumi GCP module`, or `wrangler.toml`) rather than a generic cross-cloud IAM wrapper that inevitably degrades into `Resource: "*"` wildcards.
 - **Zero Idle Billing Floor (`SHOULD`):** Every provider adapter targets scale-to-zero compute (Lambda / Cloud Run / Azure Functions or Container Apps / Workers) and pay-per-request TTL storage (`0` idle NAT Gateways or always-on auth VMs).
+- **Design Decisions & Trade-Offs (`MUST`):** Abstracting stateful claims behind `StatefulResourceClaimPort` prevents Crossplane XRDs, Terraform modules, or cloud-vendor SDKs from leaking into application manifests while catching missing ownership, backup/PITR, and workload-identity contracts at build/CI time rather than via runtime admission rejection. See the full [**Design Decisions & Trade-Offs**](../rfc-002/02-cloud-capability-contracts.md#5-design-decisions--trade-offs-must) and [**Unit of Abstraction & Boundary of Control (`engineering-rfcs#150`)**](../../docs/explanation/unit-of-abstraction-and-boundary-of-control.md).
 
 ---
 

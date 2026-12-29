@@ -83,7 +83,7 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 122);
+    assert.equal(result.ruleCount, 124);
     assert.equal((manifest as { version?: string }).version, 'v2.62');
   });
 
@@ -118,6 +118,39 @@ describe('evaluateManifestParity', () => {
     assert.equal(upperBound.engine, 'ast');
     assert.equal(upperBound.astRule, 'no-pure-js-engine-upper-bound');
     assert.ok(upperBound.docUrl.includes('#49-build--runtime-engine-selection-guide--3-class-policy-must--should'));
+  });
+
+  it('registers RFC-002-CONTAINER-WORKLOAD-PORT and RFC-003-STATEFUL-RESOURCE-CLAIM-PORT from issue #151', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: {
+        id: string;
+        rfc: string;
+        section: string;
+        tier: string;
+        engine: string;
+        rubric?: string;
+        docUrl: string;
+      }[];
+    };
+
+    const workloadPort = manifest.rules.find((candidate) => candidate.id === 'RFC-002-CONTAINER-WORKLOAD-PORT');
+    assert.ok(workloadPort, 'missing RFC-002-CONTAINER-WORKLOAD-PORT');
+    assert.equal(workloadPort.rfc, 'RFC-002');
+    assert.equal(workloadPort.section, '§2.5');
+    assert.equal(workloadPort.tier, 'MUST');
+    assert.equal(workloadPort.engine, 'semantic');
+    assert.ok(workloadPort.rubric?.includes('ContainerWorkloadPort'));
+    assert.ok(workloadPort.docUrl.includes('02-cloud-capability-contracts.md'));
+
+    const statefulClaim = manifest.rules.find((candidate) => candidate.id === 'RFC-003-STATEFUL-RESOURCE-CLAIM-PORT');
+    assert.ok(statefulClaim, 'missing RFC-003-STATEFUL-RESOURCE-CLAIM-PORT');
+    assert.equal(statefulClaim.rfc, 'RFC-003');
+    assert.equal(statefulClaim.section, '§2.7');
+    assert.equal(statefulClaim.tier, 'MUST');
+    assert.equal(statefulClaim.engine, 'semantic');
+    assert.ok(statefulClaim.rubric?.includes('StatefulResourceClaimPort'));
+    assert.ok(statefulClaim.docUrl.includes('03-provider-agnostic-security-capabilities.md'));
   });
 
   it('registers v2.56 anti-generic-bucket and domain-owned co-location rules on RFC-001 §4.7 and §4.8', () => {
