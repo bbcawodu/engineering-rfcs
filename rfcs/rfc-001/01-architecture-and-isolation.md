@@ -172,6 +172,28 @@ Misconfigured `package.json#engines` fields break downstream installs, block Nod
 | **Class B: Node CLI / Plugin / Server** | CLIs, bundler plugins, governance tools, APIs | Open `>=` even-LTS matching native APIs; upper bound **only** if `gypfile` C++ addon | `.nvmrc` + `devEngines.runtime` matching CI floor | Node ESM `NodeNext`/`ES2022+`; tested at floor in CI |
 | **Class C: Private Apps & Roots** | Deployable SPAs, composers, private roots (`"private": true`) | Matches repo toolchain (`>=22.18.0`); no pure-JS upper bounds | `.nvmrc` + `devEngines` (`onFail: "error"`) in CI | App `browserslist` + build-once runtime bundle |
 
+### 4.10 Shared-Core + Isolated Harness First -> Consumer Fan-Out (`SHOULD` — `RFC-001-SHARED-CORE-HARNESS-FIRST`)
+
+Building shared capabilities directly inside a downstream product application couples reusable contracts to app-specific routing, state, or deployment assumptions—making every second consumer expensive and forcing slow, flaky full-app test suites to carry unit/integration coverage. Conversely, authoring a shared library without an isolated proving ground hides integration defects until downstream release. Reusable capabilities **SHOULD** follow a three-layer progression:
+
+1. **Shared Core (Consumer-Agnostic Contract & DI):** Author the capability in a standalone, consumer-agnostic package or module with explicit dependency-inverted interfaces (`ports`/`adapters`) and zero knowledge of concrete downstream consumers.
+2. **Isolated Reference Harness (Deterministic Proving Ground):** Exercise the shared core in a minimal, self-contained reference harness before touching downstream apps. The harness serves two roles:
+   - *Decoupling Litmus Test:* If the shared core cannot boot and pass behavioral checks inside the isolated harness without importing consumer state, auth, or routing, the core boundary is leaking.
+   - *Fast, Flake-Free Verification Layer:* Run deterministic unit, contract, and headless integration checks against the harness without booting full downstream product stacks.
+3. **Versioned Consumer Fan-Out (Dependency-Ordered Releases & Thin Adapters):** Once verified in the isolated harness, publish or tag the shared core topologically and wire thin consumer adapters in downstream applications (paired with [RFC-004 Section 3.8 — Classified Consumer Fan-Out](../rfc-004/README.md#38-planning-stage-shared-dependency-attribution--classified-consumer-fan-out-must)).
+
+| Domain | Layer 1: Shared Core | Layer 2: Isolated Reference Harness | Layer 3: Consumer Fan-Out |
+| :--- | :--- | :--- | :--- |
+| **UI & Design Systems** | Framework-agnostic primitives, Web Components, tokens | Component workbench / storybook / headless DOM harness | Product web & TV apps via thin view adapters |
+| **SDKs & Client Libraries** | Protocol client, typed models, transport interfaces | In-memory conformance harness / wire-mock suite | CLI, web, and backend service consumers |
+| **Backend & APIs** | Domain services, middleware, storage ports | Local API emulator / deterministic contract test server | Production microservices & edge workers |
+| **Cloud & IaC** | Composable IaC constructs & capability contracts | Ephemeral sandbox stack / `synth` + policy assertions | Staging & production environment stacks |
+| **CLIs & Tooling** | Pure command/AST core & schema validators | Temporary fixture repos / clean-room temp dirs | Downstream CI workflows & local developer CLIs |
+
+* **Rule-of-Two Single-Consumer Carve-Out:** When only one consumer exists and no second consumer is planned, do not over-abstract prematurely into a separate package; extract to a shared core + isolated harness once a second consumer, external contract, or independent release cadence emerges.
+* **Anti-Harness-Leakage Guardrail:** Production bundles and published packages **MUST NOT** import harness-only mocks, fixture servers, or dev workbenches; keep harness code in dev-only or workspace-only boundaries (`devDependencies`, `apps/workbench/`, `__fixtures__/`).
+* **Exploration Escape Hatch:** Time-boxed (`< 2 week`) spikes or throwaway prototypes **MAY** explore directly inside a single sandbox before extracting to a shared core and harness, provided any durable capability is refactored into the three-layer model before multi-consumer adoption.
+
 ---
 
 ## 5. Abstraction Level & Granularity Specification

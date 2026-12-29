@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.61` — Shared-Core + Isolated Harness First -> Consumer Fan-Out (`#140`)
+
+**Manifest:** `115` active rules (`56` static mechanical / `2` hybrid / `57` semantic, up from `56` / `2` / `56`; `+1` new `semantic` rule; `15` aliases unchanged; schema `1.1`).
+
+- **Added [`RFC-001 §4.10 — Shared-Core + Isolated Harness First -> Consumer Fan-Out` (`SHOULD`, `RFC-001-SHARED-CORE-HARNESS-FIRST`)](./rfcs/rfc-001/01-architecture-and-isolation.md#410-shared-core--isolated-harness-first---consumer-fan-out-should--rfc-001-shared-core-harness-first):** Codifies the three-layer progression (Shared Core -> Isolated Reference Harness -> Versioned Consumer Fan-Out), cross-domain mapping table (UI/component workbench, SDKs/conformance harness, Backend/APIs/emulators, Cloud/IaC/ephemeral sandboxes, CLIs/fixture repos), Rule-of-Two single-consumer carve-out, anti-harness-leakage guardrail, and exploration escape hatch.
+- **Added cross-references:** Linked `RFC-001-SHARED-CORE-HARNESS-FIRST` from [`RFC-004 §3.8` (`RFC-004-SHARED-DEPENDENCY-FANOUT`)](./rfcs/rfc-004/README.md#38-planning-stage-shared-dependency-attribution--classified-consumer-fan-out-must) and [`RFC-005 §4`](./rfcs/rfc-005/README.md#4-normative-tier-summary-opt-in-posture) (UI/component-workbench specialization).
+
+---
+
 ## `v2.50` — Feature-First Browser SPA `src/` Topology & Directory Landing README Policy (`#367`, `#159`)
 
 **Manifest:** `100` active rules (`45` mechanical / `55` semantic, up from `43` / `55`; `+2` new `ast` rules; `15` aliases unchanged; schema `1.1`).

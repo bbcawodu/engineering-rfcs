@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 114);
-    assert.equal((manifest as { version?: string }).version, 'v2.60');
+    assert.equal(result.ruleCount, 115);
+    assert.equal((manifest as { version?: string }).version, 'v2.61');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -311,5 +311,21 @@ describe('evaluateManifestParity', () => {
     assert.equal(rule.weight, 6);
     assert.ok(rule.docUrl.includes('04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must'));
     assert.ok(rule.rubric?.includes('fail on the unpatched build'));
+  });
+
+  it('registers RFC-001-SHARED-CORE-HARNESS-FIRST as a v2.61 SHOULD rule on RFC-001 §4.10', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; weight: number; docUrl: string; rubric?: string }[];
+    };
+    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-SHARED-CORE-HARNESS-FIRST');
+    assert.ok(rule, 'missing rule RFC-001-SHARED-CORE-HARNESS-FIRST');
+    assert.equal(rule.rfc, 'RFC-001');
+    assert.equal(rule.section, '§4.10');
+    assert.equal(rule.tier, 'SHOULD');
+    assert.equal(rule.engine, 'semantic');
+    assert.equal(rule.weight, 6);
+    assert.ok(rule.docUrl.includes('01-architecture-and-isolation.md#410-shared-core--isolated-harness-first---consumer-fan-out-should--rfc-001-shared-core-harness-first'));
+    assert.ok(rule.rubric?.includes('isolated reference harness'));
   });
 });
