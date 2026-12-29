@@ -194,6 +194,27 @@ Building shared capabilities directly inside a downstream product application co
 * **Anti-Harness-Leakage Guardrail:** Production bundles and published packages **MUST NOT** import harness-only mocks, fixture servers, or dev workbenches; keep harness code in dev-only or workspace-only boundaries (`devDependencies`, `apps/workbench/`, `__fixtures__/`).
 * **Exploration Escape Hatch:** Time-boxed (`< 2 week`) spikes or throwaway prototypes **MAY** explore directly inside a single sandbox before extracting to a shared core and harness, provided any durable capability is refactored into the three-layer model before multi-consumer adoption.
 
+### 4.11 No Reflect/Object Any-Escapes (`MUST` — `RFC-001-NO-REFLECT-ANY-ESCAPE`)
+
+Using `Reflect.get({ ... }, ...)`, `Reflect.set(root, ...)`, or `const holder: object = el` to launder DOM/WebIDL or domain types bypasses `no-any` and `no-double-cast` checks, causing silent property and WebIDL brand mismatches at runtime.
+
+* **Ban (`MUST`):** Source modules **MUST NOT** use `Reflect.get`, `Reflect.set`, `Reflect.construct`, or `const holder: object =` widening wrappers on DOM/WebIDL or domain objects to bypass TypeScript property checks (`no-reflect-any-escape`).
+* **Typed Custom Elements (`MUST`):** Modules registering `customElements.define('sbc-*', ...)` **MUST** declare `HTMLElementTagNameMap` entries and narrow dynamic inputs with `instanceof` or explicit runtime type guards.
+* **Exemptions:** Quarantined DOM-guard boundary modules (`**/domGuards.ts`, `**/platform/**`) and explicit legacy-fallback unit tests (`**/*.test.ts`).
+
+### 4.12 No Hand-Copied `*Like` Duck-Type Clones (`MUST` — `RFC-001-NO-DUCK-TYPE-CLONES`)
+
+Duplicating canonical workspace interfaces as local `*Like` structural clones causes silent contract drift when the upstream type evolves.
+
+* **Canonical Imports (`MUST`):** Downstream packages and apps **MUST** import canonical domain types via `import type` from the owning package instead of hand-copying `*Like` structural clones (`>= 70%` property overlap with an existing reachable workspace type).
+* **Exemptions:** True non-DOM / OEM dependency-inversion ports (e.g., `TizenAvplayLike`, `ShakaPlayerLike`, `MediaElementLike`) annotated with `@port` JSDoc inside `**/ports/**` or `**/platform/**`, or minimal `<= 2`-member utility interfaces (e.g., `DisposableLike`).
+
+### 4.13 Workspace Dependency & Directory Hygiene (`MUST` — `RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE`)
+
+* **Declared Workspace Imports (`MUST`):** Every workspace package import (`@scope/pkg`) in `packages/<name>/src/**` **MUST** be declared in `packages/<name>/package.json` (`dependencies` or `peerDependencies`; `devDependencies` permitted for `test/**`).
+* **No Ghost Package Directories (`MUST`):** Every immediate subdirectory of `packages/*` **MUST** contain a valid `package.json`; stale `dist/`-only ghost directories are forbidden (`workspace-dep-and-dir-hygiene`).
+* **Shared Test Harnesses (`SHOULD`):** Consolidate duplicated `>= 40` LOC test harness helpers across sibling packages into a shared test-support subpath.
+
 ---
 
 ## 5. Abstraction Level & Granularity Specification

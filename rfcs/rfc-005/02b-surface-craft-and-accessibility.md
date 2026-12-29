@@ -191,6 +191,15 @@ Durable visual representations of a shipped product—portfolio preview cards, R
 
 ---
 
+## 2.8 Constructable Stylesheets, `PatchableElement` & Token Schema Conformance (`MUST` — `RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS`)
+
+* **Non-Destructive Updates (`MUST`):** Stateful Custom Elements implementing `attributeChangedCallback` or reactive `render()`/`update()` cycles **MUST** extend `PatchableElement` (`mountOnce` + `patchText`/`patchAttr`) rather than re-assigning `this.shadowRoot.innerHTML = ...` on updates, preserving focus, carets, and scroll positions.
+* **Constructable Stylesheets (`MUST`):** Shared component styles **MUST** use cached constructable stylesheets (`adoptSharedStyles()` / `applyConstructableStyle()`) instead of per-instance `<style>` template interpolation.
+* **Token Schema Conformance (`MUST`):** Every `var(--sbc-*)` custom property referenced in component CSS/TS **MUST** be declared in `SBC_TOKEN_SCHEMA`.
+* **Exemptions:** Stateless one-shot leaf icons/badges rendering once in `connectedCallback` without reactive updates, and `<style data-sbc-sheet="true">` SSR/legacy fallbacks inside `ui-kit`/`ui-tokens`.
+
+---
+
 ## Where to Go Next
 
 - **Status:** You have completed **Chapter 02b** — Cognitive Accessibility, Guided Discovery, UI PR Visual Evidence & Living Visual Documentation (Sections 2.5–2.7).

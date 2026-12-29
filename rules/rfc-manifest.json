@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.61",
+  "version": "v2.62",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.25 (including shared-core + isolated reference harness first -> versioned consumer fan-out, bug-fix red-before-patch / green-after-patch regression test acceptance criteria, 5-axis deterministic module & package placement protocol + static graph cohesion checks, anti-generic-bucket boundary & domain-owned asset co-location via dependency-inverted polymorphic providers, 3-class build & runtime engine selection policy + pure-JS upper-bound ban, feature-first browser SPA src topology + one-way layer boundaries AST enforcement, granular narrowest-subpath imports + strict import type + wildcard/self-barrel bans, directory landing READMEs, ticket-first + assign-at-work-start AST enforcement + granular 1:1 co-located unit tests + coverage-scope completeness + subpath/absolute import boundaries + <= 3 pt / <= 1d composite blast-radius ladder & PR-budget calibration + parameterized governance, dependency-ordered fail-closed workflow stage DAGs, 5-phase delivery FSM + orthogonal tiered verification/floors, 300/750 PR budgets, all-run post-merge audits, delivery label-board parity, living package-docs sync, and computed ROI/Effort Priority Score ordering), RFC-002 v1.7 (multi-cloud delivery contracts including AWS, GCP, Microsoft Azure, Cloudflare, and GitHub Pages), RFC-003 v1.9 (provider-agnostic security, KMS, secrets, HTTPS compute, and RealtimeWssPort across AWS, GCP, Microsoft Azure, Cloudflare, and Self-Hosted), RFC-004 v1.13 (including API/CLI-first web gates, explicit per-action Zone 1 consent + default-branch restrictions, universal plan/ticket gate across repo and non-repo multi-step tasks, consumer reference hygiene, clickable references with new-tab-first documentation links & AST validation, workstation hygiene, queue-before-ready persisted merge queues with AST validation + global module install tail gates, human-visible message channel for plans/progress/provenance/approvals, MUST Running/Why/Result/Next checkpoints, observable method/command provenance and pedagogical narration, high-verbosity harness default via polymorphic config mechanisms with protected-settings prompt fallback, provider-validated claims, repo-wide composition-root defaults AST boundary/profile-aware docs, universal skills/tools/tasks inventory and usage-audit loop unified over the canonical polymorphic harness registry), RFC-005 v1.7 (including effectively-UI dependency bump visual evidence, guided accessibility/glossary/tour/persona/inert-control consolidation, and living visual documentation freshness with AST metadata validation), RFC-006 v1.2 (single-source adapters with manifest pins including installed workstation adapters/skills/modules/hooks verification, polymorphic harness adapter contract across generated adapters, unified skills loading, and protected vs writable config layers, handoff ledger with material-change triggers and 24h/48h freshness AST checks, cost ledger + measured optimization scan, parallel independent execution, claims/assign-at-start), and RFC-007 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance (v2.61: 56 static mechanical / 2 hybrid / 57 semantic across 115 active rules + 15 aliases), package release/publish PR inclusion in merge queues.",
+  "description": "Machine-readable RFC-001 v2.26 (including shared-core + isolated reference harness first -> versioned consumer fan-out, bug-fix red-before-patch / green-after-patch regression test acceptance criteria, 5-axis deterministic module & package placement protocol + static graph cohesion checks, anti-generic-bucket boundary & domain-owned asset co-location via dependency-inverted polymorphic providers, 3-class build & runtime engine selection policy + pure-JS upper-bound ban, feature-first browser SPA src topology + one-way layer boundaries AST enforcement, granular narrowest-subpath imports + strict import type + wildcard/self-barrel bans, directory landing READMEs, ticket-first + assign-at-work-start AST enforcement + granular 1:1 co-located unit tests + coverage-scope completeness + subpath/absolute import boundaries + <= 3 pt / <= 1d composite blast-radius ladder & PR-budget calibration + parameterized governance, dependency-ordered fail-closed workflow stage DAGs, 5-phase delivery FSM + orthogonal tiered verification/floors, 300/750 PR budgets, all-run post-merge audits, delivery label-board parity, living package-docs sync, computed ROI/Effort Priority Score ordering, and v2.62 Distinguished-Engineer invariants: no Reflect/object any-escapes, no hand-copied *Like duck-type clones, exhaustive typed registries, real-API WebIDL test fidelity, workspace dep/dir hygiene, and no pure synonym aliases), RFC-002 v1.7 (multi-cloud delivery contracts including AWS, GCP, Microsoft Azure, Cloudflare, and GitHub Pages), RFC-003 v1.9 (provider-agnostic security, KMS, secrets, HTTPS compute, and RealtimeWssPort across AWS, GCP, Microsoft Azure, Cloudflare, and Self-Hosted), RFC-004 v1.13 (including API/CLI-first web gates, explicit per-action Zone 1 consent + default-branch restrictions, universal plan/ticket gate across repo and non-repo multi-step tasks, consumer reference hygiene, clickable references with new-tab-first documentation links & AST validation, workstation hygiene, queue-before-ready persisted merge queues with AST validation + global module install tail gates, human-visible message channel for plans/progress/provenance/approvals, MUST Running/Why/Result/Next checkpoints, observable method/command provenance and pedagogical narration, high-verbosity harness default via polymorphic config mechanisms with protected-settings prompt fallback, provider-validated claims, repo-wide composition-root defaults AST boundary/profile-aware docs, universal skills/tools/tasks inventory and usage-audit loop unified over the canonical polymorphic harness registry), RFC-005 v1.8 (including constructable stylesheets, PatchableElement & SBC_TOKEN_SCHEMA conformance, effectively-UI dependency bump visual evidence, guided accessibility/glossary/tour/persona/inert-control consolidation, and living visual documentation freshness with AST metadata validation), RFC-006 v1.2 (single-source adapters with manifest pins including installed workstation adapters/skills/modules/hooks verification, polymorphic harness adapter contract across generated adapters, unified skills loading, and protected vs writable config layers, handoff ledger with material-change triggers and 24h/48h freshness AST checks, cost ledger + measured optimization scan, parallel independent execution, claims/assign-at-start), and RFC-007 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance (v2.62: 60 static mechanical / 5 hybrid / 57 semantic across 122 active rules + 15 aliases), package release/publish PR inclusion in merge queues.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -2646,6 +2646,146 @@
       "rubric": "Verify that reusable multi-consumer capabilities are authored in a consumer-agnostic shared core (zero concrete consumer imports), exercised in an isolated reference harness as a decoupling litmus test and fast flake-free verification layer before downstream release, and fanned out topologically via versioned releases and thin adapters (respecting the Rule-of-Two single-consumer carve-out, zero harness leakage into production bundles, and time-boxed exploration escape hatch).",
       "why": "Building reusable capabilities directly inside a downstream app couples shared contracts to app-specific routing/state and pushes integration coverage onto slow, flaky full-app test suites, while shipping shared libraries without an isolated harness hides boundary leaks until consumer release.",
       "fixSuggestion": "Extract the reusable contract into a consumer-agnostic shared core, prove it inside an isolated reference harness without consumer imports or harness leakage into production bundles, then release and wire thin consumer adapters topologically."
+    },
+    {
+      "id": "RFC-001-NO-REFLECT-ANY-ESCAPE",
+      "rfc": "RFC-001",
+      "section": "§4.11",
+      "title": "Forbid Reflect.get/set/construct and object-typed widening wrappers used to bypass DOM/WebIDL type checks",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.62/rfcs/rfc-001/01-architecture-and-isolation.md#411-no-reflectobject-any-escapes-must--rfc-001-no-reflect-any-escape",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": [
+        "**/*.ts"
+      ],
+      "exclude": [
+        "**/__tests__/**",
+        "tests/**",
+        "**/domGuards.ts",
+        "**/platform/**"
+      ],
+      "engine": "ast",
+      "astRule": "no-reflect-any-escape",
+      "why": "Using Reflect.get({ ... }) or const holder: object = el to launder DOM/WebIDL types disables TypeScript property and brand checks, masking runtime TypeErrors until browser execution.",
+      "fixSuggestion": "Declare HTMLElementTagNameMap entries for custom elements and narrow dynamic inputs using instanceof or quarantined domGuards helpers."
+    },
+    {
+      "id": "RFC-001-NO-DUCK-TYPE-CLONES",
+      "rfc": "RFC-001",
+      "section": "§4.12",
+      "title": "Forbid hand-copied *Like duck-type interfaces that duplicate reachable workspace domain types",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.62/rfcs/rfc-001/01-architecture-and-isolation.md#412-no-hand-copied-like-duck-type-clones-must--rfc-001-no-duck-type-clones",
+      "tier": "MUST",
+      "weight": 8,
+      "appliesTo": [
+        "packages/*/src/**/*.ts",
+        "apps/*/src/**/*.ts"
+      ],
+      "exclude": [
+        "**/ports/**",
+        "**/platform/**",
+        "**/__tests__/**"
+      ],
+      "engine": "hybrid",
+      "why": "Local *Like structural clones silently drift from canonical upstream interfaces, compiling cleanly in isolation while breaking downstream bundles at runtime.",
+      "fixSuggestion": "Replace hand-copied *Like clones with direct import type references from the owning workspace package, or mark genuine OEM dependency-inversion ports with @port inside ports/ or platform/."
+    },
+    {
+      "id": "RFC-001-EXHAUSTIVE-TYPED-REGISTRIES",
+      "rfc": "RFC-001",
+      "section": "§7.10",
+      "title": "Require exhaustive typed registries and as-const frozen constant maps for finite domain identifiers",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.62/rfcs/rfc-001/03-readability-and-conventions.md#710-exhaustive-typed-registries-constant-maps--single-scheme-storage-keys-must--rfc-001-exhaustive-typed-registries",
+      "tier": "MUST",
+      "weight": 8,
+      "appliesTo": [
+        "**/*.ts"
+      ],
+      "exclude": [
+        "**/__tests__/**",
+        "tests/**",
+        "**/serializers/**",
+        "**/parsers/**"
+      ],
+      "engine": "ast",
+      "astRule": "exhaustive-typed-registries",
+      "why": "Loose Partial<Record<UnionId, ...>> or Record<string, ...> registries and unfrozen event/tag/storage maps allow missing view handlers and typoed magic strings to pass tsc silently.",
+      "fixSuggestion": "Use exhaustive Record<UnionId, ...> or satisfies Record<UnionId, ...> on finite domain registries and freeze *_EVENTS, *_TAGS, *_ROUTES, and STORAGE_KEYS maps with as const."
+    },
+    {
+      "id": "RFC-001-REAL-API-TEST-FIDELITY",
+      "rfc": "RFC-001",
+      "section": "§10.3b",
+      "title": "Require real-browser WebIDL smoke verification whenever unit tests stub native DOM/WebIDL host objects",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.62/rfcs/rfc-001/04-testing-and-merge-gates.md#103b-real-api--webidl-test-fidelity-must--rfc-001-real-api-test-fidelity",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": [
+        "**/*.test.ts",
+        "**/*.e2e.ts"
+      ],
+      "engine": "hybrid",
+      "why": "Plain-JS mocks of WebIDL properties like ShadowRoot.adoptedStyleSheets pass unit tests while throwing TypeError in real Chromium when CSSStyleSheet instances are required.",
+      "fixSuggestion": "Pair unit tests touching WebIDL host objects with a headless Chromium smoke gate asserting zero pageerror/console.error events and genuine CSSStyleSheet instances."
+    },
+    {
+      "id": "RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE",
+      "rfc": "RFC-001",
+      "section": "§4.13",
+      "title": "Forbid undeclared workspace package imports and package.json-less ghost package directories",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.62/rfcs/rfc-001/01-architecture-and-isolation.md#413-workspace-dependency--directory-hygiene-must--rfc-001-workspace-dep-and-dir-hygiene",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": [
+        "packages/**"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**"
+      ],
+      "engine": "ast",
+      "astRule": "workspace-dep-and-dir-hygiene",
+      "why": "Undeclared workspace imports succeed only via monorepo hoisting and break isolated package installs, while package.json-less ghost directories pollute workspace globs and governance scans.",
+      "fixSuggestion": "Declare every imported @scope/pkg in the package's package.json (dependencies/peerDependencies for src, devDependencies for tests) and remove stale package.json-less directories under packages/."
+    },
+    {
+      "id": "RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS",
+      "rfc": "RFC-005",
+      "section": "§2.8",
+      "title": "Require PatchableElement non-destructive updates, constructable stylesheets, and SBC_TOKEN_SCHEMA conformance",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.62/rfcs/rfc-005/02b-surface-craft-and-accessibility.md#28-constructable-stylesheets-patchableelement--token-schema-conformance-must--rfc-005-constructable-styles-and-patchable-elements",
+      "tier": "MUST",
+      "weight": 8,
+      "appliesTo": [
+        "packages/*/src/**/*.ts",
+        "apps/*/src/**/*.ts"
+      ],
+      "exclude": [
+        "**/__tests__/**"
+      ],
+      "engine": "hybrid",
+      "why": "Destructive shadowRoot.innerHTML re-renders wipe focus, carets, and scroll positions, while unvalidated --sbc-* CSS variables silently break theming on typos.",
+      "fixSuggestion": "Extend PatchableElement (mountOnce + patchText/patchAttr), adopt cached constructable stylesheets via adoptSharedStyles(), and declare every --sbc-* variable in SBC_TOKEN_SCHEMA."
+    },
+    {
+      "id": "RFC-001-NO-SYNONYM-ALIASES",
+      "rfc": "RFC-001",
+      "section": "§7.11",
+      "title": "Discourage pure identity type synonyms and 1:1 pass-through wrapper functions in downstream layers",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.62/rfcs/rfc-001/03-readability-and-conventions.md#711-no-pure-identity-synonym-aliases-or-11-pass-through-wrappers-should--rfc-001-no-synonym-aliases",
+      "tier": "SHOULD",
+      "weight": 6,
+      "appliesTo": [
+        "apps/*/src/**/*.ts",
+        "packages/*/src/**/*.ts"
+      ],
+      "exclude": [
+        "**/__tests__/**"
+      ],
+      "engine": "ast",
+      "astRule": "no-synonym-aliases",
+      "why": "Pure identity type synonyms and 1:1 pass-through wrappers inflate export surfaces, obscure canonical contracts, and add indirection without adaptation.",
+      "fixSuggestion": "Import and use the canonical shared type or function directly instead of re-exporting a renamed synonym or 1:1 pass-through wrapper."
     }
   ],
   "ruleAliases": [
