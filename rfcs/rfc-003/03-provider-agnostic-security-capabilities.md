@@ -79,6 +79,7 @@ AWS Serverless is the **Reference Production Adapter** (retained for `openclient
 
 ## Where to Go Next
 
+- **See Also (Non-Normative):** [**🧭 Unit of Abstraction & Boundary of Control (L1–L5) →**](../../docs/explanation/unit-of-abstraction-and-boundary-of-control.md)
 - **Back to RFC-003 Core:** [**← RFC-003: Zero-Trust Auth & Least-Privilege Serverless IAM**](./README.md)
 - **Companion Delivery Capabilities (Capabilities 1–5):** [**🚀 RFC-002 Chapter 02 — Provider-Agnostic Delivery & CI Ports →**](../rfc-002/02-cloud-capability-contracts.md)
 - **All Engineering RFCs:** [**🏠 Engineering RFC Hub →**](../../README.md)
