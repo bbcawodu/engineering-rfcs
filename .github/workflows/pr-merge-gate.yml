@@ -27,5 +27,5 @@ jobs:
       lint-command: ''
       build-command: ''
       test-command: 'npm test'
-      extra-command: 'npx --yes @build-once-spa/governance@0.24.0 check-doc-budget && npx --yes @build-once-spa/governance@0.24.0 context check'
-      gov-cli: npx --yes @build-once-spa/governance@0.24.0
+      extra-command: 'npx --yes @build-once-spa/governance@0.32.0 check-doc-budget && npx --yes @build-once-spa/governance@0.32.0 context check'
+      gov-cli: npx --yes @build-once-spa/governance@0.32.0

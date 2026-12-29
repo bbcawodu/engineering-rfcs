@@ -78,12 +78,12 @@
         "lintCommand": "",
         "buildCommand": "",
         "testCommand": "npm test",
-        "extraCommand": "npx --yes @build-once-spa/governance@0.24.0 check-doc-budget && npx --yes @build-once-spa/governance@0.24.0 context check",
-        "govCli": "npx --yes @build-once-spa/governance@0.24.0"
+        "extraCommand": "npx --yes @build-once-spa/governance@0.32.0 check-doc-budget && npx --yes @build-once-spa/governance@0.32.0 context check",
+        "govCli": "npx --yes @build-once-spa/governance@0.32.0"
       },
       "ticketSync": {
         "enabled": true,
-        "govCli": "npx --yes @build-once-spa/governance@0.24.0",
+        "govCli": "npx --yes @build-once-spa/governance@0.32.0",
         "includeParentRollup": true,
         "includePrDelivery": true
       }
