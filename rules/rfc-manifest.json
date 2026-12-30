@@ -29,7 +29,8 @@
       "engine": "ast",
       "astRule": "no-any",
       "why": "Explicit `any` disables TypeScript boundary checks and lets silent runtime type defects propagate across packages.",
-      "fixSuggestion": "Replace `any` with `unknown` plus a runtime type guard or an explicit interface contract."
+      "fixSuggestion": "Replace `any` with `unknown` plus a runtime type guard or an explicit interface contract.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-ts-no-any"
     },
     {
       "id": "RFC-001-TS-NO-SUPPRESSION",
@@ -48,7 +49,8 @@
       "engine": "ast",
       "astRule": "no-ts-suppression",
       "why": "Compiler suppression directives mask real contract regressions and break strict cross-package compilation.",
-      "fixSuggestion": "Remove the `@ts-*` directive and fix the underlying type signature or narrow the value with a type guard."
+      "fixSuggestion": "Remove the `@ts-*` directive and fix the underlying type signature or narrow the value with a type guard.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-ts-no-suppression"
     },
     {
       "id": "RFC-001-NO-DOUBLE-CAST",
@@ -69,7 +71,8 @@
       "engine": "ast",
       "astRule": "no-double-cast",
       "why": "Double-casting bypasses structural type compatibility checks and hides schema mismatches at runtime.",
-      "fixSuggestion": "Introduce a runtime validator/type guard function returning `value is TargetType` instead of `as unknown as TargetType`."
+      "fixSuggestion": "Introduce a runtime validator/type guard function returning `value is TargetType` instead of `as unknown as TargetType`.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-double-cast"
     },
     {
       "id": "RFC-001-ZERO-PLATFORM-LEAK",
@@ -92,7 +95,8 @@
       "engine": "ast",
       "astRule": "no-platform-leak",
       "why": "Reading `navigator.userAgent` in UI or business logic couples components to specific browsers/TVs and breaks SSR and testability.",
-      "fixSuggestion": "Read a declarative capability flag from `DeviceContext` (populated inside `platform/`) instead of `navigator.userAgent`."
+      "fixSuggestion": "Read a declarative capability flag from `DeviceContext` (populated inside `platform/`) instead of `navigator.userAgent`.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-zero-platform-leak"
     },
     {
       "id": "RFC-001-SELECTOR-ONLY-STATE",
@@ -115,7 +119,8 @@
       "engine": "ast",
       "astRule": "selector-only-state",
       "why": "Direct nested `store.getState().a.b` access couples views and controllers to internal store shapes.",
-      "fixSuggestion": "Extract an atomic `select<Slice>(state)` helper in `selectors/` and call it with `store.getState()`."
+      "fixSuggestion": "Extract an atomic `select<Slice>(state)` helper in `selectors/` and call it with `store.getState()`.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-selector-only-state"
     },
     {
       "id": "RFC-001-NO-EMPTY-CATCH",
@@ -136,7 +141,8 @@
       "engine": "ast",
       "astRule": "no-empty-catch",
       "why": "Empty `catch {}` blocks silently swallow outages, invalid tokens, and parse failures without telemetry or fallback visibility.",
-      "fixSuggestion": "Log at the appropriate severity (`warn`/`error`), rethrow a domain error, or add a concise inline comment explaining why ignoring is safe."
+      "fixSuggestion": "Log at the appropriate severity (`warn`/`error`), rethrow a domain error, or add a concise inline comment explaining why ignoring is safe.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-empty-catch"
     },
     {
       "id": "RFC-001-NO-CONTROLLER-ENV",
@@ -157,7 +163,8 @@
       "engine": "ast",
       "astRule": "no-controller-env",
       "why": "Direct `process.env.*` reads inside controllers break Middleware Dependency Injection and make unit tests depend on global process mutation.",
-      "fixSuggestion": "Read environment config once in bootstrap/middleware and inject it through `event.dependencies`."
+      "fixSuggestion": "Read environment config once in bootstrap/middleware and inject it through `event.dependencies`.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-controller-env"
     },
     {
       "id": "RFC-001-MODULARITY-CEILING",
@@ -182,7 +189,8 @@
       "metric": "max-loc",
       "threshold": 250,
       "why": "Oversized modules mix unrelated responsibilities, increase merge conflicts, and resist isolated unit testing.",
-      "fixSuggestion": "Split cohesive helpers, types, or sub-workflows into sibling modules under the same directory and re-export via `index.ts`."
+      "fixSuggestion": "Split cohesive helpers, types, or sub-workflows into sibling modules under the same directory and re-export via `index.ts`.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-modularity-ceiling"
     },
     {
       "id": "RFC-001-MODULARITY-TARGET",
@@ -207,7 +215,8 @@
       "metric": "max-loc",
       "threshold": 150,
       "why": "Files under 150 LOC fit cleanly in reviewer working memory and encourage crisp single-responsibility boundaries.",
-      "fixSuggestion": "Consider extracting pure formatting, parsing, or validation helpers into a dedicated sibling file."
+      "fixSuggestion": "Consider extracting pure formatting, parsing, or validation helpers into a dedicated sibling file.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-modularity-target"
     },
     {
       "id": "RFC-001-BACKWARDS-COMPAT-ADDITIVE",
@@ -277,7 +286,8 @@
       "engine": "ast",
       "astRule": "no-unsafe-cast",
       "why": "Untyped dynamic scripts (.js/.mjs/.cjs, unannotated Python, complex Bash/zsh) defer contract, schema, and argument bugs to CI or production runtime when strongly typed defaults catch them at compile/typecheck time with zero or minimal friction.",
-      "fixSuggestion": "Use strict erasable .ts on Node >= 22.18 and remove unnecessary .js/.mjs/.cjs files (reserving documented bin/ shims and non-TS loaders), add full PEP 484/604 type annotations checked by mypy --strict/pyright in Python, and replace >30-line or JSON/API Bash scripts with typed CLIs."
+      "fixSuggestion": "Use strict erasable .ts on Node >= 22.18 and remove unnecessary .js/.mjs/.cjs files (reserving documented bin/ shims and non-TS loaders), add full PEP 484/604 type annotations checked by mypy --strict/pyright in Python, and replace >30-line or JSON/API Bash scripts with typed CLIs.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-strongly-typed-first"
     },
     {
       "id": "RFC-001-NO-COVERAGE-AUTOUPDATE",
@@ -409,7 +419,8 @@
       "engine": "graph",
       "graphRule": "no-cycles",
       "why": "Circular dependencies between packages or modules break topological npm publishing, cause undefined runtime exports, and tangle architectural layers.",
-      "fixSuggestion": "Extract shared types or pure helpers into a lower-layer package/module so all imports flow strictly downward in a DAG."
+      "fixSuggestion": "Extract shared types or pure helpers into a lower-layer package/module so all imports flow strictly downward in a DAG.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-cycles"
     },
     {
       "id": "RFC-001-PROBLEM-FIRST-DOCS",
@@ -1986,7 +1997,8 @@
       "engine": "ast",
       "astRule": "no-non-null",
       "why": "Postfix `!` assertions suppress strict null checking and risk runtime TypeErrors on undefined values.",
-      "fixSuggestion": "Replace `!` with explicit null/bounds guards or fallback defaults."
+      "fixSuggestion": "Replace `!` with explicit null/bounds guards or fallback defaults.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-non-null"
     },
     {
       "id": "RFC-001-NO-SIBLING-SHIMS",
@@ -2007,7 +2019,8 @@
       "engine": "ast",
       "astRule": "no-sibling-shims",
       "why": "Keeping both `foo.ts` and `foo/index.ts` splits module ownership and confuses TypeScript resolution.",
-      "fixSuggestion": "Consolidate `foo.ts` exports into `foo/index.ts` and delete the sibling shim."
+      "fixSuggestion": "Consolidate `foo.ts` exports into `foo/index.ts` and delete the sibling shim.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-sibling-shims"
     },
     {
       "id": "RFC-001-ONE-CLASS-PER-FILE",
@@ -2028,7 +2041,8 @@
       "engine": "ast",
       "astRule": "one-class-per-file",
       "why": "One exported class per file preserves single responsibility and predictable file discovery.",
-      "fixSuggestion": "Move each exported class into its own dedicated module and re-export from `index.ts`."
+      "fixSuggestion": "Move each exported class into its own dedicated module and re-export from `index.ts`.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-one-class-per-file"
     },
     {
       "id": "RFC-001-COHESIVE-DIR-BOUNDARIES",
@@ -2048,7 +2062,8 @@
       "engine": "ast",
       "astRule": "cohesive-dir-boundaries",
       "why": "Flat folders with excessive unrelated modules obscure domain boundaries and encourage cross-layer imports.",
-      "fixSuggestion": "Group modules into cohesive domain subdirectories with barrel `index.ts` entrypoints."
+      "fixSuggestion": "Group modules into cohesive domain subdirectories with barrel `index.ts` entrypoints.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-cohesive-dir-boundaries"
     },
     {
       "id": "RFC-001-STRICT-TSCONFIG",
@@ -2064,7 +2079,8 @@
       "engine": "ast",
       "astRule": "strict-tsconfig",
       "why": "Strict compiler flags (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitReturns`, `noPropertyAccessFromIndexSignature`, `verbatimModuleSyntax`) catch boundary defects statically.",
-      "fixSuggestion": "Enable every required strict flag in `tsconfig.json` compilerOptions."
+      "fixSuggestion": "Enable every required strict flag in `tsconfig.json` compilerOptions.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-strict-tsconfig"
     },
     {
       "id": "RFC-001-COLOCATED-UNIT-TESTS",
@@ -2360,7 +2376,8 @@
       "engine": "ast",
       "astRule": "no-undeclared-barrel-file",
       "why": "Internal-only index.ts barrels create phantom transitive dependencies, obscure module cycles, and bloat tree-shaken bundles.",
-      "fixSuggestion": "Delete internal-only index.ts files and import directly from the owning leaf module or #* subpath; keep index.ts only for declared package.json exports."
+      "fixSuggestion": "Delete internal-only index.ts files and import directly from the owning leaf module or #* subpath; keep index.ts only for declared package.json exports.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-internal-barrels"
     },
     {
       "id": "RFC-001-EXPLICIT-PACKAGE-BOUNDARIES",
@@ -2380,7 +2397,8 @@
       "engine": "ast",
       "astRule": "explicit-package-boundaries",
       "why": "Catch-all \"./*\" exports expose internal compiled dist/ files, defeat encapsulation, and turn internal file refactors into breaking changes.",
-      "fixSuggestion": "Declare explicit public subpaths in package.json exports and remove wildcard \"./*\" / \"./**\" entries."
+      "fixSuggestion": "Declare explicit public subpaths in package.json exports and remove wildcard \"./*\" / \"./**\" entries.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-explicit-package-boundaries"
     },
     {
       "id": "RFC-001-CLEAN-NPM-TARBALL",
@@ -2426,7 +2444,8 @@
       "engine": "ast",
       "astRule": "no-unnecessary-js-files",
       "why": "Unnecessary untyped JS scripts bypass tsc typechecking even when Node >= 22.18 executes .ts natively without compilation.",
-      "fixSuggestion": "Convert .js/.mjs/.cjs modules and scripts to strict erasable TypeScript (.ts) or document explicit runtime-loader shims in an allowlist."
+      "fixSuggestion": "Convert .js/.mjs/.cjs modules and scripts to strict erasable TypeScript (.ts) or document explicit runtime-loader shims in an allowlist.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-unnecessary-js-files"
     },
     {
       "id": "RFC-001-PREFER-ARROW-FUNCTIONS",
@@ -2531,7 +2550,8 @@
       "engine": "ast",
       "astRule": "no-generic-buckets",
       "why": "Generic catch-all package and top-level directory names (`utils`, `helpers`, `common`, `shared`, `misc`, `core`, `skills`, `general`) obscure domain ownership and accumulate unrelated transitive dependencies.",
-      "fixSuggestion": "Name packages and top-level directories after their owning domain capability, or configure `off | warn | enforce` with an explicit rationale-backed allowlist or a thin polymorphic registry/index entrypoint."
+      "fixSuggestion": "Name packages and top-level directories after their owning domain capability, or configure `off | warn | enforce` with an explicit rationale-backed allowlist or a thin polymorphic registry/index entrypoint.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-generic-buckets"
     },
     {
       "id": "RFC-001-DOMAIN-OWNED-CO-LOCATION",
@@ -2562,7 +2582,8 @@
       "engine": "graph",
       "graphRule": "domain-owned-co-location",
       "why": "Centralizing skills, templates, or schemas into a single non-domain bucket causes sprawl and upside-down references to packages outside the bucket's dependency graph.",
-      "fixSuggestion": "Co-locate cross-cutting assets with their closest owning domain package, compose upward via dependency-inverted polymorphic provider interfaces, eliminate out-of-graph upside-down references, and bound single non-domain bucket sprawl under `off | warn | enforce`."
+      "fixSuggestion": "Co-locate cross-cutting assets with their closest owning domain package, compose upward via dependency-inverted polymorphic provider interfaces, eliminate out-of-graph upside-down references, and bound single non-domain bucket sprawl under `off | warn | enforce`.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-domain-owned-co-location"
     },
     {
       "id": "RFC-001-RUNTIME-ENGINE-HYGIENE",
@@ -2670,7 +2691,8 @@
       "engine": "ast",
       "astRule": "no-reflect-any-escape",
       "why": "Using Reflect.get({ ... }) or const holder: object = el to launder DOM/WebIDL types disables TypeScript property and brand checks, masking runtime TypeErrors until browser execution.",
-      "fixSuggestion": "Declare HTMLElementTagNameMap entries for custom elements and narrow dynamic inputs using instanceof or quarantined domGuards helpers."
+      "fixSuggestion": "Declare HTMLElementTagNameMap entries for custom elements and narrow dynamic inputs using instanceof or quarantined domGuards helpers.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-reflect-any-escape"
     },
     {
       "id": "RFC-001-NO-DUCK-TYPE-CLONES",
@@ -2691,7 +2713,8 @@
       ],
       "engine": "hybrid",
       "why": "Local *Like structural clones silently drift from canonical upstream interfaces, compiling cleanly in isolation while breaking downstream bundles at runtime.",
-      "fixSuggestion": "Replace hand-copied *Like clones with direct import type references from the owning workspace package, or mark genuine OEM dependency-inversion ports with @port inside ports/ or platform/."
+      "fixSuggestion": "Replace hand-copied *Like clones with direct import type references from the owning workspace package, or mark genuine OEM dependency-inversion ports with @port inside ports/ or platform/.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-duck-type-clones"
     },
     {
       "id": "RFC-001-EXHAUSTIVE-TYPED-REGISTRIES",
@@ -2713,7 +2736,8 @@
       "engine": "ast",
       "astRule": "exhaustive-typed-registries",
       "why": "Loose Partial<Record<UnionId, ...>> or Record<string, ...> registries and unfrozen event/tag/storage maps allow missing view handlers and typoed magic strings to pass tsc silently.",
-      "fixSuggestion": "Use exhaustive Record<UnionId, ...> or satisfies Record<UnionId, ...> on finite domain registries and freeze *_EVENTS, *_TAGS, *_ROUTES, and STORAGE_KEYS maps with as const."
+      "fixSuggestion": "Use exhaustive Record<UnionId, ...> or satisfies Record<UnionId, ...> on finite domain registries and freeze *_EVENTS, *_TAGS, *_ROUTES, and STORAGE_KEYS maps with as const.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-exhaustive-typed-registries"
     },
     {
       "id": "RFC-001-REAL-API-TEST-FIDELITY",
@@ -2788,7 +2812,8 @@
       "engine": "ast",
       "astRule": "no-synonym-aliases",
       "why": "Pure identity type synonyms and 1:1 pass-through wrappers inflate export surfaces, obscure canonical contracts, and add indirection without adaptation.",
-      "fixSuggestion": "Import and use the canonical shared type or function directly instead of re-exporting a renamed synonym or 1:1 pass-through wrapper."
+      "fixSuggestion": "Import and use the canonical shared type or function directly instead of re-exporting a renamed synonym or 1:1 pass-through wrapper.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-synonym-aliases"
     },
     {
       "id": "RFC-002-CONTAINER-WORKLOAD-PORT",
@@ -2855,7 +2880,8 @@
       "engine": "ast",
       "astRule": "single-lifecycle-owner",
       "why": "Self-referential initializer TDZ closures (const x = fn({ ... x ... })) throw ReferenceError at runtime or bind stale references, while inverted parent boot-pipeline teardown or duplicate pagehide -> dispose() inside createSpaBootPipeline phases races teardown and leaks handles.",
-      "fixSuggestion": "Separate config/controller creation from callback wiring to avoid TDZ self-references, and register phase cleanup through createSpaBootPipeline's onDispose hook instead of calling parent dispose() or adding duplicate pagehide -> dispose() listeners."
+      "fixSuggestion": "Separate config/controller creation from callback wiring to avoid TDZ self-references, and register phase cleanup through createSpaBootPipeline's onDispose hook instead of calling parent dispose() or adding duplicate pagehide -> dispose() listeners.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-single-lifecycle-owner"
     },
     {
       "id": "RFC-001-PAIRED-GLOBAL-LISTENERS",
@@ -2876,7 +2902,8 @@
       "engine": "ast",
       "astRule": "paired-global-listeners",
       "why": "Unpaired window/document addEventListener calls leak global event handlers across SPA route transitions and Smart TV suspend/resume cycles; RFC-003 leaf-service suspend/beacon hooks remain valid when returning a disposer that calls removeEventListener.",
-      "fixSuggestion": "Pair every window/document addEventListener with removeEventListener, { signal }, or { once: true }, or return an explicit disposer function calling removeEventListener (preserving RFC-003 leaf-service suspend/beacon hooks)."
+      "fixSuggestion": "Pair every window/document addEventListener with removeEventListener, { signal }, or { once: true }, or return an explicit disposer function calling removeEventListener (preserving RFC-003 leaf-service suspend/beacon hooks).",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-paired-global-listeners"
     },
     {
       "id": "RFC-004-PRE-PUSH-PARITY-GATE",
@@ -2918,7 +2945,8 @@
       "engine": "semantic",
       "rubric": "Verify no partial-field value is T predicates omit required properties of T, no as* domain coercion helpers cast or paper over missing fields, and no *Like structural duck-type clones (exempting TS stdlib ArrayLike) duplicate domain types. Require instanceof narrowing, discriminated-union tag guards with exhaustive checks, full-field is* predicates, parse* boundary parsers, canonical lookup by ID, Pick<T, ...>, or *Port DI interfaces.",
       "why": "Partial-field type predicates, as* coercion shims, and *Like duck-type clones let malformed runtime values bypass TypeScript narrowing and cause silent contract drift or missing-property failures.",
-      "fixSuggestion": "Replace partial predicates with full-field is* predicates or parse* boundary parsers, replace as* coercion helpers with parse*, canonical ID lookup, or Pick<T, ...>, and replace *Like clones (except ArrayLike) with canonical imports, Pick<T, ...>, or *Port DI interfaces."
+      "fixSuggestion": "Replace partial predicates with full-field is* predicates or parse* boundary parsers, replace as* coercion helpers with parse*, canonical ID lookup, or Pick<T, ...>, and replace *Like clones (except ArrayLike) with canonical imports, Pick<T, ...>, or *Port DI interfaces.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-sound-type-guards"
     }
   ],
   "ruleAliases": [
