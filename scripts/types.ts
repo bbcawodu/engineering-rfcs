@@ -38,6 +38,7 @@ export interface RfcRule {
   readonly why: string;
   readonly fixSuggestion: string;
   readonly docUrl: string;
+  readonly examplesRef?: string;
   readonly lifecycle?: RuleLifecycle;
   readonly deprecation?: RuleDeprecation;
   readonly pattern?: string;
