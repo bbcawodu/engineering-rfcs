@@ -229,6 +229,29 @@ Global `window` and `document` event listeners outlive component unmounts and SP
 * **Paired Global Listener Cleanup (`MUST`):** Every non-test `window.addEventListener` or `document.addEventListener` call **MUST** have a paired `removeEventListener`, an `{ signal }` `AbortController` option, or `{ once: true }` (`paired-global-listeners`).
 * **RFC-003 Leaf-Service Suspend/Beacon Hook Preservation (`MUST`):** Leaf services implementing `RFC-003` Section 2.8 suspend/beacon hooks (`visibilitychange` / `pagehide` decoder suspend, `sendBeacon` / `keepalive` flush, focus recovery) remain valid when they return an explicit disposer function that invokes `removeEventListener` for every registered listener.
 
+### 4.16 Sound Type Guards & Boundary Parsers (`MUST` — `RFC-001-SOUND-TYPE-GUARDS`)
+
+Under-validated `value is T` predicates, `as*` domain coercion helpers, and `*Like` structural duck-type clones let malformed runtime values pass TypeScript's type checker and fail later with missing properties or silent contract drift.
+
+* **Banned Patterns (`MUST NOT`):**
+  * **Partial-field `value is T` predicates:** Type predicates that omit required properties of `T` and falsely narrow `unknown` or union values.
+  * **`as*` domain coercion helpers:** Functions such as `asUser` or `asDeviceConfig` that cast or paper over missing/incompatible fields. Replace with validated `parse*` boundary parsers, canonical lookup by ID, or narrow `Pick<T, ...>` contracts.
+  * **`*Like` structural duck-type clones:** Local structural copies of reachable domain types (reinforcing [`RFC-001-NO-DUCK-TYPE-CLONES`](#412-no-hand-copied-like-duck-type-clones-must--rfc-001-no-duck-type-clones)). Import the canonical type `T`, use `Pick<T, ...>`, or name genuine DI boundaries `*Port`. **Exemption:** TypeScript stdlib `ArrayLike` only.
+* **Allowed Patterns (`MUST` / `MAY`):** `instanceof` narrowing, discriminated-union tag guards with exhaustive checks, full-field `is*` predicates validating every required property of `T`, `parse*` boundary parsers, and `*Port` DI interfaces.
+
+```ts
+// Banned: partial predicate, as* coercion shim, and *Like clone
+const isUser = (v: unknown): v is User => typeof v === 'object' && v !== null && 'id' in v;
+const asUser = (raw: Partial<User>): User => raw as User;
+interface UserLike { id: string; name: string }
+
+// Allowed: full-field is* predicate, parse* boundary parser, Pick<T, ...>, and *Port
+const isUser = (v: unknown): v is User =>
+  typeof v === 'object' && v !== null && 'id' in v && typeof v.id === 'string' && 'role' in v && typeof v.role === 'string';
+const parseUser = (raw: unknown): User => { /* validate every required field or throw */ };
+interface AuthStorePort { getUserById(id: string): Promise<Pick<User, 'id' | 'role'> | undefined> }
+```
+
 ---
 
 ## 5. Abstraction Level & Granularity Specification

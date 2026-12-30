@@ -13,6 +13,14 @@
 
 ---
 
+## `v2.66` — Sound Type Guards, Boundary Parsers & `*Port` DI Boundaries (`#170`)
+
+**Manifest:** `127` active rules (`61` static mechanical / `5` hybrid / `61` semantic, up from `61` / `5` / `60`; `16` aliases; schema `1.1`).
+
+- **Added [`RFC-001 §4.16` (`RFC-001-SOUND-TYPE-GUARDS`, `MUST`)](./rfcs/rfc-001/01-architecture-and-isolation.md#416-sound-type-guards--boundary-parsers-must--rfc-001-sound-type-guards):** Bans partial-field `value is T` predicates omitting required properties of `T`, `as*` domain coercion helpers, and `*Like` structural duck-type clones (exempting TypeScript stdlib `ArrayLike` only; reinforcing `RFC-001-NO-DUCK-TYPE-CLONES`), requiring `instanceof` narrowing, exhaustive discriminated-union tag guards, full-field `is*` predicates, `parse*` boundary parsers, `Pick<T, ...>`, or `*Port` DI interfaces.
+
+---
+
 ## `v2.65` — Pre-Push Parity & Pre-Submit PR Policy Gate (`#168`)
 
 **Manifest:** `126` active rules (`61` static mechanical / `5` hybrid / `60` semantic, up from `61` / `5` / `59`; `16` aliases; schema `1.1`).
