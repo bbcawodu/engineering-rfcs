@@ -13,6 +13,14 @@
 
 ---
 
+## `v2.67` — Lazy Non-Entry Route Code-Splitting & Barrel Coalescing Guard (`#176`)
+
+**Manifest:** `128` active rules (`61` static mechanical / `5` hybrid / `62` semantic, up from `61` / `5` / `61`; `16` aliases; schema `1.1`).
+
+- **Added [`RFC-001 §4.17` (`RFC-001-LAZY-NON-ENTRY-ROUTES`, `MUST`)](./rfcs/rfc-001/01-architecture-and-isolation.md#417-lazy-non-entry-route-code-splitting--barrel-coalescing-guard-must--rfc-001-lazy-non-entry-routes):** Requires SPAs with `>= 4` routes to statically import only designated `eagerEntryRoutes` (e.g. `['home']`) and load all non-entry routes via dynamic `import()`, and emits an advisory warning when `> 6` dynamic route loaders share one barrel file.
+
+---
+
 ## `v2.66` — Sound Type Guards, Boundary Parsers & `*Port` DI Boundaries (`#170`)
 
 **Manifest:** `127` active rules (`61` static mechanical / `5` hybrid / `61` semantic, up from `61` / `5` / `60`; `16` aliases; schema `1.1`).
