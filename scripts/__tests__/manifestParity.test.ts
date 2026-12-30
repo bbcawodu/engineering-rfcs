@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 124);
-    assert.equal((manifest as { version?: string }).version, 'v2.62');
+    assert.equal(result.ruleCount, 123);
+    assert.equal((manifest as { version?: string }).version, 'v2.63');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -383,5 +383,22 @@ describe('evaluateManifestParity', () => {
       assert.equal(rule.engine, engine);
       if (astRule) assert.equal(rule.astRule, astRule);
     }
+  });
+
+  it('retires RFC-001-BARREL-EXPORTS via ruleAliases to RFC-001-NO-INTERNAL-BARRELS in v2.63', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string }[];
+      ruleAliases?: { id: string; canonicalId: string; retiredIn?: string }[];
+    };
+    assert.equal(
+      manifest.rules.some((candidate) => candidate.id === 'RFC-001-BARREL-EXPORTS'),
+      false,
+      'RFC-001-BARREL-EXPORTS must be retired from active rules',
+    );
+    const alias = manifest.ruleAliases?.find((candidate) => candidate.id === 'RFC-001-BARREL-EXPORTS');
+    assert.ok(alias, 'missing RFC-001-BARREL-EXPORTS alias');
+    assert.equal(alias.canonicalId, 'RFC-001-NO-INTERNAL-BARRELS');
+    assert.equal(alias.retiredIn, 'v2.63');
   });
 });
