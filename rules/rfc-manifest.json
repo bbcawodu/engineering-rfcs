@@ -242,7 +242,8 @@
       "engine": "semantic",
       "rubric": "Verify that changes across public APIs, npm exports, CLI flags, CSS custom properties (var(--token, fallback)), URL query parameters, config schemas, and wire contracts default to additive backwards compatibility when appropriate, preserve @deprecated shims/aliases during migrations, and whenever a breaking change is justified include explicit notice (PR/CHANGELOG/README Data Contract), a migration path or deprecation shim where appropriate, and aligned SemVer versioning (exempt for unexported internal helpers and <2 week throwaway prototypes).",
       "why": "Unannounced breaking changes across shared npm exports, CSS tokens, CLI flags, URL params, and wire contracts silently break downstream apps, bookmarks, and integrations.",
-      "fixSuggestion": "Make contract changes additive by default (optional fields, var(--token, fallback), @deprecated aliases), or document explicit breaking notice, migration path, and SemVer alignment when breaking changes are justified."
+      "fixSuggestion": "Make contract changes additive by default (optional fields, var(--token, fallback), @deprecated aliases), or document explicit breaking notice, migration path, and SemVer alignment when breaking changes are justified.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-backwards-compat-additive"
     },
     {
       "id": "RFC-001-SEMANTIC-READABILITY",
@@ -265,7 +266,8 @@
       "engine": "ast",
       "astRule": "semantic-readability",
       "why": "Dense walls of statements and undocumented exported interfaces slow code review and obscure failure preconditions.",
-      "fixSuggestion": "Insert single blank lines between Guard, Setup, Compute, and Return phases and add concise intent-level JSDoc above exported interfaces."
+      "fixSuggestion": "Insert single blank lines between Guard, Setup, Compute, and Return phases and add concise intent-level JSDoc above exported interfaces.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-semantic-readability"
     },
     {
       "id": "RFC-001-STRONGLY-TYPED-FIRST",
@@ -311,7 +313,8 @@
       "engine": "pattern",
       "pattern": "\\bautoUpdate\\s*:\\s*true\\b",
       "why": "Auto-updating coverage config silently mutates thresholds during local runs instead of enforcing explicit reviewable safety floors.",
-      "fixSuggestion": "Remove `autoUpdate: true` and declare explicit `min-lines`, `min-branches`, and `min-funcs` constants."
+      "fixSuggestion": "Remove `autoUpdate: true` and declare explicit `min-lines`, `min-branches`, and `min-funcs` constants.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-no-coverage-autoupdate"
     },
     {
       "id": "RFC-002-NO-FILE-LINK-DEPS",
@@ -437,7 +440,8 @@
       "engine": "semantic",
       "rubric": "Verify that new architecture docs or major PR changes explain the concrete problem/risk before the solution and pair specialized jargon with plain-language definitions.",
       "why": "Solution-first documentation hides why constraints exist and makes onboarding harder for new contributors.",
-      "fixSuggestion": "Lead with the concrete failure mode or cost being solved and add a one-line plain-language definition for specialized terms."
+      "fixSuggestion": "Lead with the concrete failure mode or cost being solved and add a one-line plain-language definition for specialized terms.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-problem-first-docs"
     },
     {
       "id": "RFC-001-PEDAGOGICAL-BOUNDARY-PROOF",
@@ -456,7 +460,8 @@
       "engine": "semantic",
       "rubric": "Verify that interactive demos and walkthroughs teaching isolation, access control, routing, or multi-target boundaries provide: (1) a sky-high control-plane overview of all sites/groups/roles/targets, (2) per-scope isolation showing allowed vs. blocked state, (3) active adversarial boundary probes with exact enforcement layer and policy/condition trace, and (4) a plain-language contrast against naive app-layer checks.",
       "why": "Demos that only show one pre-filtered view or print static text banners fail to prove that boundaries are genuinely enforced.",
-      "fixSuggestion": "Add a Sky-High Admin/Control-Plane overview tab, an interactive per-site/group/role isolation switcher showing allowed vs. blocked rows, and clickable boundary probes that emit exact policy evaluation traces."
+      "fixSuggestion": "Add a Sky-High Admin/Control-Plane overview tab, an interactive per-site/group/role isolation switcher showing allowed vs. blocked rows, and clickable boundary probes that emit exact policy evaluation traces.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-pedagogical-boundary-proof"
     },
     {
       "id": "RFC-001-COLD-START-UX",
@@ -479,7 +484,8 @@
       "engine": "semantic",
       "rubric": "Verify that cold walk-in users (developer, product, and end-user perspectives) encounter a populated initial state, a 30-second guided starting path, plain-language definitions for jargon, self-explanatory clickable Section N — Topic links (no bare opaque §N shorthand), clear Where-to-Go-Next completion footers at the end of docs/chapters, unmistakable active state affordances, Before-vs-After contrast, and immediate cause-and-effect proof feedback—preferring reusable @openwebclient/ui-kit cold-start primitives where applicable.",
       "why": "Author-centric interfaces hide system value behind unexplained controls or blank states, causing cold visitors to bounce before experiencing the architecture.",
-      "fixSuggestion": "Use <sbc-cold-start-banner>, <sbc-before-after-card>, and <sbc-audit-trace-panel> (or equivalent structured overview/contrast/trace patterns) with populated synthetic defaults."
+      "fixSuggestion": "Use <sbc-cold-start-banner>, <sbc-before-after-card>, and <sbc-audit-trace-panel> (or equivalent structured overview/contrast/trace patterns) with populated synthetic defaults.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-cold-start-ux"
     },
     {
       "id": "RFC-001-QUANTITATIVE-ADOPTION-CASE",
@@ -499,7 +505,8 @@
       "engine": "semantic",
       "rubric": "For adoption-facing RFCs, architecture proposals, platform READMEs, DEMO.md walkthroughs, engineering evaluations, and technical study guides, verify a Before-vs-After comparative analysis (including explicit trade-offs / where not to adopt) paired with assumption-stated quantitative measurements—dollar ($/mo, $/yr) and engineering-time (eng-hrs/mo, eng-hrs/yr) deltas for adoption decisions, deep structural signals (architectural fan-out, complexity deletion ratio, core bus-factor ownership across layers, incident MTTR & reliability, test/CI hardening, schedule risk surfacing, and crunch concentration) instead of raw commit/LOC proxies for engineering impact, plus concrete operational/pedagogical contrasts in demos and guides—using conservative ranges and never fabricating ungrounded numbers.",
       "why": "Qualitative technical arguments and surface commit/LOC vanity metrics obscure real engineering leverage; assumption-stated cost, engineering-time, and deep structural metrics make adoption and impact evaluations immediately defensible.",
-      "fixSuggestion": "Add a concise Before-vs-After comparative table with stated baseline assumptions (team size, blended hourly rate, cloud tier), deep structural impact metrics (relegating raw commits/LOC to secondary footnotes), conservative dollar/hour deltas, and a 'Where Not to Adopt' trade-off note."
+      "fixSuggestion": "Add a concise Before-vs-After comparative table with stated baseline assumptions (team size, blended hourly rate, cloud tier), deep structural impact metrics (relegating raw commits/LOC to secondary footnotes), conservative dollar/hour deltas, and a 'Where Not to Adopt' trade-off note.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-quantitative-adoption-case"
     },
     {
       "id": "RFC-001-UI-CRAFT-POLISH",
@@ -523,7 +530,8 @@
       "engine": "semantic",
       "rubric": "Verify client UI surfaces follow adaptive navigation chrome (floating top bar on Desktop Web, collapsed rail on TV, bottom bar + drawer on Mobile), neutral dark/editorial palette with a single restrained brand accent, hairline inner card rims, real artwork over flat neon CSS placeholders, monochrome SVG chrome (zero raw emojis in primary nav), DevTools/telemetry tucked behind Shift+D or Profile menus, GPU-composited 0.00 CLS hover/focus motion, and consistent polish parity across all portfolio-featured demos and companion sites.",
       "why": "Mechanically passing apps still read as prototypes when desktop sidebars stay permanently expanded, heroes are boxed in neon borders, or developer telemetry clutters the consumer home viewport.",
-      "fixSuggestion": "Use adaptive top/rail/bottom navigation, full-bleed multi-stop hero scrims, neutral #0b0c10 surfaces with one accent color, monochrome SVG icons, and progressive disclosure."
+      "fixSuggestion": "Use adaptive top/rail/bottom navigation, full-bleed multi-stop hero scrims, neutral #0b0c10 surfaces with one accent color, monochrome SVG icons, and progressive disclosure.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-ui-craft-polish"
     },
     {
       "id": "RFC-001-TICKET-FIRST-MANDATORY",
@@ -543,7 +551,8 @@
       "engine": "semantic",
       "rubric": "Verify every contributor or AI pull request creates or claims an atomic issue in the repository where the code lives before opening the PR and links it with a native closing keyword (Closes #<N> or Fixes owner/repo#<N>); verify agents never open ticketless PRs or backfill tickets after merge; verify chore:no-ticket and hotfix exemptions are human-applied only and reserved for genuinely exempt changes (urgent production hotfixes, infrastructure or multi-repo slices explicitly tracked via Refs #<N>, and bot dependency updates), never self-applied to routine feature/fix/refactor/docs/governance PRs; verify multi-PR epics use native sub-issues with 1 PR approximately 1 sub-issue; verify no approval or exemption is inferred from green CI, task-completion words, plan approval, or rollout rules; and verify CI gates and drift audits enforce ticket-first linkage across every managed repository including engineering-rfcs.",
       "why": "When agents can self-apply chore:no-ticket, every routine PR becomes exempt: 14 merged PRs in 24 hours had 0 linked tickets (13 chore:no-ticket, 1 off-gate), breaking atomic traceability, sub-issue rollup, and delivery FSM accountability.",
-      "fixSuggestion": "Create or claim the atomic issue first (with acceptance criteria), branch and open the PR with Closes #<N> or Refs #<N> for a tracked multi-repo slice, and ask a human to apply chore:no-ticket/hotfix only for genuinely exempt changes; wire check-changeset/check-pr in every repo including engineering-rfcs."
+      "fixSuggestion": "Create or claim the atomic issue first (with acceptance criteria), branch and open the PR with Closes #<N> or Refs #<N> for a tracked multi-repo slice, and ask a human to apply chore:no-ticket/hotfix only for genuinely exempt changes; wire check-changeset/check-pr in every repo including engineering-rfcs.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-ticket-first-mandatory"
     },
     {
       "id": "RFC-001-ONBOARDING-STACK-FRESHNESS",
@@ -565,7 +574,8 @@
       "engine": "semantic",
       "rubric": "When a PR modifies toolchain versions (.nvmrc), registry publishing, cross-org CI authentication/secrets, cloud IaC bootstrap, or device packaging, verify it defaults to scalable short-lived identities (OIDC or single multi-org GitHub App with Organization Actions Secrets rather than per-repo PAT sprawl) and updates the canonical tech stack onboarding guide, CONTRIBUTING.md/README.md, and AGENTS.md in the same rollout.",
       "why": "Outdated onboarding docs and manual per-repo PAT loops waste days during contributor onboarding and cause recurring expired-token CI outages.",
-      "fixSuggestion": "Prefer OIDC or GitHub App org-level secrets (GOV_APP_ID + GOV_APP_PRIVATE_KEY) and update docs/TECH_STACK_ONBOARDING.md plus downstream onboarding links alongside stack changes."
+      "fixSuggestion": "Prefer OIDC or GitHub App org-level secrets (GOV_APP_ID + GOV_APP_PRIVATE_KEY) and update docs/TECH_STACK_ONBOARDING.md plus downstream onboarding links alongside stack changes.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-onboarding-stack-freshness"
     },
     {
       "id": "RFC-001-EXPLICIT-DATA-CONTRACTS",
@@ -589,7 +599,8 @@
       "engine": "semantic",
       "rubric": "When adding or modifying a configurable package, CLI, preset, runtime payload, or IaC construct, verify its README.md (or hero-linked contract doc) ships a source-verified Configuration & Data Contract covering: (1) complete field/flag schema table (exact name, TypeScript type, default, valid enum/range, and merge behavior replace vs. deduplicated union), (2) deterministic resolution precedence order, (3) explicit preset expansion matrix with zero black-box presets, (4) CLI flags, environment variables, and failure/exit codes, and (5) exported adapter and programmatic interface contracts.",
       "why": "Shipping configurable abstractions with only a single usage snippet hides defaults, merge behavior, and failure modes, forcing consumers and AI agents to inspect internal source files and causing silent misconfiguration.",
-      "fixSuggestion": "Add a source-verified Configuration & Data Contract section to the package README.md documenting schema fields, defaults, merge rules, resolution precedence, preset expansions, CLI flags/env vars/exit codes, and exported interfaces."
+      "fixSuggestion": "Add a source-verified Configuration & Data Contract section to the package README.md documenting schema fields, defaults, merge rules, resolution precedence, preset expansions, CLI flags/env vars/exit codes, and exported interfaces.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-explicit-data-contracts"
     },
     {
       "id": "RFC-001-ECOSYSTEM-PROPAGATION-MATRIX",
@@ -615,7 +626,8 @@
       "engine": "semantic",
       "rubric": "For non-trivial changesets (explicitly skipping isolated leaf refactors and single-file typos), verify propagation across affected surfaces for all 6 classes: (1) Breaking Contracts/Schemas -> consumers, OpenAPI/data-contract docs & wire tests; (2) New Configurable Abstractions/Capabilities -> README Data Contracts, live demos/portfolio & onboarding; (3) UX/Visual/Accessibility Shifts -> shared UI kit, all portfolio-featured demos & preview screenshots; (4) Architecture/Governance/Security Invariants -> engineering-rfcs, governance tooling, CI workflows & AGENTS.md; (5) Distribution/Packaging/Runtime Boundaries -> release workflows, onboarding docs & live version.json checks; (6) Recurring Error Classes (3-Strike) -> automated regression gate & RFC/AI invariant.",
       "why": "Limiting cross-repo propagation strictly to breaking API changes lets UX shifts, new capabilities, packaging boundaries, governance rules, and recurring error classes silently drift across docs, demos, portfolio, and downstream consumers.",
-      "fixSuggestion": "Classify the changeset against the 6 Propagating Changeset Classes (RFC-001 Section 10.11) and propagate updates across affected docs, demos, portfolio cards, RFCs, CI workflows, or downstream consumers."
+      "fixSuggestion": "Classify the changeset against the 6 Propagating Changeset Classes (RFC-001 Section 10.11) and propagate updates across affected docs, demos, portfolio cards, RFCs, CI workflows, or downstream consumers.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-ecosystem-propagation-matrix"
     },
     {
       "id": "RFC-001-POST-DEPLOY-REGRESSION",
@@ -637,7 +649,8 @@
       "engine": "semantic",
       "rubric": "For deployable SPAs, interactive demos, and cross-repo mirrors (pure non-deployed libraries/CLIs/IaC still enforce Stage 1 post-merge main CI), verify that merging a PR is never treated as verified live and that CI enforces all four stages of RFC-001 Section 10.12: (1) post-merge main merge-gate re-execution (catching concurrent-PR coverage or bundle-budget drift), (2) canonical <origin>/version.json source-SHA parity check with bounded CDN propagation retry polling, (3) non-root deep-link HTML fallback verification returning the stamped SPA shell rather than raw host 404s, and (4) live headless Chromium smoke and regression against the deployed public URL asserting 0 console errors, 0 uncaught pageerror exceptions, 0 HTTP >= 400 asset failures, populated non-empty DOM hydration, 0px horizontal overflow across Desktop and Mobile viewports, and critical interactive/API or opted-in RFC-005 [SPEC-*] probes.",
       "why": "Pre-merge PR checks only test isolated branch builds on localhost; without post-merge main gates and post-deploy live-origin SHA, fallback, and Chromium smoke checks, concurrent-PR coverage/budget drift, stale wrapper mirrors, CDN rewrite 404s, and production-only layout/asset regressions ship undetected.",
-      "fixSuggestion": "Wire a push-to-main merge gate plus a post-deploy workflow that polls <canonical-origin>/version.json until the merged source SHA matches, verifies deep-link HTML fallback, and runs headless Chromium smoke assertions (0 console/page errors, 0 HTTP >= 400 assets, hydrated DOM, 0px desktop/mobile overflow, and critical interactive/API probes)."
+      "fixSuggestion": "Wire a push-to-main merge gate plus a post-deploy workflow that polls <canonical-origin>/version.json until the merged source SHA matches, verifies deep-link HTML fallback, and runs headless Chromium smoke assertions (0 console/page errors, 0 HTTP >= 400 assets, hydrated DOM, 0px desktop/mobile overflow, and critical interactive/API probes).",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-post-deploy-regression"
     },
     {
       "id": "RFC-001-DELIVERY-LIFECYCLE-FSM",
@@ -660,7 +673,8 @@
       "engine": "semantic",
       "rubric": "Verify that CI ticket-sync workflows and governance tooling enforce the RFC-001 Section 10.12.5 5-state delivery lifecycle FSM and RFC-004 Section 3.7 closed-loop AI supervision with strictly 1 mutually exclusive delivery:* label per issue (delivery:in-progress, delivery:merged-pending-prod, delivery:verification-failed, delivery:remediating, delivery:live-verified): atomically stripping all other delivery:* labels on every transition, 100% CI event-driven with zero manual Kanban dragging, automatically re-opening #N with failing run URL + failure class whenever any post-merge/publish/live-origin or verification tier fails, keeping work items OPEN in delivery:merged-pending-prod while required post-prod verification tiers remain pending, transitioning to delivery:remediating on fix PR open, and stamping delivery:live-verified (plus auto-closing and recording verified live URL or package version + commit SHA) only when the terminal gate and configured delivery.verification.postProdFloor pass.",
       "why": "Native Closes #N marks issues Done on merge before post-merge CI, publishing, live-origin, or required human verification tiers succeed, creating false-Done tickets and causing AI coding agents to hallucinate production completion.",
-      "fixSuggestion": "Wire CI event-driven delivery:* state transitions via @build-once-spa/governance enforcing single-label mutual exclusion, auto-reopening on failure, and stamping delivery:live-verified only after the terminal gate and configured verification floor pass."
+      "fixSuggestion": "Wire CI event-driven delivery:* state transitions via @build-once-spa/governance enforcing single-label mutual exclusion, auto-reopening on failure, and stamping delivery:live-verified only after the terminal gate and configured verification floor pass.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-delivery-lifecycle-fsm"
     },
     {
       "id": "RFC-002-CLOUD-AGNOSTIC-BOUNDARY",
@@ -1198,7 +1212,8 @@
       "metric": "max-words",
       "threshold": 3500,
       "why": "Multi-thousand-word monolithic Markdown files overwhelm human working memory, bloat AI context tokens, and evade line-count checks via long unwrapped paragraphs.",
-      "fixSuggestion": "Split oversized Markdown files into a concise hub README.md linked to focused sub-chapters (<= 1,750 words each) with Where to Go Next footers."
+      "fixSuggestion": "Split oversized Markdown files into a concise hub README.md linked to focused sub-chapters (<= 1,750 words each) with Where to Go Next footers.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-doc-word-budget"
     },
     {
       "id": "RFC-001-PR-DIFF-BUDGET",
@@ -1224,7 +1239,8 @@
       "engine": "semantic",
       "rubric": "Verify authored PR diffs stay <= 400 changed lines (warn) and <= 1,000 changed lines (hard ceiling) excluding lockfiles, generated build outputs, and test baselines, or carry an explicit chore:large-diff-approved justification.",
       "why": "Oversized PRs degrade line-by-line review fidelity, increase rubber-stamping risk, and enlarge rollback blast radius.",
-      "fixSuggestion": "Slice multi-concern changes into small atomic PRs (1 sub-issue per PR) or document an explicit chore:large-diff-approved justification for indivisible mechanical migrations."
+      "fixSuggestion": "Slice multi-concern changes into small atomic PRs (1 sub-issue per PR) or document an explicit chore:large-diff-approved justification for indivisible mechanical migrations.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-pr-diff-budget"
     },
     {
       "id": "RFC-001-CHANGESET-HUMAN-READABILITY",
@@ -1251,7 +1267,8 @@
       "engine": "semantic",
       "rubric": "Verify every changeset prioritizes human comprehension: (1) no hand-minified single-line CSS/HTML/JSON walls inside authored .ts source files (rely on build-time compiler/bundler minification instead); (2) PR descriptions and .changeset/*.md entries lead with a plain-English 'What Changed & Why It Matters' summary before internal ticket or rule IDs; (3) pure formatting or rename churn is separated from behavioral logic where practical; and (4) diffs are sliced around one coherent mental model.",
       "why": "Small line counts achieved via hand-minified strings, mixed formatting churn, or jargon-first PR headers degrade human review accuracy and hide subtle regressions.",
-      "fixSuggestion": "Format CSS/HTML/JSON across readable lines in source files, lead PR bodies and .changeset notes with plain-English What Changed & Why, isolate formatting passes, and split multi-concern diffs cleanly."
+      "fixSuggestion": "Format CSS/HTML/JSON across readable lines in source files, lead PR bodies and .changeset notes with plain-English What Changed & Why, isolate formatting passes, and split multi-concern diffs cleanly.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-changeset-human-readability"
     },
     {
       "id": "RFC-001-LOSSLESS-MODULAR-DECOMPOSITION",
@@ -1276,7 +1293,8 @@
       "engine": "semantic",
       "rubric": "Anti-Goodhart clause on all size limits: verify authors and AI agents do not truncate explanations, delete examples/baselines/caveats, compress prose into cryptic shorthand, or strip JSDoc/type clarity to fit within 2,500/5,000-word, 150/250-LOC, or 400/1,000-line budgets; instead break out cohesive, cross-linked spoke docs, barrel-exported sub-modules, or stacked atomic PRs that preserve 100% of semantic meaning.",
       "why": "Gaming size budgets by deleting semantic nuance destroys pedagogical clarity and maintainability (Goodhart's Law), whereas modular hub-and-spoke splits preserve both comprehension and full fidelity.",
-      "fixSuggestion": "Restore full semantic detail and extract deep reference sections or cohesive logic into separate cross-linked files (docs/<topic>.md or barrel-exported sub-modules)."
+      "fixSuggestion": "Restore full semantic detail and extract deep reference sections or cohesive logic into separate cross-linked files (docs/<topic>.md or barrel-exported sub-modules).",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-lossless-modular-decomposition"
     },
     {
       "id": "RFC-004-SHARED-DEPENDENCY-FANOUT",
@@ -1592,7 +1610,8 @@
       "engine": "semantic",
       "rubric": "Verify the single active delivery:* label is treated as the single source of truth and every linked/configured ProjectV2 Status column mirrors it (delivery:in-progress↔In Progress, delivery:merged-pending-prod↔Merged (Pending Prod), delivery:verification-failed↔Verification Failed, delivery:remediating↔Remediating, delivery:live-verified↔Live Verified; open unlabeled↔Backlog; closed legacy unlabeled normalized to delivery:live-verified; non-terminal states remain open and live-verified closes). Verify a configurable reconcile-ticket-status/ticketSync.projectBoard mechanism reconciles labels, issue state, and board Status after transitions and on schedule with flags > GOV_PROJECT_IDS/GOV_PROJECT_OWNERS env > config > defaults precedence and parityMode enforce failing unresolved drift; verify no hand-edited board Status, no fabricated delivery:live-verified, no new labels/states/boards, and conflicts fail safe.",
       "why": "Board Status columns and delivery labels drifted silently across personal and organization boards (56 mismatched rows on 2026-12-25): delivery:live-verified tickets showed In Progress, closed verified tickets sat in Backlog, and closed legacy tickets lacked labels—making the canonical FSM projection untrustworthy.",
-      "fixSuggestion": "Run reconcile-ticket-status with configured projectIds/ownerLogins/statusMapping after delivery transitions and on a scheduled/mutating or dry-run enforce workflow; keep delivery:* labels canonical, never fabricate live-verified, and fail safe on conflicting labels."
+      "fixSuggestion": "Run reconcile-ticket-status with configured projectIds/ownerLogins/statusMapping after delivery transitions and on a scheduled/mutating or dry-run enforce workflow; keep delivery:* labels canonical, never fabricate live-verified, and fail safe on conflicting labels.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-delivery-board-status-parity"
     },
     {
       "id": "RFC-001-PRIORITY-SCORE-DEFAULT-ORDER",
@@ -1616,7 +1635,8 @@
       "engine": "semantic",
       "rubric": "Verify configured project boards maintain a computed Priority Score NUMBER field equal to round(ROI / effort-days, decimals) with canonical defaults (fieldName Priority Score, ROI/Effort Points, legacy Score rename, 2 decimals, enforce mode) via configurable reconcile-priority-score/ticketSync.priorityScore without fabricating missing or invalid ROI/Effort inputs. Verify default unblocked backlog order is Priority Score desc with deterministic ties (ROI desc, effort asc, repo, issue number) and default Rank alignment, while other metrics (risk/security, urgency/customer impact, dependencies/blockers, strategy/roadmap, learning, deadlines/capacity) MAY and are encouraged to override whenever better fit with rationale recorded on the ticket/board; rank drift vs score is advisory. Verify no new boards/labels/delivery states/merge gates are added, missing metadata is reported instead of guessed, closed historical scores with unavailable effort are preserved, and Projects v2 formula-field absence is handled by governance-maintained numbers.",
       "why": "Boards drifted between hand-maintained Score values and missing score fields on sibling boards, with no explicit default ordering or permission for context-fit overrides; agents and humans could not justify priority order or trust missing/fabricated metrics.",
-      "fixSuggestion": "Configure ticketSync.priorityScore and run reconcile-priority-score after estimates/ROI changes and on schedule with dry-run/enforce reporting; align default Ranks to Priority Score order, document any intentional alternative-metric override rationale on the ticket/board, and never invent ROI/effort or fabricate scores."
+      "fixSuggestion": "Configure ticketSync.priorityScore and run reconcile-priority-score after estimates/ROI changes and on schedule with dry-run/enforce reporting; align default Ranks to Priority Score order, document any intentional alternative-metric override rationale on the ticket/board, and never invent ROI/effort or fabricate scores.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-priority-score-default-order"
     },
     {
       "id": "RFC-004-PLAN-TICKET-GATE",
@@ -1733,7 +1753,8 @@
       "implementedBy": "@build-once-spa/governance (ticket-create-validate / reusable-ticket-sync.yml)",
       "rubric": "Verify configurable Composite Blast-Radius Ladder & PR-Budget Calibration Contract (#435): (1) Task / Bug baseline <= 3 effort points (S / M, ~<= 1 engineering day), 1-2 repos, <= 8 acceptance criteria (ACs); (2) Story promotion trigger (type:story): effortPoints > 3 (L / 5 pts) OR repos >= 3 OR acceptanceCriteria >= 9 -> emit TASK_EXCEEDS_SOFT_CAP advisory recommending decomposition into <= 3 pt atomic tasks; (3) Epic promotion trigger (type:epic): effortPoints > 5 (XL / 8+ pts) OR repos >= 5 OR phases >= 2 -> emit TASK_SHOULD_BE_EPIC advisory recommending Story/sub-issue decomposition; (4) PR-Budget Calibration Loop: flag TASK_SIZING_CALIBRATION_DRIFT when rolling 30-day type:task merged PRs exceeding 750 LOC or requiring chore:large-diff-approved exceed 20%; (5) Goodhart & Anti-Ceremony Guardrails: warn-first by default (never a hard merge-blocking CI gate), ## Indivisible Rationale (reason, owner, review/expiry) exemption, and agents may propose breakdowns but MUST NOT auto-split, close, or retitle existing tickets without explicit human approval. Implemented via @build-once-spa/governance ticket-create-validate / reusable-ticket-sync.yml.",
       "why": "Single-axis 1-day task estimates let multi-repo or high-AC issues slip into oversized PRs while lacking a feedback loop when type:task PRs repeatedly exceed the 750-LOC PR budget.",
-      "fixSuggestion": "Keep Task/Bug tickets <= 3 effort points (S/M), 1-2 repos, and <= 8 ACs; split Story-scope (TASK_EXCEEDS_SOFT_CAP) or Epic-scope (TASK_SHOULD_BE_EPIC) items, investigate TASK_SIZING_CALIBRATION_DRIFT (>20% rolling 30d type:task PRs >750 LOC or chore:large-diff-approved), or document ## Indivisible Rationale (reason, owner, review/expiry); run warn-first via @build-once-spa/governance ticket-create-validate / reusable-ticket-sync.yml."
+      "fixSuggestion": "Keep Task/Bug tickets <= 3 effort points (S/M), 1-2 repos, and <= 8 ACs; split Story-scope (TASK_EXCEEDS_SOFT_CAP) or Epic-scope (TASK_SHOULD_BE_EPIC) items, investigate TASK_SIZING_CALIBRATION_DRIFT (>20% rolling 30d type:task PRs >750 LOC or chore:large-diff-approved), or document ## Indivisible Rationale (reason, owner, review/expiry); run warn-first via @build-once-spa/governance ticket-create-validate / reusable-ticket-sync.yml.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-atomic-task-effort-cap"
     },
     {
       "id": "RFC-001-WORKFLOW-STAGE-DAG",
@@ -1756,7 +1777,8 @@
       "engine": "ast",
       "astRule": "workflow-stage-dag",
       "why": "Multi-step workflows relying on convention, UI ordering, or provider defaults let expensive or side-effecting stages run before prerequisite correctness gates pass and deploy/preview/publish/mutate after failures (evidence: parallel PR gate jobs, deploy workflows bypassing typecheck/lint/test, preview/deploy races, post-deploy continue-on-error).",
-      "fixSuggestion": "Express stage dependencies with native needs/stages/requires/depends_on or fail-fast awaited orchestration; gate build/test/deploy/post-deploy/downstream edges in order; remove continue-on-error/if: always()/allow_failure advancement from correctness paths (keep only labeled cleanup/rollback/report branches that still fail the run); combine or chain preview/deploy workflows behind successful gates; preserve parallel independent checks and artifact reuse; scope fast paths and approvals explicitly."
+      "fixSuggestion": "Express stage dependencies with native needs/stages/requires/depends_on or fail-fast awaited orchestration; gate build/test/deploy/post-deploy/downstream edges in order; remove continue-on-error/if: always()/allow_failure advancement from correctness paths (keep only labeled cleanup/rollback/report branches that still fail the run); combine or chain preview/deploy workflows behind successful gates; preserve parallel independent checks and artifact reuse; scope fast paths and approvals explicitly.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-workflow-stage-dag"
     },
     {
       "id": "RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES",
@@ -1870,7 +1892,8 @@
       "engine": "ast",
       "astRule": "sibling-paths",
       "why": "Hardcoded sibling-repo paths work only on one developer checkout and fail immediately in CI runners or other machines while bypassing published package contracts.",
-      "fixSuggestion": "Replace ../<sibling>/... or workstation paths with declared package dependencies and package-resolved CLI invocations (`npx <cli>` / config paths), or document explicit local-only scripts in `lint.siblingPaths.allowedFiles`."
+      "fixSuggestion": "Replace ../<sibling>/... or workstation paths with declared package dependencies and package-resolved CLI invocations (`npx <cli>` / config paths), or document explicit local-only scripts in `lint.siblingPaths.allowedFiles`.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-no-sibling-repo-paths"
     },
     {
       "id": "RFC-004-CLEAN-ROOM-INVARIANT-VERIFICATION",
@@ -1912,7 +1935,8 @@
       "engine": "ast",
       "astRule": "directory-landing-readme",
       "why": "User-browsable documentation and hub directories such as docs/post-mortems/ and the docs quadrants lacked concise landing indexes for visitors opening those folders.",
-      "fixSuggestion": "Add a concise landing README.md (purpose, contents index with relative links, brief use/contribute guidance, Where to Go Next where appropriate) to applicable documentation/hub and curated collection directories; exempt generated, leaf-asset, archive, test/fixture, helper, empty, and trivial one-file folders already covered by a parent hub."
+      "fixSuggestion": "Add a concise landing README.md (purpose, contents index with relative links, brief use/contribute guidance, Where to Go Next where appropriate) to applicable documentation/hub and curated collection directories; exempt generated, leaf-asset, archive, test/fixture, helper, empty, and trivial one-file folders already covered by a parent hub.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-directory-landing-readme"
     },
     {
       "id": "RFC-001-LIVING-PACKAGE-DOCS-SYNC",
@@ -1935,7 +1959,8 @@
       "engine": "ast",
       "astRule": "living-package-docs-sync",
       "why": "Package READMEs drifted behind newly shipped exports and renamed symbols, confusing human and AI consumers.",
-      "fixSuggestion": "Update affected README/DEMO symbol tables and links in the same PR as public API or subpath changes."
+      "fixSuggestion": "Update affected README/DEMO symbol tables and links in the same PR as public API or subpath changes.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-living-package-docs-sync"
     },
     {
       "id": "RFC-001-RUNTIME-VERSION-FLOOR-AND-LATEST",
@@ -1956,7 +1981,8 @@
       "engine": "ast",
       "astRule": "runtime-version-floor",
       "why": "Repositories drifted between undeclared runtime expectations and inconsistent Node/dependency pins without documented exceptions.",
-      "fixSuggestion": "Keep .nvmrc and package.json#engines aligned and document any legacy/constrained target pins with owner and review cadence."
+      "fixSuggestion": "Keep .nvmrc and package.json#engines aligned and document any legacy/constrained target pins with owner and review cadence.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-runtime-version-floor-and-latest"
     },
     {
       "id": "RFC-006-PARALLEL-INDEPENDENT-EXECUTION",
@@ -2096,7 +2122,8 @@
       "engine": "ast",
       "astRule": "colocated-unit-tests",
       "why": "Co-locating Tier 1 unit tests next to the modules they test keeps module ownership clear and top-level `tests/` focused on integration/E2E.",
-      "fixSuggestion": "Move unit test files from `tests/` into `<module>/__tests__/*.test.ts`."
+      "fixSuggestion": "Move unit test files from `tests/` into `<module>/__tests__/*.test.ts`.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-colocated-unit-tests"
     },
     {
       "id": "RFC-005-NO-INLINE-STYLES",
@@ -2159,7 +2186,8 @@
       "engine": "ast",
       "astRule": "domain-type-modules",
       "why": "Scattering interfaces across implementation files or inventing ad-hoc `*Types.ts` names causes circular imports and inconsistent module discovery, while empty mandatory `types.ts` files add boilerplate.",
-      "fixSuggestion": "Consolidate shared folder contracts into a pure leaf-only `<folder>/types.ts` (or `<folder>/types/` above 150 LOC), re-export via `<folder>/index.ts`, and retire ad-hoc `*Types.ts` filenames."
+      "fixSuggestion": "Consolidate shared folder contracts into a pure leaf-only `<folder>/types.ts` (or `<folder>/types/` above 150 LOC), re-export via `<folder>/index.ts`, and retire ad-hoc `*Types.ts` filenames.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-domain-type-modules"
     },
     {
       "id": "RFC-001-GRANULAR-COLOCATED-UNIT-TESTS",
@@ -2186,7 +2214,8 @@
       "engine": "ast",
       "astRule": "granular-colocated-unit-tests",
       "why": "Leaving behavioral source modules without a mirrored `<dir>/__tests__/<module>.test.ts` file hides missing unit test coverage while top-level `tests/` alone obscures per-module ownership.",
-      "fixSuggestion": "Add a behavioral `<dir>/__tests__/<module>.test.ts` unit test for every non-exempt module under `sourceRoots` (deterministic exemptions: `index.ts`, `types.ts`, `types/*.ts`, `*.d.ts`, `main.ts`, pure static `*Data.ts`/`*Styles.ts` catalogs with zero functions/classes, plus `allowedFiles`/`allowedDirs`)."
+      "fixSuggestion": "Add a behavioral `<dir>/__tests__/<module>.test.ts` unit test for every non-exempt module under `sourceRoots` (deterministic exemptions: `index.ts`, `types.ts`, `types/*.ts`, `*.d.ts`, `main.ts`, pure static `*Data.ts`/`*Styles.ts` catalogs with zero functions/classes, plus `allowedFiles`/`allowedDirs`).",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-granular-colocated-unit-tests"
     },
     {
       "id": "RFC-001-COVERAGE-SCOPE-COMPLETENESS",
@@ -2206,7 +2235,8 @@
       "engine": "ast",
       "astRule": "coverage-scope-completeness",
       "why": "Omitting active non-CLI directories from `coverage.includes` lets whole modules drop to 0% test coverage while global coverage thresholds still report green.",
-      "fixSuggestion": "Include every active non-CLI source root under `sourceRoots` in `coverage.includes` so omitted directories fail closed unless explicitly documented."
+      "fixSuggestion": "Include every active non-CLI source root under `sourceRoots` in `coverage.includes` so omitted directories fail closed unless explicitly documented.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-coverage-scope-completeness"
     },
     {
       "id": "RFC-001-SUBPATH-ABSOLUTE-IMPORTS",
@@ -2234,7 +2264,8 @@
       "engine": "ast",
       "astRule": "subpath-absolute-imports",
       "why": "Deep `../../` relative traversals couple modules to brittle directory nesting, while compiler-only `tsconfig.json` `paths`/`baseUrl` aliases are not rewritten in emitted `dist/` or Node native type-stripping and break `dist-legacy/` browser/npm consumers.",
-      "fixSuggestion": "Allow `./` and single-level `../` (`maxRelativeDepth: 1`); replace `../../` or deeper parent traversals with Node `package.json` `\"imports\"` (`#<layer>/...`) or `@scope/pkg`, remove `tsconfig.json` `paths`/`baseUrl`, and verify `dist-legacy/` browser/npm compatibility."
+      "fixSuggestion": "Allow `./` and single-level `../` (`maxRelativeDepth: 1`); replace `../../` or deeper parent traversals with Node `package.json` `\"imports\"` (`#<layer>/...`) or `@scope/pkg`, remove `tsconfig.json` `paths`/`baseUrl`, and verify `dist-legacy/` browser/npm compatibility.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-subpath-absolute-imports"
     },
     {
       "id": "RFC-001-ASSIGN-AT-WORK-START",
@@ -2259,7 +2290,8 @@
       "engine": "ast",
       "astRule": "assign-at-work-start",
       "why": "Auto-assigning backlog issues or issue templates on creation creates phantom ownership over unstarted work, while overwriting existing assignees causes multi-agent collisions.",
-      "fixSuggestion": "Leave created tickets and issue templates unassigned unless explicitly requested, assign/claim at implementation start, and never overwrite an existing assignee."
+      "fixSuggestion": "Leave created tickets and issue templates unassigned unless explicitly requested, assign/claim at implementation start, and never overwrite an existing assignee.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-assign-at-work-start"
     },
     {
       "id": "RFC-001-SPA-SRC-TOPOLOGY",
@@ -2283,7 +2315,8 @@
       "engine": "ast",
       "astRule": "spa-src-topology",
       "why": "Browser SPAs without one closed src/ topology scatter entry, binders, renderers, styles, and domain code across competing root directories and ad-hoc files, forcing contributors to guess placement and breaking change locality.",
-      "fixSuggestion": "For opted-in SPA roots, keep only app/, routes/, features/, components/, shared/ (+ optional assets/, __tests__/, __fixtures__/) and root index.ts + main.ts, require per-route/per-feature index.ts barrels, or configure documented allowedRootDirs/allowedRootFiles/rfc-allow exceptions with a linked sunset issue (mode off -> audit -> enforce)."
+      "fixSuggestion": "For opted-in SPA roots, keep only app/, routes/, features/, components/, shared/ (+ optional assets/, __tests__/, __fixtures__/) and root index.ts + main.ts, require per-route/per-feature index.ts barrels, or configure documented allowedRootDirs/allowedRootFiles/rfc-allow exceptions with a linked sunset issue (mode off -> audit -> enforce).",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-spa-src-topology"
     },
     {
       "id": "RFC-001-SPA-LAYER-BOUNDARIES",
@@ -2308,7 +2341,8 @@
       "engine": "ast",
       "astRule": "spa-layer-boundaries",
       "why": "Upward layer imports, route-to-route imports, cross-feature deep imports, and shared-kernel dependencies on higher layers create cycles and accidental coupling that defeat feature-first change locality.",
-      "fixSuggestion": "Import only downward (app -> routes -> features -> components -> shared), compose cross-feature behavior in routes/ or app/, import other features only via features/<domain>/index.ts, keep shared/ external-only, keep main.ts -> app/ and index.ts re-exports only, and route exceptions through documented review."
+      "fixSuggestion": "Import only downward (app -> routes -> features -> components -> shared), compose cross-feature behavior in routes/ or app/, import other features only via features/<domain>/index.ts, keep shared/ external-only, keep main.ts -> app/ and index.ts re-exports only, and route exceptions through documented review.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-spa-layer-boundaries"
     },
     {
       "id": "RFC-004-VERBOSITY-HIGH-DEFAULT",
@@ -2354,7 +2388,8 @@
       "engine": "ast",
       "astRule": "granular-subpath-imports",
       "why": "Root-barrel imports, wildcard namespace imports (`import * as ns`), wildcard re-exports (`export *` / `export type *` on both local `./`/`../`/`#` barrels and external packages), runtime imports of type-only contracts, and intra-slice self-barrel imports (`./index.ts`) cause >20 KB gzip bundle bloat, silent public API leakage, symbol collisions, transitive compiler graph bloat, and circular initialization pressure.",
-      "fixSuggestion": "Import from the narrowest declared `package.json` `exports` subpath (`prefer-subpath-import`), replace `import * as ns` and all `export * from '...'` / `export type * from '...'` re-exports (both local `./`/`../`/`#` barrels and external packages) with explicit named `export { ... }` / `export type { ... }` declarations (`no-namespace-import` / `no-wildcard-reexport`, honoring import allowlists like `node:*` and `typescript`), enforce `import type` for type-only symbols (`strict-type-only-imports`), and import direct sibling files (`./foo.ts`) intra-slice while preserving `features/<name>/index.ts` barrels for cross-feature boundaries (`no-self-barrel-import`)."
+      "fixSuggestion": "Import from the narrowest declared `package.json` `exports` subpath (`prefer-subpath-import`), replace `import * as ns` and all `export * from '...'` / `export type * from '...'` re-exports (both local `./`/`../`/`#` barrels and external packages) with explicit named `export { ... }` / `export type { ... }` declarations (`no-namespace-import` / `no-wildcard-reexport`, honoring import allowlists like `node:*` and `typescript`), enforce `import type` for type-only symbols (`strict-type-only-imports`), and import direct sibling files (`./foo.ts`) intra-slice while preserving `features/<name>/index.ts` barrels for cross-feature boundaries (`no-self-barrel-import`).",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-granular-subpath-imports"
     },
     {
       "id": "RFC-001-NO-INTERNAL-BARRELS",
@@ -2418,7 +2453,8 @@
       "engine": "ast",
       "astRule": "clean-npm-tarball",
       "why": "Including raw src/ in files leaks unit tests, __fixtures__, internal helpers, and ~40%+ dead payload into published npm tarballs.",
-      "fixSuggestion": "Remove raw src/ from non-private files arrays, add negative !dist/** exclusions for tests/fixtures/maps, strip dev conditions during publish staging, and verify npm pack --dry-run --json."
+      "fixSuggestion": "Remove raw src/ from non-private files arrays, add negative !dist/** exclusions for tests/fixtures/maps, strip dev conditions during publish staging, and verify npm pack --dry-run --json.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-clean-npm-tarball"
     },
     {
       "id": "RFC-001-NO-UNNECESSARY-JS-FILES",
@@ -2467,7 +2503,8 @@
       "engine": "ast",
       "astRule": "prefer-arrow-functions",
       "why": "Standard function declarations/expressions bind `this` dynamically at call sites, carry implicit `arguments`, and hoist out of source order.",
-      "fixSuggestion": "Use `const fn = (...) => ...` for pure functions and callbacks; preserve standard syntax only for `allowedCases` (classMethods, generators, overloads, assertsPredicates, explicitThisParam, legacyCompatGlobs) under `lint.functions.strictness`."
+      "fixSuggestion": "Use `const fn = (...) => ...` for pure functions and callbacks; preserve standard syntax only for `allowedCases` (classMethods, generators, overloads, assertsPredicates, explicitThisParam, legacyCompatGlobs) under `lint.functions.strictness`.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-prefer-arrow-functions"
     },
     {
       "id": "RFC-001-DETERMINISTIC-MODULE-PLACEMENT",
@@ -2495,7 +2532,8 @@
       "engine": "ast",
       "astRule": "deterministic-module-placement",
       "why": "Placing dev-test-ci or build-time modules inside prod-runtime packages or mixing incompatible runtime environment contracts bloats production bundles and causes runtime import failures.",
-      "fixSuggestion": "Classify modules by lifecycle partition (prod-runtime | build-time | dev-test-ci), runtime contract (isomorphic-pure | browser-dom | node-cli | cloud-iac), DAG LCA reach, and minimal dependency hull before placing them."
+      "fixSuggestion": "Classify modules by lifecycle partition (prod-runtime | build-time | dev-test-ci), runtime contract (isomorphic-pure | browser-dom | node-cli | cloud-iac), DAG LCA reach, and minimal dependency hull before placing them.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-deterministic-module-placement"
     },
     {
       "id": "RFC-001-PLACEMENT-COHESION",
@@ -2522,7 +2560,8 @@
       "engine": "graph",
       "graphRule": "placement-cohesion",
       "why": "Zero-edge disconnected island modules inside runtime packages indicate misplaced utilities that add dead bundle weight and obscure package cohesion.",
-      "fixSuggestion": "Relocate 0-edge disconnected islands to the lowest topological wave or upstream package matching their dependency hull and consumer reach, keeping prod bundle size ceilings intact."
+      "fixSuggestion": "Relocate 0-edge disconnected islands to the lowest topological wave or upstream package matching their dependency hull and consumer reach, keeping prod bundle size ceilings intact.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-placement-cohesion"
     },
     {
       "id": "RFC-001-NO-GENERIC-BUCKETS",
@@ -2616,7 +2655,8 @@
       "implementedBy": "@build-once-spa/governance (rfc-score / check-changeset)",
       "rubric": "Verify 3-Class Package Engine Matrix & 6 selection factors (RFC-001 §4.9): (a) separate published consumer `engines` from repo dev/CI toolchain (`devEngines` + `.nvmrc`); (b) forbid hard upper bounds on pure-JS/TS packages; (c) align Node floors to active/maintenance even-numbered LTS releases and forbid odd-major floors (`21`/`23`/`25`); (d) raise floors only to eliminate polyfills or require native APIs (`fetch`/`WebStreams`, `require(esm)`, native `.ts` execution) — not V8 speed; (e) test every declared `engines.node` minimum floor in CI (untested floor = broken contract); (f) enforce ES target, `browserslist`, and zero `node:*` imports in Class A browser/edge/TV runtime packages.",
       "why": "Conflating published runtime `engines` with repo `devEngines`, pinning odd-major Node floors, skipping CI floor tests, or leaking `node:*` imports into browser/edge packages breaks downstream installs and runtime compatibility.",
-      "fixSuggestion": "Classify each package as Class A (Browser/Edge/Isomorphic), Class B (Node CLI/Plugin/Server), or Class C (Private App/Root); separate `engines` from `devEngines` + `.nvmrc`, use tested even-LTS floors, ban `node:*` in Class A, and justify floor bumps via native APIs or polyfill removal."
+      "fixSuggestion": "Classify each package as Class A (Browser/Edge/Isomorphic), Class B (Node CLI/Plugin/Server), or Class C (Private App/Root); separate `engines` from `devEngines` + `.nvmrc`, use tested even-LTS floors, ban `node:*` in Class A, and justify floor bumps via native APIs or polyfill removal.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-runtime-engine-hygiene"
     },
     {
       "id": "RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND",
@@ -2637,7 +2677,8 @@
       "engine": "ast",
       "astRule": "no-pure-js-engine-upper-bound",
       "why": "Declaring hard upper bounds (`<23`, `<=22`, `22.x`, `^22`) in `engines.node` on pure-JS/TS packages breaks downstream installs whenever consumers upgrade to newer Node LTS releases.",
-      "fixSuggestion": "Use open lower-bound semver ranges (`>=20.0.0`, `>=22.18.0`) in `engines.node` for pure-JS/TS packages, reserving hard upper bounds strictly for packages with native C++/ABI `gypfile` addons (`binding.gyp`)."
+      "fixSuggestion": "Use open lower-bound semver ranges (`>=20.0.0`, `>=22.18.0`) in `engines.node` for pure-JS/TS packages, reserving hard upper bounds strictly for packages with native C++/ABI `gypfile` addons (`binding.gyp`).",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-no-pure-js-engine-upper-bound"
     },
     {
       "id": "RFC-001-BUG-REGRESSION-TEST",
@@ -2653,7 +2694,8 @@
       "engine": "semantic",
       "rubric": "Verify that bug-fix tickets and PRs include an explicit Acceptance Criterion for at least one automated regression test guarding against the exact reported failure mode (unit, integration/wire, or headless-browser E2E at the layer where the bug occurred), that the test was verified to fail on the unpatched build and pass after the patch (or records an explicit infeasibility rationale and compensating verification when deterministic pre-patch reproduction is not possible), and that it is not satisfied via vacuous mocks or layout-only checks.",
       "why": "Fixing a bug without adding a regression test verified to fail before the patch leaves the exact defect class exposed to silent re-introduction in future refactors.",
-      "fixSuggestion": "Add an explicit regression-test Acceptance Criterion to the bug ticket, verify the new test fails on the unpatched build and passes after the fix (or document why deterministic pre-patch reproduction is infeasible with compensating checks)."
+      "fixSuggestion": "Add an explicit regression-test Acceptance Criterion to the bug ticket, verify the new test fails on the unpatched build and passes after the fix (or document why deterministic pre-patch reproduction is infeasible with compensating checks).",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-bug-regression-test"
     },
     {
       "id": "RFC-001-SHARED-CORE-HARNESS-FIRST",
@@ -2669,7 +2711,8 @@
       "engine": "semantic",
       "rubric": "Verify that reusable multi-consumer capabilities are authored in a consumer-agnostic shared core (zero concrete consumer imports), exercised in an isolated reference harness as a decoupling litmus test and fast flake-free verification layer before downstream release, and fanned out topologically via versioned releases and thin adapters (respecting the Rule-of-Two single-consumer carve-out, zero harness leakage into production bundles, and time-boxed exploration escape hatch).",
       "why": "Building reusable capabilities directly inside a downstream app couples shared contracts to app-specific routing/state and pushes integration coverage onto slow, flaky full-app test suites, while shipping shared libraries without an isolated harness hides boundary leaks until consumer release.",
-      "fixSuggestion": "Extract the reusable contract into a consumer-agnostic shared core, prove it inside an isolated reference harness without consumer imports or harness leakage into production bundles, then release and wire thin consumer adapters topologically."
+      "fixSuggestion": "Extract the reusable contract into a consumer-agnostic shared core, prove it inside an isolated reference harness without consumer imports or harness leakage into production bundles, then release and wire thin consumer adapters topologically.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-shared-core-harness-first"
     },
     {
       "id": "RFC-001-NO-REFLECT-ANY-ESCAPE",
@@ -2753,7 +2796,8 @@
       ],
       "engine": "hybrid",
       "why": "Plain-JS mocks of WebIDL properties like ShadowRoot.adoptedStyleSheets pass unit tests while throwing TypeError in real Chromium when CSSStyleSheet instances are required.",
-      "fixSuggestion": "Pair unit tests touching WebIDL host objects with a headless Chromium smoke gate asserting zero pageerror/console.error events and genuine CSSStyleSheet instances."
+      "fixSuggestion": "Pair unit tests touching WebIDL host objects with a headless Chromium smoke gate asserting zero pageerror/console.error events and genuine CSSStyleSheet instances.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-real-api-test-fidelity"
     },
     {
       "id": "RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE",
@@ -2773,7 +2817,8 @@
       "engine": "ast",
       "astRule": "workspace-dep-and-dir-hygiene",
       "why": "Undeclared workspace imports succeed only via monorepo hoisting and break isolated package installs, while package.json-less ghost directories pollute workspace globs and governance scans.",
-      "fixSuggestion": "Declare every imported @scope/pkg in the package's package.json (dependencies/peerDependencies for src, devDependencies for tests) and remove stale package.json-less directories under packages/."
+      "fixSuggestion": "Declare every imported @scope/pkg in the package's package.json (dependencies/peerDependencies for src, devDependencies for tests) and remove stale package.json-less directories under packages/.",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-workspace-dep-and-dir-hygiene"
     },
     {
       "id": "RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS",
