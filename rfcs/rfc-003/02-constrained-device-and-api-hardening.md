@@ -2,7 +2,7 @@
 
 # RFC-003 / 02: Constrained-Device & Client API Hardening
 
-**Sections 2.6 & 2.8 — Standardized client-side DI API consumption, session hygiene, OpenAPI 3.1 parity, and all 16 Smart TV / WebView / DRM / telemetry hardware-certification hardening invariants.**
+**Sections 2.6 & 2.8 — Standardized client-side DI API consumption, session hygiene, OpenAPI 3.1 parity, and all 17 Smart TV / WebView / DRM / telemetry / SSAI hardware-certification hardening invariants.**
 
 ![RFC-003 v1.7](https://img.shields.io/badge/RFC--003-v1.7%20Active-0ea5e9.svg)
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
@@ -43,7 +43,7 @@ Web applications that pass desktop Chromium CI routinely fail real Smart TV devi
 
 > **Where *Not* to Adopt (Explicit Trade-Off):** Purely server-rendered internal admin tools or desktop-only CLIs that never ship to Smart TV stores, mobile WebViews, or EME/MSE media surfaces do not need Tizen `avplay`, TV remote key registration, FairPlay cert rotation, or EME/MSE teardown wrappers—though the Safe Web Storage Boot Guard (#1) and Bounded QoE Telemetry Ring-Buffer Cap (#14) remain good defensive practices for any browser client.
 
-#### Sixteen Clean-Room Hardware-Proven Invariants
+#### Seventeen Clean-Room Hardware-Proven Invariants
 
 1. **Safe Web Storage Boot Guard (`MUST`):**
    All reads and writes to `localStorage` and `sessionStorage` **MUST** be wrapped in `try/catch` behind a write/delete canary probe (`setItem` + `removeItem`) that falls back transparently to a process-scoped in-memory `Map` when browser storage throws `SecurityError` or `QuotaExceededError`. *Plain-language why:* Private-browsing Safari, third-party iframes, and restricted Smart TV WebViews can throw synchronous exceptions the moment code touches `window.localStorage`, causing an unrecoverable white screen before the app boots.
@@ -52,7 +52,7 @@ Web applications that pass desktop Chromium CI routinely fail real Smart TV devi
 3. **Root-Back Exit Confirmation Contract (`MUST`):**
    Pressing the Back key (`10009` on Tizen, `461` on webOS, or `Escape` on 10-foot keyboard profiles) while on the application's root screen **MUST** open a focus-trapped Exit Confirmation modal with explicit **Confirm** (invoking the platform exit call, e.g., `tizen.application.getCurrentApplication().exit()` or `window.close()`) and **Cancel** (closing the dialog and restoring prior focus) actions. Applications **MUST NOT** exit silently on a single Back press or leave D-pad focus stranded outside the modal. *Plain-language why:* Both Samsung Tizen Seller Office and LG webOS Seller Lounge mandate an explicit exit confirmation dialog on the root screen and reject builds that terminate abruptly or trap focus.
 4. **App Visibility Suspend/Resume Lifecycle (`MUST`):**
-   Client runtimes **MUST** subscribe to W3C Page Visibility (`visibilitychange`) and `pagehide` events to pause active HTML5/MSE decoders, invoke native `webapis.avplay.suspend()` on hide and `webapis.avplay.restore()` on resume when running Samsung Tizen AVPlay, flush pending telemetry beacons (`navigator.sendBeacon` or bounded keepalive transport), and restore D-pad focus cleanly when returning from TV home menus, screensavers, or system overlays. *Plain-language why:* Leaving hardware audio/video decoders active when the user switches to a TV system menu violates OEM certification rules, leaks background audio, and frequently leaves focus lost upon return.
+   Client runtimes **MUST** subscribe to W3C Page Visibility (`visibilitychange`) and `pagehide` events to pause active HTML5/MSE decoders, invoke native `webapis.avplay.suspend()` on hide and `webapis.avplay.restore()` on resume when running Samsung Tizen AVPlay, flush pending telemetry beacons (`navigator.sendBeacon` or bounded keepalive transport), and restore D-pad focus cleanly when returning from TV home menus, screensavers, or system overlays. On `resume` after TV sleep or Instant-On suspend, live-stream drivers **MUST** fast-fail dead sockets and re-anchor to the live edge rather than restoring a stale pre-sleep `currentTimeMs`. *Plain-language why:* Leaving hardware audio/video decoders active when the user switches to a TV system menu violates OEM certification rules, leaks background audio, and frequently leaves focus lost upon return—while resuming a live stream at a pre-sleep `currentTimeMs` stalls on expired segments or dead TCP sockets.
 5. **Bounded EME/CDM Session Teardown (`MUST`):**
    Closing W3C EME `MediaKeySession` handles (`session.close()`) and detaching `video.setMediaKeys(null)` during stream exit or error cleanup **MUST** race each step against a bounded timeout (`<= 1500ms`) coordinated through `Promise.allSettled`. *Plain-language why:* Hardware TEE/CDM firmware on older Smart TVs can hang `session.close()` indefinitely during network or decoder faults; an unbounded `await` deadlocks navigation teardown and leaks finite hardware CDM slots until subsequent streams fail with `QuotaExceededError`.
 6. **Explicit Autoplay Policy Handling (`SHOULD` — Tier 2 Soft Heuristic):**
@@ -77,10 +77,12 @@ Web applications that pass desktop Chromium CI routinely fail real Smart TV devi
     MSE and `Shaka Player` / `hls.js` / `dash.js` configurations for constrained Smart TV profiles **SHOULD** enforce conservative low-memory `safeSeekOffset` and `manifest.retryParameters` bounds and emit structured `playback:quota-exceeded` and `playback:decode-error` signals to drive active buffer eviction or rendition step-down recovery. *Plain-language why:* Desktop MSE buffer defaults routinely exceed Smart TV hardware `SourceBuffer` quotas on high-bitrate streams; surfacing structured quota/decode signals lets the player evict back-buffer or step down bitrate instead of stalling fatally.
 16. **Screen Wake Lock During Active Playback (`SHOULD` — Tier 2 Soft Heuristic):**
     Long-form video playback **SHOULD** acquire W3C Screen Wake Lock (`navigator.wakeLock.request('screen')`) or Samsung Tizen native screen-saver suppression (`webapis.appcommon.setScreenSaver(SCREEN_SAVER_OFF)`), automatically re-acquire the lock whenever `visibilitychange` transitions back to `visible` during active playback, and release deterministically on `pause`, `ended`, or component unmount. *Plain-language why:* Without an active wake lock (and automatic re-acquisition after OS overlay dismissal), Smart TVs and mobile browsers dim or launch the system screensaver right in the middle of a movie or live event.
+17. **SSAI / Live Ad-State Reconciliation & Queued Lifecycle Transitions (`MUST`):**
+    Live and server-side ad-insertion (SSAI) players **MUST** reconcile ad overlay and countdown UI state continuously against manifest/timeline bounds (`#EXT-X-DATERANGE`, SCTE-35 cues, and bounded pod-duration sanity validation—never relying solely on an `adPodEnd` event to clear ad UI). Terminal or redirect channel lifecycle events (`stream:ended`, `channel:raid`) arriving during an active ad break **MUST** queue and re-resolve live channel state deterministically on pod exit. *Plain-language why:* Dropped `adPodEnd` events or clock drift leave viewers trapped behind stuck ad overlays, while firing `stream:ended` or `channel:raid` mid-pod either aborts the ad break prematurely or strands the player on a dead stream once the pod finishes.
 
 ---
 
 ## Where to Go Next
 
-- **Status:** You have completed **RFC-003 Chapter 02** (Client-Side API Hardening & 16 Smart TV/WebView Hardware-Certification Invariants).
+- **Status:** You have completed **RFC-003 Chapter 02** (Client-Side API Hardening & 17 Smart TV/WebView Hardware-Certification Invariants).
 - **Navigation:** [**← Back to RFC-003 Spine (Zero-Trust IAM & Verification Checklist)**](./README.md) &nbsp;·&nbsp; [**Next: RFC-004 — AI Governance →**](../rfc-004/README.md) &nbsp;·&nbsp; [**🏠 Back to Engineering RFC Hub →**](../../README.md)
