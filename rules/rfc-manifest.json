@@ -332,7 +332,8 @@
       "engine": "pattern",
       "pattern": "\"file:\\.\\./",
       "why": "Relative `file:../` links break standalone clean-checkout CI builds and mask tarball packaging bugs.",
-      "fixSuggestion": "Depend on a semver range (`^0.1.x`) published to `npmjs.org` or test locally via `NPM_REGISTRY_URL=http://127.0.0.1:4873` (Verdaccio)."
+      "fixSuggestion": "Depend on a semver range (`^0.1.x`) published to `npmjs.org` or test locally via `NPM_REGISTRY_URL=http://127.0.0.1:4873` (Verdaccio).",
+      "examplesRef": "examples/rfc-002.md#rfc-002-no-file-link-deps"
     },
     {
       "id": "RFC-003-NO-WILDCARD-IAM",
@@ -355,7 +356,8 @@
       "engine": "pattern",
       "pattern": "(?:actions|resources)\\s*:\\s*\\[\\s*['\"](?:\\*|[a-z0-9-]+:\\*)['\"]\\s*\\]",
       "why": "Wildcard IAM actions or resources violate least privilege and expand blast radius if a single Lambda or role is compromised.",
-      "fixSuggestion": "Enumerate exact IAM actions (e.g., `dynamodb:GetItem`, `kms:Sign`) and exact resource ARNs with `dynamodb:LeadingKeys` conditions."
+      "fixSuggestion": "Enumerate exact IAM actions (e.g., `dynamodb:GetItem`, `kms:Sign`) and exact resource ARNs with `dynamodb:LeadingKeys` conditions.",
+      "examplesRef": "examples/rfc-003.md#rfc-003-no-wildcard-iam"
     },
     {
       "id": "RFC-003-NO-RAW-FETCH-UI",
@@ -378,7 +380,8 @@
       "engine": "pattern",
       "pattern": "(?<![.\\w])fetch\\s*\\(",
       "why": "Raw `fetch()` calls in UI components bypass centralized auth headers, `AbortSignal` timeouts, `HttpApiError` normalization, and single-flight 401 refresh.",
-      "fixSuggestion": "Route network calls through an injected backend adapter or `createJsonHttpClient`."
+      "fixSuggestion": "Route network calls through an injected backend adapter or `createJsonHttpClient`.",
+      "examplesRef": "examples/rfc-003.md#rfc-003-no-raw-fetch-ui"
     },
     {
       "id": "RFC-003-ES2017-ERROR-CAUSE",
@@ -400,7 +403,8 @@
       "engine": "pattern",
       "pattern": "super\\s*\\([^;\\n]*\\{\\s*cause\\b",
       "why": "Legacy Smart TV engines (ES2017/ES2019) ignore the second `{ cause }` argument to `Error()`, silently dropping root-cause diagnostics.",
-      "fixSuggestion": "Call `super(message)` and explicitly assign `this.cause = options?.cause;`."
+      "fixSuggestion": "Call `super(message)` and explicitly assign `this.cause = options?.cause;`.",
+      "examplesRef": "examples/rfc-003.md#rfc-003-es2017-error-cause"
     },
     {
       "id": "RFC-001-NO-CYCLES",
@@ -697,7 +701,8 @@
       "engine": "semantic",
       "rubric": "Verify application, CLI, and CI delivery layers consume provider-agnostic capability contracts (StaticHostingAndCdnPort, EphemeralPreviewChannelPort, ObjectArtifactStoragePort, DnsAndTlsCertificatePort, CiFederatedIdentityPort) so AWS (S3+CloudFront/CodeArtifact), GCP (Firebase Hosting Spark $0 baseline + WIF), Microsoft Azure (Static Web Apps / Storage + Front Door + Entra ID OIDC), Cloudflare (Pages/R2), and GitHub Pages plug in as interchangeable thin adapters without single-vendor lock-in.",
       "why": "Coupling application and CLI contracts directly to one cloud vendor turns account restrictions or quota blocks into hard delivery outages.",
-      "fixSuggestion": "Route static hosting, preview channels, object storage, DNS/TLS, and keyless OIDC identity through portable capability interfaces backed by thin native provider adapters."
+      "fixSuggestion": "Route static hosting, preview channels, object storage, DNS/TLS, and keyless OIDC identity through portable capability interfaces backed by thin native provider adapters.",
+      "examplesRef": "examples/rfc-002.md#rfc-002-cloud-agnostic-boundary"
     },
     {
       "id": "RFC-003-PROVIDER-AGNOSTIC-SECURITY-PORTS",
@@ -720,7 +725,8 @@
       "engine": "semantic",
       "rubric": "Verify domain security services (device auth, OAuth 2.1 rotation, concurrency leases, partner vault, realtime WSS) depend exclusively on portable DocumentAndTtlKvStorePort, CryptographicKmsPort (split AsymmetricSigner vs EnvelopeCipher), SecretAndConfigVaultPort, and RealtimeWssPort interfaces while AWS (DynamoDB/KMS/Secrets Manager/API Gateway WebSockets), GCP (Firestore/Cloud KMS/Secret Manager/Cloud Run WSS), Microsoft Azure (Functions/Container Apps/Cosmos DB/Key Vault/Web PubSub WSS + Entra OIDC), and Cloudflare/Self-Hosted remain isolated in thin native adapters.",
       "why": "Hardcoding cloud SDK calls inside security domain logic blocks cloud portability and makes deterministic offline wire testing impossible.",
-      "fixSuggestion": "Inject DocumentAndTtlKvStorePort, CryptographicKmsPort, SecretAndConfigVaultPort, and RealtimeWssPort into domain services and isolate cloud SDKs in thin native adapters."
+      "fixSuggestion": "Inject DocumentAndTtlKvStorePort, CryptographicKmsPort, SecretAndConfigVaultPort, and RealtimeWssPort into domain services and isolate cloud SDKs in thin native adapters.",
+      "examplesRef": "examples/rfc-003.md#rfc-003-provider-agnostic-security-ports"
     },
     {
       "id": "RFC-003-DEVICE-LAB-STORAGE-AND-LIFECYCLE",
@@ -744,7 +750,8 @@
       "engine": "semantic",
       "rubric": "Verify that browser and Smart TV client code enforces RFC-003 Section 2.8 Tier 1 hardware-hardening invariants (1-5, 10, 17): (1) localStorage/sessionStorage access is wrapped in try/catch with a write/delete canary probe and in-memory fallback; (2) Samsung Tizen builds register hardware playback keys via tizen.tvinputdevice.registerKeyBatch and map Tizen 10009/10182/413 and webOS 461/413 while global D-pad handlers ignore event.isComposing and active text-editing controls (INPUT, TEXTAREA, SELECT, contentEditable); (3) root-screen Back opens a focus-trapped Exit Confirmation modal with explicit Confirm/Cancel actions rather than exiting silently; (4) visibilitychange/pagehide pause active decoders, call avplay.suspend()/restore() on Tizen, flush telemetry beacons, restore D-pad focus on resume, and live-stream drivers fast-fail dead sockets and re-anchor to the live edge on resume after TV sleep / Instant-On suspend rather than restoring a stale pre-sleep currentTimeMs; (5) EME MediaKeySession.close() and video.setMediaKeys(null) race against a <= 1500ms timeout via Promise.allSettled; (10) native player calls (avplay.stop()/close()) guard against INVALID_STATE exceptions and reset handle state on prepareAsync rejection; and (17) SSAI/live ad overlay/counter UI state reconciles continuously against manifest/timeline bounds (#EXT-X-DATERANGE/SCTE-35 + bounded sanity validation, never event-only adPodEnd) while terminal/redirect events (stream:ended, channel:raid) during an ad break queue and re-resolve live channel state on pod exit.",
       "why": "Unguarded Web Storage, unregistered TV remote media keys, silent root-Back exits, unpaused background decoders, stale pre-sleep live seek positions, hung EME/CDM teardown promises, unhandled native AVPlay INVALID_STATE transitions, and un-reconciled SSAI ad overlays or mid-pod stream:ended/channel:raid events cause white-screen crashes, dead-socket stalls, hardware DRM QuotaExceededError lockouts, stuck ad UI, and 1-2 week Samsung Seller Office / LG Seller Lounge certification rejections.",
-      "fixSuggestion": "Wrap Web Storage with a try/catch write/delete canary and in-memory fallback, register Tizen playback keys with IME/input guards, wire a focus-trapped root-Back Exit Confirmation modal, bind visibilitychange/pagehide decoder suspend + beacon flush + focus recovery + live-edge wake re-anchor, bound EME teardown with <= 1500ms Promise.allSettled timeouts, guard native avplay state transitions, reconcile SSAI ad UI continuously against #EXT-X-DATERANGE/SCTE-35 bounds, and queue stream:ended/channel:raid until pod exit."
+      "fixSuggestion": "Wrap Web Storage with a try/catch write/delete canary and in-memory fallback, register Tizen playback keys with IME/input guards, wire a focus-trapped root-Back Exit Confirmation modal, bind visibilitychange/pagehide decoder suspend + beacon flush + focus recovery + live-edge wake re-anchor, bound EME teardown with <= 1500ms Promise.allSettled timeouts, guard native avplay state transitions, reconcile SSAI ad UI continuously against #EXT-X-DATERANGE/SCTE-35 bounds, and queue stream:ended/channel:raid until pod exit.",
+      "examplesRef": "examples/rfc-003.md#rfc-003-device-lab-storage-and-lifecycle"
     },
     {
       "id": "RFC-003-DEVICE-LAB-MEMORY-AND-DRM",
@@ -768,7 +775,8 @@
       "engine": "semantic",
       "rubric": "Verify that streaming DRM, media teardown, and telemetry modules enforce RFC-003 Section 2.8 Tier 1 memory and DRM invariants (11, 13, 14): (11) FairPlay application certificates expire via a bounded TTL (default 6h) and expose explicit cache invalidation plus a single automatic refresh retry on 401/403/412 CKC failures; (13) media teardown routines (BaseElement.teardownMediaElements() and player drivers) disable all media.textTracks and remove attached cues before resetting src to eliminate Chromium 53-68 / WebKit cue heap leaks; and (14) QoE/beacon transports (createQoeBeaconTransport) enforce a hard maxQueueSize ring-buffer cap (default 500) dropping oldest records with droppedCount accounting during sustained offline outages.",
       "why": "Immortal FairPlay certificate caches brick playback across server rotations, uncleaned HTML5 TextTrack cues leak native memory in Chromium 53-68 and WebKit WebViews over long sessions, and unbounded offline QoE queues trigger OOM crashes on low-RAM Smart TVs.",
-      "fixSuggestion": "Bound FairPlay cert caching to a 6h TTL with explicit invalidation and single 401/403/412 retry, disable media.textTracks and remove cues during teardown before clearing src, and enforce a maxQueueSize (default 500) ring buffer with droppedCount accounting in createQoeBeaconTransport."
+      "fixSuggestion": "Bound FairPlay cert caching to a 6h TTL with explicit invalidation and single 401/403/412 retry, disable media.textTracks and remove cues during teardown before clearing src, and enforce a maxQueueSize (default 500) ring buffer with droppedCount accounting in createQoeBeaconTransport.",
+      "examplesRef": "examples/rfc-003.md#rfc-003-device-lab-memory-and-drm"
     },
     {
       "id": "RFC-003-DEVICE-LAB-MEDIA-AND-INPUT",
@@ -792,7 +800,8 @@
       "engine": "semantic",
       "rubric": "Verify that streaming playback, DRM diagnostics, and spatial-navigation code apply RFC-003 Section 2.8 Tier 2 hardware-hardening defaults (6-9, 12, 15, 16): (6) video.play() NotAllowedError rejections emit a structured autoplay-blocked signal or execute an explicit muted-autoplay retry rather than being silently swallowed; (7) MSE buffer gap-jump recovery enforces a per-window maximum jump cap paired with a hardware-decoder stall watchdog; (8) scrollIntoView options are guarded in try/catch with behavior:'smooth' disabled on constrained TV profiles and a deterministic recoverFocus() helper exposed for post-overlay focus recovery; (9) intro/outro MediaSegment auto-skip tracks skipped segment IDs per playback session so manual user rewinds are never trapped in an infinite skip loop; (12) DRM license exchanges compare HTTP Date headers against local epoch (|server - local| > 60s) and emit drm:clock-skew-detected; (15) MSE/Shaka low-memory profiles bound safeSeekOffset and manifest.retryParameters while emitting playback:quota-exceeded and playback:decode-error signals; and (16) long-form playback acquires W3C navigator.wakeLock (or Tizen webapis.appcommon.setScreenSaver), re-acquires on visibilitychange visible, and releases deterministically on pause/unmount.",
       "why": "Swallowed autoplay rejections, unbounded MSE seek-thrash or SourceBuffer QuotaExceededError stalls, undetected cold-boot NTP clock skew, mid-animation smooth-scroll focus drift, re-triggering intro auto-skips, and mid-movie screensaver interruptions degrade 10-foot playback reliability and trigger OEM QA failures.",
-      "fixSuggestion": "Handle NotAllowedError explicitly, cap MSE gap jumps with a stall watchdog, guard scrollIntoView with recoverFocus(), track skipped MediaSegment IDs per session, emit drm:clock-skew-detected when HTTP Date skew exceeds 60s, configure low-memory safeSeekOffset/manifest.retryParameters with structured quota/decode signals, and manage W3C/Tizen Screen Wake Lock across visibility transitions."
+      "fixSuggestion": "Handle NotAllowedError explicitly, cap MSE gap jumps with a stall watchdog, guard scrollIntoView with recoverFocus(), track skipped MediaSegment IDs per session, emit drm:clock-skew-detected when HTTP Date skew exceeds 60s, configure low-memory safeSeekOffset/manifest.retryParameters with structured quota/decode signals, and manage W3C/Tizen Screen Wake Lock across visibility transitions.",
+      "examplesRef": "examples/rfc-003.md#rfc-003-device-lab-media-and-input"
     },
     {
       "id": "RFC-004-NO-PLACEHOLDER-STUBS",
@@ -911,7 +920,8 @@
       "engine": "semantic",
       "rubric": "Verify that the always-loaded context (AGENTS.md plus the core of .ai/) is at most 16,384 bytes UTF-8, that overflow lives in on-demand modules indexed by a one-line description, and that volatile session state is not in the always-loaded core.",
       "why": "A 37,488-byte rules file was truncated for another model, so 38.7% of the rules never reached it with no error; a size budget turns silent truncation into a visible finding.",
-      "fixSuggestion": "Move overflow content into .ai/modules/*.md, index each module in the core with a one-line description, and run build-once-gov context check --report."
+      "fixSuggestion": "Move overflow content into .ai/modules/*.md, index each module in the core with a one-line description, and run build-once-gov context check --report.",
+      "examplesRef": "examples/rfc-006.md#rfc-006-context-budget"
     },
     {
       "id": "RFC-006-SINGLE-SOURCE-ADAPTERS",
@@ -935,7 +945,8 @@
       "engine": "semantic",
       "rubric": "Verify that vendor adapter files (GEMINI.md, CLAUDE.md, copilot-instructions, cursor rules) carry the generated header, are byte-equivalent to the generated output of the single .ai/ source, are not hand-edited, and RFC pins resolve from rules/rfc-manifest.json. Verify the full propagation chain `source → generated dist/* → installed workstation adapters/skills/hooks` (AGENTS.md, vendor adapters, portable profile/knowledge, skills, hook scripts/hooks.json): after pin/context fan-out merges and exact-SHA checks pass, `npm run install:local` (fresh-approval-gated Zone 1) propagates the chain and a deterministic local/workstation installed-state check (`npm run install:check`, byte/hash comparison against canonical output) detects stale or missing copies; installed-state checks MUST NOT make remote CI fail when no workstation install exists; completion reports show installed-state verification or explicitly report `install:local` pending fresh approval.",
       "why": "Three overlapping hand-synced copies of the rules drifted; generating adapters from one source removes the drift class instead of patching each copy. The v2.38 pin fan-out updated canonical sources/dist but left installed workspace/global adapters and skills stale until the user asked for install:local.",
-      "fixSuggestion": "Edit only the .ai/ sources and run build-once-gov context sync; never hand-edit a file carrying the generated header. After approved `npm run install:local`, verify installed copies with `npm run install:check` and report the result or pending approval explicitly."
+      "fixSuggestion": "Edit only the .ai/ sources and run build-once-gov context sync; never hand-edit a file carrying the generated header. After approved `npm run install:local`, verify installed copies with `npm run install:check` and report the result or pending approval explicitly.",
+      "examplesRef": "examples/rfc-006.md#rfc-006-single-source-adapters"
     },
     {
       "id": "RFC-006-HANDOFF-LEDGER",
@@ -963,7 +974,8 @@
       "engine": "ast",
       "astRule": "handoff-freshness",
       "why": "Open PR numbers, branches, decisions, and known failures lived only in chat summaries, degraded across compactions and model switches, or went stale beyond 24h active waves / 48h ceiling after material changes.",
-      "fixSuggestion": "Run build-once-gov context handoff and refresh all 7 sections on session boundaries, material changes (PRs/branches/decisions/blockers), and within 24h active / 48h maximum staleness bounds while keeping the ledger out of L0."
+      "fixSuggestion": "Run build-once-gov context handoff and refresh all 7 sections on session boundaries, material changes (PRs/branches/decisions/blockers), and within 24h active / 48h maximum staleness bounds while keeping the ledger out of L0.",
+      "examplesRef": "examples/rfc-006.md#rfc-006-handoff-ledger"
     },
     {
       "id": "RFC-006-COST-LEDGER",
@@ -987,7 +999,8 @@
       "engine": "semantic",
       "rubric": "Verify that milestone or release notes include an AI cost ledger covering the 11 cost dimensions of RFC-006 Section 3 with measured values or Est. Pending Benchmark, the lever applied, and that no Tier 1 correctness gate was traded for savings.",
       "why": "AI cost is dominated by prefix reloads, rework, and human attention rather than token price alone; an unmeasured cost cannot be reduced.",
-      "fixSuggestion": "Add a short AI cost ledger to the milestone retro using the 11 dimensions; mark unmeasured cells Est. Pending Benchmark."
+      "fixSuggestion": "Add a short AI cost ledger to the milestone retro using the 11 dimensions; mark unmeasured cells Est. Pending Benchmark.",
+      "examplesRef": "examples/rfc-006.md#rfc-006-cost-ledger"
     },
     {
       "id": "RFC-006-COLLAB-CLAIMS",
@@ -1011,7 +1024,8 @@
       "engine": "semantic",
       "rubric": "Verify that parallel agents work in isolated workspaces or worktrees, that delivery:in-progress marks the claim on tracked issues, that pinned branches of other open PRs are untouched, that handoffs use the standard fields, and that humans retain merges and other irreversible actions.",
       "why": "Agents sharing one working tree can overwrite each other, and decisions recorded only in chat are lost at the next boundary.",
-      "fixSuggestion": "Give each parallel agent its own worktree, claim the issue with delivery:in-progress, and hand off using the standard Goal/State/Done/Decisions/Risks/Next fields."
+      "fixSuggestion": "Give each parallel agent its own worktree, claim the issue with delivery:in-progress, and hand off using the standard Goal/State/Done/Decisions/Risks/Next fields.",
+      "examplesRef": "examples/rfc-006.md#rfc-006-collab-claims"
     },
     {
       "id": "RFC-005-PRODUCT-SPEC-CONTRACT",
@@ -1033,7 +1047,8 @@
       "engine": "semantic",
       "rubric": "For user-facing web/TV product repositories that opt into RFC-005 (explicitly exempt for non-UI libraries, CLIs, IaC-only stacks, and <2 week prototypes), verify spec/product-spec.json stays lean (5-15 behavioral SPEC-VIS/INT/BIZ/PERF invariants with zero hex-color or brittle pixel-diff lock-in), conforms to schemaVersion 1.0, binds every blocking:true invariant to an existing automated E2E test tag, and prevents AI agents from silently deleting or weakening invariants without explicit human approval.",
       "why": "Code-level unit tests and linters miss end-to-end UX, layout, fullscreen, and input regressions, while heavyweight pixel-diff specs stifle legitimate visual iteration; a thin opt-in behavioral contract protects critical user journeys at near-zero maintenance cost.",
-      "fixSuggestion": "Maintain a lean 5-15 entry spec/product-spec.json in user-facing product repos with each blocking invariant bound to a real headless E2E test tag ([SPEC-*]), and skip entirely on non-UI library/CLI/IaC repos."
+      "fixSuggestion": "Maintain a lean 5-15 entry spec/product-spec.json in user-facing product repos with each blocking invariant bound to a real headless E2E test tag ([SPEC-*]), and skip entirely on non-UI library/CLI/IaC repos.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-product-spec-contract"
     },
     {
       "id": "RFC-005-PLAYER-CONTROLS-INTEGRATED",
@@ -1055,7 +1070,8 @@
       "engine": "semantic",
       "rubric": "For cinema video player surfaces, verify primary transport controls render overlaid inside the active video viewport bounding box (SPEC-VIS-001), stay contained inside document.fullscreenElement edge-to-edge during fullscreen (SPEC-VIS-002), auto-hide cleanly while gliding captions clear of the scrub bar with 0.00 CLS (SPEC-VIS-003), and honor both Desktop keyboard shortcuts (outside text inputs/IME composition) and 10-foot Smart TV LRUD focus traversal with post-overlay focus recovery (SPEC-INT-001).",
       "why": "Detached transport bars, missing fullscreen controls, hijacked text inputs, and broken LRUD focus break core video playback even when unit tests and TypeScript compilation pass.",
-      "fixSuggestion": "Mount the HUD and caption layer inside the shared fullscreen player stage container, bind Desktop shortcuts with input/IME guards alongside LRUD focus navigation, and verify with tagged headless E2E assertions."
+      "fixSuggestion": "Mount the HUD and caption layer inside the shared fullscreen player stage container, bind Desktop shortcuts with input/IME guards alongside LRUD focus navigation, and verify with tagged headless E2E assertions.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-player-controls-integrated"
     },
     {
       "id": "RFC-005-SUBTITLE-DIAGNOSTICS",
@@ -1079,7 +1095,8 @@
       "engine": "semantic",
       "rubric": "Verify subtitle and caption track loaders distinguish expected source-unavailable (info severity, non-alarming UI state) from actionable fetch-error (HTTP/network/CORS), parse-error (malformed VTT/SRT/TTML), and render-error (cue/overlay mount fault) states without silently swallowing exceptions or collapsing actionable failures into a generic off state (SPEC-BIZ-001).",
       "why": "Silent subtitle failures hide real network, parser, and overlay bugs behind an ambiguous off-state while causing false-positive error noise when a title genuinely lacks subtitles.",
-      "fixSuggestion": "Emit a typed 4-state diagnostic result (source-unavailable | fetch-error | parse-error | render-error) with appropriate log severity and user-facing status feedback, backed by wire-stubbed E2E tests."
+      "fixSuggestion": "Emit a typed 4-state diagnostic result (source-unavailable | fetch-error | parse-error | render-error) with appropriate log severity and user-facing status feedback, backed by wire-stubbed E2E tests.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-subtitle-diagnostics"
     },
     {
       "id": "RFC-005-DISPLAY-MATRIX",
@@ -1102,7 +1119,8 @@
       "engine": "semantic",
       "rubric": "For user-facing web, mobile, tablet, and Smart TV/console frontends (exempt for pure non-UI libraries, CLIs, IaC, and backend-only services), verify layout resolution is computed deterministically from BOTH DeviceContext (clientClass: tv|console|desktop|tablet|mobile, inputMode: dpad|pointer|touch, reducedMotion, lowMemoryMode) AND live ContainerDimensions (width, height via ResizeObserver + CSS @container) rather than one-shot boot-only checks or brittle raw window.innerWidth checks alone: (1) bidirectional resize transitions smoothly to mobile-compact (<640px: bottom-bar/drawer, 1-col grid, stacked diagrams) and restores desktop-standard (>=1024px) / desktop-wide (>=1440px) with zero page reload and zero oscillation; (2) short viewports (height < 520px) clamp heroDensity to 'compact'; (3) tv/console/dpad contexts resolve tv-10ft (>=1280px, collapsed-rail, >=48px hit targets) or tv-compact (<1280px); (4) exposes a toggleable feature flag displayMatrix.strictBinding (default true) where flipping strictBinding: false (via FeatureFlags, DevTools/UI toggle, setStrictBinding(false), or URL ?layout=<mode> / ?layoutScale=<0..1>) unlocks both discrete overrideMode selection (mobile-compact|tablet-split|desktop-standard|desktop-wide|tv-10ft|tv-compact) and a continuous normalized 0->1 dogfooding scale (overrideScale clamped to [0,1] mapping across [320px, 1920px] by default for DevTools scrubber and continuous-sweep E2E verification) with deterministic precedence (API > URL query > automatic matrix), restoring automatic tracking on strictBinding: true or ?layout=auto; and (5) exposes strictBinding, isOverridden, and overrideSource ('api'|'query'|'none') on ResolvedDisplayLayout plus data-layout-strict and data-layout-override attributes on the container.",
       "why": "One-shot boot checks and raw window.innerWidth branching break on live window/pane resizes, clip heroes on short screens, leave sub-48px targets on 10-foot TVs, and without a toggleable strictBinding flag and continuous 0->1 dogfooding scale lock QA/designers out of inspecting mid-breakpoint transitions.",
-      "fixSuggestion": "Route layout resolution through a pure (DeviceContext, ContainerDimensions, OverrideOptions?) -> ResolvedDisplayLayout Display Matrix backed by ResizeObserver + @container, expose the toggleable displayMatrix.strictBinding feature flag (default true) with discrete overrideMode and continuous 0->1 overrideScale (?layout / ?layoutScale), and reflect data-layout-strict and data-layout-override on the container."
+      "fixSuggestion": "Route layout resolution through a pure (DeviceContext, ContainerDimensions, OverrideOptions?) -> ResolvedDisplayLayout Display Matrix backed by ResizeObserver + @container, expose the toggleable displayMatrix.strictBinding feature flag (default true) with discrete overrideMode and continuous 0->1 overrideScale (?layout / ?layoutScale), and reflect data-layout-strict and data-layout-override on the container.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-display-matrix"
     },
     {
       "id": "RFC-005-BOX-CONTAINMENT",
@@ -1124,7 +1142,8 @@
       "engine": "semantic",
       "rubric": "For user-facing web, mobile, and Smart TV/console frontends (exempt for pure non-UI libraries, CLIs, IaC, and backend-only services), verify that automated E2E and post-deploy live-origin regression suites do NOT rely solely on page-level document.documentElement.scrollWidth <= window.innerWidth, and instead assert element-level box containment and zero-FOUC first paint across mobile (390px), tablet (768px), and desktop (1280px/1440px) breakpoints (and continuous 0->1 sweeps where supported): (1) 0 SVG <text> elements overflowing or kissing (< 4px inner margin) their enclosing <rect> box; (2) 0 visible HTML interactive controls, cards, pills, or headers escaping their parent bounding box (childRect.right > parentRect.right + 1) or overflowing a non-scrollable container (el.scrollWidth > el.clientWidth + 1); (3) 0 visible content cards stuck at computed opacity: 0 after route load, resize, or filter switching; and (4) Zero-FOUC First Paint via render-blocking inline critical theme CSS in <head> plus <head>-mounted stylesheets verified with JavaScript blocked so 0 white or unstyled Times New Roman frames ever flash prior to hydration.",
       "why": "Viewport-only scrollWidth checks miss clipped badges, overflowing SVG diagram labels, escaping header pills, cards stuck invisible at opacity: 0 after filter or scroll-reveal transitions, and jarring white/Times-New-Roman Flash of Unstyled Content (FOUC) frames on cold loads.",
-      "fixSuggestion": "Add an automated element-level box-containment and Zero-FOUC first-paint sweep to headless E2E and post-deploy regression suites asserting 0 SVG text/rect overflows (< 4px margin), 0 HTML parent-box escapes (> +1px) or non-scrollable overflows, 0 cards stuck at opacity: 0 across 390px/768px/1280px/1440px, and render-blocking inline critical theme CSS + <head>-mounted stylesheets verified with JS blocked."
+      "fixSuggestion": "Add an automated element-level box-containment and Zero-FOUC first-paint sweep to headless E2E and post-deploy regression suites asserting 0 SVG text/rect overflows (< 4px margin), 0 HTML parent-box escapes (> +1px) or non-scrollable overflows, 0 cards stuck at opacity: 0 across 390px/768px/1280px/1440px, and render-blocking inline critical theme CSS + <head>-mounted stylesheets verified with JS blocked.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-box-containment"
     },
     {
       "id": "RFC-005-GUIDED-ACCESSIBILITY",
@@ -1151,7 +1170,8 @@
       "engine": "semantic",
       "rubric": "For user-facing web/TV apps, interactive showcase demos, DEMO.md walkthroughs, adoption-facing READMEs, RFCs, and technical study guides (explicitly exempt N/A for internal CLI plumbing, pure machine schemas, backend-only microservices, and <2 week prototypes), verify zero dumbing-down of technical rigor paired with both cognitive accessibility floors from RFC-005 Section 2.5: (1) Middle-Schooler UI/UX Intuitiveness Floor (Grade 6-8): unmistakable single primary starting action above the fold, everyday action verbs on interactive controls paired with optional technical subtitles (never opaque acronym-only buttons), immediate <150ms visual cause-and-effect feedback (PASS/BLOCKED cues, live animations/charts), and a 1-click dismissible 3-5 step Interactive Guided Walkthrough quest bar modeled on the Lean Set Theory Game / Tableau guided tours that explains why in 1 plain sentence, points to the exact control, and auto-checks [✓] upon real interaction without blocking experts; and (2) High-Schooler Pedagogical Documentation Floor (Grade 9-12): everyday intuition/analogy before formal notation/formulas/diagrams, plain-English definition at first occurrence of every technical acronym (e.g., ABAC, FSM, SARIF, LRUD, Brier Score, Columnar TypedArray), concrete worked examples with tangible numbers, clickable plain-English Section N — Topic links (no bare opaque § shorthand), crisp Where to Go Next footers, 1-hop jargon-to-code grounding on first use of formal logic/math/proof terms (∀/∃, inductive, totality, Decidable, monotonic, invariant, well-founded, soundness/completeness) pairing plain-language meaning with a concrete code/system equivalent rather than nested formal definitions, and keeping executable formal-spec companions (e.g., Lean 4 / TLA+) as opt-in design-time oracles rather than blocking CI gates for routine UI/product PRs unless required by a safety-critical tier.",
       "why": "Author-centric UIs with acronym-only buttons and notation-first docs cause 60-80% of cold walk-in visitors to bounce within 5-15 minutes before experiencing real system value, whereas layered cognitive scaffolding delivers <30s time-to-first-aha without sacrificing formal depth for experts.",
-      "fixSuggestion": "Surface one clear above-the-fold starting CTA with everyday action verbs + optional technical subtitles, add <150ms visual cause-and-effect cues and a 1-click dismissible 3-5 step Interactive Guided Walkthrough quest bar that auto-checks on real interaction, lead docs with everyday analogies + plain-English acronym definitions + worked numeric examples, use clickable Section N — Topic links, end docs with Where to Go Next footers, pair first-use formal logic/math terms with a 1-hop plain-language + code/system equivalent, and keep Lean 4/TLA+ formal-spec companions opt-in rather than blocking routine UI/product CI."
+      "fixSuggestion": "Surface one clear above-the-fold starting CTA with everyday action verbs + optional technical subtitles, add <150ms visual cause-and-effect cues and a 1-click dismissible 3-5 step Interactive Guided Walkthrough quest bar that auto-checks on real interaction, lead docs with everyday analogies + plain-English acronym definitions + worked numeric examples, use clickable Section N — Topic links, end docs with Where to Go Next footers, pair first-use formal logic/math terms with a 1-hop plain-language + code/system equivalent, and keep Lean 4/TLA+ formal-spec companions opt-in rather than blocking routine UI/product CI.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-guided-accessibility"
     },
     {
       "id": "RFC-005-PR-VISUAL-EVIDENCE",
@@ -1186,7 +1206,8 @@
       "engine": "semantic",
       "rubric": "Triggered when a PR is effectively UI-changing: modifies user-facing visual files (*.css, index.html, *Styles.ts, *Render*.ts, src/views/**, src/components/**, packages/ui-*/**, workbench/**, examples/*/src/**) OR dependency/lockfile changes that bump UI/player/shared-component packages (shared-browser-client-components, @openwebclient/* UI/player/media packages) OR shared workflow changes altering rendered consumer surfaces; explicitly EXEMPT for pure backend, CLI, IaC/CDK, governance/AST, test-only, docs-only PRs, and non-UI dependency bumps. Verify the PR includes '## Before & After Visual Evidence' with inline Before (main/live/previous version) and After (preview/branch) hosted screenshots—Desktop + Mobile on layout/chrome changes, covering EVERY affected deployed endpoint/app/surface (never one sample)—and for dependency-only bumps records Before/After version chain + commit SHAs and re-verifies live origin post-merge when preview-captured; OR declares narrow escape hatch ('No visual change: <1-line reason>' or human-applied label chore:no-ui-visual-change) only for verified pixel-neutral refactors/bumps; enforce Zero Git-History Bloat (GitHub attachments, unlisted Gist raw URLs, or preview/live URLs; never commit raw review PNGs). Verify local/L0 agent context surfaces the visual-evidence step at PR creation/completion.",
       "why": "Code diffs alone cannot prove CSS spacing, header clipping, Dark/Light contrast, mobile overlap, or dependency-bumped player overlays/scrubbers; without effectively-UI-scoped Before/After visual evidence, reviewers waste 10-25 minutes checking out branches locally or approve broken visuals blindly, while committing raw review PNGs bloats Git history (PM-003, PM-010).",
-      "fixSuggestion": "For effectively UI-changing PRs—including UI/player dependency bumps such as shared-browser-client-components ^0.1.20 -> ^0.1.21—add '## Before & After Visual Evidence' with inline Before (main/live/previous version) and After (preview/branch/live) screenshots (Desktop + Mobile on layout/chrome changes), record Before/After package versions + commit SHAs, host PNGs via GitHub attachments/unlisted Gist (verify HTTP 200 image/png; never commit PNGs) or preview URL, or record a verified 'No visual change: <reason>' / human-applied chore:no-ui-visual-change label only when pixel-neutral."
+      "fixSuggestion": "For effectively UI-changing PRs—including UI/player dependency bumps such as shared-browser-client-components ^0.1.20 -> ^0.1.21—add '## Before & After Visual Evidence' with inline Before (main/live/previous version) and After (preview/branch/live) screenshots (Desktop + Mobile on layout/chrome changes), record Before/After package versions + commit SHAs, host PNGs via GitHub attachments/unlisted Gist (verify HTTP 200 image/png; never commit PNGs) or preview URL, or record a verified 'No visual change: <reason>' / human-applied chore:no-ui-visual-change label only when pixel-neutral.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-pr-visual-evidence"
     },
     {
       "id": "RFC-001-DOC-WORD-BUDGET",
@@ -1427,7 +1448,8 @@
       "engine": "semantic",
       "rubric": "Verify multi-tool handoff generation checks RFC-004 Section 3.2 data classification against target safeDataClasses (failing closed 403 PRIVACY_EGRESS_BLOCKED with compliant failover recommendations), binds only focused RFC-007 Section 2 modules and Section 3 tool floors, and emits a deterministic verifiable Turn-1 CONTEXT_ECHO digest.",
       "why": "Ad-hoc copy-paste switches between AI coding tools risk leaking private repos to public-only free tiers and drop key invariants on Turn 1.",
-      "fixSuggestion": "Generate cross-tool handoffs via build-once-agentic handoff --to <tool> --task-class <cls> --data <class> and require Turn-1 CONTEXT_ECHO verification."
+      "fixSuggestion": "Generate cross-tool handoffs via build-once-agentic handoff --to <tool> --task-class <cls> --data <class> and require Turn-1 CONTEXT_ECHO verification.",
+      "examplesRef": "examples/rfc-006.md#rfc-006-multi-tool-handoff-echo"
     },
     {
       "id": "RFC-007-COMPACT-MCP-TOOL-FLOOR",
@@ -1586,7 +1608,8 @@
       "engine": "semantic",
       "rubric": "Verify PRs whose only changes are dependency/version/lockfile updates that bump UI/player/shared-component packages (e.g., shared-browser-client-components, @openwebclient/all, @openwebclient/ui-*, @openwebclient/ui-player, @openwebclient/media-*)—or shared workflow/build-surface changes that alter rendered consumer surfaces—are treated as effectively UI-changing: they include a '## Before & After Visual Evidence' section with hosted Before/After screenshots across affected Desktop/Mobile surfaces (2xN per surface), record Before/After package versions and commit SHAs, capture pre-merge on preview and/or re-verify live origin post-merge, and do not use the 'No visual change:'/chore:no-ui-visual-change escape hatch unless the bump is explicitly verified pixel-neutral with a reason. Verify non-UI dependency bumps stay exempt and local/L0 context surfaces this step at PR creation/completion with the unlisted-Gist workflow (never commit PNGs).",
       "why": "Composer PR #53 bumped shared-browser-client-components ^0.1.20 -> ^0.1.21 (ui-player 0.1.14, media-core 0.1.9, media-shaka 0.1.11) changing the live loading overlay and DVR scrub clamp with zero src diff; path-only uiGlobs in visualEvidenceCheck classified it as non-UI and green CI did not catch the missing screenshots (PM-010, recurring >= 2 with PM-003).",
-      "fixSuggestion": "Detect dependency manifest/lockfile diffs via governance visualEvidence.dependencyManifestGlobs + uiDependencyPatterns (and optional uiWorkflowGlobs), treat matched bumps as effectively UI-changing in evaluateVisualEvidence, and capture live Before/After screenshots on the preview/live origin with Before/After versions + commit SHAs in the PR body; fix shared tooling upstream."
+      "fixSuggestion": "Detect dependency manifest/lockfile diffs via governance visualEvidence.dependencyManifestGlobs + uiDependencyPatterns (and optional uiWorkflowGlobs), treat matched bumps as effectively UI-changing in evaluateVisualEvidence, and capture live Before/After screenshots on the preview/live origin with Before/After versions + commit SHAs in the PR body; fix shared tooling upstream.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps"
     },
     {
       "id": "RFC-001-DELIVERY-BOARD-STATUS-PARITY",
@@ -1732,7 +1755,8 @@
       "engine": "ast",
       "astRule": "living-visual-docs",
       "why": "Durable screenshots and diagrams age into shelfware while PR-time visual evidence only proves a point-in-time diff; stale portfolio/README visuals misrepresent the shipped product without an ownership, provenance, or refresh trigger.",
-      "fixSuggestion": "Record owner/source/last-verified provenance for applicable visuals, refresh event-first when represented UI/routes/architecture materially change with a modest backstop, mark stale or retire outdated assets, and avoid raw binary screenshot dumps."
+      "fixSuggestion": "Record owner/source/last-verified provenance for applicable visuals, refresh event-first when represented UI/routes/architecture materially change with a modest backstop, mark stale or retire outdated assets, and avoid raw binary screenshot dumps.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-living-visual-docs"
     },
     {
       "id": "RFC-001-ATOMIC-TASK-EFFORT-CAP",
@@ -2002,7 +2026,8 @@
       "engine": "semantic",
       "rubric": "Verify agents and repository automation execute genuinely independent operations concurrently across three layers—(1) batching independent read/search/disjoint-edit tool calls in one turn, (2) running independent local and CI verification checks concurrently (e.g. build-once-gov run-parallel or parallel DAG jobs), and (3) fanning out subagents only when slices are write-isolated and net-positive on quota—while strictly keeping work sequential across five explicit safety boundaries: shared mutable state (same file, lockfiles, git index, dist/), overlapping external PR/CI concurrency triggers, strict DAG dependencies, quota-amplifying trivial subagent fan-out, and Zone 1 human-consented actions.",
       "why": "Running independent reads, checks, and builds serially wastes wall-clock time and replays the full always-loaded prompt prefix across avoidable turns, whereas an unguarded blanket parallelism rule induces flaky races, cancelled CI runs, and subagent quota blowouts.",
-      "fixSuggestion": "Batch independent tool calls in parallel, use build-once-gov run-parallel or parallel workflow jobs for independent verification checks, and explicitly serialize operations that share mutable state, depend on prior stage outputs, or cross Zone 1 consent gates."
+      "fixSuggestion": "Batch independent tool calls in parallel, use build-once-gov run-parallel or parallel workflow jobs for independent verification checks, and explicitly serialize operations that share mutable state, depend on prior stage outputs, or cross Zone 1 consent gates.",
+      "examplesRef": "examples/rfc-006.md#rfc-006-parallel-independent-execution"
     },
     {
       "id": "RFC-001-NO-NON-NULL",
@@ -2144,7 +2169,8 @@
       "engine": "ast",
       "astRule": "no-inline-styles",
       "why": "Inline `style=\"...\"` attributes bypass CSS cascade discipline, CSP hygiene, and shared layout classes.",
-      "fixSuggestion": "Replace inline `style=` attributes with semantic CSS classes defined in stylesheets."
+      "fixSuggestion": "Replace inline `style=` attributes with semantic CSS classes defined in stylesheets.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-no-inline-styles"
     },
     {
       "id": "RFC-005-THEME-TOKENS",
@@ -2165,7 +2191,8 @@
       "engine": "ast",
       "astRule": "theme-tokens",
       "why": "Hardcoded hex colors in component views/styles break light/dark theming and contrast guarantees.",
-      "fixSuggestion": "Replace raw `#hex` literals with CSS custom property tokens defined in theme/token modules."
+      "fixSuggestion": "Replace raw `#hex` literals with CSS custom property tokens defined in theme/token modules.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-theme-tokens"
     },
     {
       "id": "RFC-001-DOMAIN-TYPE-MODULES",
@@ -2837,7 +2864,8 @@
       ],
       "engine": "hybrid",
       "why": "Destructive shadowRoot.innerHTML re-renders wipe focus, carets, and scroll positions, while unvalidated --sbc-* CSS variables silently break theming on typos.",
-      "fixSuggestion": "Extend PatchableElement (mountOnce + patchText/patchAttr), adopt cached constructable stylesheets via adoptSharedStyles(), and declare every --sbc-* variable in SBC_TOKEN_SCHEMA."
+      "fixSuggestion": "Extend PatchableElement (mountOnce + patchText/patchAttr), adopt cached constructable stylesheets via adoptSharedStyles(), and declare every --sbc-* variable in SBC_TOKEN_SCHEMA.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-constructable-styles-and-patchable-elements"
     },
     {
       "id": "RFC-001-NO-SYNONYM-ALIASES",
@@ -2881,7 +2909,8 @@
       "engine": "semantic",
       "rubric": "Verify L4 container workload definitions consume ContainerWorkloadPort (compute limits, @sha256 digest, ingress/TLS, bounded autoscaling, liveness/readiness/startup probes, rollout/rollback, and ephemeral preview lifecycle) without leaking Kubernetes PodSpec/Deployment/HTTPRoute or cloud-vendor APIs (ECS, Cloud Run, AKS), and that Kubernetes adapters conform to the L4-over-L3 conformance matrix (Deployment, Service, Gateway API HTTPRoute, HPA, PDB, NetworkPolicy).",
       "why": "Leaking Kubernetes CRDs or cloud-vendor container APIs into application manifests couples workloads to one orchestrator and prevents compile-time port conformance checks.",
-      "fixSuggestion": "Target ContainerWorkloadPort in application workload specs and isolate Kubernetes L3 primitives (Deployment, Service, HTTPRoute, HPA, PDB, NetworkPolicy) or cloud-vendor APIs inside thin adapters."
+      "fixSuggestion": "Target ContainerWorkloadPort in application workload specs and isolate Kubernetes L3 primitives (Deployment, Service, HTTPRoute, HPA, PDB, NetworkPolicy) or cloud-vendor APIs inside thin adapters.",
+      "examplesRef": "examples/rfc-002.md#rfc-002-container-workload-port"
     },
     {
       "id": "RFC-003-STATEFUL-RESOURCE-CLAIM-PORT",
@@ -2904,7 +2933,8 @@
       "engine": "semantic",
       "rubric": "Verify stateful dependency requests (database, cache, objectStore, secretReference) use StatefulResourceClaimPort with explicit owning service, deletionPolicy (Retain mandatory for production), backup/PITR retention contracts, and least-privilege workload-identity binding (ServiceAccount OIDC/IRSA/WIF/Managed Identity) with zero static credentials or Resource: '*' wildcards, compiling on Kubernetes to Crossplane Claim, ExternalSecret, ServiceAccount, and NetworkPolicy.",
       "why": "Direct Crossplane XRD or cloud-vendor database/secret schemas in application manifests risk accidental production data deletion, static credential leaks, and wildcard IAM drift.",
-      "fixSuggestion": "Declare stateful dependencies through StatefulResourceClaimPort with explicit ownership, Retain deletionPolicy in production, backup/PITR bounds, and keyless workload-identity bindings."
+      "fixSuggestion": "Declare stateful dependencies through StatefulResourceClaimPort with explicit ownership, Retain deletionPolicy in production, backup/PITR bounds, and keyless workload-identity bindings.",
+      "examplesRef": "examples/rfc-003.md#rfc-003-stateful-resource-claim-port"
     },
     {
       "id": "RFC-001-SINGLE-LIFECYCLE-OWNER",
