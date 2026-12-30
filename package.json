@@ -30,8 +30,8 @@
   },
   "scripts": {
     "verify:parity": "node scripts/verify-manifest-parity.ts",
-    "verify:examples": "node scripts/verify-examples-parity.ts",
-    "test": "node --test \"scripts/**/__tests__/*.test.ts\"",
+    "verify:examples": "node scripts/verify-examples-parity.ts --require-all",
+    "test": "node --test \"scripts/**/__tests__/*.test.ts\" && npm run verify:examples",
     "typecheck": "tsc --noEmit",
     "lint": "npx --yes @build-once-spa/governance@0.39.0 lint",
     "context:sync": "npx --yes @build-once-spa/governance@0.39.0 context sync",
