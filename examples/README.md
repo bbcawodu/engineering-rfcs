@@ -4,6 +4,6 @@ Out-of-line companion catalog for `rules/rfc-manifest.json` (`examplesRef`). Kee
 
 ## Layout & Constraints
 
-- Grouped by RFC chapter (`rfc-004.md`, `rfc-007.md`, etc.), `<= 15` files per directory, `<= 2500` words per file.
+- Grouped by RFC chapter (`rfc-001-arch-and-types.md`, `rfc-004.md`, `rfc-007.md`, etc.), `<= 15` files per directory, `<= 2500` words per file.
 - Every `#<rule-id>` section contains both `**Counter-Example (Bad):**` and `**Example (Good):**` blocks.
 - Verified mechanically by `node scripts/verify-examples-parity.ts` (`npm run verify:examples`).

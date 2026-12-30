@@ -1,0 +1,393 @@
+# RFC-001 Examples & Counter-Examples: Architecture, DI & Type Safety
+
+## RFC-001-TS-NO-ANY
+
+**Counter-Example (Bad):**
+```ts
+export function parsePayload(raw: any): string {
+  return raw.id;
+}
+```
+
+**Example (Good):**
+```ts
+export function parsePayload(raw: unknown): string {
+  if (typeof raw === 'object' && raw !== null && 'id' in raw && typeof raw.id === 'string') {
+    return raw.id;
+  }
+  throw new TypeError('Invalid payload');
+}
+```
+
+## RFC-001-TS-NO-SUPPRESSION
+
+**Counter-Example (Bad):**
+```ts
+// @ts-ignore
+const total: number = computeTotal(items);
+```
+
+**Example (Good):**
+```ts
+const total: number = computeTotal(items.filter(isPricedItem));
+```
+
+## RFC-001-NO-DOUBLE-CAST
+
+**Counter-Example (Bad):**
+```ts
+const cfg = rawJson as unknown as AppConfig;
+```
+
+**Example (Good):**
+```ts
+if (!isAppConfig(rawJson)) throw new TypeError('Invalid AppConfig');
+const cfg: AppConfig = rawJson;
+```
+
+## RFC-001-NO-NON-NULL
+
+**Counter-Example (Bad):**
+```ts
+const first = items.find((i) => i.active)!;
+```
+
+**Example (Good):**
+```ts
+const first = items.find((i) => i.active);
+if (!first) throw new Error('No active item found');
+```
+
+## RFC-001-NO-EMPTY-CATCH
+
+**Counter-Example (Bad):**
+```ts
+try {
+  await syncCache();
+} catch {}
+```
+
+**Example (Good):**
+```ts
+try {
+  await syncCache();
+} catch (err: unknown) {
+  logger.warn('Cache sync skipped', { err });
+}
+```
+
+## RFC-001-NO-REFLECT-ANY-ESCAPE
+
+**Counter-Example (Bad):**
+```ts
+const el = document.querySelector('custom-card');
+Reflect.set(el as object, 'title', 'Hello');
+```
+
+**Example (Good):**
+```ts
+const el = document.querySelector('custom-card');
+if (el instanceof CustomCardElement) {
+  el.title = 'Hello';
+}
+```
+
+## RFC-001-NO-DUCK-TYPE-CLONES
+
+**Counter-Example (Bad):**
+```ts
+// Duplicated locally instead of importing UserRecord
+interface UserRecordLike { id: string; email: string; }
+```
+
+**Example (Good):**
+```ts
+import type { UserRecord } from '@acme/identity/types';
+export type UserSummary = Pick<UserRecord, 'id' | 'email'>;
+```
+
+## RFC-001-SOUND-TYPE-GUARDS
+
+**Counter-Example (Bad):**
+```ts
+function isUser(v: unknown): v is User {
+  return typeof v === 'object' && v !== null && 'id' in v;
+}
+const asUser = (v: unknown): User => v as User;
+```
+
+**Example (Good):**
+```ts
+function parseUser(v: unknown): User {
+  if (typeof v !== 'object' || v === null) throw new TypeError('Expected object');
+  const rec = v as Record<string, unknown>;
+  if (typeof rec['id'] !== 'string' || typeof rec['role'] !== 'string') {
+    throw new TypeError('Invalid User fields');
+  }
+  return { id: rec['id'], role: rec['role'] };
+}
+```
+
+## RFC-001-STRICT-TSCONFIG
+
+**Counter-Example (Bad):**
+```json
+{ "compilerOptions": { "strict": false, "noImplicitAny": false } }
+```
+
+**Example (Good):**
+```json
+{ "compilerOptions": { "strict": true, "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": true } }
+```
+
+## RFC-001-STRONGLY-TYPED-FIRST
+
+**Counter-Example (Bad):**
+```bash
+set -euo pipefail
+curl -s "$URL" | grep '"status"' | sed 's/.*://g'
+```
+
+**Example (Good):**
+```ts
+// Typed Node >= 22.18 erasable .ts CLI
+const res = await fetch(url);
+const data: HealthPayload = parseHealthPayload(await res.json());
+```
+
+## RFC-001-NO-UNNECESSARY-JS-FILES
+
+**Counter-Example (Bad):**
+```text
+scripts/release-check.mjs   # untyped JS in a strict TS repo
+```
+
+**Example (Good):**
+```text
+scripts/release-check.ts    # strict erasable TypeScript executed natively by Node
+```
+
+## RFC-001-EXHAUSTIVE-TYPED-REGISTRIES
+
+**Counter-Example (Bad):**
+```ts
+const ROUTE_MAP: Record<string, string> = { home: '/', settings: '/settings' };
+```
+
+**Example (Good):**
+```ts
+type RouteId = 'home' | 'settings';
+const ROUTE_MAP = { home: '/', settings: '/settings' } as const satisfies Record<RouteId, string>;
+```
+
+## RFC-001-NO-SYNONYM-ALIASES
+
+**Counter-Example (Bad):**
+```ts
+export type AccountId = UserId;
+export const fetchAccount = (id: AccountId) => fetchUser(id);
+```
+
+**Example (Good):**
+```ts
+import { fetchUser, type UserId } from '@acme/users';
+export { fetchUser, type UserId };
+```
+
+## RFC-001-ZERO-PLATFORM-LEAK
+
+**Counter-Example (Bad):**
+```ts
+// Inside features/player/controls.ts
+const isTv = navigator.userAgent.includes('SmartTV');
+```
+
+**Example (Good):**
+```ts
+// Populated inside platform/device-context.ts and injected via DeviceContext
+const isTv = deviceContext.capabilities.isTv;
+```
+
+## RFC-001-NO-CONTROLLER-ENV
+
+**Counter-Example (Bad):**
+```ts
+// Inside controllers/billing.ts
+export function handleCharge() {
+  const key = process.env.STRIPE_KEY;
+}
+```
+
+**Example (Good):**
+```ts
+// Config read once in bootstrap and injected via dependencies
+export function handleCharge(deps: { billingKey: string }) {
+  return chargeWithKey(deps.billingKey);
+}
+```
+
+## RFC-001-SELECTOR-ONLY-STATE
+
+**Counter-Example (Bad):**
+```ts
+const activeId = store.getState().session.activeUserId;
+```
+
+**Example (Good):**
+```ts
+const activeId = selectActiveUserId(store.getState());
+```
+
+## RFC-001-NO-CYCLES
+
+**Counter-Example (Bad):**
+```text
+auth/session.ts -> billing/invoice.ts -> auth/session.ts
+```
+
+**Example (Good):**
+```text
+auth/session.ts -> shared/types.ts <- billing/invoice.ts
+```
+
+## RFC-001-MODULARITY-CEILING
+
+**Counter-Example (Bad):**
+```text
+src/orders/order-processor.ts   # 340 LOC monolithic module
+```
+
+**Example (Good):**
+```text
+src/orders/validate-order.ts    # 95 LOC
+src/orders/calculate-tax.ts     # 80 LOC
+```
+
+## RFC-001-MODULARITY-TARGET
+
+**Counter-Example (Bad):**
+```text
+src/reports/formatter.ts        # 215 LOC mixing CSV, JSON, and PDF formatting
+```
+
+**Example (Good):**
+```text
+src/reports/format-csv.ts       # 65 LOC
+src/reports/format-json.ts      # 55 LOC
+```
+
+## RFC-001-NO-SIBLING-SHIMS
+
+**Counter-Example (Bad):**
+```text
+src/auth.ts
+src/auth/login.ts
+```
+
+**Example (Good):**
+```text
+src/auth/index.ts
+src/auth/login.ts
+```
+
+## RFC-001-ONE-CLASS-PER-FILE
+
+**Counter-Example (Bad):**
+```ts
+export class HttpClient {}
+export class RetryPolicy {}
+```
+
+**Example (Good):**
+```ts
+// http-client.ts exports only HttpClient; retry-policy.ts exports only RetryPolicy
+export class HttpClient {}
+```
+
+## RFC-001-COHESIVE-DIR-BOUNDARIES
+
+**Counter-Example (Bad):**
+```text
+src/utils-a.ts, src/utils-b.ts, ..., src/utils-z.ts   # 26 flat files in src/
+```
+
+**Example (Good):**
+```text
+src/auth/login.ts, src/billing/invoice.ts, src/telemetry/logger.ts
+```
+
+## RFC-001-NO-INTERNAL-BARRELS
+
+**Counter-Example (Bad):**
+```text
+src/internal/index.ts   # re-exports internal modules not listed in package.json exports
+```
+
+**Example (Good):**
+```ts
+import { hashToken } from './internal/hash-token.ts';
+```
+
+## RFC-001-EXPLICIT-PACKAGE-BOUNDARIES
+
+**Counter-Example (Bad):**
+```json
+{ "exports": { "./*": "./dist/*.js" } }
+```
+
+**Example (Good):**
+```json
+{ "exports": { ".": "./dist/index.js", "./types": "./dist/types.js" } }
+```
+
+## RFC-001-NO-GENERIC-BUCKETS
+
+**Counter-Example (Bad):**
+```text
+packages/helpers/src/misc.ts
+```
+
+**Example (Good):**
+```text
+packages/date-formatting/src/format-iso.ts
+```
+
+## RFC-001-DOMAIN-OWNED-CO-LOCATION
+
+**Counter-Example (Bad):**
+```text
+packages/shared-ui/src/invoice-tax-banner.ts   # domain asset dumped in generic shared UI
+```
+
+**Example (Good):**
+```text
+packages/billing/src/invoice-tax-banner.ts     # owned by billing, composed upward via provider
+```
+
+## RFC-001-SINGLE-LIFECYCLE-OWNER
+
+**Counter-Example (Bad):**
+```ts
+const ctrl = createController({ onError: () => ctrl.dispose() }); // TDZ self-reference
+window.addEventListener('pagehide', () => app.dispose());
+```
+
+**Example (Good):**
+```ts
+const ctrl = createController();
+bootPipeline.onDispose(() => ctrl.dispose());
+```
+
+## RFC-001-PAIRED-GLOBAL-LISTENERS
+
+**Counter-Example (Bad):**
+```ts
+window.addEventListener('resize', onResize); // never removed
+```
+
+**Example (Good):**
+```ts
+const ac = new AbortController();
+window.addEventListener('resize', onResize, { signal: ac.signal });
+export const dispose = () => ac.abort();
+```
