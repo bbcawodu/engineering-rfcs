@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 123);
-    assert.equal((manifest as { version?: string }).version, 'v2.63');
+    assert.equal(result.ruleCount, 125);
+    assert.equal((manifest as { version?: string }).version, 'v2.64');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -400,5 +400,26 @@ describe('evaluateManifestParity', () => {
     assert.ok(alias, 'missing RFC-001-BARREL-EXPORTS alias');
     assert.equal(alias.canonicalId, 'RFC-001-NO-INTERNAL-BARRELS');
     assert.equal(alias.retiredIn, 'v2.63');
+  });
+
+  it('registers RFC-001-SINGLE-LIFECYCLE-OWNER and RFC-001-PAIRED-GLOBAL-LISTENERS in v2.64', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; docUrl: string }[];
+    };
+    const expected: readonly [string, string, string, string][] = [
+      ['RFC-001-SINGLE-LIFECYCLE-OWNER', '§4.14', 'single-lifecycle-owner', '414-single-lifecycle-ownership'],
+      ['RFC-001-PAIRED-GLOBAL-LISTENERS', '§4.15', 'paired-global-listeners', '415-paired-global-listeners'],
+    ];
+    for (const [id, section, astRule, anchor] of expected) {
+      const rule = manifest.rules.find((candidate) => candidate.id === id);
+      assert.ok(rule, `missing rule ${id}`);
+      assert.equal(rule.rfc, 'RFC-001');
+      assert.equal(rule.section, section);
+      assert.equal(rule.tier, 'MUST');
+      assert.equal(rule.engine, 'ast');
+      assert.equal(rule.astRule, astRule);
+      assert.ok(rule.docUrl.includes(`01-architecture-and-isolation.md#${anchor}`));
+    }
   });
 });
