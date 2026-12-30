@@ -215,6 +215,20 @@ Duplicating canonical workspace interfaces as local `*Like` structural clones ca
 * **No Ghost Package Directories (`MUST`):** Every immediate subdirectory of `packages/*` **MUST** contain a valid `package.json`; stale `dist/`-only ghost directories are forbidden (`workspace-dep-and-dir-hygiene`).
 * **Shared Test Harnesses (`SHOULD`):** Consolidate duplicated `>= 40` LOC test harness helpers across sibling packages into a shared test-support subpath.
 
+### 4.14 Single Lifecycle Ownership & Boot-Pipeline Teardown (`MUST` — `RFC-001-SINGLE-LIFECYCLE-OWNER`)
+
+Self-referential initializer closures (`const x = fn({ ... x ... })`) capture `x` in the Temporal Dead Zone (TDZ), throwing `ReferenceError` at runtime or binding stale uninitialized references. Similarly, attaching duplicate `pagehide` -> `dispose()` listeners or disposing a parent boot pipeline from inside a child phase causes inverted teardown order and leaked handles.
+
+* **No Self-Referential Initializer TDZ Closures (`MUST NOT`):** Source modules **MUST NOT** reference a `const` / `let` binding inside its own synchronous initializer call (`const x = fn({ onEvent: () => x.dispose() })`). Construct configuration or a controller handle before wiring callbacks (`single-lifecycle-owner`).
+* **Single Boot-Pipeline Lifecycle Owner (`MUST`):** Phases registered inside `createSpaBootPipeline` **MUST** register teardown via the pipeline's `onDispose` callback rather than invoking parent `dispose()` or attaching duplicate `pagehide` -> `dispose()` listeners.
+
+### 4.15 Paired Global Listeners & Disposer Cleanup (`MUST` — `RFC-001-PAIRED-GLOBAL-LISTENERS`)
+
+Global `window` and `document` event listeners outlive component unmounts and SPA route transitions unless explicitly removed, accumulating duplicate handlers and retaining detached DOM/player closures in memory.
+
+* **Paired Global Listener Cleanup (`MUST`):** Every non-test `window.addEventListener` or `document.addEventListener` call **MUST** have a paired `removeEventListener`, an `{ signal }` `AbortController` option, or `{ once: true }` (`paired-global-listeners`).
+* **RFC-003 Leaf-Service Suspend/Beacon Hook Preservation (`MUST`):** Leaf services implementing `RFC-003` Section 2.8 suspend/beacon hooks (`visibilitychange` / `pagehide` decoder suspend, `sendBeacon` / `keepalive` flush, focus recovery) remain valid when they return an explicit disposer function that invokes `removeEventListener` for every registered listener.
+
 ---
 
 ## 5. Abstraction Level & Granularity Specification

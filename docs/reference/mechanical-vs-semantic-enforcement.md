@@ -2,10 +2,10 @@
 
 # Reference — What Can vs. Cannot Be Mechanically Checked (and Why)
 
-**Complete verification classification of all 123 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.63`): 59 static `rfc-score` checks, 17 sibling-CLI/hybrid mechanical gates (12 `semantic` + 5 `hybrid`), 21 runtime/hardware/harness checks, and 26 semantic/human-judgment invariants.**
+**Complete verification classification of all 125 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.64`): 61 static `rfc-score` checks, 17 sibling-CLI/hybrid mechanical gates (12 `semantic` + 5 `hybrid`), 21 runtime/hardware/harness checks, and 26 semantic/human-judgment invariants.**
 
-[![Manifest: v2.63](https://img.shields.io/badge/Manifest-v2.63%20(123%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
-[![Static Mechanical: 59](https://img.shields.io/badge/Static%20Mechanical-59-22c55e.svg)](#tier-1--static-mechanical-checks-rfc-score-56-rules)
+[![Manifest: v2.64](https://img.shields.io/badge/Manifest-v2.64%20(125%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Static Mechanical: 61](https://img.shields.io/badge/Static%20Mechanical-61-22c55e.svg)](#tier-1--static-mechanical-checks-rfc-score-56-rules)
 
 **Jump to:** &nbsp; [**← Docs Hub**](../README.md) &nbsp;·&nbsp; [**Tier 1: Static (`56`) →**](#tier-1--static-mechanical-checks-rfc-score-56-rules) &nbsp;·&nbsp; [**Tier 2: Sibling CLI / Hybrid (`14`) →**](#tier-2--mechanically-enforced-by-sibling-clis--hybrid-gates-14-rules) &nbsp;·&nbsp; [**Tier 3: Runtime/Harness (`21`) →**](#tier-3--runtime-hardware--agent-harness-enforced-21-rules) &nbsp;·&nbsp; [**Tier 4: Semantic (`22`) →**](#tier-4--inherently-semantic--human-judgment-22-rules) &nbsp;·&nbsp; [**Where to Go Next →**](#where-to-go-next)
 
@@ -15,11 +15,11 @@
 
 ## Why Separate Mechanical vs. Semantic Enforcement?
 
-Mechanical gates fail closed with deterministic exit codes only when the evidence is unambiguous in syntax, file layout, APIs, or live browsers. Forcing static regex or AST heuristics onto architectural tradeoffs, visual taste, or instructional clarity creates false positives and incentivizes Goodhart gaming ([`RFC-004 Section 4.5`](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)). Every rule in `v2.63` sits in the strongest falsifiable tier that avoids noise:
+Mechanical gates fail closed with deterministic exit codes only when the evidence is unambiguous in syntax, file layout, APIs, or live browsers. Forcing static regex or AST heuristics onto architectural tradeoffs, visual taste, or instructional clarity creates false positives and incentivizes Goodhart gaming ([`RFC-004 Section 4.5`](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)). Every rule in `v2.64` sits in the strongest falsifiable tier that avoids noise:
 
 | Enforcement Tier | Rule Count | Primary Verifier | Why This Tier Fits |
 | :--- | :---: | :--- | :--- |
-| **Tier 1: Static File / AST (`rfc-score`)** | **59** | `build-once-gov lint` & `rfc-score` (`ast`, `file-metric`, `pattern`, `graph`) | Observable directly from local TypeScript AST, JSON configs, YAML graphs, file counts, or word counts with near-zero false positives. |
+| **Tier 1: Static File / AST (`rfc-score`)** | **61** | `build-once-gov lint` & `rfc-score` (`ast`, `file-metric`, `pattern`, `graph`) | Observable directly from local TypeScript AST, JSON configs, YAML graphs, file counts, or word counts with near-zero false positives. |
 | **Tier 2: Sibling CLI & Hybrid Gates** | **17** | `check-changeset`, `check-doc-budget`, `context check`, `ticket-delivery`, `ticket-create-validate`, `reconcile-*` | Requires PR metadata, issue tracker APIs, rendered `AGENTS.md` byte budgets, or `spec/product-spec.json` parity rather than single-file ASTs (`12` CLI + `5` `hybrid` combining deterministic triggers with semantic rationale review). |
 | **Tier 3: Runtime / Hardware / Harness** | **21** | Headless Chromium E2E, CDK/wire tests, pre-tool harness hooks, clean-room evals | Requires executing real DOM layout math, Smart TV DRM/MSE state machines, HTTP ingress checks, or interactive agent turn boundaries. |
 | **Tier 4: Semantic / Human Judgment** | **23** | Human review + non-blocking `--ai-advisory` (`FM-2`) | Evaluates domain boundaries, pedagogical prose quality, quantitative framing, and architectural ROI rather than syntax. |
@@ -39,6 +39,7 @@ All `56` static rules run deterministically inside `build-once-gov rfc-score` ac
 - **Deterministic Module Placement (`1` rule, `ast` — `v2.55`):** `RFC-001-DETERMINISTIC-MODULE-PLACEMENT` (`deterministic-module-placement`, 5-axis lifecycle partition + runtime contract placement).
 - **Anti-Generic-Bucket Boundary (`1` rule, `ast` — `v2.56`):** `RFC-001-NO-GENERIC-BUCKETS` (`no-generic-buckets`, catch-all package/top-level dir boundary with rationale allowlist or thin polymorphic registry predicate).
 - **Pure-JS Engine Upper-Bound Ban (`1` rule, `ast` — `v2.57`):** `RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND` (`no-pure-js-engine-upper-bound`, forbids hard upper `engines.node` bounds on pure-JS/TS packages unless wrapping native C++/ABI `gypfile` addons).
+- **Lifecycle Ownership & Paired Global Listeners (`2` rules, `ast` — `v2.64`):** `RFC-001-SINGLE-LIFECYCLE-OWNER` (`single-lifecycle-owner`, bans self-referential initializer TDZ closures and inverted boot-pipeline teardown / duplicate `pagehide -> dispose()` inside `createSpaBootPipeline`), `RFC-001-PAIRED-GLOBAL-LISTENERS` (`paired-global-listeners`, requires non-test `window`/`document` `addEventListener` cleanup while preserving `RFC-003` leaf-service suspend/beacon disposers).
 - **Line, Word, Pattern & Dependency-Graph Checks (`12` rules):**
   - `file-metric` (`3`): `RFC-001-MODULARITY-CEILING` (`max-loc`), `RFC-001-MODULARITY-TARGET` (`max-loc`), `RFC-001-DOC-WORD-BUDGET` (`max-words`, `3,500`, promoted in `v2.48`).
   - `pattern` (`6`): `RFC-001-NO-COVERAGE-AUTOUPDATE`, `RFC-002-NO-FILE-LINK-DEPS`, `RFC-003-NO-WILDCARD-IAM`, `RFC-003-NO-RAW-FETCH-UI`, `RFC-003-ES2017-ERROR-CAUSE`, `RFC-004-NO-PLACEHOLDER-STUBS`.

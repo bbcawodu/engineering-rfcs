@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.64` — Lifecycle Ownership & Paired Global Listener Invariants (`#162`)
+
+**Manifest:** `125` active rules (`61` static mechanical / `5` hybrid / `59` semantic, up from `59` / `5` / `59`; `16` aliases; schema `1.1`).
+
+- **Added [`RFC-001 §4.14` (`RFC-001-SINGLE-LIFECYCLE-OWNER`, `MUST`)](./rfcs/rfc-001/01-architecture-and-isolation.md#414-single-lifecycle-ownership--boot-pipeline-teardown-must--rfc-001-single-lifecycle-owner):** Bans self-referential initializer TDZ closures (`const x = fn({ ... x ... })`) and inverted parent boot-pipeline teardown or duplicate `pagehide` -> `dispose()` listeners inside `createSpaBootPipeline` phases (requiring `onDispose` registration).
+- **Added [`RFC-001 §4.15` (`RFC-001-PAIRED-GLOBAL-LISTENERS`, `MUST`)](./rfcs/rfc-001/01-architecture-and-isolation.md#415-paired-global-listeners--disposer-cleanup-must--rfc-001-paired-global-listeners):** Requires every non-test `window`/`document` `addEventListener` to have a paired `removeEventListener`, `{ signal }`, or `{ once: true }` cleanup, while explicitly preserving `RFC-003` leaf-service suspend/beacon hooks that return a disposer calling `removeEventListener`.
+
+---
+
 ## `v2.63` — Consolidation, `RFC-004 §4.8` Post-Merge Sync, Retire `RFC-001-BARREL-EXPORTS` & `PM-011` Ratchets (`#44`)
 
 **Manifest:** `123` active rules (`59` static mechanical / `5` hybrid / `59` semantic, down from `60` / `5` / `59`; `16` aliases, up from `15`; schema `1.1`).
