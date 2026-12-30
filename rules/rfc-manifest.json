@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.62",
+  "version": "v2.63",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.26 (including shared-core + isolated reference harness first -> versioned consumer fan-out, bug-fix red-before-patch / green-after-patch regression test acceptance criteria, 5-axis deterministic module & package placement protocol + static graph cohesion checks, anti-generic-bucket boundary & domain-owned asset co-location via dependency-inverted polymorphic providers, 3-class build & runtime engine selection policy + pure-JS upper-bound ban, feature-first browser SPA src topology + one-way layer boundaries AST enforcement, granular narrowest-subpath imports + strict import type + wildcard/self-barrel bans, directory landing READMEs, ticket-first + assign-at-work-start AST enforcement + granular 1:1 co-located unit tests + coverage-scope completeness + subpath/absolute import boundaries + <= 3 pt / <= 1d composite blast-radius ladder & PR-budget calibration + parameterized governance, dependency-ordered fail-closed workflow stage DAGs, 5-phase delivery FSM + orthogonal tiered verification/floors, 300/750 PR budgets, all-run post-merge audits, delivery label-board parity, living package-docs sync, computed ROI/Effort Priority Score ordering, and v2.62 Distinguished-Engineer invariants: no Reflect/object any-escapes, no hand-copied *Like duck-type clones, exhaustive typed registries, real-API WebIDL test fidelity, workspace dep/dir hygiene, and no pure synonym aliases), RFC-002 v1.7 (multi-cloud delivery contracts including AWS, GCP, Microsoft Azure, Cloudflare, and GitHub Pages), RFC-003 v1.9 (provider-agnostic security, KMS, secrets, HTTPS compute, and RealtimeWssPort across AWS, GCP, Microsoft Azure, Cloudflare, and Self-Hosted), RFC-004 v1.13 (including API/CLI-first web gates, explicit per-action Zone 1 consent + default-branch restrictions, universal plan/ticket gate across repo and non-repo multi-step tasks, consumer reference hygiene, clickable references with new-tab-first documentation links & AST validation, workstation hygiene, queue-before-ready persisted merge queues with AST validation + global module install tail gates, human-visible message channel for plans/progress/provenance/approvals, MUST Running/Why/Result/Next checkpoints, observable method/command provenance and pedagogical narration, high-verbosity harness default via polymorphic config mechanisms with protected-settings prompt fallback, provider-validated claims, repo-wide composition-root defaults AST boundary/profile-aware docs, universal skills/tools/tasks inventory and usage-audit loop unified over the canonical polymorphic harness registry), RFC-005 v1.8 (including constructable stylesheets, PatchableElement & SBC_TOKEN_SCHEMA conformance, effectively-UI dependency bump visual evidence, guided accessibility/glossary/tour/persona/inert-control consolidation, and living visual documentation freshness with AST metadata validation), RFC-006 v1.2 (single-source adapters with manifest pins including installed workstation adapters/skills/modules/hooks verification, polymorphic harness adapter contract across generated adapters, unified skills loading, and protected vs writable config layers, handoff ledger with material-change triggers and 24h/48h freshness AST checks, cost ledger + measured optimization scan, parallel independent execution, claims/assign-at-start), and RFC-007 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance (v2.62: 60 static mechanical / 5 hybrid / 59 semantic across 124 active rules + 15 aliases), package release/publish PR inclusion in merge queues.",
+  "description": "Machine-readable RFC-001 v2.27 (including shared-core + isolated reference harness first -> versioned consumer fan-out, bug-fix red-before-patch / green-after-patch regression test acceptance criteria, 5-axis deterministic module & package placement protocol + static graph cohesion checks, anti-generic-bucket boundary & domain-owned asset co-location via dependency-inverted polymorphic providers, 3-class build & runtime engine selection policy + pure-JS upper-bound ban, feature-first browser SPA src topology + one-way layer boundaries AST enforcement, granular narrowest-subpath imports + strict import type + wildcard/self-barrel bans, directory landing READMEs, ticket-first + assign-at-work-start AST enforcement + granular 1:1 co-located unit tests + coverage-scope completeness + subpath/absolute import boundaries + <= 3 pt / <= 1d composite blast-radius ladder & PR-budget calibration + parameterized governance, dependency-ordered fail-closed workflow stage DAGs, workflow job-name vs ruleset check-name parity, clean-room dist-less unit test parity, 5-phase delivery FSM + orthogonal tiered verification/floors, 300/750 PR budgets, all-run post-merge audits, delivery label-board parity, living package-docs sync, computed ROI/Effort Priority Score ordering, and Distinguished-Engineer invariants: no Reflect/object any-escapes, no hand-copied *Like duck-type clones, exhaustive typed registries, real-API WebIDL test fidelity, workspace dep/dir hygiene, and no pure synonym aliases), RFC-002 v1.7 (multi-cloud delivery contracts including AWS, GCP, Microsoft Azure, Cloudflare, and GitHub Pages), RFC-003 v1.9 (provider-agnostic security, KMS, secrets, HTTPS compute, and RealtimeWssPort across AWS, GCP, Microsoft Azure, Cloudflare, and Self-Hosted), RFC-004 v1.14 (including API/CLI-first web gates, explicit per-action Zone 1 consent + default-branch restrictions, universal plan/ticket gate across repo and non-repo multi-step tasks, consumer reference hygiene, clickable references with new-tab-first documentation links & AST validation, workstation & post-merge working-copy/branch hygiene, parallel worktree shared-barrel/spec isolation, single-purpose elevated/unsandboxed command isolation, queue-before-ready persisted merge queues with AST validation + global module install tail gates, human-visible message channel for plans/progress/provenance/approvals, MUST Running/Why/Result/Next checkpoints, observable method/command provenance and pedagogical narration, high-verbosity harness default via polymorphic config mechanisms with protected-settings prompt fallback, provider-validated claims, repo-wide composition-root defaults AST boundary/profile-aware docs, universal skills/tools/tasks inventory and usage-audit loop unified over the canonical polymorphic harness registry), RFC-005 v1.8 (including constructable stylesheets, PatchableElement & SBC_TOKEN_SCHEMA conformance, effectively-UI dependency bump visual evidence, guided accessibility/glossary/tour/persona/inert-control consolidation, and living visual documentation freshness with AST metadata validation), RFC-006 v1.2 (single-source adapters with manifest pins including installed workstation adapters/skills/modules/hooks verification, polymorphic harness adapter contract across generated adapters, unified skills loading, and protected vs writable config layers, handoff ledger with material-change triggers and 24h/48h freshness AST checks, cost ledger + measured optimization scan, parallel independent execution, claims/assign-at-start), and RFC-007 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance (v2.63: 59 static mechanical / 5 hybrid / 59 semantic across 123 active rules + 16 aliases; RFC-001-BARREL-EXPORTS retired into RFC-001-NO-INTERNAL-BARRELS), package release/publish PR inclusion in merge queues.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -1631,9 +1631,9 @@
         "**/dist/**"
       ],
       "engine": "semantic",
-      "rubric": "Verify workstation/dev-workflow guidance keeps shell profiles minimal and single-source (no duplicate PATH/init blocks; measure heavy version-manager/tool init before optimizing), gives LaunchAgents/brew services an owner/purpose/review note without casually disabling OS/security/app updaters, defaults to one active interactive agent window per working copy, bounds intentional background daemons, and requires end-of-session status/teardown through a durable owned repo/tool/runbook contract outside /tmp with idempotent fail-safe status/start/stop semantics that never blind-kill unrelated processes. Verify metrics are local/advisory with conservative configurable thresholds (no always-on monitors, telemetry collectors, or brittle CI timing assertions), Goodhart guardrails reject process-count/ms gaming, and portable docs omit secrets/env dumps/absolute home paths.",
-      "why": "Machine and dev-workflow startup degraded through duplicate shell PATH blocks, ad-hoc long-lived agent daemons, ephemeral /tmp teardown scripts, and conflicting teardown docs; without measured local hygiene and a durable contract, cleanup either rots or becomes ceremony.",
-      "fixSuggestion": "Adopt minimal single-source profiles, one active agent window, bounded intentional daemons, and a durable status/teardown contract in an owned runbook/tool (never /tmp); measure locally with advisory thresholds and audit on end-of-session/weekly or slowdown signals."
+      "rubric": "Verify workstation/dev-workflow guidance keeps shell profiles minimal and single-source (no duplicate PATH/init blocks; measure heavy version-manager/tool init before optimizing), gives LaunchAgents/brew services an owner/purpose/review note without casually disabling OS/security/app updaters, defaults to one active interactive agent window per working copy, bounds intentional background daemons, and requires end-of-session status/teardown through a durable owned repo/tool/runbook contract outside /tmp with idempotent fail-safe status/start/stop semantics that never blind-kill unrelated processes. Also verify post-merge working-copy & branch hygiene (SHOULD): fetch/prune, fast-forward main (--ff-only), switch clean [gone]/merged feature checkouts to main, and prune [gone]/merged local branches—explicitly skipping (with structured reason) on dirty trees, active rebase/merge/cherry-pick/revert/bisect, detached HEAD, linked worktrees, or unmerged WIP. Verify metrics are local/advisory with conservative configurable thresholds (no always-on monitors, telemetry collectors, or brittle CI timing assertions), Goodhart guardrails reject process-count/ms gaming, and portable docs omit secrets/env dumps/absolute home paths.",
+      "why": "Machine and dev-workflow startup degraded through duplicate shell PATH blocks, ad-hoc long-lived agent daemons, ephemeral /tmp teardown scripts, stale post-merge local branches, and conflicting teardown docs; without measured local hygiene and a durable contract, cleanup either rots or becomes ceremony.",
+      "fixSuggestion": "Adopt minimal single-source profiles, one active agent window, bounded intentional daemons, post-merge fetch/prune + --ff-only main + clean branch cleanup (skipping dirty/in-progress/detached/linked-worktree/WIP states with structured reasons), and a durable status/teardown contract in an owned runbook/tool (never /tmp); measure locally with advisory thresholds and audit on end-of-session/weekly or slowdown signals."
     },
     {
       "id": "RFC-004-CLICKABLE-REFERENCE-HYGIENE",
@@ -1965,26 +1965,6 @@
       "astRule": "no-non-null",
       "why": "Postfix `!` assertions suppress strict null checking and risk runtime TypeErrors on undefined values.",
       "fixSuggestion": "Replace `!` with explicit null/bounds guards or fallback defaults."
-    },
-    {
-      "id": "RFC-001-BARREL-EXPORTS",
-      "rfc": "RFC-001",
-      "section": "§5",
-      "title": "Require barrel index.ts in non-test source subdirectories",
-      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.6/rfcs/rfc-001/01-architecture-and-isolation.md",
-      "tier": "SHOULD",
-      "weight": 4,
-      "appliesTo": [
-        "**"
-      ],
-      "exclude": [
-        "**/__tests__/**",
-        "tests/**"
-      ],
-      "engine": "ast",
-      "astRule": "barrel-exports",
-      "why": "Barrel exports enforce explicit public APIs and prevent deep relative import coupling across submodules.",
-      "fixSuggestion": "Add an `index.ts` barrel exporting the public contracts of the subdirectory."
     },
     {
       "id": "RFC-001-NO-SIBLING-SHIMS",
@@ -2835,6 +2815,14 @@
     }
   ],
   "ruleAliases": [
+    {
+      "id": "RFC-001-BARREL-EXPORTS",
+      "canonicalId": "RFC-001-NO-INTERNAL-BARRELS",
+      "since": "v2.6",
+      "retiredIn": "v2.63",
+      "reason": "Retired contradictory barrel-requirement rule in favor of RFC-001-NO-INTERNAL-BARRELS (resolved contradiction observed in openwebclient#313).",
+      "owner": "bbcawodu"
+    },
     {
       "id": "RFC-001-PR-TICKET-SYNC",
       "canonicalId": "RFC-001-TICKET-FIRST-MANDATORY",

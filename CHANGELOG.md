@@ -13,6 +13,17 @@
 
 ---
 
+## `v2.63` — Consolidation, `RFC-004 §4.8` Post-Merge Sync, Retire `RFC-001-BARREL-EXPORTS` & `PM-011` Ratchets (`#44`)
+
+**Manifest:** `123` active rules (`59` static mechanical / `5` hybrid / `59` semantic, down from `60` / `5` / `59`; `16` aliases, up from `15`; schema `1.1`).
+
+- **Extended [`RFC-004 §4.8` (`RFC-004-WORKSTATION-TEARDOWN-HYGIENE`)](./rfcs/rfc-004/04b-workstation-and-reference-hygiene.md#48-workstation--dev-workflow-startupteardown-hygiene-should--rfc-004-workstation-teardown-hygiene):** Added *Post-Merge Working-Copy & Branch Hygiene (`SHOULD`)* covering `git fetch --prune`, `--ff-only` `main` fast-forward, switching clean `[gone]`/merged feature checkouts to `main`, and pruning `[gone]`/merged local branches—explicitly skipping (with structured reason) on dirty trees, active `rebase`/`merge`/`cherry-pick`/`revert`/`bisect`, detached `HEAD`, linked worktrees, or unmerged WIP.
+- **Retired contradictory dead rule `RFC-001-BARREL-EXPORTS`:** Mapped `RFC-001-BARREL-EXPORTS` (`since: v2.6`, `retiredIn: v2.63`) via one-hop `ruleAliases` -> `RFC-001-NO-INTERNAL-BARRELS` (`MUST`) in [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) and updated [`RFC-001 Chapter 03`](./rfcs/rfc-001/03-readability-and-conventions.md) and [`Chapter 05`](./rfcs/rfc-001/05-checklist-and-anti-patterns.md) prose to align with `RFC-001-NO-INTERNAL-BARRELS`.
+- **Codified 4 `PM-011` operational lessons:** Added parallel worktree shared-barrel/spec isolation (`SHOULD`) and single-purpose elevated/unsandboxed command isolation (`SHOULD`) in [`RFC-004 §4.12`](./rfcs/rfc-004/04c-agent-instructions-observability-and-tooling.md#412-dependency-ordered-fail-closed-agentic-automation-must), plus workflow job-name vs. ruleset check-name parity (`SHOULD`) and clean-room `dist/`-less unit test parity (`SHOULD`) in [`RFC-001 §10.4.1`](./rfcs/rfc-001/04-testing-and-merge-gates.md#1041-dependency-ordered-fail-closed-workflow-stage-dags-must--rfc-001-workflow-stage-dag).
+- **Closed Goodhart / Post-Mortem Invariant Audit (`#44`):** Recorded audit status (`PM-001`..`PM-010` codified, `PM-012` historical, `PM-011` promoted, dead `RFC-001-BARREL-EXPORTS` retired) in [`docs/post-mortems/README.md`](./docs/post-mortems/README.md).
+
+---
+
 ## `v2.61` — Shared-Core + Isolated Harness First -> Consumer Fan-Out (`#140`)
 
 **Manifest:** `115` active rules (`56` static mechanical / `2` hybrid / `57` semantic, up from `56` / `2` / `56`; `+1` new `semantic` rule; `15` aliases unchanged; schema `1.1`).
