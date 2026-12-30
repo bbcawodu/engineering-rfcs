@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 127);
-    assert.equal((manifest as { version?: string }).version, 'v2.66');
+    assert.equal(result.ruleCount, 128);
+    assert.equal((manifest as { version?: string }).version, 'v2.67');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -449,5 +449,19 @@ describe('evaluateManifestParity', () => {
     assert.equal(rule.tier, 'MUST');
     assert.equal(rule.engine, 'semantic');
     assert.ok(rule.docUrl.includes('01-architecture-and-isolation.md#416-sound-type-guards--boundary-parsers-must--rfc-001-sound-type-guards'));
+  });
+
+  it('registers RFC-001-LAZY-NON-ENTRY-ROUTES in v2.67', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string }[];
+    };
+    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-LAZY-NON-ENTRY-ROUTES');
+    assert.ok(rule, 'missing rule RFC-001-LAZY-NON-ENTRY-ROUTES');
+    assert.equal(rule.rfc, 'RFC-001');
+    assert.equal(rule.section, '§4.17');
+    assert.equal(rule.tier, 'MUST');
+    assert.equal(rule.engine, 'semantic');
+    assert.ok(rule.docUrl.includes('01-architecture-and-isolation.md#417-lazy-non-entry-route-code-splitting--barrel-coalescing-guard-must--rfc-001-lazy-non-entry-routes'));
   });
 });

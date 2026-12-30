@@ -391,3 +391,26 @@ const ac = new AbortController();
 window.addEventListener('resize', onResize, { signal: ac.signal });
 export const dispose = () => ac.abort();
 ```
+
+## RFC-001-LAZY-NON-ENTRY-ROUTES
+
+**Counter-Example (Bad):**
+```ts
+// 4+ SPA routes all statically imported at the entry bundle
+import { HomeView } from './routes/home-view.js';
+import { SearchView } from './routes/search-view.js';
+import { SettingsView } from './routes/settings-view.js';
+import { ProfileView } from './routes/profile-view.js';
+```
+
+**Example (Good):**
+```ts
+// Only eagerEntryRoutes (['home']) is static; non-entry routes use dynamic import()
+import { HomeView } from './routes/home-view.js';
+export const routeLoaders = {
+  home: async () => HomeView,
+  search: () => import('./routes/search-view.js'),
+  settings: () => import('./routes/settings-view.js'),
+  profile: () => import('./routes/profile-view.js'),
+} as const;
+```

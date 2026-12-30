@@ -252,6 +252,30 @@ const parseUser = (raw: unknown): User => { /* validate every required field or 
 interface AuthStorePort { getUserById(id: string): Promise<Pick<User, 'id' | 'role'> | undefined> }
 ```
 
+### 4.17 Lazy Non-Entry Route Code-Splitting & Barrel Coalescing Guard (`MUST` — `RFC-001-LAZY-NON-ENTRY-ROUTES`)
+
+Eagerly importing every SPA view at the entry point bloats initial JavaScript parse and evaluation time, delays first meaningful paint on constrained devices, and forces users to download code for routes they never visit.
+
+* **Eager Entry + Dynamic Non-Entry Routes (`MUST`):** When an SPA defines `>= 4` routes, only the designated `eagerEntryRoutes` (for example `['home']`) **MAY** use static top-level `import` declarations. Every non-entry route **MUST** be loaded lazily via dynamic `import()` (`() => import('./routes/settings-view.js')`) so bundlers emit separate chunks.
+* **Shared-Barrel Coalescing Advisory (`SHOULD`):** When `> 6` dynamic route loaders are registered in a single barrel or route-table file, emit an advisory warning and split or co-locate route loaders by domain feature so one module does not become a monolithic fan-out hub.
+
+```ts
+// Bad: static top-level imports for all 4+ SPA routes
+import { HomeView } from './routes/home-view.js';
+import { SearchView } from './routes/search-view.js';
+import { SettingsView } from './routes/settings-view.js';
+import { ProfileView } from './routes/profile-view.js';
+
+// Good: eagerEntryRoutes: ['home'] static, all non-entry routes via dynamic import()
+import { HomeView } from './routes/home-view.js';
+const routeLoaders = {
+  home: async () => HomeView,
+  search: () => import('./routes/search-view.js'),
+  settings: () => import('./routes/settings-view.js'),
+  profile: () => import('./routes/profile-view.js'),
+} as const;
+```
+
 ---
 
 ## 5. Abstraction Level & Granularity Specification
