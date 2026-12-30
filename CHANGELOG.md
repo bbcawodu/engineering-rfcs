@@ -13,6 +13,14 @@
 
 ---
 
+## `v2.65` — Pre-Push Parity & Pre-Submit PR Policy Gate (`#168`)
+
+**Manifest:** `126` active rules (`61` static mechanical / `5` hybrid / `60` semantic, up from `61` / `5` / `59`; `16` aliases; schema `1.1`).
+
+- **Added [`RFC-004 §4.14` (`RFC-004-PRE-PUSH-PARITY-GATE`, `MUST`)](./rfcs/rfc-004/04d-pre-push-parity-gate.md#414-pre-push-parity--pre-submit-pr-policy-gate-must--rfc-004-pre-push-parity-gate):** Requires a VCS-agnostic working-tree digest stamp (`.build-once/verified-tree.json`) from `build-once-gov verify` before remote push, offline lockfile parity on `package.json` edits, pre-submit PR/MR policy validation via `ChangeSubmissionPort`, and prohibits `--no-verify` hook bypasses.
+
+---
+
 ## `v2.64` — Lifecycle Ownership & Paired Global Listener Invariants (`#162`)
 
 **Manifest:** `125` active rules (`61` static mechanical / `5` hybrid / `59` semantic, up from `59` / `5` / `59`; `16` aliases; schema `1.1`).

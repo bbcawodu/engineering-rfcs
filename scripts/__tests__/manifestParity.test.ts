@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 125);
-    assert.equal((manifest as { version?: string }).version, 'v2.64');
+    assert.equal(result.ruleCount, 126);
+    assert.equal((manifest as { version?: string }).version, 'v2.65');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -421,5 +421,19 @@ describe('evaluateManifestParity', () => {
       assert.equal(rule.astRule, astRule);
       assert.ok(rule.docUrl.includes(`01-architecture-and-isolation.md#${anchor}`));
     }
+  });
+
+  it('registers RFC-004-PRE-PUSH-PARITY-GATE in v2.65', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string }[];
+    };
+    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-004-PRE-PUSH-PARITY-GATE');
+    assert.ok(rule, 'missing rule RFC-004-PRE-PUSH-PARITY-GATE');
+    assert.equal(rule.rfc, 'RFC-004');
+    assert.equal(rule.section, '§4.14');
+    assert.equal(rule.tier, 'MUST');
+    assert.equal(rule.engine, 'semantic');
+    assert.ok(rule.docUrl.includes('04d-pre-push-parity-gate.md#414-pre-push-parity--pre-submit-pr-policy-gate-must--rfc-004-pre-push-parity-gate'));
   });
 });
