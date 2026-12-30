@@ -141,4 +141,4 @@ flowchart LR
 ## Where to Go Next
 
 - **Status:** `Active Remediation` — tracked in [`bbcawodu/engineering-rfcs#155`](https://github.com/bbcawodu/engineering-rfcs/issues/155).
-- **Navigation:** [**🏠 Engineering RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest (v2.62, 124 Rules) →**](../../rules/rfc-manifest.json) &nbsp;·&nbsp; [**📋 Post-Mortem Template →**](./POST_MORTEM_TEMPLATE.md) &nbsp;·&nbsp; [**🔎 PM-010 →**](./PM-010-recurring-missing-visual-evidence-dependency-bumps.md)
+- **Navigation:** [**🏠 Engineering RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest (v2.62, 124 Rules) →**](../../rules/rfc-manifest.json) &nbsp;·&nbsp; [**📋 Post-Mortem Template →**](./POST_MORTEM_TEMPLATE.md) &nbsp;·&nbsp; [**🔎 PM-010 →**](./PM-010-recurring-missing-visual-evidence-dependency-bumps.md) &nbsp;·&nbsp; [**📊 48h Baseline: PM-012 →**](./PM-012-pre-inflection-48h-baseline-and-bottleneck-audit.md)
