@@ -57,6 +57,8 @@ Technical specifications, architecture `README.md` files, onboarding guides, and
    - Ground claims in concrete worked examples with tangible numbers (`n = 100,000` rows, `14ms` vs. `180ms`, `$125/hr` blended rate) rather than abstract adjectives.
    - Replace bare opaque shorthand like `§4` or `§7.5` in prose with plain-English clickable **`Section N — Topic`** relative Markdown links (`./file.md#anchor`).
    - End every hub, chapter, and walkthrough with a crisp **"Where to Go Next"** footer so readers always have an explicit next step.
+4. **1-Hop Jargon-to-Code Grounding (`SHOULD`):** On first use of formal logic, math, or proof terminology (`∀`/`∃`, `inductive`, `totality`, `Decidable`, `monotonic`, `invariant`, `well-founded`, `soundness/completeness`) in technical docs, RFCs, or study guides, pair a 1-hop plain-language meaning with a concrete code/system equivalent rather than chaining nested formal definitions.
+5. **Opt-In Formal-Spec Companions (`SHOULD` — Anti-Ceremony Guardrail):** Executable formal-proof companions (e.g., Lean 4 / TLA+ models for critical FSMs or security invariants) serve as opt-in design-time oracles and **SHOULD NOT** become blocking CI gates for routine UI/product PRs unless explicitly required by a safety-critical tier.
 
 ```mermaid
 flowchart LR
