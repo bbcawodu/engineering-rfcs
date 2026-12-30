@@ -45,7 +45,7 @@ AI coding assistants dramatically accelerate multi-repository velocity, yet **un
 
 1. **FM-AI-1 — Silent Invariant & Security Erosion:** Without machine-readable guardrails, AI tools default to `: any`, raw `fetch()` in UI views, wildcard IAM (`*`), or stale wrapper deploys.
 2. **FM-AI-2 — Unverified "Looks Green" Claims & Review Fatigue:** Contributors paste unreviewed AI diffs or claim builds/tests pass without post-edit execution, multiplying human review time **2×–4×**.
-3. **FM-AI-3 — Secret, PII & Proprietary IP Exposure:** Pasting `.env` files, private customer/personal records, or proprietary former-employer code into external prompts or commits creates immediate security and legal liability.
+3. **FM-AI-3 — Secret & PII Exposure:** Pasting `.env` files, credentials, private keys, or private customer/personal records into external prompts or commits creates immediate security exposure.
 4. **FM-AI-4 — Probabilistic CI Merge Flakiness (`RFC-001 Section 10.5 FM-2`):** Allowing non-deterministic LLM scores to hard-block PRs causes random CI rejections and drives contributors to bypass governance.
 5. **FM-AI-5 — Fragmented, Stale AI Context Across Tools:** Local IDE/CLI prompts, repo `AGENTS.md`, and `CONTRIBUTING.md` drift apart, and hand-typed RFC version pins go stale (measured: `4/5` downstream `AGENTS.md` stale), causing different assistants and human contributors to contradict each other. Mitigated by generated single-source adapters with manifest-pinned versions ([RFC-006 Section 1](../rfc-006/01-context-pack-schema.md)).
 6. **FM-AI-6 — Hallucinated Evidence & Placeholder Stubs:** AI assistants fabricate URLs, benchmarks, biographical/product facts, cloud UI labels, or leave `TODO: implement` / `Not implemented` stubs inside production files unless mechanically checked.
@@ -86,8 +86,8 @@ flowchart LR
 - Neither humans nor AI agents may claim a build, typecheck, lint, test suite, or live deployment is green without **running and observing a passing exit code after the final edit**.
 - For live web deployments, confirm `<canonical-url>/version.json` reports the merged source SHA rather than assuming *"PR merged == live."*
 
-### 3.2 Data Privacy, Secret & IP Isolation Boundary (`MUST`)
-- Never paste raw credentials, `.env` secrets, private keys, customer PII, personal medical/legal documents, or proprietary former-employer source code into public prompts, tracked repository files, commit messages, or PR descriptions.
+### 3.2 Data Privacy & Secret Isolation Boundary (`MUST`)
+- Never paste raw credentials, `.env` secrets, private keys, customer PII, or private personal records into public prompts, tracked repository files, commit messages, or PR descriptions.
 - Keep all personal/private documents strictly outside Git repositories and enforce automated `publish-safety` scanning (`0` hits) before pushing.
 
 ### 3.3 Human Accountability & Irreversible-Action Validation Gates (`MUST`)
@@ -247,7 +247,7 @@ Consumer PRs **SHOULD NOT** commit mutable feature-branch refs (`@feat/*`, `@fix
 ## 6. Binary Contributor & AI Agent Checklist
 
 - [ ] **Post-Edit Proof:** Every build, typecheck, lint, test, and E2E claim was executed *after* the final edit (`Section 3.1`).
-- [ ] **Privacy & Safety:** Zero secrets, `.env` values, private paths, PII, or proprietary former-employer strings (`Section 3.2`).
+- [ ] **Privacy & Safety:** Zero secrets, `.env` values, private paths, or PII (`Section 3.2`).
 - [ ] **Line-by-Line Human Ownership:** Author understands every changed line and kept irreversible actions human-gated (`Section 3.3`).
 - [ ] **Explicit Per-Action Zone 1 Consent:** Merges, tags, publishes, deploys, and other Zone 1 actions were approved in a fresh user message naming the exact action and target; no inferred consent, `--auto`/`--admin` bypass, or merge in the same run after a new commit (`Sections 3.3 & 3.8`).
 - [ ] **Plan/Ticket Gate & Assign-at-Start:** New agent tasks presented the concise plan and explicit approval question in the user-visible message and ended at plan → END TURN with backlog creation left unassigned; file-only or tool-log-only plans did not count; implementation waited for fresh explicit approval naming that plan/ticket, then assigned/claimed the ticket before coding/branching/PR (`Section 3.3`).

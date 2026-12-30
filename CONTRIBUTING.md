@@ -77,12 +77,12 @@ node scripts/verify-manifest-parity.ts
 - **Strongly-Typed-First Code, Scripts & Automation (`SHOULD` — `RFC-001 Section 7.7`):** Default to strongly typed languages and strict modes across all ecosystems—strict erasable `.ts` on Node `>= 22.18` (limiting `.mjs`/`.cjs` to `bin/` shims or non-`.ts` third-party configs), PEP 484/604 strictly annotated Python (`mypy --strict`/`pyright`), and typed CLIs over untyped Bash/zsh once logic exceeds `~30` lines or parses JSON/APIs.
 - Verify every relative link resolves cleanly in GitHub and VS Code Markdown Preview.
 - Validate all Mermaid diagrams (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram`, `classDiagram`) render with quoted special-character labels and zero HTML tags.
-- Confirm zero secrets, private paths, or former-employer proprietary strings appear anywhere in the diff.
+- Confirm zero secrets or private paths appear anywhere in the diff.
 ## 5. AI-Assisted Contributions (`RFC-004`)
 
 AI coding assistants are welcome when governed by [**RFC-004 — AI Usage, Agentic Governance & Verification Invariants**](./rfcs/rfc-004/README.md):
 - **Human Ownership (`MUST`):** You are responsible for reviewing every AI-generated line, running verification commands *after* your final edit, and ensuring zero fabricated URLs, benchmarks, or placeholder stubs (`TODO: implement`).
-- **Privacy & IP Boundary (`MUST`):** Never paste secrets, `.env` files, PII, or proprietary former-employer code into prompts or commits.
+- **Privacy & Secret Boundary (`MUST`):** Never paste secrets, `.env` files, private keys, or PII into prompts or commits.
 - **Deterministic Merge Gates & Closed-Loop Supervision (`MUST`):** All blocking CI gates remain deterministic (`verify-manifest-parity.ts`, `lint`, `rfc-score`); any AI reviewer stays strictly advisory. Neither humans nor AI agents claim live completion until the CI-driven 5-state Delivery FSM stamps `delivery:live-verified` ([`RFC-004 Section 3.7`](./rfcs/rfc-004/README.md#37-closed-loop-ai-agent-supervision-eliminating-hallucinated-done-must)).
 - **Single-Source Agent Contract (`SHOULD`):** Follow the repository root [`AGENTS.md`](./AGENTS.md), create or claim the atomic issue before opening a PR, and keep diffs focused on one atomic issue without drive-by rewrites.
 

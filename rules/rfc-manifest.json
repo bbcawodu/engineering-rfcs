@@ -797,7 +797,7 @@
       "id": "RFC-004-PRIVACY-AND-NO-FABRICATION",
       "rfc": "RFC-004",
       "section": "§3.2",
-      "title": "Enforce AI data privacy, zero secret/IP leakage, and zero fabricated evidence (Advisory)",
+      "title": "Enforce AI data privacy, zero secret leakage, and zero fabricated evidence (Advisory)",
       "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.8/rfcs/rfc-004/README.md#32-data-privacy-secret--ip-isolation-boundary-must",
       "tier": "MUST",
       "weight": 15,
@@ -810,8 +810,8 @@
         "**/*.d.ts"
       ],
       "engine": "semantic",
-      "rubric": "Verify that AI-assisted diffs contain zero leaked credentials, .env secrets, hardcoded local workstation paths, proprietary former-employer identifiers, fabricated URLs/benchmarks, or unverified UI wizard labels.",
-      "why": "Ungoverned AI prompts and outputs can leak private data or hallucinate false metrics/UI instructions, creating legal, security, and trust failures.",
+      "rubric": "Verify that AI-assisted diffs contain zero leaked credentials, .env secrets, hardcoded local workstation paths, fabricated URLs/benchmarks, or unverified UI wizard labels.",
+      "why": "Ungoverned AI prompts and outputs can leak private data or hallucinate false metrics/UI instructions, creating security and trust failures.",
       "fixSuggestion": "Run publish-safety scanning, verify every cited URL/UI label/benchmark against live sources, and keep private documents outside Git."
     },
     {

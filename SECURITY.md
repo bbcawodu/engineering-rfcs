@@ -12,4 +12,4 @@
 
 ## Reporting Specification Gaps
 - If you identify a security flaw or IAM bypass in `RFC-002` (edge routing/preview gating) or `RFC-003` (zero-trust auth, OAuth 2.1 replay revocation, KMS signing, or DynamoDB `LeadingKeys` ABAC), open a security advisory or issue with a concrete threat scenario and reproduction.
-- Never include private credentials, tokens, or proprietary third-party code in RFC issues or pull requests.
+- Never include private credentials, tokens, or sensitive environment details in RFC issues or pull requests.

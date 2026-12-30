@@ -58,7 +58,7 @@ Default path `.ai/handoff.md` (git-ignored or outside git; **never** in L0):
 6. **Next steps** — ordered, each independently actionable.
 7. **Never-do constraints** — pinned PR branches, protected files, irreversible actions requiring human approval.
 
-The ledger **MUST NOT** contain secrets or absolute local paths ([`RFC-004 Section 3.2`](../rfc-004/README.md#32-data-privacy-secret--ip-isolation-boundary-must)) and **SHOULD** stay fresh across material changes within the `24h` active-wave / `48h` ceiling staleness window (`handoff-freshness`).
+The ledger **MUST NOT** contain secrets or absolute local paths ([`RFC-004 Section 3.2`](../rfc-004/README.md#32-data-privacy--secret-isolation-boundary-must)) and **SHOULD** stay fresh across material changes within the `24h` active-wave / `48h` ceiling staleness window (`handoff-freshness`).
 
 ## 2.3 Context Echo & Model Neutrality (`SHOULD`)
 
