@@ -19,6 +19,6 @@
 - [ ] **Spec-to-Manifest Parity (`RFC-001 Section 10.5 FM-5`):** Ran `node scripts/verify-manifest-parity.ts --base origin/main` after the final edit (or justified `[manifest-exempt: <reason>]` above).
 - [ ] **Rule Lifecycle & Migration (if renaming/merging/retiring a rule ID):** Kept canonical rules in `rules[]`, added one-hop `ruleAliases`/deprecation metadata with owner, reason, and review/expiry dates, preserved the strongest tier, left historical tags/changelog/pinned links untouched, and verified with `build-once-gov rfc-rules validate` and `migration-map`.
 - [ ] **Relative Links, Hero Anchors & Mermaid Syntax:** Verified all relative links resolve, centered `<div align="center">` heroes include bold `Jump to:` links, and Mermaid diagrams render cleanly.
-- [ ] **Publish Safety & Privacy (`RFC-004 Section 3.2`):** Confirmed zero secrets, `.env` values, hardcoded local workstation paths, or proprietary former-employer identifiers.
+- [ ] **Publish Safety & Privacy (`RFC-004 Section 3.2`):** Confirmed zero secrets, `.env` values, PII, or hardcoded local workstation paths.
 - [ ] **AI-Assisted Review & Verification (`RFC-004`):** Any AI-assisted text/JSON was reviewed line-by-line by the PR author, verified post-edit, and contains zero fabricated benchmarks, URLs, or placeholder stubs.
 - [ ] **Product Spec Contract IDs (`RFC-005`, if opted in):** Affected `SPEC-*` invariants in `spec/product-spec.json` were verified via bound E2E tests (or updated in the same PR); mark `N/A` for non-UI/spec-only changes.

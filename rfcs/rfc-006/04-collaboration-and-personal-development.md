@@ -69,7 +69,7 @@ A handback to a human **SHOULD** happen only on real decisions: irreversible act
 1. **Invariant ratchet:** after any correction from a human or a failed check, promote the lesson into a persistent invariant (rule, test, or audit script) rather than leaving it in chat ([`RFC-001 Section 14.1 C`](../rfc-001/README.md#c-design-shift-detection--automatic-amendment-triggers)).
 2. **Milestone retros** reuse the [`RFC-004 Section 4.5`](../rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence) Goodhart audit, including pruning rules that caught nothing in `30+` days.
 3. **Sustainable pace / crunch guard:** track after-hours and weekend load as a structural metric; a sustained spike is a schedule-risk signal, not a badge of honor.
-4. **Personal documents stay outside git** ([`RFC-004 Section 3.2`](../rfc-004/README.md#32-data-privacy-secret--ip-isolation-boundary-must)).
+4. **Personal documents stay outside git** ([`RFC-004 Section 3.2`](../rfc-004/README.md#32-data-privacy--secret-isolation-boundary-must)).
 
 ## 4.6 Before vs After (Assumptions: `$135/hr`)
 
