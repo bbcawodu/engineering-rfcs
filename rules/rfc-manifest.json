@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.82",
+  "version": "v2.83",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.82: 123 active rules across 39 aliases — Stage-2 self-hosting fixed-point, acyclic L0/L1/L2 stratification, and generator-validator round-trip gate).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.83: 123 active rules across 39 aliases — 45 invariant, 62 org-recommended, 16 personal-preference).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -30,7 +30,9 @@
       "astRule": "no-any",
       "why": "Explicit `any` disables TypeScript boundary checks and lets silent runtime type defects propagate across packages.",
       "fixSuggestion": "Replace `any` with `unknown` plus a runtime type guard or an explicit interface contract.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-ts-no-any"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-ts-no-any",
+      "basis": "invariant",
+      "evidenceRef": "TS-Handbook#any-type"
     },
     {
       "id": "RFC-001-TS-NO-SUPPRESSION",
@@ -50,7 +52,9 @@
       "astRule": "no-ts-suppression",
       "why": "Compiler suppression directives mask real contract regressions and break strict cross-package compilation.",
       "fixSuggestion": "Remove the `@ts-*` directive and fix the underlying type signature or narrow the value with a type guard.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-ts-no-suppression"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-ts-no-suppression",
+      "basis": "invariant",
+      "evidenceRef": "TS-Handbook#ts-ignore-and-compiler-soundness"
     },
     {
       "id": "RFC-001-NO-DOUBLE-CAST",
@@ -72,7 +76,9 @@
       "astRule": "no-double-cast",
       "why": "Double-casting bypasses structural type compatibility checks and hides schema mismatches at runtime.",
       "fixSuggestion": "Introduce a runtime validator/type guard function returning `value is TargetType` instead of `as unknown as TargetType`.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-double-cast"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-double-cast",
+      "basis": "invariant",
+      "evidenceRef": "TS-Handbook#type-assertions-and-soundness"
     },
     {
       "id": "RFC-001-ZERO-PLATFORM-LEAK",
@@ -96,7 +102,9 @@
       "astRule": "no-platform-leak",
       "why": "Reading `navigator.userAgent` in UI or business logic couples components to specific browsers/TVs and breaks SSR and testability.",
       "fixSuggestion": "Read a declarative capability flag from `DeviceContext` (populated inside `platform/`) instead of `navigator.userAgent`.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-zero-platform-leak"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-zero-platform-leak",
+      "basis": "invariant",
+      "evidenceRef": "PM-001"
     },
     {
       "id": "RFC-001-SELECTOR-ONLY-STATE",
@@ -120,7 +128,9 @@
       "astRule": "selector-only-state",
       "why": "Direct nested `store.getState().a.b` access couples views and controllers to internal store shapes.",
       "fixSuggestion": "Extract an atomic `select<Slice>(state)` helper in `selectors/` and call it with `store.getState()`.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-selector-only-state"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-selector-only-state",
+      "basis": "invariant",
+      "evidenceRef": "PM-001"
     },
     {
       "id": "RFC-001-NO-EMPTY-CATCH",
@@ -142,7 +152,9 @@
       "astRule": "no-empty-catch",
       "why": "Empty `catch {}` blocks silently swallow outages, invalid tokens, and parse failures without telemetry or fallback visibility.",
       "fixSuggestion": "Log at the appropriate severity (`warn`/`error`), rethrow a domain error, or add a concise inline comment explaining why ignoring is safe.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-empty-catch"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-empty-catch",
+      "basis": "invariant",
+      "evidenceRef": "CWE-390"
     },
     {
       "id": "RFC-001-NO-CONTROLLER-ENV",
@@ -164,7 +176,9 @@
       "astRule": "no-controller-env",
       "why": "Direct `process.env.*` reads inside controllers break Middleware Dependency Injection and make unit tests depend on global process mutation.",
       "fixSuggestion": "Read environment config once in bootstrap/middleware and inject it through `event.dependencies`.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-controller-env"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-controller-env",
+      "basis": "invariant",
+      "evidenceRef": "CWE-526"
     },
     {
       "id": "RFC-001-MODULARITY-CEILING",
@@ -191,7 +205,9 @@
       "why": "Oversized modules mix unrelated responsibilities, strain reviewer working memory, increase merge conflicts, and resist isolated unit testing.",
       "fixSuggestion": "Target <=150 LOC per file and strictly enforce hard LOC ceilings by extracting cohesive helpers, types, or sub-workflows into sibling modules.",
       "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-modularity-ceiling",
-      "rubric": "Enforce hard file-LOC ceilings by module kind while targeting <=150 LOC per file; split cohesive helpers, types, or sub-workflows into sibling modules rather than monolithic files."
+      "rubric": "Enforce hard file-LOC ceilings by module kind while targeting <=150 LOC per file; split cohesive helpers, types, or sub-workflows into sibling modules rather than monolithic files.",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-011; SLA#soft-150-hard-250-LOC"
     },
     {
       "id": "RFC-001-BACKWARDS-COMPAT-ADDITIVE",
@@ -218,7 +234,9 @@
       "rubric": "Verify that changes across public APIs, npm exports, CLI flags, CSS custom properties (var(--token, fallback)), URL query parameters, config schemas, and wire contracts default to additive backwards compatibility when appropriate, preserve @deprecated shims/aliases during migrations, and whenever a breaking change is justified include explicit notice (PR/CHANGELOG/README Data Contract), a migration path or deprecation shim where appropriate, and aligned SemVer versioning (exempt for unexported internal helpers and <2 week throwaway prototypes).",
       "why": "Unannounced breaking changes across shared npm exports, CSS tokens, CLI flags, URL params, and wire contracts silently break downstream apps, bookmarks, and integrations.",
       "fixSuggestion": "Make contract changes additive by default (optional fields, var(--token, fallback), @deprecated aliases), or document explicit breaking notice, migration path, and SemVer alignment when breaking changes are justified.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-backwards-compat-additive"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-backwards-compat-additive",
+      "basis": "org-recommended",
+      "evidenceRef": "SemVer-2.0.0#additive-compatibility"
     },
     {
       "id": "RFC-001-SEMANTIC-READABILITY",
@@ -242,7 +260,8 @@
       "astRule": "semantic-readability",
       "why": "Dense walls of statements and undocumented exported interfaces slow code review and obscure failure preconditions.",
       "fixSuggestion": "Insert single blank lines between Guard, Setup, Compute, and Return phases and add concise intent-level JSDoc above exported interfaces.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-semantic-readability"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-semantic-readability",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-001-STRONGLY-TYPED-FIRST",
@@ -264,7 +283,9 @@
       "astRule": "no-unsafe-cast",
       "why": "Untyped dynamic scripts (.js/.mjs/.cjs, unannotated Python, complex Bash/zsh) defer contract, schema, and argument bugs to CI or production runtime when strongly typed defaults catch them at compile/typecheck time with zero or minimal friction.",
       "fixSuggestion": "Use strict erasable .ts on Node >= 22.18 and remove unnecessary .js/.mjs/.cjs files (reserving documented bin/ shims and non-TS loaders), add full PEP 484/604 type annotations checked by mypy --strict/pyright in Python, and replace >30-line or JSON/API Bash scripts with typed CLIs.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-strongly-typed-first"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-strongly-typed-first",
+      "basis": "org-recommended",
+      "evidenceRef": "TS-Handbook#strict-mode"
     },
     {
       "id": "RFC-001-NO-COVERAGE-AUTOUPDATE",
@@ -289,7 +310,9 @@
       "pattern": "\\bautoUpdate\\s*:\\s*true\\b",
       "why": "Auto-updating coverage config silently mutates thresholds during local runs instead of enforcing explicit reviewable safety floors.",
       "fixSuggestion": "Remove `autoUpdate: true` and declare explicit `min-lines`, `min-branches`, and `min-funcs` constants.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-no-coverage-autoupdate"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-no-coverage-autoupdate",
+      "basis": "invariant",
+      "evidenceRef": "PM-013"
     },
     {
       "id": "RFC-002-NO-FILE-LINK-DEPS",
@@ -308,7 +331,9 @@
       "pattern": "\"file:\\.\\./",
       "why": "Relative `file:../` links break standalone clean-checkout CI builds and mask tarball packaging bugs.",
       "fixSuggestion": "Depend on a semver range (`^0.1.x`) published to `npmjs.org` or test locally via `NPM_REGISTRY_URL=http://127.0.0.1:4873` (Verdaccio).",
-      "examplesRef": "examples/rfc-002.md#rfc-002-no-file-link-deps"
+      "examplesRef": "examples/rfc-002.md#rfc-002-no-file-link-deps",
+      "basis": "org-recommended",
+      "evidenceRef": "npm-Workspaces-Spec#registry-resolution"
     },
     {
       "id": "RFC-003-NO-WILDCARD-IAM",
@@ -332,7 +357,9 @@
       "pattern": "(?:actions|resources)\\s*:\\s*\\[\\s*['\"](?:\\*|[a-z0-9-]+:\\*)['\"]\\s*\\]",
       "why": "Wildcard IAM actions or resources violate least privilege and expand blast radius if a single Lambda or role is compromised.",
       "fixSuggestion": "Enumerate exact IAM actions (e.g., `dynamodb:GetItem`, `kms:Sign`) and exact resource ARNs with `dynamodb:LeadingKeys` conditions.",
-      "examplesRef": "examples/rfc-003.md#rfc-003-no-wildcard-iam"
+      "examplesRef": "examples/rfc-003.md#rfc-003-no-wildcard-iam",
+      "basis": "invariant",
+      "evidenceRef": "AWS-IAM-Best-Practices#least-privilege; CWE-269"
     },
     {
       "id": "RFC-003-NO-RAW-FETCH-UI",
@@ -356,7 +383,9 @@
       "pattern": "(?<![.\\w])fetch\\s*\\(",
       "why": "Raw `fetch()` calls in UI components bypass centralized auth headers, `AbortSignal` timeouts, `HttpApiError` normalization, and single-flight 401 refresh.",
       "fixSuggestion": "Route network calls through an injected backend adapter or `createJsonHttpClient`.",
-      "examplesRef": "examples/rfc-003.md#rfc-003-no-raw-fetch-ui"
+      "examplesRef": "examples/rfc-003.md#rfc-003-no-raw-fetch-ui",
+      "basis": "invariant",
+      "evidenceRef": "OWASP-ASVS#V1-architecture; CWE-918"
     },
     {
       "id": "RFC-003-ES2017-ERROR-CAUSE",
@@ -379,7 +408,9 @@
       "pattern": "super\\s*\\([^;\\n]*\\{\\s*cause\\b",
       "why": "Legacy Smart TV engines (ES2017/ES2019) ignore the second `{ cause }` argument to `Error()`, silently dropping root-cause diagnostics.",
       "fixSuggestion": "Call `super(message)` and explicitly assign `this.cause = options?.cause;`.",
-      "examplesRef": "examples/rfc-003.md#rfc-003-es2017-error-cause"
+      "examplesRef": "examples/rfc-003.md#rfc-003-es2017-error-cause",
+      "basis": "org-recommended",
+      "evidenceRef": "ECMAScript-ES2017#target-compatibility"
     },
     {
       "id": "RFC-001-NO-CYCLES",
@@ -402,7 +433,9 @@
       "graphRule": "no-cycles",
       "why": "Circular dependencies between packages or modules break topological npm publishing, cause undefined runtime exports, and tangle architectural layers.",
       "fixSuggestion": "Extract shared types or pure helpers into a lower-layer package/module so all imports flow strictly downward in a DAG.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-cycles"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-cycles",
+      "basis": "invariant",
+      "evidenceRef": "Compiler-DAG-Invariant#acyclic-module-graph"
     },
     {
       "id": "RFC-001-UI-CRAFT-POLISH",
@@ -427,7 +460,8 @@
       "rubric": "Verify client UI surfaces follow adaptive navigation chrome (floating top bar on Desktop Web, collapsed rail on TV, bottom bar + drawer on Mobile), neutral dark/editorial palette with a single restrained brand accent, hairline inner card rims, real artwork over flat neon CSS placeholders, monochrome SVG chrome (zero raw emojis in primary nav), DevTools/telemetry tucked behind Shift+D or Profile menus, GPU-composited 0.00 CLS hover/focus motion, and consistent polish parity across all portfolio-featured demos and companion sites.",
       "why": "Mechanically passing apps still read as prototypes when desktop sidebars stay permanently expanded, heroes are boxed in neon borders, or developer telemetry clutters the consumer home viewport.",
       "fixSuggestion": "Use adaptive top/rail/bottom navigation, full-bleed multi-stop hero scrims, neutral #0b0c10 surfaces with one accent color, monochrome SVG icons, and progressive disclosure.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-ui-craft-polish"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-ui-craft-polish",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-001-EXPLICIT-DATA-CONTRACTS",
@@ -452,7 +486,9 @@
       "rubric": "When adding or modifying a configurable package, CLI, preset, runtime payload, or IaC construct, verify its README.md (or hero-linked contract doc) ships a source-verified Configuration & Data Contract covering: (1) complete field/flag schema table (exact name, TypeScript type, default, valid enum/range, and merge behavior replace vs. deduplicated union), (2) deterministic resolution precedence order, (3) explicit preset expansion matrix with zero black-box presets, (4) CLI flags, environment variables, and failure/exit codes, and (5) exported adapter and programmatic interface contracts.",
       "why": "Shipping configurable abstractions with only a single usage snippet hides defaults, merge behavior, and failure modes, forcing consumers and AI agents to inspect internal source files and causing silent misconfiguration.",
       "fixSuggestion": "Add a source-verified Configuration & Data Contract section to the package README.md documenting schema fields, defaults, merge rules, resolution precedence, preset expansions, CLI flags/env vars/exit codes, and exported interfaces.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-explicit-data-contracts"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-explicit-data-contracts",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-014"
     },
     {
       "id": "RFC-001-ECOSYSTEM-PROPAGATION-MATRIX",
@@ -479,7 +515,9 @@
       "rubric": "For non-trivial changesets (explicitly skipping isolated leaf refactors and single-file typos), verify propagation across affected surfaces for all 6 classes: (1) Breaking Contracts/Schemas -> consumers, OpenAPI/data-contract docs & wire tests; (2) New Configurable Abstractions/Capabilities -> README Data Contracts, live demos/portfolio & onboarding; (3) UX/Visual/Accessibility Shifts -> shared UI kit, all portfolio-featured demos & preview screenshots; (4) Architecture/Governance/Security Invariants -> engineering-rfcs, governance tooling, CI workflows & AGENTS.md; (5) Distribution/Packaging/Runtime Boundaries -> release workflows, onboarding docs & live version.json checks; (6) Recurring Error Classes (3-Strike) -> automated regression gate & RFC/AI invariant.",
       "why": "Limiting cross-repo propagation strictly to breaking API changes lets UX shifts, new capabilities, packaging boundaries, governance rules, and recurring error classes silently drift across docs, demos, portfolio, and downstream consumers.",
       "fixSuggestion": "Classify the changeset against the 6 Propagating Changeset Classes (RFC-001 Section 10.11) and propagate updates across affected docs, demos, portfolio cards, RFCs, CI workflows, or downstream consumers.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-ecosystem-propagation-matrix"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-ecosystem-propagation-matrix",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-006; PM-011"
     },
     {
       "id": "RFC-001-POST-DEPLOY-REGRESSION",
@@ -502,7 +540,9 @@
       "rubric": "Enforce all 4 stages of RFC-001 §10.12 (Stage 1 post-merge main CI for all repos; Stages 2-4 for deployable SPAs/demos/mirrors): (1) post-merge main merge-gate re-run; (2) canonical <origin>/version.json source-SHA parity polling; (3) non-root deep-link HTML fallback returning stamped SPA shell; (4) live headless Chromium smoke asserting 0 console/page errors, 0 HTTP>=400 assets, hydrated DOM, 0px desktop/mobile overflow, and critical interactive/API probes.",
       "why": "Pre-merge PR checks only test isolated branch builds on localhost; without post-merge main gates and post-deploy live-origin SHA, fallback, and Chromium smoke checks, concurrent-PR coverage/budget drift, stale wrapper mirrors, CDN rewrite 404s, and production-only layout/asset regressions ship undetected.",
       "fixSuggestion": "Wire a push-to-main merge gate plus a post-deploy workflow that polls <canonical-origin>/version.json until the merged source SHA matches, verifies deep-link HTML fallback, and runs headless Chromium smoke assertions (0 console/page errors, 0 HTTP >= 400 assets, hydrated DOM, 0px desktop/mobile overflow, and critical interactive/API probes).",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-post-deploy-regression"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-post-deploy-regression",
+      "basis": "invariant",
+      "evidenceRef": "PM-004; PM-005; PM-009"
     },
     {
       "id": "RFC-001-DELIVERY-LIFECYCLE-FSM",
@@ -527,7 +567,9 @@
       "rubric": "Enforce RFC-001 §10.12.5 5-state delivery FSM with 1 mutually exclusive delivery:* label per issue: separate pre-merge delivery:pr-checks-running (local verified, remote CI running; never Ready for Review) from delivery:ready-for-review (all required CI green + CLEAN mergeability); notify on transitions; strip prior delivery:* labels; auto-reopen with failing run URL on post-merge failure; stamp delivery:live-verified only after terminal gate + postProdFloor pass. Keep PR policy and scheduled reconciliation (drift-audit, delivery-status-sync, priority-score-sync, board-upsert) fail-closed while synchronous PR-time tracker mutations (ticket-delivery, parent-rollup) fail-open (continue-on-error: true) with ::warning:: + $GITHUB_STEP_SUMMARY.",
       "why": "Conflating 'PR opened with remote CI running' and 'all required remote CI checks green + CLEAN mergeability' causes agents and authors to report unverified PRs as Ready for Review; post-merge, native Closes #N marks issues Done before post-merge CI, publishing, live-origin, or required human verification tiers succeed, creating false-Done tickets and causing AI coding agents to hallucinate production completion; meanwhile, failing PR merges on transient tracker API/token errors blocks engineering velocity when scheduled fail-closed reconciliation already self-heals drift.",
       "fixSuggestion": "Separate pre-merge PR states into delivery:pr-checks-running (local verified, pushed, remote CI running) and delivery:ready-for-review (all required remote CI checks finished green + CLEAN mergeability -> ready for human review/merge), notify at every transition (PR Opened · Local Verified · Remote CI Running -> Remote CI Failed / Ready for Review · Remote CI Green & Mergeable), wire CI event-driven delivery:* state transitions via @build-once-spa/governance (ticket-delivery + GitHub Actions workflow scaffolds) enforcing single-label mutual exclusion, auto-reopening on failure, stamping delivery:live-verified only after the terminal gate and configured verification floor pass, keeping PR policy validation and scheduled reconciliation (drift-audit, delivery-status-sync, priority-score-sync, board-upsert) fail-closed while making synchronous PR-time tracker mutations (ticket-delivery, parent-rollup) fail-open (continue-on-error: true) with ::warning:: + $GITHUB_STEP_SUMMARY.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-delivery-lifecycle-fsm"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-delivery-lifecycle-fsm",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-008; PM-011"
     },
     {
       "id": "RFC-002-CLOUD-AGNOSTIC-BOUNDARY",
@@ -551,7 +593,9 @@
       "rubric": "Verify application, CLI, and CI delivery layers consume provider-agnostic capability contracts (StaticHostingAndCdnPort, EphemeralPreviewChannelPort, ObjectArtifactStoragePort, DnsAndTlsCertificatePort, CiFederatedIdentityPort) so AWS (S3+CloudFront/CodeArtifact), GCP (Firebase Hosting Spark $0 baseline + WIF), Microsoft Azure (Static Web Apps / Storage + Front Door + Entra ID OIDC), Cloudflare (Pages/R2), and GitHub Pages plug in as interchangeable thin adapters without single-vendor lock-in.",
       "why": "Coupling application and CLI contracts directly to one cloud vendor turns account restrictions or quota blocks into hard delivery outages.",
       "fixSuggestion": "Route static hosting, preview channels, object storage, DNS/TLS, and keyless OIDC identity through portable capability interfaces backed by thin native provider adapters.",
-      "examplesRef": "examples/rfc-002.md#rfc-002-cloud-agnostic-boundary"
+      "examplesRef": "examples/rfc-002.md#rfc-002-cloud-agnostic-boundary",
+      "basis": "org-recommended",
+      "evidenceRef": "CNCF-Portability-Pattern#adapter-ports"
     },
     {
       "id": "RFC-003-PROVIDER-AGNOSTIC-SECURITY-PORTS",
@@ -575,7 +619,9 @@
       "rubric": "Verify domain security services (device auth, OAuth 2.1 rotation, concurrency leases, partner vault, realtime WSS) depend exclusively on portable DocumentAndTtlKvStorePort, CryptographicKmsPort (split AsymmetricSigner vs EnvelopeCipher), SecretAndConfigVaultPort, and RealtimeWssPort interfaces while AWS (DynamoDB/KMS/Secrets Manager/API Gateway WebSockets), GCP (Firestore/Cloud KMS/Secret Manager/Cloud Run WSS), Microsoft Azure (Functions/Container Apps/Cosmos DB/Key Vault/Web PubSub WSS + Entra OIDC), and Cloudflare/Self-Hosted remain isolated in thin native adapters.",
       "why": "Hardcoding cloud SDK calls inside security domain logic blocks cloud portability and makes deterministic offline wire testing impossible.",
       "fixSuggestion": "Inject DocumentAndTtlKvStorePort, CryptographicKmsPort, SecretAndConfigVaultPort, and RealtimeWssPort into domain services and isolate cloud SDKs in thin native adapters.",
-      "examplesRef": "examples/rfc-003.md#rfc-003-provider-agnostic-security-ports"
+      "examplesRef": "examples/rfc-003.md#rfc-003-provider-agnostic-security-ports",
+      "basis": "org-recommended",
+      "evidenceRef": "NIST-SP-800-53#SC-7"
     },
     {
       "id": "RFC-004-NO-PLACEHOLDER-STUBS",
@@ -600,7 +646,9 @@
       "pattern": "(?:TODO\\s*:\\s*(?:implement|fill\\s+in|placeholder|add\\s+implementation)|throw\\s+new\\s+Error\\s*\\(\\s*['\"]Not\\s+implemented)",
       "why": "AI coding assistants frequently emit unimplemented stub comments or Not-implemented throws that silently pass typechecking and fail at runtime.",
       "fixSuggestion": "Implement the full behavior with unit tests before committing, or delete the dead stub.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-no-placeholder-stubs"
+      "examplesRef": "examples/rfc-004.md#rfc-004-no-placeholder-stubs",
+      "basis": "invariant",
+      "evidenceRef": "CWE-1164; PM-013"
     },
     {
       "id": "RFC-004-PRIVACY-AND-NO-FABRICATION",
@@ -622,7 +670,9 @@
       "rubric": "Verify that AI-assisted diffs contain zero leaked credentials, .env secrets, hardcoded local workstation paths, fabricated URLs/benchmarks, or unverified UI wizard labels.",
       "why": "Ungoverned AI prompts and outputs can leak private data or hallucinate false metrics/UI instructions, creating security and trust failures.",
       "fixSuggestion": "Run publish-safety scanning, verify every cited URL/UI label/benchmark against live sources, and keep private documents outside Git.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-privacy-and-no-fabrication"
+      "examplesRef": "examples/rfc-004.md#rfc-004-privacy-and-no-fabrication",
+      "basis": "invariant",
+      "evidenceRef": "OWASP-LLM06; CWE-200"
     },
     {
       "id": "RFC-004-AI-ACCOUNTABILITY-AND-VERIFICATION",
@@ -646,7 +696,9 @@
       "rubric": "Verify that AI-assisted PRs remain narrowly scoped to one atomic issue (zero unrequested drive-by rewrites or tautological comments), include concrete post-edit test/build verification evidence, preserve human approval on irreversible boundaries, and keep repo AGENTS.md and CONTRIBUTING.md aligned with RFC-004.",
       "why": "Unreviewed AI-generated bloat inflates human review cost 2x-4x and lets subtle architectural regressions slip into main.",
       "fixSuggestion": "Trim unrelated diff churn, verify tests after the final edit, confirm human comprehension of every line, and check the PR template AI verification box.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-ai-accountability-and-verification"
+      "examplesRef": "examples/rfc-004.md#rfc-004-ai-accountability-and-verification",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-007; PM-013"
     },
     {
       "id": "RFC-004-GOODHART-INVARIANT-AUDIT",
@@ -670,7 +722,9 @@
       "rubric": "Enforce Auto-Triggered Goodhart + Anti-Ceremony Combo Analysis & Human-Guarded Changeset Gate (RFC-004 §4.5, Closes #192): trigger audit on CI-Blind Escapes, 3-strike error classes, P0/P1/delivery:verification-failed reopens, OR manifest thresholds (maxActiveRules: 125, maxTotalRubricWords: 5500, maxSingleRubricWords: 120, maxManifestBytes: 160000, maxUpdatesSinceLastAudit: 5 bumps since lastAuditedVersion, or overlapping/high-waiver rule clusters). Manage formal rule lifecycle (experimental -> active -> deprecated -> retired) via ruleAliases/supersededBy. Output deterministic pruning/tightening proposal + Draft PR strictly gated by Zone 1 human approval (NEVER auto-merged). Enforce anti-ceremony clauses: semantic checklist coverage (no verbatim wording theater) and single-source manifest stats (no multi-file manual badge churn).",
       "why": "Optimizing synthetic proxies lets real regressions ship while unchecked rule growth (>125 rules, >5500 rubric words) and ceremony theater erode developer trust and inflate context/CI overhead.",
       "fixSuggestion": "Trigger Goodhart + Anti-Ceremony combo audits on escapes or manifest thresholds (125 rules, 5500 rubric words, 120w/rubric, 160KB manifest, 5 bumps), manage rule lifecycles via aliases, and open a Draft PR gated strictly by Zone 1 human approval.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-goodhart-invariant-audit"
+      "examplesRef": "examples/rfc-004.md#rfc-004-goodhart-invariant-audit",
+      "basis": "invariant",
+      "evidenceRef": "PM-001; PM-013"
     },
     {
       "id": "RFC-006-CONTEXT-BUDGET",
@@ -695,7 +749,9 @@
       "rubric": "Verify that the always-loaded context (AGENTS.md plus the core of .ai/) is at most 16,384 bytes UTF-8, that overflow lives in on-demand modules indexed by a one-line description, and that volatile session state is not in the always-loaded core.",
       "why": "A 37,488-byte rules file was truncated for another model, so 38.7% of the rules never reached it with no error; a size budget turns silent truncation into a visible finding.",
       "fixSuggestion": "Move overflow content into .ai/modules/*.md, index each module in the core with a one-line description, and run build-once-gov context check --report.",
-      "examplesRef": "examples/rfc-006.md#rfc-006-context-budget"
+      "examplesRef": "examples/rfc-006.md#rfc-006-context-budget",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-002; SLA<=16384B"
     },
     {
       "id": "RFC-006-SINGLE-SOURCE-ADAPTERS",
@@ -720,7 +776,9 @@
       "rubric": "Verify that vendor adapter files (GEMINI.md, CLAUDE.md, copilot-instructions, cursor rules) carry the generated header, are byte-equivalent to the generated output of the single .ai/ source, are not hand-edited, and RFC pins resolve from rules/rfc-manifest.json. Verify the full propagation chain `source → generated dist/* → installed workstation adapters/skills/hooks` (AGENTS.md, vendor adapters, portable profile/knowledge, skills, hook scripts/hooks.json): after pin/context fan-out merges and exact-SHA checks pass, `npm run install:local` (fresh-approval-gated Zone 1) propagates the chain and a deterministic local/workstation installed-state check (`npm run install:check`, byte/hash comparison against canonical output) detects stale or missing copies; installed-state checks MUST NOT make remote CI fail when no workstation install exists; completion reports show installed-state verification or explicitly report `install:local` pending fresh approval.",
       "why": "Three overlapping hand-synced copies of the rules drifted; generating adapters from one source removes the drift class instead of patching each copy. The v2.38 pin fan-out updated canonical sources/dist but left installed workspace/global adapters and skills stale until the user asked for install:local.",
       "fixSuggestion": "Edit only the .ai/ sources and run build-once-gov context sync; never hand-edit a file carrying the generated header. After approved `npm run install:local`, verify installed copies with `npm run install:check` and report the result or pending approval explicitly.",
-      "examplesRef": "examples/rfc-006.md#rfc-006-single-source-adapters"
+      "examplesRef": "examples/rfc-006.md#rfc-006-single-source-adapters",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-002; PM-015"
     },
     {
       "id": "RFC-006-HANDOFF-LEDGER",
@@ -750,7 +808,9 @@
       "rubric": "Verify event-driven checkpoint cadence (wave/subagent launch, PR opened/updated/merged, verification milestone/HARD STOP, low-quota <= 15% / pre-compaction / session-end flush; excluding pure read-only Q&A turns), Updated: <ISO-8601> header, live git worktree list parity across workspace repos, open PRs/ordered queue/hard constraints, all 7 required sections, <= 24h active / <= 48h ceiling staleness bounds, and fresh sibling HANDOFF.pdf (pdf_mtime >= md_mtime with %PDF- header).",
       "why": "Infrequent HANDOFF.md updates lose active worktrees, branch states, and verification evidence during quota exhaustion or multi-tool takeovers, while updating on pure read-only Q&A turns wastes tokens and quota.",
       "fixSuggestion": "Refresh HANDOFF.md (Updated: <ISO-8601>, live git worktree list parity, open PRs, ordered queue, hard constraints, and all 7 sections) on wave/subagent, PR, milestone/blocker, and <= 15% quota/compaction/end checkpoints, and regenerate sibling HANDOFF.pdf.",
-      "examplesRef": "examples/rfc-006.md#rfc-006-handoff-ledger"
+      "examplesRef": "examples/rfc-006.md#rfc-006-handoff-ledger",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-002; PM-013"
     },
     {
       "id": "RFC-006-COST-LEDGER",
@@ -775,7 +835,9 @@
       "rubric": "Verify that milestone or release notes include an AI cost ledger covering the 11 cost dimensions of RFC-006 Section 3 with measured values or Est. Pending Benchmark, the lever applied, and that no Tier 1 correctness gate was traded for savings.",
       "why": "AI cost is dominated by prefix reloads, rework, and human attention rather than token price alone; an unmeasured cost cannot be reduced.",
       "fixSuggestion": "Add a short AI cost ledger to the milestone retro using the 11 dimensions; mark unmeasured cells Est. Pending Benchmark.",
-      "examplesRef": "examples/rfc-006.md#rfc-006-cost-ledger"
+      "examplesRef": "examples/rfc-006.md#rfc-006-cost-ledger",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-011; PM-012"
     },
     {
       "id": "RFC-006-COLLAB-CLAIMS",
@@ -800,7 +862,9 @@
       "rubric": "Verify that parallel agents work in isolated workspaces or worktrees, that delivery:in-progress marks the claim on tracked issues, that pinned branches of other open PRs are untouched, that handoffs use the standard fields, and that humans retain merges and other irreversible actions.",
       "why": "Agents sharing one working tree can overwrite each other, and decisions recorded only in chat are lost at the next boundary.",
       "fixSuggestion": "Give each parallel agent its own worktree, claim the issue with delivery:in-progress, and hand off using the standard Goal/State/Done/Decisions/Risks/Next fields.",
-      "examplesRef": "examples/rfc-006.md#rfc-006-collab-claims"
+      "examplesRef": "examples/rfc-006.md#rfc-006-collab-claims",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-011; PM-013"
     },
     {
       "id": "RFC-005-PRODUCT-SPEC-CONTRACT",
@@ -823,7 +887,9 @@
       "rubric": "For user-facing web/TV product repositories that opt into RFC-005 (explicitly exempt for non-UI libraries, CLIs, IaC-only stacks, and <2 week prototypes), verify spec/product-spec.json stays lean (5-15 behavioral SPEC-VIS/INT/BIZ/PERF invariants with zero hex-color or brittle pixel-diff lock-in), conforms to schemaVersion 1.0, binds every blocking:true invariant to an existing automated E2E test tag, and prevents AI agents from silently deleting or weakening invariants without explicit human approval.",
       "why": "Code-level unit tests and linters miss end-to-end UX, layout, fullscreen, and input regressions, while heavyweight pixel-diff specs stifle legitimate visual iteration; a thin opt-in behavioral contract protects critical user journeys at near-zero maintenance cost.",
       "fixSuggestion": "Maintain a lean 5-15 entry spec/product-spec.json in user-facing product repos with each blocking invariant bound to a real headless E2E test tag ([SPEC-*]), and skip entirely on non-UI library/CLI/IaC repos.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-product-spec-contract"
+      "examplesRef": "examples/rfc-005.md#rfc-005-product-spec-contract",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-001; PM-003"
     },
     {
       "id": "RFC-005-PLAYER-CONTROLS-INTEGRATED",
@@ -846,7 +912,9 @@
       "rubric": "For cinema video player surfaces, verify primary transport controls render overlaid inside the active video viewport bounding box (SPEC-VIS-001), stay contained inside document.fullscreenElement edge-to-edge during fullscreen (SPEC-VIS-002), auto-hide cleanly while gliding captions clear of the scrub bar with 0.00 CLS (SPEC-VIS-003), and honor both Desktop keyboard shortcuts (outside text inputs/IME composition) and 10-foot Smart TV LRUD focus traversal with post-overlay focus recovery (SPEC-INT-001).",
       "why": "Detached transport bars, missing fullscreen controls, hijacked text inputs, and broken LRUD focus break core video playback even when unit tests and TypeScript compilation pass.",
       "fixSuggestion": "Mount the HUD and caption layer inside the shared fullscreen player stage container, bind Desktop shortcuts with input/IME guards alongside LRUD focus navigation, and verify with tagged headless E2E assertions.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-player-controls-integrated"
+      "examplesRef": "examples/rfc-005.md#rfc-005-player-controls-integrated",
+      "basis": "org-recommended",
+      "evidenceRef": "WCAG-2.2#2.1.1-keyboard"
     },
     {
       "id": "RFC-005-SUBTITLE-DIAGNOSTICS",
@@ -871,7 +939,9 @@
       "rubric": "Verify subtitle and caption track loaders distinguish expected source-unavailable (info severity, non-alarming UI state) from actionable fetch-error (HTTP/network/CORS), parse-error (malformed VTT/SRT/TTML), and render-error (cue/overlay mount fault) states without silently swallowing exceptions or collapsing actionable failures into a generic off state, and codify SubtitleTrackDeliveryDescriptor (fallbackUrls, requiresServerBurnIn, codec), SubtitleDiagnosticState (ok | fallback-active | bitmap-burnin-required | extraction-failed), diffSubtitleTrackManifest with bounded ordered sidecar fallback (.vtt -> .ass/.srt), and actionable player diagnostics (retry | transcode-burn-in) for bitmap burn-in and exhausted fallback (SPEC-BIZ-001).",
       "why": "Silent subtitle failures and unguided bitmap/fallback errors hide real network, parser, extraction, and overlay bugs behind an ambiguous off-state while causing false-positive error noise when a title genuinely lacks subtitles.",
       "fixSuggestion": "Emit typed loader states (source-unavailable | fetch-error | parse-error | render-error), model tracks with SubtitleTrackDeliveryDescriptor and SubtitleDiagnosticState (ok | fallback-active | bitmap-burnin-required | extraction-failed), reconcile updates via diffSubtitleTrackManifest with ordered .vtt -> .ass/.srt fallback, and expose actionable retry | transcode-burn-in diagnostics backed by unit and wire-stubbed E2E tests.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-subtitle-diagnostics"
+      "examplesRef": "examples/rfc-005.md#rfc-005-subtitle-diagnostics",
+      "basis": "org-recommended",
+      "evidenceRef": "W3C-TTML2; WCAG-2.2#1.2.2"
     },
     {
       "id": "RFC-005-DISPLAY-MATRIX",
@@ -895,7 +965,9 @@
       "rubric": "For user-facing web/TV/console frontends, compute layout deterministically from DeviceContext (clientClass, inputMode, reducedMotion, lowMemoryMode) + live ContainerDimensions (ResizeObserver + @container) instead of boot-only or raw innerWidth checks: (1) smooth bidirectional mobile-compact (<640px) <-> desktop (>=1024px) transitions; (2) short viewports (<520px) clamp heroDensity to compact; (3) tv/dpad resolves tv-10ft (>=1280px, >=48px targets) or tv-compact; (4) expose displayMatrix.strictBinding flag (default true) unlocking discrete overrideMode and continuous 0..1 overrideScale (?layout/?layoutScale) with API > query > auto precedence; (5) reflect strictBinding/isOverridden/overrideSource and data-layout-* attributes.",
       "why": "One-shot boot checks and raw window.innerWidth branching break on live window/pane resizes, clip heroes on short screens, leave sub-48px targets on 10-foot TVs, and without a toggleable strictBinding flag and continuous 0->1 dogfooding scale lock QA/designers out of inspecting mid-breakpoint transitions.",
       "fixSuggestion": "Route layout resolution through a pure (DeviceContext, ContainerDimensions, OverrideOptions?) -> ResolvedDisplayLayout Display Matrix backed by ResizeObserver + @container, expose the toggleable displayMatrix.strictBinding feature flag (default true) with discrete overrideMode and continuous 0->1 overrideScale (?layout / ?layoutScale), and reflect data-layout-strict and data-layout-override on the container.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-display-matrix"
+      "examplesRef": "examples/rfc-005.md#rfc-005-display-matrix",
+      "basis": "invariant",
+      "evidenceRef": "PM-001; W3C-CSS-Box-Model"
     },
     {
       "id": "RFC-005-BOX-CONTAINMENT",
@@ -918,7 +990,9 @@
       "rubric": "For user-facing frontends, assert element-level box containment and Zero-FOUC across mobile (390px), tablet (768px), and desktop (1280px/1440px) in E2E/post-deploy suites rather than page scrollWidth alone: (1) 0 SVG <text> overflowing or <4px from enclosing <rect>; (2) 0 HTML controls/cards/pills escaping parent bounds (childRect.right > parentRect.right + 1) or overflowing non-scrollable containers; (3) 0 visible cards stuck at opacity: 0 after load/resize/filter; (4) render-blocking inline critical theme CSS + <head> stylesheets verified with JS blocked for Zero-FOUC first paint.",
       "why": "Viewport-only scrollWidth checks miss clipped badges, overflowing SVG diagram labels, escaping header pills, cards stuck invisible at opacity: 0 after filter or scroll-reveal transitions, and jarring white/Times-New-Roman Flash of Unstyled Content (FOUC) frames on cold loads.",
       "fixSuggestion": "Add an automated element-level box-containment and Zero-FOUC first-paint sweep to headless E2E and post-deploy regression suites asserting 0 SVG text/rect overflows (< 4px margin), 0 HTML parent-box escapes (> +1px) or non-scrollable overflows, 0 cards stuck at opacity: 0 across 390px/768px/1280px/1440px, and render-blocking inline critical theme CSS + <head>-mounted stylesheets verified with JS blocked.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-box-containment"
+      "examplesRef": "examples/rfc-005.md#rfc-005-box-containment",
+      "basis": "invariant",
+      "evidenceRef": "PM-001; WCAG-2.2#1.4.10-reflow"
     },
     {
       "id": "RFC-005-GUIDED-ACCESSIBILITY",
@@ -946,7 +1020,9 @@
       "rubric": "For user-facing apps, demos, READMEs, RFCs, and guides (exempt internal CLIs/schemas/backend-only/<2w prototypes), pair technical rigor with RFC-005 §2.5: (1) Grade 6-8 UI Floor: single primary CTA, everyday action verbs + technical subtitles, <150ms feedback, dismissible 3-5 step walkthrough auto-checking on real interaction, capability-projected account menu (omitting multi-profile switchers for single-user sessions), and single-action stepped modals (centered dismissible aria-modal=\"true\", strict forward gate blocking on failure while preserving input, history-integrated Back <-, behavioral E2E without pixel-diff lock-in); (2) Grade 9-12 Docs Floor: intuition before notation, plain-English acronyms at first use, worked numeric examples, Section N — Topic links, Where to Go Next footers, 1-hop jargon-to-code grounding, and opt-in formal specs (Lean 4/TLA+).",
       "why": "Author-centric UIs with acronym-only buttons, overloaded account menus, unguarded multi-field auth dumps, and notation-first docs cause 60-80% of cold walk-in visitors to bounce within 5-15 minutes before experiencing real system value, whereas layered cognitive scaffolding and single-action stepped flows deliver <30s time-to-first-aha without sacrificing formal depth for experts.",
       "fixSuggestion": "Surface one clear above-the-fold starting CTA with everyday action verbs + optional technical subtitles, add <150ms visual cause-and-effect cues and a 1-click dismissible 3-5 step Interactive Guided Walkthrough quest bar that auto-checks on real interaction, project account menus strictly from session capabilities (omitting multi-profile switchers for single-user sessions), run multi-step connection/auth flows inside a centered dismissible aria-modal=\"true\" dialog with strict forward gating that preserves input on failure, history-integrated Back <- navigation, and behavioral E2E checks, lead docs with everyday analogies + plain-English acronym definitions + worked numeric examples, use clickable Section N — Topic links, end docs with Where to Go Next footers, pair first-use formal logic/math terms with a 1-hop plain-language + code/system equivalent, and keep Lean 4/TLA+ formal-spec companions opt-in rather than blocking routine UI/product CI.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-guided-accessibility"
+      "examplesRef": "examples/rfc-005.md#rfc-005-guided-accessibility",
+      "basis": "org-recommended",
+      "evidenceRef": "WCAG-2.2#AA"
     },
     {
       "id": "RFC-005-PR-VISUAL-EVIDENCE",
@@ -982,7 +1058,9 @@
       "rubric": "Triggered when a PR is effectively UI-changing (visual files *.css, index.html, *Styles.ts, *Render*.ts, src/views/**, src/components/**, packages/ui-*/**, workbench/**, examples/*/src/**, or UI/player dependency bumps or shared surface workflows; exempt backend/CLI/IaC/AST/test/docs-only). Require \"## Before & After Visual Evidence\" with inline Before (main/live/previous) and After (preview/branch) hosted screenshots covering every affected surface (Desktop+Mobile on layout/chrome changes), Before/After versions+SHAs for dependency bumps, or verified \"No visual change: <reason>\" / human chore:no-ui-visual-change; host PNGs via GitHub/Gist/preview URL (zero committed PNG bloat) and surface step in L0 context.",
       "why": "Code diffs alone cannot prove CSS spacing, header clipping, Dark/Light contrast, mobile overlap, or dependency-bumped player overlays/scrubbers; without effectively-UI-scoped Before/After visual evidence, reviewers waste 10-25 minutes checking out branches locally or approve broken visuals blindly, while committing raw review PNGs bloats Git history (PM-003, PM-010).",
       "fixSuggestion": "For effectively UI-changing PRs—including UI/player dependency bumps such as shared-browser-client-components ^0.1.20 -> ^0.1.21—add '## Before & After Visual Evidence' with inline Before (main/live/previous version) and After (preview/branch/live) screenshots (Desktop + Mobile on layout/chrome changes), record Before/After package versions + commit SHAs, host PNGs via GitHub attachments/unlisted Gist (verify HTTP 200 image/png; never commit PNGs) or preview URL, or record a verified 'No visual change: <reason>' / human-applied chore:no-ui-visual-change label only when pixel-neutral.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-pr-visual-evidence"
+      "examplesRef": "examples/rfc-005.md#rfc-005-pr-visual-evidence",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-003; PM-010"
     },
     {
       "id": "RFC-001-DOC-WORD-BUDGET",
@@ -1009,7 +1087,9 @@
       "threshold": 3500,
       "why": "Multi-thousand-word monolithic Markdown files overwhelm human working memory, bloat AI context tokens, and evade line-count checks via long unwrapped paragraphs.",
       "fixSuggestion": "Split oversized Markdown files into a concise hub README.md linked to focused sub-chapters (<= 1,750 words each) with Where to Go Next footers.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-doc-word-budget"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-doc-word-budget",
+      "basis": "org-recommended",
+      "evidenceRef": "SLA#1750-soft-3500-hard-words"
     },
     {
       "id": "RFC-001-PR-DIFF-BUDGET",
@@ -1036,7 +1116,9 @@
       "rubric": "Verify authored PR diffs stay <= 400 changed lines (warn) and <= 1,000 changed lines (hard ceiling) excluding lockfiles, generated build outputs, and test baselines, or carry an explicit chore:large-diff-approved justification.",
       "why": "Oversized PRs degrade line-by-line review fidelity, increase rubber-stamping risk, and enlarge rollback blast radius.",
       "fixSuggestion": "Slice multi-concern changes into small atomic PRs (1 sub-issue per PR) or document an explicit chore:large-diff-approved justification for indivisible mechanical migrations.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-pr-diff-budget"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-pr-diff-budget",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-011; SLA#400-soft-1000-hard-LOC"
     },
     {
       "id": "RFC-001-CHANGESET-HUMAN-READABILITY",
@@ -1064,7 +1146,8 @@
       "rubric": "Verify every changeset prioritizes human comprehension: (1) no hand-minified single-line CSS/HTML/JSON walls inside authored .ts source files (rely on build-time compiler/bundler minification instead); (2) PR descriptions and .changeset/*.md entries lead with a plain-English 'What Changed & Why It Matters' summary before internal ticket or rule IDs; (3) pure formatting or rename churn is separated from behavioral logic where practical; and (4) diffs are sliced around one coherent mental model.",
       "why": "Small line counts achieved via hand-minified strings, mixed formatting churn, or jargon-first PR headers degrade human review accuracy and hide subtle regressions.",
       "fixSuggestion": "Format CSS/HTML/JSON across readable lines in source files, lead PR bodies and .changeset notes with plain-English What Changed & Why, isolate formatting passes, and split multi-concern diffs cleanly.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-changeset-human-readability"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-changeset-human-readability",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-001-LOSSLESS-MODULAR-DECOMPOSITION",
@@ -1090,7 +1173,8 @@
       "rubric": "Anti-Goodhart clause on all size limits: verify authors and AI agents do not truncate explanations, delete examples/baselines/caveats, compress prose into cryptic shorthand, or strip JSDoc/type clarity to fit within 2,500/5,000-word, 150/250-LOC, or 400/1,000-line budgets; instead break out cohesive, cross-linked spoke docs, barrel-exported sub-modules, or stacked atomic PRs that preserve 100% of semantic meaning.",
       "why": "Gaming size budgets by deleting semantic nuance destroys pedagogical clarity and maintainability (Goodhart's Law), whereas modular hub-and-spoke splits preserve both comprehension and full fidelity.",
       "fixSuggestion": "Restore full semantic detail and extract deep reference sections or cohesive logic into separate cross-linked files (docs/<topic>.md or barrel-exported sub-modules).",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-lossless-modular-decomposition"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-lossless-modular-decomposition",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-004-SHARED-DEPENDENCY-FANOUT",
@@ -1111,7 +1195,9 @@
       "rubric": "When planning or fixing defects, security fixes, breaking contracts, reusable workflows, CORS/cloud contracts, or RFC/context schemas backed by a shared unit: attribute upstream ownership first, enumerate downstream consumers mechanically (audit_consumer_impact.ts / package-impact.ts), classify consumers as Class A (MUST update + live-verify), Class B (SHOULD polish), or Class C (EXEMPT disjoint/non-behavioral with 1-line reason), fix upstream first, and sequence topological Zone 1 publish/deploy gates before Class A PRs. Fan-out rules never authorize Zone 1 merge/tag/publish/deploy without explicit per-action approval.",
       "why": "Single-repo triage produces consumer-only hacks or unpropagated fixes across sibling sites and metadata mirrors, while blind lockstep fan-out wastes CI and human review budget on unaffected disjoint-subpath consumers.",
       "fixSuggestion": "Run audit_consumer_impact.ts during planning, fix shared defects in the owning upstream unit, sequence topological publish/deploy gates, update and live-verify all Class A consumers, and record Class C exemptions explicitly. Stop at each repository Zone 1 human gate and request explicit per-action approval.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-shared-dependency-fanout"
+      "examplesRef": "examples/rfc-004.md#rfc-004-shared-dependency-fanout",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-006; PM-011"
     },
     {
       "id": "RFC-007-FOCUSED-CONTEXT-PROFILES",
@@ -1134,7 +1220,9 @@
       "rubric": "Verify agentic context packs define minimal per-task-class L2 module slices (read-only-audit, docs-only, code-and-unit-test, ui-surface, cloud-iam-or-ci, release-or-incident) measured by context check --report rather than dumping all modules into every turn.",
       "why": "Loading irrelevant domain modules dilutes Principal-level reasoning and wastes prompt tokens.",
       "fixSuggestion": "Declare focused per-task-class context profiles and verify byte/token budgets via context check --report.",
-      "examplesRef": "examples/rfc-007.md#rfc-007-focused-context-profiles"
+      "examplesRef": "examples/rfc-007.md#rfc-007-focused-context-profiles",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-002; PM-011"
     },
     {
       "id": "RFC-007-LEAST-PRIVILEGE-TOOL-FLOOR",
@@ -1157,7 +1245,9 @@
       "rubric": "Verify agents and subagents receive only the minimum floor of tools and MCP servers required for their active taskClass (read-only tools for audits, sandboxed code/test tools for implementation, parked inactive skill packs, and Zone 1 human approval for canonical public mutations).",
       "why": "Over-privileged default tool access increases mutation blast radius and injects thousands of unused tool-schema tokens per turn.",
       "fixSuggestion": "Bind each agent task class to its minimum tool floor, park inactive skill packs, and keep Zone 1 public mutations human-gated.",
-      "examplesRef": "examples/rfc-007.md#rfc-007-least-privilege-tool-floor"
+      "examplesRef": "examples/rfc-007.md#rfc-007-least-privilege-tool-floor",
+      "basis": "invariant",
+      "evidenceRef": "OWASP-LLM08; NIST-SP-800-53#AC-6"
     },
     {
       "id": "RFC-007-SESSION-OBSERVABILITY-LEDGER",
@@ -1179,7 +1269,9 @@
       "rubric": "Verify agentic session observability logs structured JSONL records (sessionId, taskClass, toolId, modelId, costClass, filesTouchedCount, commandsRunCount, gateOutcomes, handbackCount, token/cost estimates, durationMs) with zero raw secrets, prompts, or PII, and computes empirical quota/cost advisories (e.g., low subscription quota or high mechanical C2 burn) with concrete C0/C1 offload commands.",
       "why": "Without measured session telemetry and empirical advisories, cost-routing and Goodhart optimization claims remain unverified estimates.",
       "fixSuggestion": "Emit append-only secret-free JSONL session records, empirical advisories via observe summary, and optional PR summaries via @build-once-spa/agentic.",
-      "examplesRef": "examples/rfc-007.md#rfc-007-session-observability-ledger"
+      "examplesRef": "examples/rfc-007.md#rfc-007-session-observability-ledger",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-011; PM-012"
     },
     {
       "id": "RFC-007-AUTOMATED-ROLLBACK-AND-REVERT",
@@ -1202,7 +1294,9 @@
       "rubric": "Verify deployed hosting pipelines support atomic origin rollback to the last live-verified SHA on delivery:verification-failed with optional --verify-url post-rollback SHA provenance confirmation (failing closed 422 on mismatch), open unmerged revert/ PRs without bypassing Zone 1 human merge approval, and honor AGENTIC_KILL_SWITCH=1 uniformly (409 Kill Switch Active) across deploy-cli, governance, and agentic Zone 2 mutating operations.",
       "why": "Reopening failed tickets without verifying the restored live origin leaves production broken, while inconsistent kill-switch checks leave gaps during incident containment.",
       "fixSuggestion": "Wire StaticHostingAndCdnPort.rollbackToRelease(lastLiveVerifiedSha) with --verify-url provenance probing, unmerged auto-revert PRs, and uniform AGENTIC_KILL_SWITCH=1 guards.",
-      "examplesRef": "examples/rfc-007.md#rfc-007-automated-rollback-and-revert"
+      "examplesRef": "examples/rfc-007.md#rfc-007-automated-rollback-and-revert",
+      "basis": "org-recommended",
+      "evidenceRef": "DORA-Metrics#MTTR-rollback"
     },
     {
       "id": "RFC-006-MULTI-TOOL-HANDOFF-ECHO",
@@ -1224,7 +1318,9 @@
       "rubric": "Verify multi-tool handoff generation checks RFC-004 Section 3.2 data classification against target safeDataClasses (failing closed 403 PRIVACY_EGRESS_BLOCKED with compliant failover recommendations), binds only focused RFC-007 Section 2 modules and Section 3 tool floors, and emits a deterministic verifiable Turn-1 CONTEXT_ECHO digest.",
       "why": "Ad-hoc copy-paste switches between AI coding tools risk leaking private repos to public-only free tiers and drop key invariants on Turn 1.",
       "fixSuggestion": "Generate cross-tool handoffs via build-once-agentic handoff --to <tool> --task-class <cls> --data <class> and require Turn-1 CONTEXT_ECHO verification.",
-      "examplesRef": "examples/rfc-006.md#rfc-006-multi-tool-handoff-echo"
+      "examplesRef": "examples/rfc-006.md#rfc-006-multi-tool-handoff-echo",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-002; PM-013"
     },
     {
       "id": "RFC-007-COMPACT-MCP-TOOL-FLOOR",
@@ -1248,7 +1344,9 @@
       "rubric": "Verify governance and agentic CLIs expose --compact delta-first output (1 line on pass, failures-only on error), expose a zero-dependency stdio JSON-RPC 2.0 MCP server (<= 600 estimated schema tokens, filtered by taskClass and gated by AGENTIC_KILL_SWITCH=1), and document one-shot setup in root llms.txt and docs/agent-setup.md with an explicit End of setup file. sentinel.",
       "why": "Verbose passing logs and 15,000-token MCP tool catalogs waste subscription quota on every agent turn and slow adoption of alternative CLI harnesses.",
       "fixSuggestion": "Add --compact output to governance/agentic CLIs, expose build-once-gov mcp <= 600 schema tokens, and publish llms.txt + docs/agent-setup.md.",
-      "examplesRef": "examples/rfc-007.md#rfc-007-compact-mcp-tool-floor"
+      "examplesRef": "examples/rfc-007.md#rfc-007-compact-mcp-tool-floor",
+      "basis": "org-recommended",
+      "evidenceRef": "SLA#mcp-stdio<=600-tokens"
     },
     {
       "id": "RFC-004-API-FIRST-AND-OUTCOME-ONLY-WEB-GATES",
@@ -1271,7 +1369,9 @@
       "rubric": "Execute programmable cloud, DNS, hosting, and repo operations via CLI, REST API, or declarative IaC/BIND imports before web consoles. For unavoidable human-only web flows (billing/MFA), give deep links plus exact values, invariants, and expected outcomes without unverified UI click-trees. On async DNS/TLS cutovers, state the 15-45m polling window and block browser visits until read-only API polling confirms HOST_ACTIVE and CERT_ACTIVE (PM-006). Verify both apex and www. redirect origins on / in headless Chrome with compressed headers.",
       "why": "Vendor docs lag live authenticated SaaS console rollouts by months (PM-005), early browser visits before HOST_ACTIVE/CERT_ACTIVE hit fallback TLS warnings and Fastly negative-cached 404s, and apex-only checks miss broken www. redirects (PM-006).",
       "fixSuggestion": "Automate via CLI/REST/BIND import first, give deep links + exact values/invariants/outcomes for human-only web steps, poll customDomains API read-only until HOST_ACTIVE + CERT_ACTIVE before any browser load, and verify both apex and www. redirects in verify_live_origins.ts.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-api-first-and-outcome-only-web-gates"
+      "examplesRef": "examples/rfc-004.md#rfc-004-api-first-and-outcome-only-web-gates",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-005; PM-006"
     },
     {
       "id": "RFC-004-EXPLICIT-ZONE1-CONSENT",
@@ -1292,7 +1392,9 @@
       "rubric": "Verify agents obtain explicit, single-use, target-specific user approval for each Zone 1 action (push to main/master/release/*, merge any PR on any remote, npm publish, release tag v*/GitHub Release, live deploy, repo ruleset/settings/IAM/visibility change, public repo/unrequested issue/public Gist, or human-only approval label) after reporting the exact target and current verification status; verify consent is never inferred from bug reports, task-completion words (finish/continue/looks good), earlier plan/PR approval, green CI, or rollout/fan-out rules; verify approval is void after any new commit, target change, or turn end; verify agents do not use gh pr merge --auto/--admin or --no-verify and stop at the Zone 2 handoff boundary (branch pushed, PR open, checks reported) instead of merging in the same run.",
       "why": "CI-green PRs, completed bug fixes, and rollout mandates are not human consent; inferring approval lets agents merge or publish unapproved canonical artifacts and bypass the human accountability gate.",
       "fixSuggestion": "Report the exact target and verification status, end the turn at the Zone 2 boundary, wait for an explicit user directive naming that action and target, and re-request approval after any new commit.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-explicit-zone1-consent"
+      "examplesRef": "examples/rfc-004.md#rfc-004-explicit-zone1-consent",
+      "basis": "invariant",
+      "evidenceRef": "PM-007"
     },
     {
       "id": "RFC-004-CONSUMER-REFERENCE-HYGIENE",
@@ -1313,7 +1415,9 @@
       "rubric": "Consumer PRs must reference durable coordinates (released semver, internal/pre-release dist-tag, immutable git SHA/tag for reusable workflows, or same-repo workspace path) and avoid mutable feature-branch refs or cleanup-dependent pins. Limit temporary-wiring exceptions to blocking hotfixes/atomic cross-repo breaks using an immutable SHA with documented PR acceptance (reason, base PR, expected coordinate, owner, expiry <=7d/next release); never force public publishes solely for internal fan-out or add upfront ceremony gates without Goodhart justification.",
       "why": "Temporary feature-branch refs and stale pins force cleanup commits and redeploys, while mandatory public releases or extra gates for every shared change create quality theater and push unfinished components public.",
       "fixSuggestion": "Wait for a durable coordinate (released version, internal/pre-release channel, immutable SHA/tag, or workspace path) and keep the consumer PR draft/blocked until ready; if the high-bar exception is truly required, document it in the PR description with an immutable SHA pin, owner, expected durable coordinate, and short expiry, and prefer existing release/review tooling over new mandatory checks.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-consumer-reference-hygiene"
+      "examplesRef": "examples/rfc-004.md#rfc-004-consumer-reference-hygiene",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-006; PM-015"
     },
     {
       "id": "RFC-004-EXTERNAL-CLAIM-VALIDATION",
@@ -1334,7 +1438,9 @@
       "rubric": "Verify external identity and protocol claims—OIDC sub/aud subjects, cloud trust principals, registry metadata, and API audiences—are derived from or validated against provider configuration or live provider metadata (e.g., GitHub actions/oidc/customization/sub, live STS/OIDC discovery, registry metadata) rather than assumed legacy formats. Verify immutable-versus-legacy OIDC subject formats are detected per repository, numeric owner/repository IDs are injected explicitly and validated, tests or preflight compare synthesized trust subjects against provider configuration, and agents stop/report on live STS rejection instead of weakening trust to wildcard subjects.",
       "why": "GitHub immutable OIDC subject claims rejected a legacy-format AWS deploy role twice at AssumeRoleWithWebIdentity while pre-merge synth tests stayed green by re-asserting the same wrong assumption (PM-009, ~13.5h detection latency).",
       "fixSuggestion": "Read provider OIDC customization metadata before wiring trust policies, inject numeric owner/repo IDs from workflow context, synthesize the exact target subject format, and assert it against provider metadata in planning/preflight; add no mandatory noisy gate upfront.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-external-claim-validation"
+      "examplesRef": "examples/rfc-004.md#rfc-004-external-claim-validation",
+      "basis": "invariant",
+      "evidenceRef": "PM-009"
     },
     {
       "id": "RFC-004-COMPOSITION-ROOT-DEFAULTS",
@@ -1359,7 +1465,9 @@
       "astRule": "composition-root-defaults",
       "why": "Embedding repo-specific IDs or direct env/config reads in reusable modules, services, or helpers outside the composition root couples reusable code to one repository and hides the ownership boundary (PM-009); mechanical repo-wide auditing extends env/config boundary checks beyond controllers/.",
       "fixSuggestion": "Keep repository-specific defaults and process.env/config resolution in a dedicated composition-root defaults/entrypoint module overridable via context/env/flags, and require callers of reusable stacks, services, and libraries to pass values explicitly.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-composition-root-defaults"
+      "examplesRef": "examples/rfc-004.md#rfc-004-composition-root-defaults",
+      "basis": "invariant",
+      "evidenceRef": "PM-009"
     },
     {
       "id": "RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS",
@@ -1384,7 +1492,9 @@
       "rubric": "Verify PRs whose only changes are dependency/version/lockfile updates that bump UI/player/shared-component packages (e.g., shared-browser-client-components, @openwebclient/all, @openwebclient/ui-*, @openwebclient/ui-player, @openwebclient/media-*)—or shared workflow/build-surface changes that alter rendered consumer surfaces—are treated as effectively UI-changing: they include a '## Before & After Visual Evidence' section with hosted Before/After screenshots across affected Desktop/Mobile surfaces (2xN per surface), record Before/After package versions and commit SHAs, capture pre-merge on preview and/or re-verify live origin post-merge, and do not use the 'No visual change:'/chore:no-ui-visual-change escape hatch unless the bump is explicitly verified pixel-neutral with a reason. Verify non-UI dependency bumps stay exempt and local/L0 context surfaces this step at PR creation/completion with the unlisted-Gist workflow (never commit PNGs).",
       "why": "Composer PR #53 bumped shared-browser-client-components ^0.1.20 -> ^0.1.21 (ui-player 0.1.14, media-core 0.1.9, media-shaka 0.1.11) changing the live loading overlay and DVR scrub clamp with zero src diff; path-only uiGlobs in visualEvidenceCheck classified it as non-UI and green CI did not catch the missing screenshots (PM-010, recurring >= 2 with PM-003).",
       "fixSuggestion": "Detect dependency manifest/lockfile diffs via governance visualEvidence.dependencyManifestGlobs + uiDependencyPatterns (and optional uiWorkflowGlobs), treat matched bumps as effectively UI-changing in evaluateVisualEvidence, and capture live Before/After screenshots on the preview/live origin with Before/After versions + commit SHAs in the PR body; fix shared tooling upstream.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps"
+      "examplesRef": "examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-010"
     },
     {
       "id": "RFC-004-WORKSTATION-TEARDOWN-HYGIENE",
@@ -1408,7 +1518,9 @@
       "rubric": "Keep shell profiles minimal/single-source (no duplicate PATH/init blocks; measure before optimizing), document LaunchAgents/brew owners without disabling OS updaters, default to one active agent window per working copy, bound intentional daemons, and route end-of-session status/teardown through a durable owned tool/runbook outside /tmp with idempotent fail-safe stop semantics. Post-merge hygiene (SHOULD): fetch/prune, --ff-only main, switch clean merged branches to main, and prune [gone]/merged branches (skipping dirty/in-progress/detached/linked-worktree/WIP with structured reasons). Keep metrics local/advisory without always-on daemons or secret/home-path leaks.",
       "why": "Machine and dev-workflow startup degraded through duplicate shell PATH blocks, ad-hoc long-lived agent daemons, ephemeral /tmp teardown scripts, stale post-merge local branches, and conflicting teardown docs; without measured local hygiene and a durable contract, cleanup either rots or becomes ceremony.",
       "fixSuggestion": "Adopt minimal single-source profiles, one active agent window, bounded intentional daemons, post-merge fetch/prune + --ff-only main + clean branch cleanup (skipping dirty/in-progress/detached/linked-worktree/WIP states with structured reasons), and a durable status/teardown contract in an owned runbook/tool (never /tmp); measure locally with advisory thresholds and audit on end-of-session/weekly or slowdown signals.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-workstation-teardown-hygiene"
+      "examplesRef": "examples/rfc-004.md#rfc-004-workstation-teardown-hygiene",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-012"
     },
     {
       "id": "RFC-004-CLICKABLE-REFERENCE-HYGIENE",
@@ -1434,7 +1546,8 @@
       "astRule": "clickable-reference-hygiene",
       "why": "Responses, handoffs, and runbooks contained bare issue numbers, raw backticked URLs, and unlinked paths, forcing humans and agents to search or guess targets and causing wrong-ticket/wrong-file actions.",
       "fixSuggestion": "Link the first occurrence of every concrete artifact with exact URLs/deep links (`[owner/repo#N](url)`, relative repo paths, or `file://` in local chat), keep copyable URLs/commands flush-left, and never fabricate links.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-clickable-reference-hygiene"
+      "examplesRef": "examples/rfc-004.md#rfc-004-clickable-reference-hygiene",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-005-LIVING-VISUAL-DOCS",
@@ -1460,7 +1573,9 @@
       "astRule": "living-visual-docs",
       "why": "Durable screenshots and diagrams age into shelfware while PR-time visual evidence only proves a point-in-time diff; stale portfolio/README visuals misrepresent the shipped product without an ownership, provenance, or refresh trigger.",
       "fixSuggestion": "Record owner/source/last-verified provenance for applicable visuals, refresh event-first when represented UI/routes/architecture materially change with a modest backstop, mark stale or retire outdated assets, and avoid raw binary screenshot dumps.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-living-visual-docs"
+      "examplesRef": "examples/rfc-005.md#rfc-005-living-visual-docs",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-003; PM-010"
     },
     {
       "id": "RFC-001-ATOMIC-TASK-EFFORT-CAP",
@@ -1482,7 +1597,9 @@
       "rubric": "Enforce Composite Blast-Radius Ladder & PR-Budget Calibration: (1) Task/Bug baseline <=3 effort pts (S/M, ~<=1d), 1-2 repos, <=8 ACs; (2) Story trigger (effortPoints >3 or repos >=3 or ACs >=9) emits TASK_EXCEEDS_SOFT_CAP; (3) Epic trigger (effortPoints >5 or repos >=5 or phases >=2) emits TASK_SHOULD_BE_EPIC; (4) flag TASK_SIZING_CALIBRATION_DRIFT when >20% of rolling 30d type:task PRs exceed 750 LOC or use chore:large-diff-approved; (5) warn-first by default with ## Indivisible Rationale exemption; agents propose splits without auto-mutating tickets.",
       "why": "Single-axis 1-day task estimates let multi-repo or high-AC issues slip into oversized PRs while lacking a feedback loop when type:task PRs repeatedly exceed the 750-LOC PR budget.",
       "fixSuggestion": "Keep Task/Bug tickets <= 3 effort points (S/M), 1-2 repos, and <= 8 ACs; split Story-scope (TASK_EXCEEDS_SOFT_CAP) or Epic-scope (TASK_SHOULD_BE_EPIC) items, investigate TASK_SIZING_CALIBRATION_DRIFT (>20% rolling 30d type:task PRs >750 LOC or chore:large-diff-approved), or document ## Indivisible Rationale (reason, owner, review/expiry); run warn-first via @build-once-spa/governance ticket-create-validate / reusable-ticket-sync.yml.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-atomic-task-effort-cap"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-atomic-task-effort-cap",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-011; SLA<=3pts"
     },
     {
       "id": "RFC-001-WORKFLOW-STAGE-DAG",
@@ -1506,7 +1623,9 @@
       "astRule": "workflow-stage-dag",
       "why": "Multi-step workflows relying on convention, UI ordering, or provider defaults let expensive or side-effecting stages run before prerequisite correctness gates pass and deploy/preview/publish/mutate after failures (evidence: parallel PR gate jobs, deploy workflows bypassing typecheck/lint/test, preview/deploy races, post-deploy continue-on-error).",
       "fixSuggestion": "Express stage dependencies with native needs/stages/requires/depends_on or fail-fast awaited orchestration; gate build/test/deploy/post-deploy/downstream edges in order; remove continue-on-error/if: always()/allow_failure advancement from correctness paths (keep only labeled cleanup/rollback/report branches that still fail the run); combine or chain preview/deploy workflows behind successful gates; preserve parallel independent checks and artifact reuse; scope fast paths and approvals explicitly.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-workflow-stage-dag"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-workflow-stage-dag",
+      "basis": "invariant",
+      "evidenceRef": "PM-011; PM-012"
     },
     {
       "id": "RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES",
@@ -1532,7 +1651,9 @@
       "astRule": "explicit-merge-queue",
       "why": "Vague category sequences such as merge platform fixes first then consumers omit exact targets, prerequisites, and stop conditions, so a human or agent can execute the wrong merge order or proceed past an unresolved dependency. Real v2.38 fan-out incidents reported multi-target PRs ready without a persisted merge queue and omitted the approval-gated local install/verification tail step. The v2.40 wave also reported 10 technically independent PRs ready with no persisted order/exemption even though file overlaps, shared cross-repo ticket closures, and post-merge tails existed. Merge queues also omitted auto-generated package release/publish PRs (e.g. chore(release): version packages) from the plan, leaving publishes untracked.",
       "fixSuggestion": "State an explicit ordered list of linked targets with dependency rationale, pick-up prerequisites, stop conditions, post-step verification, and a short valid example; mark queues as plan-only and refresh them from live PR/check state; never treat examples or queues as merge consent. Persist the ordered queue before reporting readiness and include installed-state verification (or explicit pending-approval note) in the completion report; run `build-once-agentic context handoff --check <path> --require merge-queue` and local `npm run install:check`. Narrow the exemption: technical independence alone does not exempt multi-PR batches; state `no ordered merge queue required — <concrete rationale>` explicitly when eligible, persist a queue otherwise, run `build-once-agentic context handoff --check HANDOFF.md --require merge-queue`, and surface the queue/exemption + gate result in the user-visible ready report. For published-package changes, also include the package release/publish PR (e.g. `chore(release): version packages` / `changeset-release/main`) in the queue as the publish approval gate with post-publish verification and fresh per-action approval.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-explicit-instructions-and-merge-queues"
+      "examplesRef": "examples/rfc-004.md#rfc-004-explicit-instructions-and-merge-queues",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-011; PM-015"
     },
     {
       "id": "RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY",
@@ -1558,7 +1679,9 @@
       "rubric": "Emit concise pre-action 3-line summaries (**Running:**/**Why:**/**Next:**) and structured `---`-delimited `Checkpoint #` blocks (**Running:**/**Why:**/**Result/evidence:**/**Next:**) in the user-visible response (assuming tool logs/files are invisible; trivial reads exempt). Include `Commands/Method` provenance, clickable script links+summaries, and candidate PR links. Keep pedagogical notes to 1 concise sentence on first encounter. Enforce anti-ceremony: no narration volume/word-count metrics, raw logs, secrets, or hidden reasoning.",
       "why": "Tool logs and file writes are not guaranteed visible to the human; uncheckpointed runs hide stalls, provenance, and approval gates.",
       "fixSuggestion": "Emit concise Running/Why/Result/Next checkpoints, Commands/Method provenance, clickable script/PR links, and 1-sentence first-use teaching notes in the user-visible response.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-progress-observability-and-pedagogy"
+      "examplesRef": "examples/rfc-004.md#rfc-004-progress-observability-and-pedagogy",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-013"
     },
     {
       "id": "RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT",
@@ -1585,7 +1708,9 @@
       "rubric": "Maintain one canonical source and generated/validated inventory for every universal skill, CLI/tool, and recurring workflow (id, kind, purpose, owner path, entrypoint, harnesses, spec pins, status/deprecation). Load via generated index and polymorphic harness registry (build-once-agentic config/skills) portably across harnesses. Reuse existing tools first; promote >=2-occurrence workflows; audit usage evidence (observe ledger, handoffs, PRs) for stale pins, orphans, or install drift and fail validation on dangling refs/drift without duplicating scratch tools or leaking secrets/private paths.",
       "why": "Stale references and version pins, duplicate/orphan skills, missing index entries, single-harness install paths, and repeated ad-hoc scratch scripts go undetected because no invariant requires a canonical inventory, discoverability, reuse-first promotion, usage audit, gap closure, or mechanical validation.",
       "fixSuggestion": "Maintain the canonical generated/validated inventory and index with owner/entry point/harnesses/pins; check and reuse matching skills/tools/tasks before scratch scripts, promote repeated (>=2) workflows, audit actual usage plus stale refs/orphans/install drift with recorded dispositions, close gaps by updating/creating/merging/pruning, and wire fail-closed validation with bounded approval-gated exemptions.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-skills-tools-inventory-and-audit"
+      "examplesRef": "examples/rfc-004.md#rfc-004-skills-tools-inventory-and-audit",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-011; PM-014"
     },
     {
       "id": "RFC-001-NO-SIBLING-REPO-PATHS",
@@ -1621,7 +1746,9 @@
       "astRule": "sibling-paths",
       "why": "Hardcoded sibling-repo paths work only on one developer checkout and fail immediately in CI runners or other machines while bypassing published package contracts.",
       "fixSuggestion": "Replace ../<sibling>/... or workstation paths with declared package dependencies and package-resolved CLI invocations (`npx <cli>` / config paths), or document explicit local-only scripts in `lint.siblingPaths.allowedFiles`.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-no-sibling-repo-paths"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-no-sibling-repo-paths",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-004"
     },
     {
       "id": "RFC-004-CLEAN-ROOM-INVARIANT-VERIFICATION",
@@ -1643,7 +1770,9 @@
       "rubric": "Verify newly promoted behavioral invariants ship with automated clean-room non-repository regression tests in the owning package validating installed adapters, global modules, skills, and rule resolution from an empty temp folder.",
       "why": "Prose-only invariant additions passed unit tests while regressing silently in clean-room non-repo runs outside the workspace.",
       "fixSuggestion": "Add an automated offline clean-room transfer test (plus opt-in live harness smoke evaluation) covering every promoted L0 behavior invariant.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-clean-room-invariant-verification"
+      "examplesRef": "examples/rfc-004.md#rfc-004-clean-room-invariant-verification",
+      "basis": "invariant",
+      "evidenceRef": "PM-014"
     },
     {
       "id": "RFC-001-DIRECTORY-LANDING-README",
@@ -1664,7 +1793,8 @@
       "astRule": "directory-landing-readme",
       "why": "User-browsable documentation and hub directories such as docs/post-mortems/ and the docs quadrants lacked concise landing indexes for visitors opening those folders.",
       "fixSuggestion": "Add a concise landing README.md (purpose, contents index with relative links, brief use/contribute guidance, Where to Go Next where appropriate) to applicable documentation/hub and curated collection directories; exempt generated, leaf-asset, archive, test/fixture, helper, empty, and trivial one-file folders already covered by a parent hub.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-directory-landing-readme"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-directory-landing-readme",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-001-LIVING-PACKAGE-DOCS-SYNC",
@@ -1688,7 +1818,8 @@
       "astRule": "living-package-docs-sync",
       "why": "Package READMEs drifted behind newly shipped exports and renamed symbols, confusing human and AI consumers.",
       "fixSuggestion": "Update affected README/DEMO symbol tables and links in the same PR as public API or subpath changes.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-living-package-docs-sync"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-living-package-docs-sync",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-006-PARALLEL-INDEPENDENT-EXECUTION",
@@ -1709,7 +1840,9 @@
       "rubric": "Verify agents and repository automation execute genuinely independent operations concurrently across three layers—(1) batching independent read/search/disjoint-edit tool calls in one turn, (2) running independent local and CI verification checks concurrently (e.g. build-once-gov run-parallel or parallel DAG jobs), and (3) fanning out subagents only when slices are write-isolated and net-positive on quota—while strictly keeping work sequential across five explicit safety boundaries: shared mutable state (same file, lockfiles, git index, dist/), overlapping external PR/CI concurrency triggers, strict DAG dependencies, quota-amplifying trivial subagent fan-out, and Zone 1 human-consented actions.",
       "why": "Running independent reads, checks, and builds serially wastes wall-clock time and replays the full always-loaded prompt prefix across avoidable turns, whereas an unguarded blanket parallelism rule induces flaky races, cancelled CI runs, and subagent quota blowouts.",
       "fixSuggestion": "Batch independent tool calls in parallel, use build-once-gov run-parallel or parallel workflow jobs for independent verification checks, and explicitly serialize operations that share mutable state, depend on prior stage outputs, or cross Zone 1 consent gates.",
-      "examplesRef": "examples/rfc-006.md#rfc-006-parallel-independent-execution"
+      "examplesRef": "examples/rfc-006.md#rfc-006-parallel-independent-execution",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-011; Benchmark#2.34x-velocity"
     },
     {
       "id": "RFC-001-NO-NON-NULL",
@@ -1731,7 +1864,9 @@
       "astRule": "no-non-null",
       "why": "Postfix `!` assertions suppress strict null checking and risk runtime TypeErrors on undefined values.",
       "fixSuggestion": "Replace `!` with explicit null/bounds guards or fallback defaults.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-non-null"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-non-null",
+      "basis": "invariant",
+      "evidenceRef": "TS-Handbook#strictNullChecks"
     },
     {
       "id": "RFC-001-NO-SIBLING-SHIMS",
@@ -1753,7 +1888,9 @@
       "astRule": "no-sibling-shims",
       "why": "Keeping both `foo.ts` and `foo/index.ts` splits module ownership and confuses TypeScript resolution.",
       "fixSuggestion": "Consolidate `foo.ts` exports into `foo/index.ts` and delete the sibling shim.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-sibling-shims"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-sibling-shims",
+      "basis": "invariant",
+      "evidenceRef": "Node-ESM-Resolution-Spec#module-resolution"
     },
     {
       "id": "RFC-001-ONE-CLASS-PER-FILE",
@@ -1775,7 +1912,8 @@
       "astRule": "one-class-per-file",
       "why": "One exported class per file preserves single responsibility and predictable file discovery.",
       "fixSuggestion": "Move each exported class into its own dedicated module and re-export from `index.ts`.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-one-class-per-file"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-one-class-per-file",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-001-STRICT-TSCONFIG",
@@ -1792,7 +1930,9 @@
       "astRule": "strict-tsconfig",
       "why": "Strict compiler flags (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitReturns`, `noPropertyAccessFromIndexSignature`, `verbatimModuleSyntax`) catch boundary defects statically.",
       "fixSuggestion": "Enable every required strict flag in `tsconfig.json` compilerOptions.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-strict-tsconfig"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-strict-tsconfig",
+      "basis": "org-recommended",
+      "evidenceRef": "TS-Handbook#strict-compiler-options"
     },
     {
       "id": "RFC-005-NO-INLINE-STYLES",
@@ -1814,7 +1954,9 @@
       "astRule": "no-inline-styles",
       "why": "Inline `style=\"...\"` attributes bypass CSS cascade discipline, CSP hygiene, and shared layout classes.",
       "fixSuggestion": "Replace inline `style=` attributes with semantic CSS classes defined in stylesheets.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-no-inline-styles"
+      "examplesRef": "examples/rfc-005.md#rfc-005-no-inline-styles",
+      "basis": "org-recommended",
+      "evidenceRef": "W3C-CSP#style-src; PM-001"
     },
     {
       "id": "RFC-005-THEME-TOKENS",
@@ -1836,7 +1978,9 @@
       "astRule": "theme-tokens",
       "why": "Hardcoded hex colors in component views/styles break light/dark theming and contrast guarantees.",
       "fixSuggestion": "Replace raw `#hex` literals with CSS custom property tokens defined in theme/token modules.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-theme-tokens"
+      "examplesRef": "examples/rfc-005.md#rfc-005-theme-tokens",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-001"
     },
     {
       "id": "RFC-001-DOMAIN-TYPE-MODULES",
@@ -1858,7 +2002,8 @@
       "astRule": "domain-type-modules",
       "why": "Scattering interfaces across implementation files or inventing ad-hoc `*Types.ts` names causes circular imports and inconsistent module discovery, while empty mandatory `types.ts` files add boilerplate.",
       "fixSuggestion": "Consolidate shared folder contracts into a pure leaf-only `<folder>/types.ts` (or `<folder>/types/` above 150 LOC), re-export via `<folder>/index.ts`, and retire ad-hoc `*Types.ts` filenames.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-domain-type-modules"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-domain-type-modules",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-001-GRANULAR-COLOCATED-UNIT-TESTS",
@@ -1886,7 +2031,8 @@
       "astRule": "granular-colocated-unit-tests",
       "why": "Leaving behavioral source modules without a mirrored `<dir>/__tests__/<module>.test.ts` file hides missing unit test coverage while top-level `tests/` alone obscures per-module ownership.",
       "fixSuggestion": "Add a behavioral `<dir>/__tests__/<module>.test.ts` unit test for every non-exempt module under `sourceRoots` (deterministic exemptions: `index.ts`, `types.ts`, `types/*.ts`, `*.d.ts`, `main.ts`, pure static `*Data.ts`/`*Styles.ts` catalogs with zero functions/classes, plus `allowedFiles`/`allowedDirs`).",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-granular-colocated-unit-tests"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-granular-colocated-unit-tests",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-001-COVERAGE-SCOPE-COMPLETENESS",
@@ -1907,7 +2053,9 @@
       "astRule": "coverage-scope-completeness",
       "why": "Omitting active non-CLI directories from `coverage.includes` lets whole modules drop to 0% test coverage while global coverage thresholds still report green.",
       "fixSuggestion": "Include every active non-CLI source root under `sourceRoots` in `coverage.includes` so omitted directories fail closed unless explicitly documented.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-coverage-scope-completeness"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-coverage-scope-completeness",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-001; PM-013"
     },
     {
       "id": "RFC-001-ASSIGN-AT-WORK-START",
@@ -1933,7 +2081,8 @@
       "astRule": "assign-at-work-start",
       "why": "Auto-assigning backlog issues or issue templates on creation creates phantom ownership over unstarted work, while overwriting existing assignees causes multi-agent collisions.",
       "fixSuggestion": "Leave created tickets and issue templates unassigned unless explicitly requested, assign/claim at implementation start, and never overwrite an existing assignee.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-assign-at-work-start"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-assign-at-work-start",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-001-SPA-SRC-TOPOLOGY",
@@ -1958,7 +2107,8 @@
       "astRule": "spa-src-topology",
       "why": "Browser SPAs without one closed src/ topology scatter entry, binders, renderers, styles, and domain code across competing root directories and ad-hoc files, forcing contributors to guess placement and breaking change locality.",
       "fixSuggestion": "For opted-in SPA roots, keep only app/, routes/, features/, components/, shared/ (+ optional assets/, __tests__/, __fixtures__/) and root index.ts + main.ts, require per-route/per-feature index.ts barrels, or configure documented allowedRootDirs/allowedRootFiles/rfc-allow exceptions with a linked sunset issue (mode off -> audit -> enforce).",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-spa-src-topology"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-spa-src-topology",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-001-SPA-LAYER-BOUNDARIES",
@@ -1984,7 +2134,8 @@
       "astRule": "spa-layer-boundaries",
       "why": "Upward layer imports, route-to-route imports, cross-feature deep imports, and shared-kernel dependencies on higher layers create cycles and accidental coupling that defeat feature-first change locality.",
       "fixSuggestion": "Import only downward (app -> routes -> features -> components -> shared), compose cross-feature behavior in routes/ or app/, import other features only via features/<domain>/index.ts, keep shared/ external-only, keep main.ts -> app/ and index.ts re-exports only, and route exceptions through documented review.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-spa-layer-boundaries"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-spa-layer-boundaries",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-001-GRANULAR-SUBPATH-IMPORTS",
@@ -2010,7 +2161,9 @@
       "astRule": "granular-subpath-imports",
       "why": "Root-barrel imports, wildcard namespace imports (`import * as ns`), wildcard re-exports (`export *` / `export type *` on both local `./`/`../`/`#` barrels and external packages), runtime imports of type-only contracts, and intra-slice self-barrel imports (`./index.ts`) cause >20 KB gzip bundle bloat, silent public API leakage, symbol collisions, transitive compiler graph bloat, and circular initialization pressure.",
       "fixSuggestion": "Import from the narrowest declared `package.json` `exports` subpath (`prefer-subpath-import`), replace `import * as ns` and all `export * from '...'` / `export type * from '...'` re-exports (both local `./`/`../`/`#` barrels and external packages) with explicit named `export { ... }` / `export type { ... }` declarations (`no-namespace-import` / `no-wildcard-reexport`, honoring import allowlists like `node:*` and `typescript`), enforce `import type` for type-only symbols (`strict-type-only-imports`), and import direct sibling files (`./foo.ts`) intra-slice while preserving `features/<name>/index.ts` barrels for cross-feature boundaries (`no-self-barrel-import`).",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-granular-subpath-imports"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-granular-subpath-imports",
+      "basis": "org-recommended",
+      "evidenceRef": "Bundler-Tree-Shaking-Spec#sideEffects"
     },
     {
       "id": "RFC-001-NO-INTERNAL-BARRELS",
@@ -2033,7 +2186,9 @@
       "astRule": "no-undeclared-barrel-file",
       "why": "Internal-only index.ts barrels create phantom transitive dependencies, obscure module cycles, and bloat tree-shaken bundles.",
       "fixSuggestion": "Delete internal-only index.ts files and import directly from the owning leaf module or #* subpath; keep index.ts only for declared package.json exports.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-internal-barrels"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-internal-barrels",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-012"
     },
     {
       "id": "RFC-001-EXPLICIT-PACKAGE-BOUNDARIES",
@@ -2054,7 +2209,9 @@
       "astRule": "explicit-package-boundaries",
       "why": "Catch-all \"./*\" exports expose internal compiled dist/ files, defeat encapsulation, and turn internal file refactors into breaking changes.",
       "fixSuggestion": "Declare explicit public subpaths in package.json exports and remove wildcard \"./*\" / \"./**\" entries.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-explicit-package-boundaries"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-explicit-package-boundaries",
+      "basis": "invariant",
+      "evidenceRef": "Node-Package-Exports-Spec#encapsulation"
     },
     {
       "id": "RFC-001-CLEAN-NPM-TARBALL",
@@ -2075,7 +2232,9 @@
       "astRule": "clean-npm-tarball",
       "why": "Including raw src/ in files leaks unit tests, __fixtures__, internal helpers, and ~40%+ dead payload into published npm tarballs.",
       "fixSuggestion": "Remove raw src/ from non-private files arrays, add negative !dist/** exclusions for tests/fixtures/maps, strip dev conditions during publish staging, and verify npm pack --dry-run --json.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-clean-npm-tarball"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-clean-npm-tarball",
+      "basis": "invariant",
+      "evidenceRef": "npm-Package-Publish-Spec#files-allowlist; CWE-200"
     },
     {
       "id": "RFC-001-NO-UNNECESSARY-JS-FILES",
@@ -2102,7 +2261,9 @@
       "astRule": "no-unnecessary-js-files",
       "why": "Unnecessary untyped JS scripts bypass tsc typechecking even when Node >= 22.18 executes .ts natively without compilation.",
       "fixSuggestion": "Convert .js/.mjs/.cjs modules and scripts to strict erasable TypeScript (.ts) or document explicit runtime-loader shims in an allowlist.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-unnecessary-js-files"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-unnecessary-js-files",
+      "basis": "org-recommended",
+      "evidenceRef": "TS-Handbook#allowJs-soundness"
     },
     {
       "id": "RFC-001-PREFER-ARROW-FUNCTIONS",
@@ -2125,7 +2286,8 @@
       "astRule": "prefer-arrow-functions",
       "why": "Standard function declarations/expressions bind `this` dynamically at call sites, carry implicit `arguments`, and hoist out of source order.",
       "fixSuggestion": "Use `const fn = (...) => ...` for pure functions and callbacks; preserve standard syntax only for `allowedCases` (classMethods, generators, overloads, assertsPredicates, explicitThisParam, legacyCompatGlobs) under `lint.functions.strictness`.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-prefer-arrow-functions"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-prefer-arrow-functions",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-001-DETERMINISTIC-MODULE-PLACEMENT",
@@ -2155,7 +2317,8 @@
       "why": "Misplaced modules, generic utility buckets, and cross-domain asset sprawl bloat production bundles, cause runtime import failures, and weaken package cohesion.",
       "fixSuggestion": "Place modules using the 5-axis protocol (lifecycle, runtime contract, DAG LCA, minimal hull, cohesion), ban generic buckets, and co-locate domain assets via dependency-inverted providers.",
       "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-deterministic-module-placement",
-      "rubric": "Enforce 5-axis module placement and cohesion: classify modules by lifecycle (prod-runtime|build-time|dev-test-ci), runtime contract (isomorphic-pure|browser-dom|node-cli|cloud-iac), DAG LCA reach, and minimal dependency hull; forbid generic catch-all buckets (utils/helpers/misc), keep domain-owned assets co-located via dependency-inverted providers, and preserve cohesive directory boundaries."
+      "rubric": "Enforce 5-axis module placement and cohesion: classify modules by lifecycle (prod-runtime|build-time|dev-test-ci), runtime contract (isomorphic-pure|browser-dom|node-cli|cloud-iac), DAG LCA reach, and minimal dependency hull; forbid generic catch-all buckets (utils/helpers/misc), keep domain-owned assets co-located via dependency-inverted providers, and preserve cohesive directory boundaries.",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-001-RUNTIME-ENGINE-HYGIENE",
@@ -2189,7 +2352,9 @@
       "rubric": "Enforce 3-Class Package Engine Matrix (RFC-001 §4.9): separate published engines from devEngines+.nvmrc; forbid hard upper bounds on pure-JS/TS packages; align Node floors to active even-numbered LTS (no odd-major floors); raise floors only for polyfill removal or native APIs; test declared engines.node floors in CI; ban node:* imports in Class A browser/edge/TV packages.",
       "why": "Conflating published runtime `engines` with repo `devEngines`, pinning odd-major Node floors, skipping CI floor tests, or leaking `node:*` imports into browser/edge packages breaks downstream installs and runtime compatibility.",
       "fixSuggestion": "Classify each package as Class A (Browser/Edge/Isomorphic), Class B (Node CLI/Plugin/Server), or Class C (Private App/Root); separate `engines` from `devEngines` + `.nvmrc`, use tested even-LTS floors, ban `node:*` in Class A, and justify floor bumps via native APIs or polyfill removal.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-runtime-engine-hygiene"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-runtime-engine-hygiene",
+      "basis": "org-recommended",
+      "evidenceRef": "Node-LTS-Release-Schedule#v22-native-ts"
     },
     {
       "id": "RFC-001-BUG-REGRESSION-TEST",
@@ -2206,7 +2371,9 @@
       "rubric": "Verify that bug-fix tickets and PRs include an explicit Acceptance Criterion for at least one automated regression test guarding against the exact reported failure mode (unit, integration/wire, or headless-browser E2E at the layer where the bug occurred), that the test was verified to fail on the unpatched build and pass after the patch (or records an explicit infeasibility rationale and compensating verification when deterministic pre-patch reproduction is not possible), and that it is not satisfied via vacuous mocks or layout-only checks.",
       "why": "Fixing a bug without adding a regression test verified to fail before the patch leaves the exact defect class exposed to silent re-introduction in future refactors.",
       "fixSuggestion": "Add an explicit regression-test Acceptance Criterion to the bug ticket, verify the new test fails on the unpatched build and passes after the fix (or document why deterministic pre-patch reproduction is infeasible with compensating checks).",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-bug-regression-test"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-bug-regression-test",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-013"
     },
     {
       "id": "RFC-001-SHARED-CORE-HARNESS-FIRST",
@@ -2223,7 +2390,9 @@
       "rubric": "Verify that reusable multi-consumer capabilities are authored in a consumer-agnostic shared core (zero concrete consumer imports), exercised in an isolated reference harness as a decoupling litmus test and fast flake-free verification layer before downstream release, and fanned out topologically via versioned releases and thin adapters (respecting the Rule-of-Two single-consumer carve-out, zero harness leakage into production bundles, and time-boxed exploration escape hatch).",
       "why": "Building reusable capabilities directly inside a downstream app couples shared contracts to app-specific routing/state and pushes integration coverage onto slow, flaky full-app test suites, while shipping shared libraries without an isolated harness hides boundary leaks until consumer release.",
       "fixSuggestion": "Extract the reusable contract into a consumer-agnostic shared core, prove it inside an isolated reference harness without consumer imports or harness leakage into production bundles, then release and wire thin consumer adapters topologically.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-shared-core-harness-first"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-shared-core-harness-first",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-006; PM-011"
     },
     {
       "id": "RFC-001-NO-REFLECT-ANY-ESCAPE",
@@ -2246,7 +2415,9 @@
       "astRule": "no-reflect-any-escape",
       "why": "Using Reflect.get({ ... }) or const holder: object = el to launder DOM/WebIDL types disables TypeScript property and brand checks, masking runtime TypeErrors until browser execution.",
       "fixSuggestion": "Declare HTMLElementTagNameMap entries for custom elements and narrow dynamic inputs using instanceof or quarantined domGuards helpers.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-reflect-any-escape"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-reflect-any-escape",
+      "basis": "invariant",
+      "evidenceRef": "PM-014; TS-Handbook#structural-typing"
     },
     {
       "id": "RFC-001-NO-DUCK-TYPE-CLONES",
@@ -2268,7 +2439,9 @@
       "engine": "hybrid",
       "why": "Local *Like structural clones silently drift from canonical upstream interfaces, compiling cleanly in isolation while breaking downstream bundles at runtime.",
       "fixSuggestion": "Replace hand-copied *Like clones with direct import type references from the owning workspace package, or mark genuine OEM dependency-inversion ports with @port inside ports/ or platform/.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-duck-type-clones"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-duck-type-clones",
+      "basis": "invariant",
+      "evidenceRef": "PM-014; TS-Handbook#nominal-vs-structural"
     },
     {
       "id": "RFC-001-REAL-API-TEST-FIDELITY",
@@ -2285,7 +2458,9 @@
       "engine": "hybrid",
       "why": "Plain-JS mocks of WebIDL properties like ShadowRoot.adoptedStyleSheets pass unit tests while throwing TypeError in real Chromium when CSSStyleSheet instances are required.",
       "fixSuggestion": "Pair unit tests touching WebIDL host objects with a headless Chromium smoke gate asserting zero pageerror/console.error events and genuine CSSStyleSheet instances.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-real-api-test-fidelity"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-real-api-test-fidelity",
+      "basis": "invariant",
+      "evidenceRef": "PM-013; WebIDL-Spec"
     },
     {
       "id": "RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE",
@@ -2306,7 +2481,9 @@
       "astRule": "workspace-dep-and-dir-hygiene",
       "why": "Undeclared workspace imports succeed only via monorepo hoisting and break isolated package installs, while package.json-less ghost directories pollute workspace globs and governance scans.",
       "fixSuggestion": "Declare every imported @scope/pkg in the package's package.json (dependencies/peerDependencies for src, devDependencies for tests) and remove stale package.json-less directories under packages/.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-workspace-dep-and-dir-hygiene"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-workspace-dep-and-dir-hygiene",
+      "basis": "invariant",
+      "evidenceRef": "Node-ESM-Resolution-Spec#bare-specifiers"
     },
     {
       "id": "RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS",
@@ -2326,7 +2503,9 @@
       "engine": "hybrid",
       "why": "Destructive shadowRoot.innerHTML re-renders wipe focus, carets, and scroll positions, while unvalidated --sbc-* CSS variables silently break theming on typos.",
       "fixSuggestion": "Extend PatchableElement (mountOnce + patchText/patchAttr), adopt cached constructable stylesheets via adoptSharedStyles(), and declare every --sbc-* variable in SBC_TOKEN_SCHEMA.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-constructable-styles-and-patchable-elements"
+      "examplesRef": "examples/rfc-005.md#rfc-005-constructable-styles-and-patchable-elements",
+      "basis": "invariant",
+      "evidenceRef": "PM-001; W3C-CSSOM-Constructable-Stylesheets"
     },
     {
       "id": "RFC-001-NO-SYNONYM-ALIASES",
@@ -2347,7 +2526,8 @@
       "astRule": "no-synonym-aliases",
       "why": "Pure identity type synonyms and 1:1 pass-through wrappers inflate export surfaces, obscure canonical contracts, and add indirection without adaptation.",
       "fixSuggestion": "Import and use the canonical shared type or function directly instead of re-exporting a renamed synonym or 1:1 pass-through wrapper.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-synonym-aliases"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-synonym-aliases",
+      "basis": "personal-preference"
     },
     {
       "id": "RFC-002-CONTAINER-WORKLOAD-PORT",
@@ -2371,7 +2551,9 @@
       "rubric": "Verify L4 container workload definitions consume ContainerWorkloadPort (compute limits, @sha256 digest, ingress/TLS, bounded autoscaling, liveness/readiness/startup probes, rollout/rollback, and ephemeral preview lifecycle) without leaking Kubernetes PodSpec/Deployment/HTTPRoute or cloud-vendor APIs (ECS, Cloud Run, AKS), and that Kubernetes adapters conform to the L4-over-L3 conformance matrix (Deployment, Service, Gateway API HTTPRoute, HPA, PDB, NetworkPolicy).",
       "why": "Leaking Kubernetes CRDs or cloud-vendor container APIs into application manifests couples workloads to one orchestrator and prevents compile-time port conformance checks.",
       "fixSuggestion": "Target ContainerWorkloadPort in application workload specs and isolate Kubernetes L3 primitives (Deployment, Service, HTTPRoute, HPA, PDB, NetworkPolicy) or cloud-vendor APIs inside thin adapters.",
-      "examplesRef": "examples/rfc-002.md#rfc-002-container-workload-port"
+      "examplesRef": "examples/rfc-002.md#rfc-002-container-workload-port",
+      "basis": "org-recommended",
+      "evidenceRef": "Kubernetes-Workload-API#v1"
     },
     {
       "id": "RFC-003-STATEFUL-RESOURCE-CLAIM-PORT",
@@ -2395,7 +2577,9 @@
       "rubric": "Verify stateful dependency requests (database, cache, objectStore, secretReference) use StatefulResourceClaimPort with explicit owning service, deletionPolicy (Retain mandatory for production), backup/PITR retention contracts, and least-privilege workload-identity binding (ServiceAccount OIDC/IRSA/WIF/Managed Identity) with zero static credentials or Resource: '*' wildcards, compiling on Kubernetes to Crossplane Claim, ExternalSecret, ServiceAccount, and NetworkPolicy.",
       "why": "Direct Crossplane XRD or cloud-vendor database/secret schemas in application manifests risk accidental production data deletion, static credential leaks, and wildcard IAM drift.",
       "fixSuggestion": "Declare stateful dependencies through StatefulResourceClaimPort with explicit ownership, Retain deletionPolicy in production, backup/PITR bounds, and keyless workload-identity bindings.",
-      "examplesRef": "examples/rfc-003.md#rfc-003-stateful-resource-claim-port"
+      "examplesRef": "examples/rfc-003.md#rfc-003-stateful-resource-claim-port",
+      "basis": "org-recommended",
+      "evidenceRef": "NIST-SP-800-53#CP-9-backup"
     },
     {
       "id": "RFC-001-SINGLE-LIFECYCLE-OWNER",
@@ -2417,7 +2601,9 @@
       "astRule": "single-lifecycle-owner",
       "why": "Self-referential initializer TDZ closures (const x = fn({ ... x ... })) throw ReferenceError at runtime or bind stale references, while inverted parent boot-pipeline teardown or duplicate pagehide -> dispose() inside createSpaBootPipeline phases races teardown and leaks handles.",
       "fixSuggestion": "Separate config/controller creation from callback wiring to avoid TDZ self-references, and register phase cleanup through createSpaBootPipeline's onDispose hook instead of calling parent dispose() or adding duplicate pagehide -> dispose() listeners.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-single-lifecycle-owner"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-single-lifecycle-owner",
+      "basis": "invariant",
+      "evidenceRef": "PM-014; ECMAScript#temporal-dead-zone"
     },
     {
       "id": "RFC-001-PAIRED-GLOBAL-LISTENERS",
@@ -2439,7 +2625,9 @@
       "astRule": "paired-global-listeners",
       "why": "Unpaired window/document addEventListener calls leak global event handlers across SPA route transitions and Smart TV suspend/resume cycles; RFC-003 leaf-service suspend/beacon hooks remain valid when returning a disposer that calls removeEventListener.",
       "fixSuggestion": "Pair every window/document addEventListener with removeEventListener, { signal }, or { once: true }, or return an explicit disposer function calling removeEventListener (preserving RFC-003 leaf-service suspend/beacon hooks).",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-paired-global-listeners"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-paired-global-listeners",
+      "basis": "invariant",
+      "evidenceRef": "W3C-DOM#event-listener-memory-leaks"
     },
     {
       "id": "RFC-004-PRE-PUSH-PARITY-GATE",
@@ -2460,7 +2648,9 @@
       "rubric": "Verify remote pushes require a matching .build-once/verified-tree.json tree-digest stamp from build-once-gov verify, package.json edits pass offline lockfile parity, PR/MR metadata passes ChangeSubmissionPort pre-submit policy validation, and --no-verify hook bypasses are forbidden.",
       "why": "Pushing unverified trees, out-of-sync lockfiles, or incomplete PR metadata wastes CI cycles and lets bypassed hooks ship broken dependency graphs.",
       "fixSuggestion": "Run build-once-gov verify to emit .build-once/verified-tree.json, verify lockfile parity offline when package.json changes, validate PR/MR policy via ChangeSubmissionPort (build-once-gov check-changeset), and remove --no-verify.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-pre-push-parity-gate"
+      "examplesRef": "examples/rfc-004.md#rfc-004-pre-push-parity-gate",
+      "basis": "invariant",
+      "evidenceRef": "PM-013; PM-015"
     },
     {
       "id": "RFC-001-SOUND-TYPE-GUARDS",
@@ -2482,7 +2672,9 @@
       "rubric": "Verify no partial-field value is T predicates omit required properties of T, no as* domain coercion helpers cast or paper over missing fields, and no *Like structural duck-type clones (exempting TS stdlib ArrayLike) duplicate domain types. Require instanceof narrowing, discriminated-union tag guards with exhaustive checks, full-field is* predicates, parse* boundary parsers, canonical lookup by ID, Pick<T, ...>, or *Port DI interfaces.",
       "why": "Partial-field type predicates, as* coercion shims, and *Like duck-type clones let malformed runtime values bypass TypeScript narrowing and cause silent contract drift or missing-property failures.",
       "fixSuggestion": "Replace partial predicates with full-field is* predicates or parse* boundary parsers, replace as* coercion helpers with parse*, canonical ID lookup, or Pick<T, ...>, and replace *Like clones (except ArrayLike) with canonical imports, Pick<T, ...>, or *Port DI interfaces.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-sound-type-guards"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-sound-type-guards",
+      "basis": "invariant",
+      "evidenceRef": "PM-014; TS-Handbook#narrowing-type-predicates"
     },
     {
       "id": "RFC-001-LAZY-NON-ENTRY-ROUTES",
@@ -2505,7 +2697,9 @@
       "rubric": "Verify SPAs with >= 4 routes statically import only designated eagerEntryRoutes (e.g. ['home']) and load all non-entry routes via dynamic import(), and emit an advisory warning when > 6 dynamic route loaders share one barrel file.",
       "why": "Eagerly importing all non-entry SPA routes bloats the initial entry bundle, slows cold boot on constrained devices, and forces users to download code for unvisited views.",
       "fixSuggestion": "Keep only eagerEntryRoutes (e.g. ['home']) as static imports, convert non-entry route views to () => import('./routes/...') dynamic loaders, and split route-loader barrels exceeding 6 entries.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-lazy-non-entry-routes"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-lazy-non-entry-routes",
+      "basis": "org-recommended",
+      "evidenceRef": "W3C-Web-Vitals#INP-LCP-bundle-budget"
     },
     {
       "id": "RFC-001-ZERO-DEP-SHARED-CONTRACTS",
@@ -2529,7 +2723,9 @@
       "astRule": "zero-dep-shared-contracts",
       "why": "Coupling shared wire and domain types to runtime libraries, Node built-ins, or DOM APIs drags unwanted dependencies and side effects into browser, constrained-device, and serverless bundles, while copy-pasting types across repos causes silent contract drift.",
       "fixSuggestion": "Extract cross-boundary or multi-consumer (>= 2) contracts into a Wave-0 package with zero runtime dependencies, sideEffects: false, explicit domain-scoped subpath exports, and only pure TypeScript types, discriminated unions, and as const tables; keep parsers and codecs in Wave-1+ packages.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-zero-dep-shared-contracts"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-zero-dep-shared-contracts",
+      "basis": "invariant",
+      "evidenceRef": "PM-011; Compiler-DAG-Invariant#wave-0-leaf"
     },
     {
       "id": "RFC-005-ATOMIC-HYDRATION-AND-ROUTE-COMMIT",
@@ -2553,7 +2749,9 @@
       "astRule": "atomic-hydration-and-route-commit",
       "why": "Painting unhydrated overlay Custom Elements in connectedCallback or flipping data-active-view/data-layout-variant before await import(...) resolves causes empty-overlay boot flashes, upward footer teleports, and high CLS.",
       "fixSuggestion": "Default async overlays to hidden with :not(:defined) CSS and HydrationReadinessGate ('unhydrated' | 'hydrating' | 'ready' | 'dismissed'), commit route attributes + teardown synchronously inside applyView() after await, and reserve view-host min-block-size >= 50dvh or flex: 1.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-atomic-hydration-and-route-commit"
+      "examplesRef": "examples/rfc-005.md#rfc-005-atomic-hydration-and-route-commit",
+      "basis": "invariant",
+      "evidenceRef": "PM-001; W3C-Web-Vitals#CLS-0.1"
     },
     {
       "id": "RFC-001-TOTAL-COUPLED-REGISTRIES",
@@ -2576,7 +2774,9 @@
       "astRule": "total-coupled-registries",
       "why": "Uncoupled string keys across paired tables (routes vs viewRegistry, navItems vs routes) or loose Record<string, Reducer> + raw dispatch string literals pass tsc when entries are omitted or misspelled, and silent fallbacks mask miswired handlers.",
       "fixSuggestion": "Use cohesive fusion, a shared <TKey extends string> span with assertAllKeysCovered at boot, or frozen canonical action constants (STORE_ACTIONS) with exhaustive Record<TAction, Reducer>; keep unmatched-input fallbacks strictly in outer routers.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries",
+      "basis": "invariant",
+      "evidenceRef": "TS-Handbook#exhaustiveness-checking"
     },
     {
       "id": "RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE",
@@ -2602,7 +2802,9 @@
       "rubric": "Verify 3 mechanical layers: (1) non-test production source files do not import __tests__, __fixtures__, __mocks__, *.test.*, *.spec.*, *.stories.*, *-mock, *-conformance, msw, @faker-js/faker, vitest, jest, or node:test (unless explicit allowMockImports opt-in is configured for a dedicated demo/dev-sandbox app); (2) non-test build tsconfig*.json files exclude test/story globs; (3) post-build dist/ and bundle-manifest scans verify 0 emitted test/mock files (mockServiceWorker.js, *.test.*) and 0 forbidden mock-package markers.",
       "why": "Misclassified dependencies, barrel-hidden mock re-exports, runtime feature flags that defeat compile-time DCE, missing tsconfig test exclusions, and size-only budgets allow msw, mockServiceWorker.js, faker, and test fixtures to ship silently into production CDN bundles.",
       "fixSuggestion": "Move mock/test packages to devDependencies, remove barrel-hidden mock exports, gate dev-only wiring behind compile-time constants (import.meta.env.DEV) or separate dev-sandbox entrypoints, exclude test/story globs from build tsconfig*.json, and run the post-build dist/ & bundle-manifest origin scanner before deploy.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-test-or-mock-in-prod-bundle"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-test-or-mock-in-prod-bundle",
+      "basis": "invariant",
+      "evidenceRef": "CWE-489"
     },
     {
       "id": "RFC-005-PROD-LAUNCH-UX-FLOOR",
@@ -2627,7 +2829,9 @@
       "rubric": "Verify all 4 dimensions via static lint + Automated Launch-Readiness Quality Floor E2E Gate across desktop and mobile viewports: (1) Usability (NN/g 10 heuristics: clear status visibility, safe undo/recovery, standard shortcuts); (2) State Coverage (Ideal, Loading skeletons, Empty, Overflow, and Error states defined); (3) Responsiveness (<= 100ms input feedback, <= 1s route/filter transition, CLS <= 0.05); (4) Ergonomics (WCAG 2.2 >= 24x24px targets / 44px mobile, >= 16px body text, 50-75ch readable width).",
       "why": "Shipping a production web surface with missing empty/error states, sub-24px tap targets, unreadable line widths, or sluggish >1s route transitions degrades usability and fails accessibility baselines.",
       "fixSuggestion": "Define all 5 UI states (ideal, loading, empty, overflow, error), enforce >= 24x24px (44px mobile) targets, >= 16px body text, 50-75ch measure, and <= 100ms/<= 1s (CLS <= 0.05) responsiveness verified by static lint + launch-readiness E2E gate.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-prod-launch-ux-floor"
+      "examplesRef": "examples/rfc-005.md#rfc-005-prod-launch-ux-floor",
+      "basis": "org-recommended",
+      "evidenceRef": "WCAG-2.2#AA; SLA<=100ms-input<=1s-route"
     },
     {
       "id": "RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION",
@@ -2646,7 +2850,9 @@
       "rubric": "Verify that production launches and milestone benchmarks follow the 5-step sequence: (1) Instrument First (define automated probe before remediation/benchmarking); (2) Capture Unfiltered Red Baseline (T0) across all target surfaces; (3) Remediate to Green (T1) under the identical probe to 0 violations without relaxing thresholds (anti-Goodhart); (4) Lock Permanent CI Ratchet; (5) Capture Final Metrics only post-qualification.",
       "why": "Ad-hoc remediation or publishing milestone benchmarks before running an unfiltered automated quality probe invites threshold-moving Goodhart drift and ships broken surfaces.",
       "fixSuggestion": "Build and run the automated release-qualification probe first to record T0 failures, fix every defect to 0 violations under the identical probe (T1), wire the suite into CI, and capture final metrics only after qualification passes green.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-instrument-first-release-qualification"
+      "examplesRef": "examples/rfc-004.md#rfc-004-instrument-first-release-qualification",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-012; PM-014"
     },
     {
       "id": "RFC-005-BOUNDED-LIVE-STREAM-UI",
@@ -2669,7 +2875,9 @@
       "rubric": "Verify via static AST/runtime lint + headless behavioral probe that live-stream surfaces: (1) cap mounted feed DOM nodes at <= 120 via a fixed-capacity ring buffer; (2) coalesce high-frequency stream/chat/reaction updates into a single requestAnimationFrame flush per frame; (3) store emote/sticker assets in a bounded LRU cache with explicit eviction; and (4) queue terminal Offline or Raid transitions arriving during AD_BREAK for deterministic execution on break completion or abort.",
       "why": "Unbounded chat DOM appends, per-message layout mutations, unbounded emote Map caches, and unqueued AD_BREAK -> Offline | Raid transitions cause OOM/jank and dropped terminal stream states.",
       "fixSuggestion": "Use a <= 120-node ring buffer, batch DOM commits in a single requestAnimationFrame flush, evict emotes via a bounded LRU cache, and queue Offline/Raid transitions until AD_BREAK finishes or aborts.",
-      "examplesRef": "examples/rfc-005.md#rfc-005-bounded-live-stream-ui"
+      "examplesRef": "examples/rfc-005.md#rfc-005-bounded-live-stream-ui",
+      "basis": "invariant",
+      "evidenceRef": "SLA#60fps-16ms-frame-budget; DOM-Node-Cap<=120"
     },
     {
       "id": "RFC-001-HIGH-SIGNAL-DOCS",
@@ -2689,7 +2897,9 @@
       "why": "Solution-first, jargon-heavy, unquantified, or stale docs hide why constraints exist and cause cold visitors and new contributors to bounce.",
       "fixSuggestion": "Lead with the concrete problem and Before-vs-After quantitative framing, include populated cold-start defaults and boundary proofs, and keep OIDC/App onboarding docs fresh with stack changes.",
       "rubric": "Verify adoption/architecture docs and demos: (1) lead with the concrete failure mode before solutions and define jargon in plain language; (2) provide populated cold-start states, 30s guided paths, clickable Section N — Topic links, and Where-to-Go-Next footers; (3) prove isolation/boundaries via sky-high overview + allowed/blocked probes; (4) pair Before-vs-After comparisons with assumption-stated $/eng-hr/structural metrics and Where-Not-to-Adopt notes; (5) keep OIDC/GitHub App onboarding docs synced on toolchain/CI changes.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-high-signal-docs"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-high-signal-docs",
+      "basis": "org-recommended",
+      "evidenceRef": "Diataxis-Framework#problem-first"
     },
     {
       "id": "RFC-003-CONSTRAINED-DEVICE-RESILIENCE",
@@ -2710,7 +2920,9 @@
       "why": "Unguarded storage, TV remote/lifecycle races, immortal DRM caches, TextTrack cue leaks, unbounded QoE queues, and unguarded MSE/autoplay paths cause OOMs, white screens, and OEM certification rejections.",
       "fixSuggestion": "Guard Web Storage with canary fallbacks, bind TV keys/focus-trapped Back/visibility suspend/live-edge wake/<=1500ms EME teardown/SSAI bounds, cap FairPlay TTL (6h), clear TextTrack cues, bound QoE ring buffers (500), and guard NotAllowedError/MSE/WakeLock.",
       "rubric": "Verify browser and Smart TV clients enforce RFC-003 §2.8 hardware-hardening invariants: try/catch Web Storage canary fallback; Tizen/webOS key registration + IME/input guards + focus-trapped root-Back modal; visibilitychange/pagehide decoder suspend, beacon flush, focus recovery, and live-edge wake re-anchor; <=1500ms EME teardown; avplay INVALID_STATE guards; continuous SSAI ad-bound reconciliation; 6h FairPlay cert TTL + single retry; TextTrack cue cleanup on teardown; 500-item QoE ring buffer; and NotAllowedError/MSE gap-cap/clock-skew/WakeLock protections.",
-      "examplesRef": "examples/rfc-003.md#rfc-003-constrained-device-resilience"
+      "examplesRef": "examples/rfc-003.md#rfc-003-constrained-device-resilience",
+      "basis": "invariant",
+      "evidenceRef": "EME-DRM-Spec; SmartTV-Memory-Floor<=512MB"
     },
     {
       "id": "RFC-001-TICKET-AND-BOARD-HYGIENE",
@@ -2730,7 +2942,9 @@
       "why": "Ticketless PRs, hand-edited board columns, and ungrounded priority scores break traceability, FSM parity, and backlog ordering.",
       "fixSuggestion": "Link every PR to an atomic issue (Closes/Refs #N; human-only exemptions), keep delivery:* labels as single source of truth via reconcile-ticket-status, and order by computed Priority Score (ROI/effort) with documented overrides.",
       "rubric": "Verify every PR claims/creates an atomic issue first with native Closes/Refs #N linkage (human-only chore:no-ticket/hotfix exemptions; never inferred from green CI or plan approval). Treat the single active delivery:* label as canonical source of truth mirrored to ProjectV2 Status via reconcile-ticket-status (no hand-edited Status or fabricated live-verified). Maintain computed Priority Score = round(ROI/effort-days, 2) via reconcile-priority-score without fabricating inputs, ordering unblocked backlog by Priority Score desc while documenting intentional overrides.",
-      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-ticket-and-board-hygiene"
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-ticket-and-board-hygiene",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-008"
     },
     {
       "id": "RFC-004-PLAN-APPROVAL-GATE",
@@ -2750,7 +2964,9 @@
       "why": "Executing multi-step tasks or mutating files before user-visible plan approval—or auto-assigning backlog tickets during planning—bypasses human accountability.",
       "fixSuggestion": "Present a concise numbered plan with ticket links, ordered step summary, and explicit approval question in the user-visible response; end turn; assign/claim only after fresh explicit approval.",
       "rubric": "Verify new multi-step tasks and file creation/edits (repo or ad-hoc; trivial Q&A/single reads exempt) start in planning only: inspect/estimate/upsert unassigned issues, present a concise numbered plan + ordered step summary (targets, prerequisites, verification, stop conditions) + explicit approval question in the user-visible message (file/log-only plans invalid), and END TURN. Start implementation only after fresh explicit user approval (never inferred from urgency or CI); assign/claim tracker issues only when approved implementation begins.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-plan-approval-gate"
+      "examplesRef": "examples/rfc-004.md#rfc-004-plan-approval-gate",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-007"
     },
     {
       "id": "RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL",
@@ -2773,7 +2989,9 @@
       "rubric": "Verify multi-provider domain abstractions maximize a vendor-neutral L0 port kernel spanning all target backends using opaque identifiers and explicit execution-boundary/capability descriptors: (1) UI and application layers consume canonical kernel descriptors without duck-type clones, vendor wire primitives, or branching on provider identity; and (2) adapters implement all required kernel methods without throwing NotImplemented or unsupported stubs.",
       "why": "Thin vendor-leaking wrappers force UI layers to hardcode provider-specific parameters and branch on backend identity, while bloated vendor unions or NotImplemented stubs break substitutability.",
       "fixSuggestion": "Define a canonical L0 port with opaque IDs and explicit execution-boundary descriptors, implement it across every peer adapter, and remove UI provider-identity branches and adapter NotImplemented stubs.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-maximal-universal-port-kernel"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-maximal-universal-port-kernel",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-011; PM-014"
     },
     {
       "id": "RFC-004-WAIVER-AND-DISPUTE-GOVERNANCE",
@@ -2794,7 +3012,9 @@
       "rubric": "Verify temporary rule exceptions live in .build-once/waivers.json with all required fields (ruleId, scope, owner, reason, issueUrl, expiresAt <= 90d, approvedBy), CI fails closed when now > expiresAt or required metadata is missing/malformed, and rule disputes use empirical false-positive/signal-to-noise data rather than ad-hoc overrides.",
       "why": "Silent permanent suppressions and ad-hoc overrides rot indefinitely, while ungrounded rule debates waste engineering time without empirical false-positive data.",
       "fixSuggestion": "Declare narrow time-boxed waivers in .build-once/waivers.json (max 90d TTL, tracked issueUrl, non-self approvedBy), fail CI on expiry or malformed metadata, and file empirical data-backed appeals for contested rules.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-waiver-and-dispute-governance"
+      "examplesRef": "examples/rfc-004.md#rfc-004-waiver-and-dispute-governance",
+      "basis": "invariant",
+      "evidenceRef": "PM-008"
     },
     {
       "id": "RFC-001-NO-ORPHAN-DEFERRED-MODULE",
@@ -2816,7 +3036,9 @@
       "rubric": "Verify boot-tier deferred boundaries (#deferred/* imports or *.lazy.ts) have at least one live production caller in src/ (forbidding zero-caller or test-only orphans) and reside in domain-owned modules rather than generic src/app/deferred/ buckets.",
       "why": "Orphan deferred modules and generic deferred/ buckets accumulate dead code, hide unshipped features, and break domain ownership.",
       "fixSuggestion": "Move deferred modules into domain-owned feature directories and ensure each #deferred/* or *.lazy.ts entry has a live production caller in src/.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-orphan-deferred-module"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-orphan-deferred-module",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-012"
     },
     {
       "id": "RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES",
@@ -2838,7 +3060,9 @@
       "rubric": "Verify finite domain state/param fields (status, state, phase, mode, playMethod, eventName, action) reject wide string and widened unions ('a' | 'b' | string), exported domain functions reject untyped Record<string, unknown> where concrete contracts exist, and L0 contract packages export /*#__PURE__*/ Object.freeze({...} as const) enum-objects + is<Domain> runtime guards alongside union types.",
       "why": "Wide strings, widened unions, untyped bags, and type-only L0 exports defeat exhaustiveness checks and force downstream packages to re-declare raw string literals.",
       "fixSuggestion": "Replace wide string / widened unions / Record<string, unknown> with closed union types + concrete interfaces, and export /*#__PURE__*/ Object.freeze({...} as const) enum-objects and is<Domain> guards from L0 contract packages.",
-      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-strict-closed-param-and-state-types"
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-strict-closed-param-and-state-types",
+      "basis": "invariant",
+      "evidenceRef": "PM-015; TS-Handbook#discriminated-unions"
     },
     {
       "id": "RFC-004-FREQUENT-BASE-REBASE",
@@ -2859,7 +3083,9 @@
       "rubric": "Verify feature branches rebase onto origin/main at task start, after upstream merges, and before pre-push verification so conflicts and stale superseded literals fail fast locally.",
       "why": "Stale feature branches accumulate merge conflicts and re-introduce superseded manifest counts, version strings, or retired patterns.",
       "fixSuggestion": "Run git fetch origin main && git rebase origin/main before pre-push verification and after upstream merges.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-frequent-base-rebase"
+      "examplesRef": "examples/rfc-004.md#rfc-004-frequent-base-rebase",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-015"
     },
     {
       "id": "RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC",
@@ -2880,7 +3106,9 @@
       "rubric": "After a governance/RFC wave merges (and after Zone 1 package publish), verify the context hub bumps the pinned RFC manifest and governance package versions, runs context sync plus local install, and runs repo sync so subsequent agents inherit new invariants on pass 1.",
       "why": "Skipping post-wave context hub refresh leaves downstream AGENTS.md adapters and local installs pinned to stale manifest/governance versions, causing subsequent agents to violate newly merged invariants on pass 1.",
       "fixSuggestion": "Bump the pinned RFC manifest and governance package in the context hub, run context sync + local install, and run repo sync immediately after wave merge/publish.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-post-wave-context-and-gov-sync"
+      "examplesRef": "examples/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
+      "basis": "org-recommended",
+      "evidenceRef": "PM-015"
     },
     {
       "id": "RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT",
@@ -2901,7 +3129,9 @@
       "rubric": "Verify L0/L1/L2 stratification is strictly acyclic (L0 -> stdlib only, L1 -> L0, L2 -> L0/L1), any modified checker passes Stage-2 self-hosting dogfooding (Check_new(Source_new) = PASS), and every generator output satisfies Validate(Generate(x)) = PASS.",
       "why": "Circular layer imports, self-exempted linters, and generators that emit invalid artifacts break bootstrap determinism and cause silent governance drift.",
       "fixSuggestion": "Break upward/cyclic layer imports into L0 contracts, run the newly built checker against its own source, and assert Validate(Generate(x)) = PASS in CI.",
-      "examplesRef": "examples/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point"
+      "examplesRef": "examples/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point",
+      "basis": "invariant",
+      "evidenceRef": "PM-015"
     }
   ],
   "ruleAliases": [

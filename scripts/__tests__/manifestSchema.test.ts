@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it } from 'node:test';
 import { isRecord, validateManifestSchema } from '../manifestSchema.ts';
+import { isRuleBasis, RULE_BASIS } from '../types.ts';
 
 function createValidRule(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
@@ -12,6 +15,8 @@ function createValidRule(overrides: Record<string, unknown> = {}): Record<string
     why: 'Prevents silent boundary bugs.',
     fixSuggestion: 'Use strict typing.',
     docUrl: 'https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-001/README.md',
+    basis: RULE_BASIS.INVARIANT,
+    evidenceRef: 'TS-Handbook#strict-mode',
     ...overrides,
   };
 }
@@ -81,5 +86,51 @@ describe('validateManifestSchema', () => {
     assert.ok(errors.some((e) => e.includes('cannot supersede itself')));
     assert.ok(errors.some((e) => e.includes('expired on 2025-01-01')));
     assert.ok(errors.some((e) => e.includes('collides with an active rule id')));
+  });
+
+  it('validates isRuleBasis and enforces basis + evidenceRef on active rules', () => {
+    assert.equal(isRuleBasis(RULE_BASIS.INVARIANT), true);
+    assert.equal(isRuleBasis(RULE_BASIS.ORG_RECOMMENDED), true);
+    assert.equal(isRuleBasis(RULE_BASIS.PERSONAL_PREFERENCE), true);
+    assert.equal(isRuleBasis('house-style'), false);
+    assert.equal(isRuleBasis(null), false);
+
+    const errors = validateManifestSchema({
+      rules: [
+        createValidRule({ id: 'RFC-001-NO-BASIS', basis: undefined }),
+        createValidRule({ id: 'RFC-001-BAD-BASIS', basis: 'invalid-basis' }),
+        createValidRule({ id: 'RFC-001-INV-NO-REF', basis: RULE_BASIS.INVARIANT, evidenceRef: '' }),
+        createValidRule({ id: 'RFC-001-ORG-NO-REF', basis: RULE_BASIS.ORG_RECOMMENDED, evidenceRef: undefined }),
+        createValidRule({ id: 'RFC-001-PREF-NO-REF', basis: RULE_BASIS.PERSONAL_PREFERENCE, evidenceRef: undefined }),
+      ],
+    });
+    assert.ok(errors.some((e) => e.includes('RFC-001-NO-BASIS: active rule requires valid basis')));
+    assert.ok(errors.some((e) => e.includes('RFC-001-BAD-BASIS: active rule requires valid basis')));
+    assert.ok(errors.some((e) => e.includes('RFC-001-INV-NO-REF: invariant rule requires non-empty evidenceRef')));
+    assert.ok(errors.some((e) => e.includes('RFC-001-ORG-NO-REF: org-recommended rule requires non-empty evidenceRef')));
+    assert.equal(
+      errors.some((e) => e.includes('RFC-001-PREF-NO-REF')),
+      false,
+    );
+  });
+
+  it('enforces valid basis and non-empty evidenceRef across all active rules in live rules/rfc-manifest.json', () => {
+    const manifestPath = path.resolve('rules', 'rfc-manifest.json');
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as {
+      rules: Array<Record<string, unknown>>;
+    };
+    const activeRules = manifest.rules.filter((r) => r['lifecycle'] !== 'deprecated');
+    assert.ok(activeRules.length > 0);
+    for (const rule of activeRules) {
+      const id = String(rule['id']);
+      assert.equal(isRuleBasis(rule['basis']), true, `${id} must have a valid basis`);
+      if (rule['basis'] === RULE_BASIS.INVARIANT || rule['basis'] === RULE_BASIS.ORG_RECOMMENDED) {
+        assert.equal(
+          typeof rule['evidenceRef'] === 'string' && rule['evidenceRef'].trim().length > 0,
+          true,
+          `${id} (${String(rule['basis'])}) must have a non-empty evidenceRef`,
+        );
+      }
+    }
   });
 });

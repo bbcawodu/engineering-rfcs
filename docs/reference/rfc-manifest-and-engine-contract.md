@@ -2,11 +2,11 @@
 
 # Reference — RFC Manifest & Parity Engine Contract
 
-**Authoritative schema *(required JSON field contract)*, rule-lifecycle/migration contract, evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.82`, `123` executable rules: `51` static mechanical, `18` hybrid, `54` semantic + `39` aliases).**
+**Authoritative schema *(required JSON field contract)*, rule-lifecycle/migration contract, epistemic basis taxonomy (`45` `invariant`, `62` `org-recommended`, `16` `personal-preference`), evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.83`, `123` executable rules: `51` static mechanical, `18` hybrid, `54` semantic + `39` aliases).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Diataxis: Reference](https://img.shields.io/badge/Diataxis-Reference-6366f1.svg)](../README.md)
-[![Manifest: v2.82 (123 Rules)](https://img.shields.io/badge/Manifest-v2.82%20(123%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Manifest: v2.83 (123 Rules)](https://img.shields.io/badge/Manifest-v2.83%20(123%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
 
 **Jump to:** &nbsp; [**📚 Docs Hub →**](../README.md) &nbsp;·&nbsp; [**🧭 Codebase Tour →**](../../CODEBASE_TOUR.md) &nbsp;·&nbsp; [**🧪 Tutorial →**](../tutorials/01-author-and-verify-an-executable-rfc-rule.md) &nbsp;·&nbsp; [**🧠 Architecture →**](../explanation/architecture-and-domain-model.md)
 
@@ -28,8 +28,20 @@ Every entry in `rules[]` inside [`rules/rfc-manifest.json`](../../rules/rfc-mani
 | `why` | `string` | Yes | Non-empty plain-English explanation | Printed in CLI/CI diagnostics so fixes teach intent |
 | `fixSuggestion` | `string` | Yes | Non-empty actionable remediation | Printed alongside violations in compact reports |
 | `docUrl` | `string` | Yes | Durable URL + `#anchor` to the normative clause | Direct traceability link back to the normative clause; preserve historical pinned URLs |
+| `basis` | `RuleBasis` | Yes (active) | `'invariant' \| 'org-recommended' \| 'personal-preference'` | Closed-world epistemic basis validated by `isRuleBasis` |
+| `evidenceRef` | `string` | Yes (`invariant` / `org-recommended`) | Non-empty `PM-###`, security/compiler spec, or measured SLA/benchmark | Required for `invariant` and `org-recommended` rules; optional for `personal-preference` |
 | `lifecycle` | `'active' \| 'deprecated'` | No | Defaults to `active` | Deprecated rules require `deprecation: { since, reason, owner, supersededBy?, reviewBy?, expiresAt? }`; expired metadata fails validation |
 | `pattern` | `string` | When `engine = "pattern"` | Valid JS RegExp (`m` flag) | Compiled by `verify-manifest-parity.ts` to catch invalid regexes |
+
+### Rule Basis & Preset Mapping
+
+Every active rule in `rules/rfc-manifest.json` (`123` total) is classified by `basis` (`RULE_BASIS` enum-object + `isRuleBasis` runtime guard) so downstream `@build-once-spa/governance` presets can adopt invariants without forcing house style:
+
+| Basis | Count | Evidence Gate (`evidenceRef`) | `brownfield` | `org-recommended` | `author-strict` |
+| :--- | :---: | :--- | :---: | :---: | :---: |
+| `invariant` | `45` | Required (`PM-###`, spec, or SLA) | `ON` (`MUST`) | `ON` (`MUST`) | `ON` (`MUST`) |
+| `org-recommended` | `62` | Required (`PM-###`, spec, or SLA) | `OFF` | `ON` (`SHOULD` / opt-in `MUST`) | `ON` |
+| `personal-preference` | `16` | Optional (house style / solo ergonomics) | `OFF` | `OFF` | `ON` |
 
 ### Top-Level Migration Fields (`RfcManifest`)
 

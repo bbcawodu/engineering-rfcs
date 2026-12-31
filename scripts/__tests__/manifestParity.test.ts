@@ -14,6 +14,8 @@ function createValidRule(overrides: Record<string, unknown> = {}): Record<string
     why: 'Prevents silent boundary bugs.',
     fixSuggestion: 'Use strict typing.',
     docUrl: 'https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-001/README.md',
+    basis: 'invariant',
+    evidenceRef: 'TS-Handbook#strict-mode',
     ...overrides,
   };
 }
@@ -84,7 +86,7 @@ describe('evaluateManifestParity', () => {
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
     assert.equal(result.ruleCount, 123);
-    assert.equal((manifest as { version?: string }).version, 'v2.82');
+    assert.equal((manifest as { version?: string }).version, 'v2.83');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
