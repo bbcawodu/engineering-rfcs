@@ -2,9 +2,9 @@
 
 # Reference — What Can vs. Cannot Be Mechanically Checked (and Why)
 
-**Complete verification classification of all 132 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.71`): 63 static `rfc-score` checks, 20 sibling-CLI/hybrid mechanical gates (13 `semantic` + 7 `hybrid`), 21 runtime/hardware/harness checks, and 28 semantic/human-judgment invariants.**
+**Complete verification classification of all 134 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.72`): 63 static `rfc-score` checks, 21 sibling-CLI/hybrid mechanical gates (13 `semantic` + 8 `hybrid`), 21 runtime/hardware/harness checks, and 29 semantic/human-judgment invariants.**
 
-[![Manifest: v2.71](https://img.shields.io/badge/Manifest-v2.71%20(132%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Manifest: v2.72](https://img.shields.io/badge/Manifest-v2.72%20(134%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
 [![Static Mechanical: 63](https://img.shields.io/badge/Static%20Mechanical-63-22c55e.svg)](#tier-1--static-mechanical-checks-rfc-score-56-rules)
 
 **Jump to:** &nbsp; [**← Docs Hub**](../README.md) &nbsp;·&nbsp; [**Tier 1: Static (`56`) →**](#tier-1--static-mechanical-checks-rfc-score-56-rules) &nbsp;·&nbsp; [**Tier 2: Sibling CLI / Hybrid (`14`) →**](#tier-2--mechanically-enforced-by-sibling-clis--hybrid-gates-14-rules) &nbsp;·&nbsp; [**Tier 3: Runtime/Harness (`21`) →**](#tier-3--runtime-hardware--agent-harness-enforced-21-rules) &nbsp;·&nbsp; [**Tier 4: Semantic (`22`) →**](#tier-4--inherently-semantic--human-judgment-22-rules) &nbsp;·&nbsp; [**Where to Go Next →**](#where-to-go-next)
@@ -15,14 +15,14 @@
 
 ## Why Separate Mechanical vs. Semantic Enforcement?
 
-Mechanical gates fail closed with deterministic exit codes only when the evidence is unambiguous in syntax, file layout, APIs, or live browsers. Forcing static regex or AST heuristics onto architectural tradeoffs, visual taste, or instructional clarity creates false positives and incentivizes Goodhart gaming ([`RFC-004 Section 4.5`](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)). Every rule in `v2.71` sits in the strongest falsifiable tier that avoids noise:
+Mechanical gates fail closed with deterministic exit codes only when the evidence is unambiguous in syntax, file layout, APIs, or live browsers. Forcing static regex or AST heuristics onto architectural tradeoffs, visual taste, or instructional clarity creates false positives and incentivizes Goodhart gaming ([`RFC-004 Section 4.5`](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)). Every rule in `v2.72` sits in the strongest falsifiable tier that avoids noise:
 
 | Enforcement Tier | Rule Count | Primary Verifier | Why This Tier Fits |
 | :--- | :---: | :--- | :--- |
 | **Tier 1: Static File / AST (`rfc-score`)** | **63** | `build-once-gov lint` & `rfc-score` (`ast`, `file-metric`, `pattern`, `graph`) | Observable directly from local TypeScript AST, JSON configs, YAML graphs, file counts, or word counts with near-zero false positives. |
-| **Tier 2: Sibling CLI & Hybrid Gates** | **19** | `check-changeset`, `check-doc-budget`, `context check`, `ticket-delivery`, `ticket-create-validate`, `reconcile-*` | Requires PR metadata, issue tracker APIs, rendered `AGENTS.md` byte budgets, or `spec/product-spec.json` parity rather than single-file ASTs (`12` CLI + `7` `hybrid` combining deterministic triggers with semantic rationale review). |
+| **Tier 2: Sibling CLI & Hybrid Gates** | **20** | `check-changeset`, `check-doc-budget`, `context check`, `ticket-delivery`, `ticket-create-validate`, `reconcile-*` | Requires PR metadata, issue tracker APIs, rendered `AGENTS.md` byte budgets, or `spec/product-spec.json` parity rather than single-file ASTs (`12` CLI + `8` `hybrid` combining deterministic triggers with semantic rationale review). |
 | **Tier 3: Runtime / Hardware / Harness** | **21** | Headless Chromium E2E, CDK/wire tests, pre-tool harness hooks, clean-room evals | Requires executing real DOM layout math, Smart TV DRM/MSE state machines, HTTP ingress checks, or interactive agent turn boundaries. |
-| **Tier 4: Semantic / Human Judgment** | **23** | Human review + non-blocking `--ai-advisory` (`FM-2`) | Evaluates domain boundaries, pedagogical prose quality, quantitative framing, and architectural ROI rather than syntax. |
+| **Tier 4: Semantic / Human Judgment** | **24** | Human review + non-blocking `--ai-advisory` (`FM-2`) | Evaluates domain boundaries, pedagogical prose quality, quantitative framing, and architectural ROI rather than syntax. |
 
 ---
 
@@ -54,7 +54,7 @@ These sit in sibling CLIs (`engine: "semantic"` or `"hybrid"` in `rfc-manifest.j
 - **PR Changeset & Ticket Gates (`check-changeset`, `ticket-create-validate`, `verify`):** `RFC-001-TICKET-FIRST-MANDATORY`, `RFC-001-PR-DIFF-BUDGET`, `RFC-001-ATOMIC-TASK-EFFORT-CAP` (`hybrid`, `ticket-create-validate` / `reusable-ticket-sync.yml` + `## Indivisible Rationale`), `RFC-001-RUNTIME-ENGINE-HYGIENE` (`hybrid`, 3-Class Build & Runtime Engine Selection Policy across `engines`/`devEngines`/`.nvmrc`, CI floor tests, even-LTS alignment, native API bump justification & Class A `node:*` ban — `v2.57`), `RFC-004-PRIVACY-AND-NO-FABRICATION`, `RFC-004-PRE-PUSH-PARITY-GATE` (`build-once-gov verify` tree-digest `.build-once/verified-tree.json` stamp, offline lockfile parity, `ChangeSubmissionPort` pre-submit PR/MR policy, no `--no-verify` — `v2.65`), `RFC-005-PR-VISUAL-EVIDENCE`, `RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`.
 - **Context Pack Gates (`build-once-agentic context`):** `RFC-006-CONTEXT-BUDGET` (`<= 16,384` B L0), `RFC-006-SINGLE-SOURCE-ADAPTERS` (`context check`).
 - **Delivery FSM & Project Board Parity (`ticket-delivery`, `reconcile-*`):** `RFC-001-DELIVERY-LIFECYCLE-FSM`, `RFC-001-DELIVERY-BOARD-STATUS-PARITY`, `RFC-001-PRIORITY-SCORE-DEFAULT-ORDER`.
-- **Live & Product Spec Contracts:** `RFC-001-POST-DEPLOY-REGRESSION` (paired with live-origin verifier scripts), `RFC-005-PRODUCT-SPEC-CONTRACT` (evaluated deterministically inside `evaluateProductSpecFindings` whenever `spec/product-spec.json` exists).
+- **Live & Product Spec Contracts:** `RFC-001-POST-DEPLOY-REGRESSION` (paired with live-origin verifier scripts), `RFC-005-PRODUCT-SPEC-CONTRACT` (evaluated deterministically inside `evaluateProductSpecFindings` whenever `spec/product-spec.json` exists), and `RFC-005-PROD-LAUNCH-UX-FLOOR` (`hybrid`, static CSS/DOM lint + Automated Launch-Readiness Quality Floor E2E Gate).
 
 ---
 
@@ -67,12 +67,12 @@ Static parsing cannot prove browser rendering geometry, Smart TV hardware CDMs, 
 
 ---
 
-## Tier 4 — Inherently Semantic / Human Judgment (`21` Rules)
+## Tier 4 — Inherently Semantic / Human Judgment (`22` Rules)
 
 Turning architecture tradeoffs, explanatory clarity, or visual polish into brittle static heuristics creates false-positive noise and Goodhart compliance theater. These stay `engine: "semantic"` for human review plus non-blocking `--ai-advisory`:
 
 - **Architecture, Portability & Evolution (`7` rules):** `RFC-001-BACKWARDS-COMPAT-ADDITIVE`, `RFC-001-EXPLICIT-DATA-CONTRACTS`, `RFC-001-ECOSYSTEM-PROPAGATION-MATRIX`, `RFC-002-CLOUD-AGNOSTIC-BOUNDARY`, `RFC-003-PROVIDER-AGNOSTIC-SECURITY-PORTS`, `RFC-004-SHARED-DEPENDENCY-FANOUT`, `RFC-004-CONSUMER-REFERENCE-HYGIENE`.
-- **Documentation Craft, Pedagogy, Operations & Visual Excellence (`14` rules):** `RFC-001-PROBLEM-FIRST-DOCS`, `RFC-001-PEDAGOGICAL-BOUNDARY-PROOF`, `RFC-001-COLD-START-UX`, `RFC-001-QUANTITATIVE-ADOPTION-CASE`, `RFC-001-UI-CRAFT-POLISH`, `RFC-001-ONBOARDING-STACK-FRESHNESS`, `RFC-001-CHANGESET-HUMAN-READABILITY`, `RFC-001-LOSSLESS-MODULAR-DECOMPOSITION`, `RFC-004-AI-ACCOUNTABILITY-AND-VERIFICATION`, `RFC-004-GOODHART-INVARIANT-AUDIT`, `RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT`, `RFC-005-GUIDED-ACCESSIBILITY`, `RFC-006-COST-LEDGER`, `RFC-006-PARALLEL-INDEPENDENT-EXECUTION`.
+- **Documentation Craft, Pedagogy, Operations & Visual Excellence (`15` rules):** `RFC-001-PROBLEM-FIRST-DOCS`, `RFC-001-PEDAGOGICAL-BOUNDARY-PROOF`, `RFC-001-COLD-START-UX`, `RFC-001-QUANTITATIVE-ADOPTION-CASE`, `RFC-001-UI-CRAFT-POLISH`, `RFC-001-ONBOARDING-STACK-FRESHNESS`, `RFC-001-CHANGESET-HUMAN-READABILITY`, `RFC-001-LOSSLESS-MODULAR-DECOMPOSITION`, `RFC-004-AI-ACCOUNTABILITY-AND-VERIFICATION`, `RFC-004-GOODHART-INVARIANT-AUDIT`, `RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT`, `RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION`, `RFC-005-GUIDED-ACCESSIBILITY`, `RFC-006-COST-LEDGER`, `RFC-006-PARALLEL-INDEPENDENT-EXECUTION`.
 
 ---
 

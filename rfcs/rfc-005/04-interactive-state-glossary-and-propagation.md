@@ -124,8 +124,23 @@ Client-rendered Custom Elements and lazy-imported SPA views frequently exhibit t
 
 ---
 
+## 4.8 Production Launch UI/UX Quality Floor Matrix (`MUST` — `RFC-005-PROD-LAUNCH-UX-FLOOR`)
+
+Every user-facing production website **MUST** satisfy the 4-dimension **UI/UX Quality Floor Matrix** before launch (`hybrid`: static lint + Automated Launch-Readiness Quality Floor E2E Gate):
+
+| Dimension | Accepted Baseline / Framework | Top-Tier Floor |
+| :--- | :--- | :--- |
+| **Usability** | NN/g 10 Heuristics | Clear status visibility, safe undo/recovery, standard shortcuts |
+| **State Coverage** | The 5 UI States | Ideal, Loading (skeletons), Empty, Overflow, and Error states defined |
+| **Responsiveness** | Perceived Latency Limits | `<= 100ms` input feedback; `<= 1s` route/filter transition (`CLS <= 0.05`) |
+| **Ergonomics** | WCAG 2.2 / Readability | `>= 24x24px` (`44px` mobile) targets; `>= 16px` body text; `50–75ch` width |
+
+- **Mandatory Launch Gate (`MUST`):** Verify all four dimensions via static CSS/DOM lint paired with an automated headless E2E launch-readiness probe across desktop and mobile viewports before declaring a surface production-ready.
+
+---
+
 ## Where to Go Next
 
-- **Status:** You have completed **RFC-005 Chapter 04 (Sections 4.1–4.7)**.
+- **Status:** You have completed **RFC-005 Chapter 04 (Sections 4.1–4.8)**.
 - **Previous Chapter:** [**Chapter 03 — CI/CD, Architecture & Contribution Sync →**](./03-ci-cd-architecture-and-contribution-sync.md)
 - **Navigation:** [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**🎯 RFC-005 Spine →**](./README.md) &nbsp;·&nbsp; [**📐 RFC-001 Chapter 06 →**](../rfc-001/06-atomic-doc-and-pr-budgets.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](../../rules/rfc-manifest.json)

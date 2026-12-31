@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 132);
-    assert.equal((manifest as { version?: string }).version, 'v2.71');
+    assert.equal(result.ruleCount, 134);
+    assert.equal((manifest as { version?: string }).version, 'v2.72');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -536,5 +536,28 @@ describe('evaluateManifestParity', () => {
     assert.equal(prodPurity.engine, 'hybrid');
     assert.equal(prodPurity.astRule, 'no-test-or-mock-in-prod-bundle');
     assert.ok(prodPurity.docUrl.includes('v2.71/rfcs/rfc-001/02-backend-middleware-di.md#68-production-bundle-purity-zero-test-or-mock-leakage-must--rfc-001-no-test-or-mock-in-prod-bundle'));
+  });
+
+  it('registers v2.72 RFC-005-PROD-LAUNCH-UX-FLOOR on RFC-005 §4.8 and RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION on RFC-004 §3.11', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; docUrl: string }[];
+    };
+    const uxFloor = manifest.rules.find((candidate) => candidate.id === 'RFC-005-PROD-LAUNCH-UX-FLOOR');
+    assert.ok(uxFloor, 'missing rule RFC-005-PROD-LAUNCH-UX-FLOOR');
+    assert.equal(uxFloor.rfc, 'RFC-005');
+    assert.equal(uxFloor.section, '§4.8');
+    assert.equal(uxFloor.tier, 'MUST');
+    assert.equal(uxFloor.engine, 'hybrid');
+    assert.equal(uxFloor.astRule, 'prod-launch-ux-floor');
+    assert.ok(uxFloor.docUrl.includes('v2.72/rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md#48-production-launch-uiux-quality-floor-matrix-must--rfc-005-prod-launch-ux-floor'));
+
+    const relQual = manifest.rules.find((candidate) => candidate.id === 'RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION');
+    assert.ok(relQual, 'missing rule RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION');
+    assert.equal(relQual.rfc, 'RFC-004');
+    assert.equal(relQual.section, '§3.11');
+    assert.equal(relQual.tier, 'MUST');
+    assert.equal(relQual.engine, 'semantic');
+    assert.ok(relQual.docUrl.includes('v2.72/rfcs/rfc-004/README.md#311-instrument-first-release-qualification-must--rfc-004-instrument-first-release-qualification'));
   });
 });
