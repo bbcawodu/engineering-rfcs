@@ -686,12 +686,20 @@ export const routes = {
 
 **Counter-Example (Bad):**
 ```ts
-// Wide string, widened union, untyped Record, and type-only L0 export
+// Wide string, widened union, inline closed unions, bare domain literals, and untyped Record
 export type PlayMethod = 'direct' | 'hls' | string;
 export type SessionStatus = 'idle' | 'active'; // compile-time only: forces raw literals downstream
 
+export interface DrawerOptions {
+  mode?: 'navigate' | 'menu'; // inline closed string-literal union on property
+}
+
+export function close(reason: 'escape' | 'outside' | 'action'): void { /* inline union param */ }
+
 export function startPlayback(opts: Record<string, unknown>, mode: string): void {
-  if (opts['playMethod'] === 'direct' && mode === 'live') { /* ... */ }
+  if (opts['playMethod'] === 'direct' && mode === 'live') {
+    emit('player:play', ['sbc-modal']); // bare domain-namespaced literals
+  }
 }
 ```
 
@@ -706,13 +714,27 @@ export type PlayMethod = (typeof PLAY_METHOD)[keyof typeof PLAY_METHOD];
 export const isPlayMethod = (v: unknown): v is PlayMethod =>
   v === PLAY_METHOD.DIRECT || v === PLAY_METHOD.HLS;
 
+export const PLAYBACK_MODE = /*#__PURE__*/ Object.freeze({ VOD: 'vod', LIVE: 'live' } as const);
+export type PlaybackMode = (typeof PLAYBACK_MODE)[keyof typeof PLAYBACK_MODE];
+
+export const CLOSE_REASON = /*#__PURE__*/ Object.freeze({
+  ESCAPE: 'escape',
+  OUTSIDE: 'outside',
+  ACTION: 'action',
+} as const);
+export type CloseReason = (typeof CLOSE_REASON)[keyof typeof CLOSE_REASON];
+
 export interface StartPlaybackOptions {
   readonly itemId: string;
   readonly playMethod: PlayMethod;
-  readonly mode: 'vod' | 'live';
+  readonly mode: PlaybackMode;
 }
 
+export function close(reason: CloseReason): void { /* ... */ }
+
 export function startPlayback(opts: StartPlaybackOptions): void {
-  if (opts.playMethod === PLAY_METHOD.DIRECT && opts.mode === 'live') { /* ... */ }
+  if (opts.playMethod === PLAY_METHOD.DIRECT && opts.mode === PLAYBACK_MODE.LIVE) {
+    emit(PLAYER_EVENT.PLAY, [SBC_TAG.MODAL]);
+  }
 }
 ```
