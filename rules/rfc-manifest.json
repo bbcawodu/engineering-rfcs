@@ -1928,8 +1928,8 @@
       ],
       "engine": "ast",
       "astRule": "strict-tsconfig",
-      "why": "Strict compiler flags (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitReturns`, `noPropertyAccessFromIndexSignature`, `verbatimModuleSyntax`) catch boundary defects statically.",
-      "fixSuggestion": "Enable every required strict flag in `tsconfig.json` compilerOptions.",
+      "why": "Strict compiler flags (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitReturns`, `noPropertyAccessFromIndexSignature`, `verbatimModuleSyntax`) catch boundary defects statically, while workspace `customConditions` inheritance and local `apps/<app>/tsconfig.json` files keep live source resolution and IDE discoverability aligned.",
+      "fixSuggestion": "Enable every required strict flag in `tsconfig.json` compilerOptions, inherit workspace source `customConditions` in app/test tsconfigs when packages export a source condition, and provide a local `apps/<app>/tsconfig.json` for every `apps/<app>/` directory containing `.ts` files.",
       "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-strict-tsconfig",
       "basis": "org-recommended",
       "evidenceRef": "TS-Handbook#strict-compiler-options"

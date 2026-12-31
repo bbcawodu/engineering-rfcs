@@ -150,12 +150,22 @@ function parseUser(v: unknown): User {
 
 **Counter-Example (Bad):**
 ```json
+// Missing apps/<app>/tsconfig.json; root/test tsconfig omits workspace source customConditions
 { "compilerOptions": { "strict": false, "noImplicitAny": false } }
 ```
 
 **Example (Good):**
 ```json
-{ "compilerOptions": { "strict": true, "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": true } }
+// apps/web/tsconfig.json — local IDE discoverability + workspace source condition
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "customConditions": ["@openclient/source"]
+  }
+}
 ```
 
 ## RFC-001-STRONGLY-TYPED-FIRST
