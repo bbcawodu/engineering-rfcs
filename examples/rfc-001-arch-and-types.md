@@ -481,11 +481,18 @@ const viewRegistry: Record<string, () => Promise<unknown>> = {
 export function resolveView(key: string) {
   return viewRegistry[key] ?? viewRegistry.home;
 }
+// Loose reducer map + raw dispatch string silently no-ops on typos:
+const reducers: Record<string, (s: unknown, p: unknown) => unknown> = { 'NOTIFICATION/PUSH': (s) => s };
+store.dispatch('NOTIFICATIONS/PUSH', { message: 'Saved' });
 ```
 
 **Example (Good):**
 ```ts
 // Tier 1 Cohesive Fusion or Tier 2 Generic Type-Locked Span (<TKey extends string>) + Fail-Fast Boot
+// Plus frozen canonical dispatch constants + exhaustive Record<BuiltInStoreActionType, Reducer>:
+export const STORE_ACTIONS = Object.freeze({ NOTIFICATION_PUSH: 'NOTIFICATION/PUSH' } as const);
+export type BuiltInStoreActionType = (typeof STORE_ACTIONS)[keyof typeof STORE_ACTIONS];
+store.dispatch(STORE_ACTIONS.NOTIFICATION_PUSH, { message: 'Saved' });
 export class UnknownRegistryKeyError extends Error {
   constructor(registry: string, key: string) {
     super(`Missing key "${key}" in ${registry}`);

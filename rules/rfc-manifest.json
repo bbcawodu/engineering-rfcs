@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.75",
+  "version": "v2.76",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.75: 116 active rules across 39 aliases — Goodhart & Anti-Ceremony pruning + Auto-Triggered Combo Audit Gate).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.76: 116 active rules across 39 aliases — closed-world action/dispatch registries).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -2574,8 +2574,8 @@
       ],
       "engine": "ast",
       "astRule": "total-coupled-registries",
-      "why": "Uncoupled generic keys across paired tables (routes vs viewRegistry, navItems vs routes, error codes vs copy) pass tsc even when entries are omitted, and silent default fallbacks inside registry lookups mask miswired handlers as wrong-route redirects.",
-      "fixSuggestion": "Prefer cohesive fusion (defineRoute({ id, path, load })) when no bundle split is needed, or lock paired tables under a shared <TKey extends string> generic span with assertAllKeysCovered at boot and UnknownRegistryKeyError on missing keys; keep unmatched-input fallbacks strictly in outer parsers/routers.",
+      "why": "Uncoupled string keys across paired tables (routes vs viewRegistry, navItems vs routes) or loose Record<string, Reducer> + raw dispatch string literals pass tsc when entries are omitted or misspelled, and silent fallbacks mask miswired handlers.",
+      "fixSuggestion": "Use cohesive fusion, a shared <TKey extends string> span with assertAllKeysCovered at boot, or frozen canonical action constants (STORE_ACTIONS) with exhaustive Record<TAction, Reducer>; keep unmatched-input fallbacks strictly in outer routers.",
       "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries"
     },
     {

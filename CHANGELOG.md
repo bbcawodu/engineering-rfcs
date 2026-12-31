@@ -13,6 +13,14 @@
 
 ---
 
+## `v2.76` — Closed-World Action & Dispatch Registries (`#201`)
+
+**Manifest:** `116` active rules (`51` static mechanical / `13` hybrid / `52` semantic; `39` aliases; schema `1.1`).
+
+- **Extended [`RFC-001 §6.7` (`RFC-001-TOTAL-COUPLED-REGISTRIES`, `MUST`, `ast`)](./rfcs/rfc-001/02-backend-middleware-di.md#67-total-coupled-registries--closed-world-domain-closure-must--rfc-001-total-coupled-registries) (`Closes #201`):** Explicitly requires closed-world action/event dispatch channels (`Record<TAction, Reducer>`, `STORE_ACTIONS` constants, EventBus/CustomEvent names) to export frozen canonical constants + exhaustive typed handler maps instead of loose `Record<string, Reducer>` + raw `'DOMAIN/ACTION'` string literals, backed by Counter-Example + Example pairs.
+
+---
+
 ## `v2.75` — Goodhart's Law & Anti-Ceremony Lossless Refactor + Auto-Triggered Combo Audit Gate (`#192`)
 
 **Manifest:** `116` active rules (`51` static mechanical / `13` hybrid / `52` semantic; `39` backwards-compatible aliases; `3,924` total rubric words, `0` rubrics `> 120` words; schema `1.1`; `lastAuditedVersion: v2.75`).
