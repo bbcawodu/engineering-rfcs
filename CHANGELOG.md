@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.68` — Zero-Dependency Wave-0 Shared Data Contracts & Route Chunk Granularity Matrix (`#180`)
+
+**Manifest:** `129` active rules (`62` static mechanical / `5` hybrid / `62` semantic, up from `61` / `5` / `62`; `16` aliases; schema `1.1`).
+
+- **Added [`RFC-001 §4.18` (`RFC-001-ZERO-DEP-SHARED-CONTRACTS`, `MUST`, `ast`)](./rfcs/rfc-001/01-architecture-and-isolation.md#418-zero-dependency-wave-0-shared-data-contracts-must--rfc-001-zero-dep-shared-contracts):** Requires cross-boundary or multi-consumer (`>= 2`) shared contracts to live in Wave-0 packages with zero runtime dependencies, `"sideEffects": false`, strict `isomorphic-pure` TypeScript types/`as const` tables, explicit domain-scoped subpath `exports`, and Wave-1+ separation for parsers/codecs.
+- **Enriched [`RFC-001 §4.17`](./rfcs/rfc-001/01-architecture-and-isolation.md#417-lazy-non-entry-route-code-splitting--barrel-coalescing-guard-must--rfc-001-lazy-non-entry-routes) & [`examples/rfc-001-arch-and-types.md`](./examples/rfc-001-arch-and-types.md#rfc-001-lazy-non-entry-routes):** Added the Route Chunk Granularity Trade-Off Matrix (cold-boot bundle vs. coalesced barrel vs. over-fine micro-splitting vs. domain-clustered sweet spot).
+
+---
+
 ## `v2.67` — Lazy Non-Entry Route Code-Splitting & Barrel Coalescing Guard (`#176`)
 
 **Manifest:** `128` active rules (`61` static mechanical / `5` hybrid / `62` semantic, up from `61` / `5` / `61`; `16` aliases; schema `1.1`).
