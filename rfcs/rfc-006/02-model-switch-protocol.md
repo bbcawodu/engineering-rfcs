@@ -5,10 +5,10 @@
 **Session-boundary triggers, the 7-section durable ledger, model-neutral wording, and promotion of reused scratch scripts into typed tools.**
 
 [![RFC-006 v1.2](https://img.shields.io/badge/RFC--006-v1.2%20Section%202-0ea5e9.svg)](./README.md)
-[![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#25-rule-mapping)
+[![Tier: MUST](https://img.shields.io/badge/Tier-MUST-ef4444.svg)](#25-rule-mapping)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
-**Jump to:** &nbsp; [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**⏱️ Triggers →**](#21-session-boundary-triggers-should) &nbsp;·&nbsp; [**📒 Ledger →**](#22-handoff-ledger-seven-required-sections-should) &nbsp;·&nbsp; [**🔊 Context Echo →**](#23-context-echo--model-neutrality-should) &nbsp;·&nbsp; [**🔁 Multi-Tool Handoff →**](#24-multi-tool-handoff-privacy-egress-pre-check--turn-1-context-echo-must--should) &nbsp;·&nbsp; [**💸 Section 3 →**](./03-cost-efficiency-model.md)
+**Jump to:** &nbsp; [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**⏱️ Triggers →**](#21-event-driven-checkpoint-cadence-must) &nbsp;·&nbsp; [**📒 Ledger →**](#22-handoff-ledger-seven-required-sections-must) &nbsp;·&nbsp; [**🔊 Context Echo →**](#23-context-echo--model-neutrality-should) &nbsp;·&nbsp; [**🔁 Multi-Tool Handoff →**](#24-multi-tool-handoff-privacy-egress-pre-check--turn-1-context-echo-must--should) &nbsp;·&nbsp; [**💸 Section 3 →**](./03-cost-efficiency-model.md)
 
 </div>
 
@@ -24,19 +24,17 @@
 
 ---
 
-## 2.1 Session-Boundary Triggers (`SHOULD`)
+## 2.1 Event-Driven Checkpoint Cadence (`MUST`)
 
-The ledger **SHOULD** be written or refreshed at each boundary, on material changes, **and within maximum staleness bounds (`<= 24 hours` during active waves, `<= 48 hours` hard staleness ceiling across ongoing work)** (`RFC-006-HANDOFF-LEDGER`, `astRule: "handoff-freshness"`):
+The ledger **MUST** be written or refreshed at each event-driven checkpoint, **and within maximum staleness bounds (`<= 24 hours` during active waves, `<= 48 hours` hard staleness ceiling across ongoing work)** (`RFC-006-HANDOFF-LEDGER`, `hybrid`: `astRule: "handoff-freshness"` + live takeover parity):
 
 | Trigger | Action |
 | :--- | :--- |
-| Model switch | Refresh ledger **before** switching; new model reads it first |
-| `/compact` or context summarization | Refresh ledger before compacting |
-| Material change (PR opened/merged, branch/base change, architectural decision, blocker/failure) | Refresh ledger in-flight work, decisions, and known failures |
-| Maximum staleness window (`> 24h` active wave / `> 48h` ceiling) | Refresh ledger before continuing wave or closing session |
-| Handback to a human | Refresh ledger; list pending decisions with owner |
-| End of session | Refresh ledger; list next steps |
-| Subagent launch | Pass a minimal self-contained brief (see [Section 3](./03-cost-efficiency-model.md)); log claims in the ledger |
+| **Wave / subagent launch** | Record active worktree paths, branches, and subagent IDs |
+| **PR opened, updated, or merged** | Record exact PR URLs, commit SHAs, and verification outputs |
+| **Verification milestone or HARD STOP / blocker** | Record `T0`/`T1` scan metrics, coverage/budget results, or blocker options |
+| **Low-quota (`<= 15%`), pre-compaction, or session-end flush** | Persist full takeover state before switching, compacting, or exiting |
+| **Pure read-only Q&A turns (explicit non-trigger)** | Zero repo/worktree/PR mutations — do **not** churn the handoff ledger |
 
 ```mermaid
 flowchart LR
@@ -46,9 +44,16 @@ flowchart LR
     E --> A["Act"]
 ```
 
-## 2.2 Handoff Ledger: Seven Required Sections (`SHOULD`)
+## 2.2 Handoff Ledger: Seven Required Sections (`MUST`)
 
-Default path `.ai/handoff.md` (git-ignored or outside git; **never** in L0):
+Default path `HANDOFF.md` / `.ai/handoff.md` (git-ignored or outside git; **never** in L0). Every ledger **MUST** satisfy the machine-checkable header and parity schema:
+
+- **`Updated: <ISO-8601>` header:** Machine-parseable UTC timestamp on `HANDOFF.md` within `<= 24h` active / `<= 48h` ceiling bounds.
+- **Live worktree/branch inventory:** Active worktree paths and branches matching live `git worktree list` across workspace repos.
+- **Open PRs, ordered next queue, and hard standing constraints.**
+- **Fresh sibling `HANDOFF.pdf`:** `pdf_mtime >= md_mtime` with valid `%PDF-` header.
+
+Required 7 sections:
 
 1. **In-flight work** — repo, branch, PR, delivery state.
 2. **Pending decisions + owner.**
@@ -58,7 +63,7 @@ Default path `.ai/handoff.md` (git-ignored or outside git; **never** in L0):
 6. **Next steps** — ordered, each independently actionable.
 7. **Never-do constraints** — pinned PR branches, protected files, irreversible actions requiring human approval.
 
-The ledger **MUST NOT** contain secrets or absolute local paths ([`RFC-004 Section 3.2`](../rfc-004/README.md#32-data-privacy--secret-isolation-boundary-must)) and **SHOULD** stay fresh across material changes within the `24h` active-wave / `48h` ceiling staleness window (`handoff-freshness`).
+The ledger **MUST NOT** contain secrets or absolute local paths ([`RFC-004 Section 3.2`](../rfc-004/README.md#32-data-privacy--secret-isolation-boundary-must)) and **MUST** stay fresh across event-driven checkpoints within the `24h` active-wave / `48h` ceiling staleness window (`handoff-freshness`).
 
 ## 2.3 Context Echo & Model Neutrality (`SHOULD`)
 
@@ -78,7 +83,7 @@ When switching coding harnesses mid-session (e.g., Antigravity -> Freebuff, Open
 
 | Rule ID | Tier | Check |
 | :--- | :---: | :--- |
-| `RFC-006-HANDOFF-LEDGER` | `SHOULD` | Ledger exists with all 7 sections at boundaries/material changes, within `24h`/`48h` freshness bounds (`handoff-freshness`), excluded from L0 |
+| `RFC-006-HANDOFF-LEDGER` | `MUST` | Event-driven checkpoints (wave/subagent, PR, milestone/blocker, `<= 15%` quota/compaction/end; non-trigger on read-only Q&A), `Updated: <ISO-8601>` header, live `git worktree list` parity, 7 sections, `24h`/`48h` freshness (`handoff-freshness`), fresh sibling `HANDOFF.pdf` |
 | `RFC-006-MULTI-TOOL-HANDOFF-ECHO` | `SHOULD` | Multi-tool handoffs fail closed on privacy egress mismatches and emit a verifiable Turn-1 Context Echo digest |
 
 ## 2.6 Before vs After (Assumptions: `$135/hr`)

@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 134);
-    assert.equal((manifest as { version?: string }).version, 'v2.72');
+    assert.equal(result.ruleCount, 135);
+    assert.equal((manifest as { version?: string }).version, 'v2.73');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -559,5 +559,29 @@ describe('evaluateManifestParity', () => {
     assert.equal(relQual.tier, 'MUST');
     assert.equal(relQual.engine, 'semantic');
     assert.ok(relQual.docUrl.includes('v2.72/rfcs/rfc-004/README.md#311-instrument-first-release-qualification-must--rfc-004-instrument-first-release-qualification'));
+  });
+
+  it('registers v2.73 RFC-006-HANDOFF-LEDGER (MUST/hybrid) and RFC-005-BOUNDED-LIVE-STREAM-UI on RFC-005 §4.9', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; docUrl: string }[];
+    };
+    const handoff = manifest.rules.find((candidate) => candidate.id === 'RFC-006-HANDOFF-LEDGER');
+    assert.ok(handoff, 'missing rule RFC-006-HANDOFF-LEDGER');
+    assert.equal(handoff.rfc, 'RFC-006');
+    assert.equal(handoff.section, '§2.1–§2.2');
+    assert.equal(handoff.tier, 'MUST');
+    assert.equal(handoff.engine, 'hybrid');
+    assert.equal(handoff.astRule, 'handoff-freshness');
+    assert.ok(handoff.docUrl.includes('v2.73/rfcs/rfc-006/02-model-switch-protocol.md#22-handoff-ledger-seven-required-sections-must'));
+
+    const liveStream = manifest.rules.find((candidate) => candidate.id === 'RFC-005-BOUNDED-LIVE-STREAM-UI');
+    assert.ok(liveStream, 'missing rule RFC-005-BOUNDED-LIVE-STREAM-UI');
+    assert.equal(liveStream.rfc, 'RFC-005');
+    assert.equal(liveStream.section, '§4.9');
+    assert.equal(liveStream.tier, 'MUST');
+    assert.equal(liveStream.engine, 'hybrid');
+    assert.equal(liveStream.astRule, 'bounded-live-stream-ui');
+    assert.ok(liveStream.docUrl.includes('v2.73/rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md#49-bounded-live-stream-ui-coalesced-rendering--queued-handoff-must--rfc-005-bounded-live-stream-ui'));
   });
 });
