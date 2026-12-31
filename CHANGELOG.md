@@ -13,6 +13,14 @@
 
 ---
 
+## `v2.83.1` — Option B Human Primary Checkout Read-Only Boundary (`#231`)
+
+**Manifest:** `123` active rules (`45` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `18` hybrid / `54` semantic; `39` aliases; schema `1.1`; active rule count unchanged).
+
+- **Folded into [`RFC-004 §4.8` (`RFC-004-WORKSTATION-TEARDOWN-HYGIENE`)](./rfcs/rfc-004/04b-workstation-and-reference-hygiene.md#48-workstation--dev-workflow-startupteardown-hygiene-should--rfc-004-workstation-teardown-hygiene), [`examples/rfc-004.md`](./examples/rfc-004.md#rfc-004-workstation-teardown-hygiene), and [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) (`Closes #231`):** Codifies **Option B (Human Primary Checkout Read-Only Boundary)** with zero new rule IDs: agents **MUST NOT** call `edit_file`, `write_file`, or mutating `git` subcommands (`checkout`, `switch`, `commit`, `reset`, `rebase`, `merge`, `clean`, `cherry-pick`, `stash`, `am`, `apply`, `rm`, `mv`, or non-`--ff-only` `pull`) inside primary human repository checkouts, and **MUST** execute all edits, builds, tests, installs, and commits inside a disjoint workspace root (`/tmp/agent-workspaces/<repo>/<slug>`, `/tmp/wt-*`, or harness-isolated `Workspace: "branch"`), while keeping read-only inspection (`status`/`diff`/`log`/`show`), `git fetch`, `git worktree`, `git pull --ff-only`, and explicit `npm install` allowed when requested.
+
+---
+
 ## `v2.83` — Rule Basis Taxonomy (`invariant` | `org-recommended` | `personal-preference`) & Epistemic `evidenceRef` Gate (`#229`)
 
 **Manifest:** `123` active rules (`45` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `18` hybrid / `54` semantic; `39` aliases; schema `1.1`; active rule count unchanged).
