@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.85` — Additive-First Deprecation Contract, Zero Self-Consumption & `PM-016` (`#233`, `#234`)
+
+**Manifest:** `124` active rules (`46` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `20` hybrid / `53` semantic; `39` aliases; schema `1.1`; active rule count unchanged).
+
+- **Tightened [`RFC-001 §7.4` (`RFC-001-BACKWARDS-COMPAT-ADDITIVE`, `MUST`, `hybrid`)](./rfcs/rfc-001/03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-must--should), [`examples/rfc-001-readability-and-gates.md`](./examples/rfc-001-readability-and-gates.md#rfc-001-backwards-compat-additive), and [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) (`Closes #233`):** Mandates additive-in-place evolution first, forbids in-repo non-test self-consumption of `@deprecated` exports (AST-enforced), and requires every external `@deprecated` shim to declare both a replacement (`Use <Replacement> instead`) and a finite sunset bound (`sunset: <semver|YYYY-MM-DD>` or `tracking: #<issue>`).
+- **Authored [`PM-016`](./docs/post-mortems/PM-016-abstraction-tangling-and-zombie-deprecations.md) (`Closes #234`):** Documents five architectural failure modes surfaced in `openwebclient/packages/app-kit` — tested-but-unwired primitives, DOM phase bleed in `services()`, zombie `@deprecated` exports, hidden singleton double-wiring, and pre-`await` shell attribute mutations — and links it from [`docs/post-mortems/README.md`](./docs/post-mortems/README.md).
+
+---
+
 ## `v2.84` — Reactive Closed-Loop Remote CI Settlement (`#235`)
 
 **Manifest:** `124` active rules (`46` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `19` hybrid / `54` semantic; `39` aliases; schema `1.1`).

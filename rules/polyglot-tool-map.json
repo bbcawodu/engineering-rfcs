@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "manifestVersion": "v2.84",
+  "manifestVersion": "v2.85",
   "totalActiveRules": 124,
   "languages": [
     "ts",
@@ -497,14 +497,14 @@
     "RFC-001-BACKWARDS-COMPAT-ADDITIVE": {
       "rfc": "RFC-001",
       "section": "\u00a77.4",
-      "tier": "SHOULD",
+      "tier": "MUST",
       "ts": {
         "tools": [
           "build-once-gov"
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/ts/rfc-001.md#rfc-001-backwards-compat-additive",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Backwards Compatibility, Additive Evolution & Deprecation Discipline (Advisory)."
+        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (hybrid AST + semantic): Backwards Compatibility, Additive Evolution & Deprecation Discipline (zero in-repo @deprecated self-consumption + structured sunset contract)."
       },
       "python": {
         "tools": [
@@ -513,7 +513,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/python/rfc-001.md#rfc-001-backwards-compat-additive",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Backwards Compatibility, Additive Evolution & Deprecation Discipline (Advisory)."
+        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Backwards Compatibility, Additive Evolution & Deprecation Discipline."
       },
       "go": {
         "tools": [
@@ -522,7 +522,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/go/rfc-001.md#rfc-001-backwards-compat-additive",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Backwards Compatibility, Additive Evolution & Deprecation Discipline (Advisory)."
+        "enforcement": "Enforce via go vet and golangci-lint analyzers: Backwards Compatibility, Additive Evolution & Deprecation Discipline."
       },
       "rust": {
         "tools": [
@@ -531,7 +531,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/rust/rfc-001.md#rfc-001-backwards-compat-additive",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Backwards Compatibility, Additive Evolution & Deprecation Discipline (Advisory)."
+        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Backwards Compatibility, Additive Evolution & Deprecation Discipline."
       },
       "java": {
         "tools": [
@@ -540,7 +540,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/java/rfc-001.md#rfc-001-backwards-compat-additive",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Backwards Compatibility, Additive Evolution & Deprecation Discipline (Advisory)."
+        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Backwards Compatibility, Additive Evolution & Deprecation Discipline."
       },
       "lean": {
         "tools": [
@@ -549,7 +549,7 @@
         ],
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-001.md#rfc-001-backwards-compat-additive",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Backwards Compatibility, Additive Evolution & Deprecation Discipline (Advisory)."
+        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Backwards Compatibility, Additive Evolution & Deprecation Discipline."
       }
     },
     "RFC-001-SEMANTIC-READABILITY": {
