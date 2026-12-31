@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.83` — PM-015 Deltas & `<= 100` Active-Rule Consolidation (`Refs #220`)
+
+**Manifest:** `99` active rules (`51` static mechanical / `18` hybrid / `30` semantic; `63` aliases; schema `1.1`).
+
+- **PM-015 Remaining Deltas Codified:** Added **Generator-vs-Validator Fixed-Point Parity (`MUST`)** to [`RFC-004 §4.14`](./rfcs/rfc-004/04d-pre-push-parity-gate.md#414-pre-push-parity--pre-submit-pr-policy-gate-must--rfc-004-pre-push-parity-gate) (`validate(generate(artifact)) === PASS` with zero manual edits) and **Stage-2 Self-Host Validation (`MUST`)** to [`RFC-004 §4.17`](./rfcs/rfc-004/04d-pre-push-parity-gate.md#417-post-wave-context-hub--governance-package-sync-must--rfc-004-post-wave-context-and-gov-sync) (freshly built `C_new` validates its own repository before release/publish).
+- **Active-Rule Consolidation (`123` → `99`, `<= 100` cap):** Consolidated `24` overlapping `semantic` rules into their canonical rules via one-hop `ruleAliases` (`39` → `63` aliases) with zero loss of static mechanical (`51`) or hybrid (`18`) invariants, and synchronized [`rules/polyglot-tool-map.json`](./rules/polyglot-tool-map.json) across all 6 polyglot targets.
+
+---
+
 ## `v2.82.1` — Capability-Projected Account Surface & Single-Action Stepped Modal Flow (`#227`)
 
 **Manifest:** `123` active rules (`51` static mechanical / `18` hybrid / `54` semantic; `39` aliases; schema `1.1`; active rule count unchanged).
