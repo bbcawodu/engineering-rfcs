@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 128);
-    assert.equal((manifest as { version?: string }).version, 'v2.67');
+    assert.equal(result.ruleCount, 129);
+    assert.equal((manifest as { version?: string }).version, 'v2.68');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -463,5 +463,20 @@ describe('evaluateManifestParity', () => {
     assert.equal(rule.tier, 'MUST');
     assert.equal(rule.engine, 'semantic');
     assert.ok(rule.docUrl.includes('01-architecture-and-isolation.md#417-lazy-non-entry-route-code-splitting--barrel-coalescing-guard-must--rfc-001-lazy-non-entry-routes'));
+  });
+
+  it('registers RFC-001-ZERO-DEP-SHARED-CONTRACTS in v2.68', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; docUrl: string }[];
+    };
+    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-ZERO-DEP-SHARED-CONTRACTS');
+    assert.ok(rule, 'missing rule RFC-001-ZERO-DEP-SHARED-CONTRACTS');
+    assert.equal(rule.rfc, 'RFC-001');
+    assert.equal(rule.section, '§4.18');
+    assert.equal(rule.tier, 'MUST');
+    assert.equal(rule.engine, 'ast');
+    assert.equal(rule.astRule, 'zero-dep-shared-contracts');
+    assert.ok(rule.docUrl.includes('01-architecture-and-isolation.md#418-zero-dependency-wave-0-shared-data-contracts-must--rfc-001-zero-dep-shared-contracts'));
   });
 });

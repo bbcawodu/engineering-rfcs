@@ -394,18 +394,29 @@ export const dispose = () => ac.abort();
 
 ## RFC-001-LAZY-NON-ENTRY-ROUTES
 
-**Counter-Example (Bad):**
+**Counter-Example (Bad):** *(Too Coarse)*
 ```ts
-// 4+ SPA routes all statically imported at the entry bundle
+// 4+ SPA routes all statically imported at the entry bundle (or 7+ loaders coalesced into one barrel)
 import { HomeView } from './routes/home-view.js';
 import { SearchView } from './routes/search-view.js';
 import { SettingsView } from './routes/settings-view.js';
 import { ProfileView } from './routes/profile-view.js';
 ```
 
-**Example (Good):**
+**Counter-Example (Bad):** *(Too Fine)*
 ```ts
-// Only eagerEntryRoutes (['home']) is static; non-entry routes use dynamic import()
+// Over-fine micro-splitting: every sub-panel and helper split into separate dynamic chunks
+export const routeLoaders = {
+  settingsHeader: () => import('./routes/settings/header.js'),
+  settingsSidebar: () => import('./routes/settings/sidebar.js'),
+  settingsFooter: () => import('./routes/settings/footer.js'),
+  settingsForm: () => import('./routes/settings/form.js'),
+} as const;
+```
+
+**Example (Good):** *(Domain-Clustered Sweet Spot)*
+```ts
+// Only eagerEntryRoutes (['home']) is static; non-entry routes split by domain feature
 import { HomeView } from './routes/home-view.js';
 export const routeLoaders = {
   home: async () => HomeView,
@@ -414,3 +425,44 @@ export const routeLoaders = {
   profile: () => import('./routes/profile-view.js'),
 } as const;
 ```
+
+### Route Chunk Granularity Trade-Off Matrix
+
+| Strategy | First-Click Parse/Eval Tax | Constrained-Device Heap Pressure | Cache Invalidation Blast Radius | Initial Preload-Manifest Overhead |
+| :--- | :---: | :---: | :---: | :---: |
+| **Initial Cold-Boot Bundle** *(all routes static)* | `0 ms` on click; high cold-boot stall | High (all views resident in heap) | Whole-app hash invalidates on any edit | Minimal manifest, bloated entry JS |
+| **Coalesced Shared Barrel** *(`> 6` loaders in 1 hub)* | Medium-high (shared hub pulls siblings) | Medium-high (unused sibling graphs loaded) | Any route edit busts shared chunk | Low manifest, coarse chunking |
+| **Over-Fine Micro-Splitting** *(per-widget chunks)* | High RTT/waterfall latency on click | Low per chunk, high metadata churn | Tiny per widget, noisy dependency graph | Bloated preload manifest & chunk map |
+| **Domain-Clustered Sweet Spot** *(1 chunk per route domain)* | Low (`1` focused chunk on navigation) | Low (only active domain in heap) | Isolated to edited feature domain | Compact, predictable preload manifest |
+
+## RFC-001-ZERO-DEP-SHARED-CONTRACTS
+
+**Counter-Example (Bad):**
+```ts
+// Wave-0 contract package importing runtime validator + Node built-in, or using catch-all exports
+import { readFileSync } from 'node:fs';
+import { z } from 'zod';
+export const MediaItemSchema = z.object({ id: z.string(), title: z.string() });
+export type MediaItem = z.infer<typeof MediaItemSchema>;
+```
+
+**Example (Good):**
+```ts
+// Wave-0 package.json: "dependencies": {}, "sideEffects": false, explicit "./media" export
+// src/media/item.ts — pure TypeScript types & literal tables only (0 runtime bytes)
+export const MEDIA_KINDS = ['movie', 'series', 'audio'] as const;
+export type MediaKind = (typeof MEDIA_KINDS)[number];
+export interface MediaItem {
+  readonly id: string;
+  readonly kind: MediaKind;
+  readonly title: string;
+}
+```
+
+### Contract Boundary Trade-Off Matrix
+
+| Pattern | Runtime Bundle Impact | Cross-Runtime Safety | Schema Drift Risk | Rule-of-Two Fit |
+| :--- | :---: | :---: | :---: | :--- |
+| **Runtime-Coupled Import** *(SDK/validator in shared types)* | High (pulls runtime code) | Fails in browser / edge / TV | Low | Never for Wave-0 contracts |
+| **Duplicated Cross-Repo Clone** *(copy-pasted interfaces)* | `0` bytes | Safe locally, brittle globally | High (silent wire mismatch) | Anti-pattern once `>= 2` consumers |
+| **Wave-0 Zero-Dep Types Package** *(`import type` + `as const`)* | `0` bytes | 100% `isomorphic-pure` | Low (single versioned contract) | Ideal for cross-boundary or `>= 2` consumers |

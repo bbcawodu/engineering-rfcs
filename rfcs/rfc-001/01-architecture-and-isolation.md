@@ -257,7 +257,7 @@ interface AuthStorePort { getUserById(id: string): Promise<Pick<User, 'id' | 'ro
 Eagerly importing every SPA view at the entry point bloats initial JavaScript parse and evaluation time, delays first meaningful paint on constrained devices, and forces users to download code for routes they never visit.
 
 * **Eager Entry + Dynamic Non-Entry Routes (`MUST`):** When an SPA defines `>= 4` routes, only the designated `eagerEntryRoutes` (for example `['home']`) **MAY** use static top-level `import` declarations. Every non-entry route **MUST** be loaded lazily via dynamic `import()` (`() => import('./routes/settings-view.js')`) so bundlers emit separate chunks.
-* **Shared-Barrel Coalescing Advisory (`SHOULD`):** When `> 6` dynamic route loaders are registered in a single barrel or route-table file, emit an advisory warning and split or co-locate route loaders by domain feature so one module does not become a monolithic fan-out hub.
+* **Shared-Barrel Coalescing Advisory (`SHOULD`):** When `> 6` dynamic route loaders are registered in a single barrel or route-table file, emit an advisory warning and split or co-locate route loaders by domain feature so one module does not become a monolithic fan-out hub. See the [Route Chunk Granularity Trade-Off Matrix](../../examples/rfc-001-arch-and-types.md#rfc-001-lazy-non-entry-routes) for how too-coarse coalescing and over-fine micro-splitting compare against domain-clustered chunks.
 
 ```ts
 // Bad: static top-level imports for all 4+ SPA routes
@@ -275,6 +275,22 @@ const routeLoaders = {
   profile: () => import('./routes/profile-view.js'),
 } as const;
 ```
+
+### 4.18 Zero-Dependency Wave-0 Shared Data Contracts (`MUST` — `RFC-001-ZERO-DEP-SHARED-CONTRACTS`)
+
+Cross-boundary schemas shared between browser clients, constrained devices, Node services, and serverless functions break or bloat consumers when they transitively import runtime SDKs, DOM globals, or Node built-ins—while copy-pasting interfaces across repositories causes silent wire drift.
+
+* **Zero Runtime Dependency Hull (`MUST`):** A Wave-0 shared contract package **MUST** declare `"dependencies": {}` (or omit `"dependencies"`), set `"sideEffects": false`, and expose type-only or pure constant exports so `import type` compiles to `0` runtime bytes across browser, constrained-device, Node, and serverless runtimes.
+* **Strict `isomorphic-pure` Purity (`MUST`):** Modules in a Wave-0 contract package **MUST** contain only TypeScript `interface`, `type` aliases, discriminated unions, and pure `as const` literal tables—never DOM/WebIDL references, `node:*` imports, cloud/IaC SDKs, UI frameworks, or runtime I/O.
+* **Explicit Domain-Scoped Subpath `exports` (`MUST`):** Package `exports` **MUST** enumerate explicit domain subpaths (such as `./media`, `./auth`) and **MUST NOT** expose `"./*"` catch-all wildcards.
+* **Wave-0 vs. Wave-1+ Separation & Additive Evolution (`MUST`):** Keep wire/domain schemas in Wave-0; place runtime validators, `parse*` codecs, fetchers, and conformance harnesses in Wave-1+ packages. Schema changes **MUST** evolve additively ([`RFC-001-BACKWARDS-COMPAT-ADDITIVE`](./05-checklist-and-anti-patterns.md)).
+* **Rule-of-Two Carve-Out (`§4.10`, `MUST`):** Only extract contracts into a dedicated Wave-0 package when a schema crosses a runtime boundary (frontend ↔ backend) or serves `>= 2` independently published consumers.
+
+| Approach | Runtime Overhead | Drift Risk | Dependency Hull | When to Use |
+| :--- | :---: | :---: | :---: | :--- |
+| **Runtime-Coupled Import** | High (pulls SDK/DOM/Node) | Low | Heavy / transitive | Never for cross-runtime contracts |
+| **Cross-Repo Copy-Pasted Clone** | `0` bytes | High (silent drift) | `0` | Never for shared wire/domain types |
+| **Wave-0 Zero-Dep Types Package** | `0` bytes (`import type`) | Low (single source) | `0` (`"dependencies": {}`) | Cross-boundary or `>= 2` consumers |
 
 ---
 
