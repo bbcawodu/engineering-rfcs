@@ -8,7 +8,7 @@
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#3-tier-1-hard-invariants-must--non-negotiable)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚠️ Problem & ROI →**](#1-problem-statement--failure-modes) &nbsp;·&nbsp; [**🔒 Tier 1 `MUST` →**](#3-tier-1-hard-invariants-must--non-negotiable) &nbsp;·&nbsp; [**⚖️ Tier 2 `SHOULD` →**](#4-tier-2-soft-heuristics-should--strong-defaults) &nbsp;·&nbsp; [**🔎 Goodhart Audit →**](#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence) &nbsp;·&nbsp; [**🧪 Tier 3 `MAY` →**](#5-tier-3-provisional-guidance-may) &nbsp;·&nbsp; [**✅ PR Checklist →**](#6-binary-contributor--ai-agent-checklist)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚠️ Problem & ROI →**](#1-problem-statement--failure-modes) &nbsp;·&nbsp; [**🔒 Tier 1 `MUST` →**](#3-tier-1-hard-invariants-must--non-negotiable) &nbsp;·&nbsp; [**⚖️ Tier 2 `SHOULD` →**](#4-tier-2-soft-heuristics-should--strong-defaults) &nbsp;·&nbsp; [**🔎 Goodhart Audit →**](#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence) &nbsp;·&nbsp; [**🧪 Tier 3 `MAY` →**](#5-tier-3-provisional-guidance-may) &nbsp;·&nbsp; [**✅ PR Checklist →**](#6-binary-contributor--ai-agent-checklist) &nbsp;·&nbsp; [**🧪 Examples →**](../../examples/rfc-004.md)
 
 </div>
 

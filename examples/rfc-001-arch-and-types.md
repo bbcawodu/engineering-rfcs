@@ -608,6 +608,8 @@ export function createProdClient(transport: HttpTransportPort) {
 
 ## RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL
 
+> **Rule:** [RFC-001 (§4.19)](../rfcs/rfc-001/01-architecture-and-isolation.md#419-maximal-universal-port-kernel-invariant-must)
+
 **Counter-Example (Bad):**
 ```ts
 // UI leaks vendor wire indices and branches on provider identity

@@ -31,6 +31,7 @@
 | **PM-010** | Recurring missing visual evidence on dependency bumps | [PM-010](./PM-010-recurring-missing-visual-evidence-dependency-bumps.md) |
 | **PM-011** | Parallel agentic DAG velocity, quality & insight inflection | [PM-011](./PM-011-parallel-agentic-dag-velocity-quality-inflection.md) |
 | **PM-012** | Pre-inflection 48-hour baseline & bottleneck audit | [PM-012](./PM-012-pre-inflection-48h-baseline-and-bottleneck-audit.md) |
+| **PM-013** | Incomplete handoff, synthetic-DOM Goodharting & literal `\n` PR-body gate escape | [PM-013](./PM-013-incomplete-handoff-goodhart-and-pr-body-gate-escape.md) |
 
 ---
 

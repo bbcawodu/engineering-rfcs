@@ -8,7 +8,7 @@
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Control Plane](https://img.shields.io/badge/Control_Plane-6_Domains-22c55e.svg)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**6-Domain Parity Matrix →**](#1-six-domain-agentic-control-plane-parity-matrix) &nbsp;·&nbsp; [**Focused Context Profiles →**](#2-focused-context-profiles-per-task-class-should) &nbsp;·&nbsp; [**Least-Privilege Tool Floor →**](#3-least-privilege-tool-floor-per-task-class-must--should) &nbsp;·&nbsp; [**Observability, Rollback & Kill Switch →**](./02-observability-rollback-and-tool-floor.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**6-Domain Parity Matrix →**](#1-six-domain-agentic-control-plane-parity-matrix) &nbsp;·&nbsp; [**Focused Context Profiles →**](#2-focused-context-profiles-per-task-class-should) &nbsp;·&nbsp; [**Least-Privilege Tool Floor →**](#3-least-privilege-tool-floor-per-task-class-must--should) &nbsp;·&nbsp; [**Observability, Rollback & Kill Switch →**](./02-observability-rollback-and-tool-floor.md) &nbsp;·&nbsp; [**🧪 Examples →**](../../examples/rfc-007.md)
 
 </div>
 
