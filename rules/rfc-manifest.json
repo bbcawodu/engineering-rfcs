@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.81",
+  "version": "v2.82",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.81: 122 active rules across 39 aliases — post-wave context/gov sync and PM-015).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.82: 123 active rules across 39 aliases — Stage-2 self-hosting fixed-point, acyclic L0/L1/L2 stratification, and generator-validator round-trip gate).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -2881,6 +2881,27 @@
       "why": "Skipping post-wave context hub refresh leaves downstream AGENTS.md adapters and local installs pinned to stale manifest/governance versions, causing subsequent agents to violate newly merged invariants on pass 1.",
       "fixSuggestion": "Bump the pinned RFC manifest and governance package in the context hub, run context sync + local install, and run repo sync immediately after wave merge/publish.",
       "examplesRef": "examples/rfc-004.md#rfc-004-post-wave-context-and-gov-sync"
+    },
+    {
+      "id": "RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT",
+      "rfc": "RFC-004",
+      "section": "§4.18",
+      "title": "Enforce acyclic L0/L1/L2 stratification, Stage-2 self-hosting dogfood gate (Check_new(Source_new) = PASS), and generator-validator round-trip fixed point (Validate(Generate(x)) = PASS)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.82/rfcs/rfc-004/04d-pre-push-parity-gate.md#418-acyclic-stratification-stage-2-self-hosting--generator-fixed-point-gate-must--rfc-004-stage2-self-hosting-fixed-point",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": [
+        "**/*"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**"
+      ],
+      "engine": "hybrid",
+      "rubric": "Verify L0/L1/L2 stratification is strictly acyclic (L0 -> stdlib only, L1 -> L0, L2 -> L0/L1), any modified checker passes Stage-2 self-hosting dogfooding (Check_new(Source_new) = PASS), and every generator output satisfies Validate(Generate(x)) = PASS.",
+      "why": "Circular layer imports, self-exempted linters, and generators that emit invalid artifacts break bootstrap determinism and cause silent governance drift.",
+      "fixSuggestion": "Break upward/cyclic layer imports into L0 contracts, run the newly built checker against its own source, and assert Validate(Generate(x)) = PASS in CI.",
+      "examplesRef": "examples/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point"
     }
   ],
   "ruleAliases": [

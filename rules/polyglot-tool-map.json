@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "manifestVersion": "v2.81",
-  "totalActiveRules": 122,
+  "manifestVersion": "v2.82",
+  "totalActiveRules": 123,
   "languages": [
     "ts",
     "python",
@@ -13,7 +13,7 @@
   "rules": {
     "RFC-001-TS-NO-ANY": {
       "rfc": "RFC-001",
-      "section": "§10.4",
+      "section": "\u00a710.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -74,7 +74,7 @@
     },
     "RFC-001-TS-NO-SUPPRESSION": {
       "rfc": "RFC-001",
-      "section": "§10.4",
+      "section": "\u00a710.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -135,7 +135,7 @@
     },
     "RFC-001-NO-DOUBLE-CAST": {
       "rfc": "RFC-001",
-      "section": "§4",
+      "section": "\u00a74",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -196,7 +196,7 @@
     },
     "RFC-001-ZERO-PLATFORM-LEAK": {
       "rfc": "RFC-001",
-      "section": "§4.1",
+      "section": "\u00a74.1",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -256,7 +256,7 @@
     },
     "RFC-001-SELECTOR-ONLY-STATE": {
       "rfc": "RFC-001",
-      "section": "§7.3",
+      "section": "\u00a77.3",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -316,7 +316,7 @@
     },
     "RFC-001-NO-EMPTY-CATCH": {
       "rfc": "RFC-001",
-      "section": "§10.4",
+      "section": "\u00a710.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -376,7 +376,7 @@
     },
     "RFC-001-NO-CONTROLLER-ENV": {
       "rfc": "RFC-001",
-      "section": "§6.6",
+      "section": "\u00a76.6",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -436,7 +436,7 @@
     },
     "RFC-001-MODULARITY-CEILING": {
       "rfc": "RFC-001",
-      "section": "§5",
+      "section": "\u00a75",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -496,7 +496,7 @@
     },
     "RFC-001-BACKWARDS-COMPAT-ADDITIVE": {
       "rfc": "RFC-001",
-      "section": "§7.4",
+      "section": "\u00a77.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -554,7 +554,7 @@
     },
     "RFC-001-SEMANTIC-READABILITY": {
       "rfc": "RFC-001",
-      "section": "§7.5",
+      "section": "\u00a77.5",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -564,7 +564,7 @@
         ],
         "applicability": "direct",
         "exampleRef": "examples/ts/rfc-001.md#rfc-001-semantic-readability",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (ast): Enforce §7.5 visual phase spacing and exported contract JSDoc."
+        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (ast): Enforce \u00a77.5 visual phase spacing and exported contract JSDoc."
       },
       "python": {
         "tools": [
@@ -573,7 +573,7 @@
         ],
         "applicability": "direct",
         "exampleRef": "examples/python/rfc-001.md#rfc-001-semantic-readability",
-        "enforcement": "Enforce via pyright/mypy strict mode and ruff rules: Enforce §7.5 visual phase spacing and exported contract JSDoc."
+        "enforcement": "Enforce via pyright/mypy strict mode and ruff rules: Enforce \u00a77.5 visual phase spacing and exported contract JSDoc."
       },
       "go": {
         "tools": [
@@ -582,7 +582,7 @@
         ],
         "applicability": "direct",
         "exampleRef": "examples/go/rfc-001.md#rfc-001-semantic-readability",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Enforce §7.5 visual phase spacing and exported contract JSDoc."
+        "enforcement": "Enforce via go vet and golangci-lint analyzers: Enforce \u00a77.5 visual phase spacing and exported contract JSDoc."
       },
       "rust": {
         "tools": [
@@ -591,7 +591,7 @@
         ],
         "applicability": "direct",
         "exampleRef": "examples/rust/rfc-001.md#rfc-001-semantic-readability",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Enforce §7.5 visual phase spacing and exported contract JSDoc."
+        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Enforce \u00a77.5 visual phase spacing and exported contract JSDoc."
       },
       "java": {
         "tools": [
@@ -600,7 +600,7 @@
         ],
         "applicability": "direct",
         "exampleRef": "examples/java/rfc-001.md#rfc-001-semantic-readability",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Enforce §7.5 visual phase spacing and exported contract JSDoc."
+        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Enforce \u00a77.5 visual phase spacing and exported contract JSDoc."
       },
       "lean": {
         "tools": [
@@ -609,12 +609,12 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/lean/rfc-001.md#rfc-001-semantic-readability",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Enforce §7.5 visual phase spacing and exported contract JSDoc."
+        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Enforce \u00a77.5 visual phase spacing and exported contract JSDoc."
       }
     },
     "RFC-001-STRONGLY-TYPED-FIRST": {
       "rfc": "RFC-001",
-      "section": "§7.7",
+      "section": "\u00a77.7",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -674,7 +674,7 @@
     },
     "RFC-001-NO-COVERAGE-AUTOUPDATE": {
       "rfc": "RFC-001",
-      "section": "§10.4",
+      "section": "\u00a710.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -733,7 +733,7 @@
     },
     "RFC-002-NO-FILE-LINK-DEPS": {
       "rfc": "RFC-002",
-      "section": "§2.4",
+      "section": "\u00a72.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -792,7 +792,7 @@
     },
     "RFC-003-NO-WILDCARD-IAM": {
       "rfc": "RFC-003",
-      "section": "§3.1",
+      "section": "\u00a73.1",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -851,7 +851,7 @@
     },
     "RFC-003-NO-RAW-FETCH-UI": {
       "rfc": "RFC-003",
-      "section": "§2.6",
+      "section": "\u00a72.6",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -910,7 +910,7 @@
     },
     "RFC-003-ES2017-ERROR-CAUSE": {
       "rfc": "RFC-003",
-      "section": "§2.6",
+      "section": "\u00a72.6",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -969,7 +969,7 @@
     },
     "RFC-001-NO-CYCLES": {
       "rfc": "RFC-001",
-      "section": "§5.2",
+      "section": "\u00a75.2",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1028,7 +1028,7 @@
     },
     "RFC-001-UI-CRAFT-POLISH": {
       "rfc": "RFC-001",
-      "section": "§10.8",
+      "section": "\u00a710.8",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1086,7 +1086,7 @@
     },
     "RFC-001-EXPLICIT-DATA-CONTRACTS": {
       "rfc": "RFC-001",
-      "section": "§10.10",
+      "section": "\u00a710.10",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1144,7 +1144,7 @@
     },
     "RFC-001-ECOSYSTEM-PROPAGATION-MATRIX": {
       "rfc": "RFC-001",
-      "section": "§10.11",
+      "section": "\u00a710.11",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1202,7 +1202,7 @@
     },
     "RFC-001-POST-DEPLOY-REGRESSION": {
       "rfc": "RFC-001",
-      "section": "§10.12",
+      "section": "\u00a710.12",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1260,7 +1260,7 @@
     },
     "RFC-001-DELIVERY-LIFECYCLE-FSM": {
       "rfc": "RFC-001",
-      "section": "§10.12.5",
+      "section": "\u00a710.12.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1319,7 +1319,7 @@
     },
     "RFC-002-CLOUD-AGNOSTIC-BOUNDARY": {
       "rfc": "RFC-002",
-      "section": "§2.5",
+      "section": "\u00a72.5",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1377,7 +1377,7 @@
     },
     "RFC-003-PROVIDER-AGNOSTIC-SECURITY-PORTS": {
       "rfc": "RFC-003",
-      "section": "§2.7",
+      "section": "\u00a72.7",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1436,7 +1436,7 @@
     },
     "RFC-004-NO-PLACEHOLDER-STUBS": {
       "rfc": "RFC-004",
-      "section": "§3.6",
+      "section": "\u00a73.6",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1495,7 +1495,7 @@
     },
     "RFC-004-PRIVACY-AND-NO-FABRICATION": {
       "rfc": "RFC-004",
-      "section": "§3.2",
+      "section": "\u00a73.2",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1553,7 +1553,7 @@
     },
     "RFC-004-AI-ACCOUNTABILITY-AND-VERIFICATION": {
       "rfc": "RFC-004",
-      "section": "§4.1",
+      "section": "\u00a74.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1611,7 +1611,7 @@
     },
     "RFC-004-GOODHART-INVARIANT-AUDIT": {
       "rfc": "RFC-004",
-      "section": "§4.5",
+      "section": "\u00a74.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1670,7 +1670,7 @@
     },
     "RFC-006-CONTEXT-BUDGET": {
       "rfc": "RFC-006",
-      "section": "§1.2",
+      "section": "\u00a71.2",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1728,7 +1728,7 @@
     },
     "RFC-006-SINGLE-SOURCE-ADAPTERS": {
       "rfc": "RFC-006",
-      "section": "§1.3",
+      "section": "\u00a71.3",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1736,7 +1736,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/ts/rfc-006.md#rfc-006-single-source-adapters",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Generate vendor adapter files from one canonical AGENTS.md source and verify the full source → dist → installed chain."
+        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Generate vendor adapter files from one canonical AGENTS.md source and verify the full source \u2192 dist \u2192 installed chain."
       },
       "python": {
         "tools": [
@@ -1745,7 +1745,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/python/rfc-006.md#rfc-006-single-source-adapters",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Generate vendor adapter files from one canonical AGENTS.md source and verify the full source → dist → installed chain."
+        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Generate vendor adapter files from one canonical AGENTS.md source and verify the full source \u2192 dist \u2192 installed chain."
       },
       "go": {
         "tools": [
@@ -1754,7 +1754,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/go/rfc-006.md#rfc-006-single-source-adapters",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source → dist → installed chain."
+        "enforcement": "Enforce via go vet and golangci-lint analyzers: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source \u2192 dist \u2192 installed chain."
       },
       "rust": {
         "tools": [
@@ -1763,7 +1763,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/rust/rfc-006.md#rfc-006-single-source-adapters",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source → dist → installed chain."
+        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source \u2192 dist \u2192 installed chain."
       },
       "java": {
         "tools": [
@@ -1772,7 +1772,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/java/rfc-006.md#rfc-006-single-source-adapters",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source → dist → installed chain."
+        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source \u2192 dist \u2192 installed chain."
       },
       "lean": {
         "tools": [
@@ -1781,12 +1781,12 @@
         ],
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-006.md#rfc-006-single-source-adapters",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source → dist → installed chain."
+        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source \u2192 dist \u2192 installed chain."
       }
     },
     "RFC-006-HANDOFF-LEDGER": {
       "rfc": "RFC-006",
-      "section": "§2.1–§2.2",
+      "section": "\u00a72.1\u2013\u00a72.2",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1845,7 +1845,7 @@
     },
     "RFC-006-COST-LEDGER": {
       "rfc": "RFC-006",
-      "section": "§3.3",
+      "section": "\u00a73.3",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1903,7 +1903,7 @@
     },
     "RFC-006-COLLAB-CLAIMS": {
       "rfc": "RFC-006",
-      "section": "§4.1",
+      "section": "\u00a74.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1961,7 +1961,7 @@
     },
     "RFC-005-PRODUCT-SPEC-CONTRACT": {
       "rfc": "RFC-005",
-      "section": "§1.3",
+      "section": "\u00a71.3",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2019,7 +2019,7 @@
     },
     "RFC-005-PLAYER-CONTROLS-INTEGRATED": {
       "rfc": "RFC-005",
-      "section": "§2.1",
+      "section": "\u00a72.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2077,7 +2077,7 @@
     },
     "RFC-005-SUBTITLE-DIAGNOSTICS": {
       "rfc": "RFC-005",
-      "section": "§2.1",
+      "section": "\u00a72.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2135,7 +2135,7 @@
     },
     "RFC-005-DISPLAY-MATRIX": {
       "rfc": "RFC-005",
-      "section": "RFC-005 §2.4",
+      "section": "RFC-005 \u00a72.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -2193,7 +2193,7 @@
     },
     "RFC-005-BOX-CONTAINMENT": {
       "rfc": "RFC-005",
-      "section": "RFC-005 §2.4",
+      "section": "RFC-005 \u00a72.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -2251,7 +2251,7 @@
     },
     "RFC-005-GUIDED-ACCESSIBILITY": {
       "rfc": "RFC-005",
-      "section": "RFC-005 §2.5",
+      "section": "RFC-005 \u00a72.5",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2309,7 +2309,7 @@
     },
     "RFC-005-PR-VISUAL-EVIDENCE": {
       "rfc": "RFC-005",
-      "section": "RFC-005 §2.6",
+      "section": "RFC-005 \u00a72.6",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2367,7 +2367,7 @@
     },
     "RFC-001-DOC-WORD-BUDGET": {
       "rfc": "RFC-001",
-      "section": "§15.1",
+      "section": "\u00a715.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2427,7 +2427,7 @@
     },
     "RFC-001-PR-DIFF-BUDGET": {
       "rfc": "RFC-001",
-      "section": "§15.2",
+      "section": "\u00a715.2",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2485,7 +2485,7 @@
     },
     "RFC-001-CHANGESET-HUMAN-READABILITY": {
       "rfc": "RFC-001",
-      "section": "§15.2.1",
+      "section": "\u00a715.2.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2543,7 +2543,7 @@
     },
     "RFC-001-LOSSLESS-MODULAR-DECOMPOSITION": {
       "rfc": "RFC-001",
-      "section": "§15.3",
+      "section": "\u00a715.3",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2601,7 +2601,7 @@
     },
     "RFC-004-SHARED-DEPENDENCY-FANOUT": {
       "rfc": "RFC-004",
-      "section": "§3.8",
+      "section": "\u00a73.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -2659,7 +2659,7 @@
     },
     "RFC-007-FOCUSED-CONTEXT-PROFILES": {
       "rfc": "RFC-007",
-      "section": "§2",
+      "section": "\u00a72",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2717,7 +2717,7 @@
     },
     "RFC-007-LEAST-PRIVILEGE-TOOL-FLOOR": {
       "rfc": "RFC-007",
-      "section": "§3",
+      "section": "\u00a73",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -2775,7 +2775,7 @@
     },
     "RFC-007-SESSION-OBSERVABILITY-LEDGER": {
       "rfc": "RFC-007",
-      "section": "§4",
+      "section": "\u00a74",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2833,7 +2833,7 @@
     },
     "RFC-007-AUTOMATED-ROLLBACK-AND-REVERT": {
       "rfc": "RFC-007",
-      "section": "§5",
+      "section": "\u00a75",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2891,7 +2891,7 @@
     },
     "RFC-006-MULTI-TOOL-HANDOFF-ECHO": {
       "rfc": "RFC-006",
-      "section": "§2.4",
+      "section": "\u00a72.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2949,7 +2949,7 @@
     },
     "RFC-007-COMPACT-MCP-TOOL-FLOOR": {
       "rfc": "RFC-007",
-      "section": "§3.4",
+      "section": "\u00a73.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3007,7 +3007,7 @@
     },
     "RFC-004-API-FIRST-AND-OUTCOME-ONLY-WEB-GATES": {
       "rfc": "RFC-004",
-      "section": "§3.1 / §3.5",
+      "section": "\u00a73.1 / \u00a73.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3065,7 +3065,7 @@
     },
     "RFC-004-EXPLICIT-ZONE1-CONSENT": {
       "rfc": "RFC-004",
-      "section": "§3.3 / §3.8",
+      "section": "\u00a73.3 / \u00a73.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3123,7 +3123,7 @@
     },
     "RFC-004-CONSUMER-REFERENCE-HYGIENE": {
       "rfc": "RFC-004",
-      "section": "§4.6",
+      "section": "\u00a74.6",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3181,7 +3181,7 @@
     },
     "RFC-004-EXTERNAL-CLAIM-VALIDATION": {
       "rfc": "RFC-004",
-      "section": "§3.9",
+      "section": "\u00a73.9",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3239,7 +3239,7 @@
     },
     "RFC-004-COMPOSITION-ROOT-DEFAULTS": {
       "rfc": "RFC-004",
-      "section": "§4.7",
+      "section": "\u00a74.7",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3299,7 +3299,7 @@
     },
     "RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS": {
       "rfc": "RFC-005",
-      "section": "§2.6",
+      "section": "\u00a72.6",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3357,7 +3357,7 @@
     },
     "RFC-004-WORKSTATION-TEARDOWN-HYGIENE": {
       "rfc": "RFC-004",
-      "section": "§4.8",
+      "section": "\u00a74.8",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3415,7 +3415,7 @@
     },
     "RFC-004-CLICKABLE-REFERENCE-HYGIENE": {
       "rfc": "RFC-004",
-      "section": "§4.9",
+      "section": "\u00a74.9",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3475,7 +3475,7 @@
     },
     "RFC-005-LIVING-VISUAL-DOCS": {
       "rfc": "RFC-005",
-      "section": "§2.7",
+      "section": "\u00a72.7",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3535,7 +3535,7 @@
     },
     "RFC-001-ATOMIC-TASK-EFFORT-CAP": {
       "rfc": "RFC-001",
-      "section": "§15.5",
+      "section": "\u00a715.5",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3594,7 +3594,7 @@
     },
     "RFC-001-WORKFLOW-STAGE-DAG": {
       "rfc": "RFC-001",
-      "section": "§10.4.1",
+      "section": "\u00a710.4.1",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3654,7 +3654,7 @@
     },
     "RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES": {
       "rfc": "RFC-004",
-      "section": "§4.10",
+      "section": "\u00a74.10",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3714,7 +3714,7 @@
     },
     "RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY": {
       "rfc": "RFC-004",
-      "section": "§4.11",
+      "section": "\u00a74.11",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3772,7 +3772,7 @@
     },
     "RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT": {
       "rfc": "RFC-004",
-      "section": "§4.13",
+      "section": "\u00a74.13",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3830,7 +3830,7 @@
     },
     "RFC-001-NO-SIBLING-REPO-PATHS": {
       "rfc": "RFC-001",
-      "section": "§7.8",
+      "section": "\u00a77.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3890,7 +3890,7 @@
     },
     "RFC-004-CLEAN-ROOM-INVARIANT-VERIFICATION": {
       "rfc": "RFC-004",
-      "section": "§3.10",
+      "section": "\u00a73.10",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3948,7 +3948,7 @@
     },
     "RFC-001-DIRECTORY-LANDING-README": {
       "rfc": "RFC-001",
-      "section": "§15.6",
+      "section": "\u00a715.6",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4008,7 +4008,7 @@
     },
     "RFC-001-LIVING-PACKAGE-DOCS-SYNC": {
       "rfc": "RFC-001",
-      "section": "§15.7",
+      "section": "\u00a715.7",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4068,7 +4068,7 @@
     },
     "RFC-006-PARALLEL-INDEPENDENT-EXECUTION": {
       "rfc": "RFC-006",
-      "section": "§3.6",
+      "section": "\u00a73.6",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4126,7 +4126,7 @@
     },
     "RFC-001-NO-NON-NULL": {
       "rfc": "RFC-001",
-      "section": "§10.4",
+      "section": "\u00a710.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4187,7 +4187,7 @@
     },
     "RFC-001-NO-SIBLING-SHIMS": {
       "rfc": "RFC-001",
-      "section": "§5",
+      "section": "\u00a75",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4247,7 +4247,7 @@
     },
     "RFC-001-ONE-CLASS-PER-FILE": {
       "rfc": "RFC-001",
-      "section": "§5",
+      "section": "\u00a75",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4307,7 +4307,7 @@
     },
     "RFC-001-STRICT-TSCONFIG": {
       "rfc": "RFC-001",
-      "section": "§7.7",
+      "section": "\u00a77.7",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4368,7 +4368,7 @@
     },
     "RFC-005-NO-INLINE-STYLES": {
       "rfc": "RFC-005",
-      "section": "§2.4",
+      "section": "\u00a72.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4428,7 +4428,7 @@
     },
     "RFC-005-THEME-TOKENS": {
       "rfc": "RFC-005",
-      "section": "§2.4",
+      "section": "\u00a72.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4488,7 +4488,7 @@
     },
     "RFC-001-DOMAIN-TYPE-MODULES": {
       "rfc": "RFC-001",
-      "section": "§7.1",
+      "section": "\u00a77.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4548,7 +4548,7 @@
     },
     "RFC-001-GRANULAR-COLOCATED-UNIT-TESTS": {
       "rfc": "RFC-001",
-      "section": "§10",
+      "section": "\u00a710",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4608,7 +4608,7 @@
     },
     "RFC-001-COVERAGE-SCOPE-COMPLETENESS": {
       "rfc": "RFC-001",
-      "section": "§10",
+      "section": "\u00a710",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4668,7 +4668,7 @@
     },
     "RFC-001-ASSIGN-AT-WORK-START": {
       "rfc": "RFC-001",
-      "section": "§10.4",
+      "section": "\u00a710.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4728,7 +4728,7 @@
     },
     "RFC-001-SPA-SRC-TOPOLOGY": {
       "rfc": "RFC-001",
-      "section": "§7.1",
+      "section": "\u00a77.1",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4788,7 +4788,7 @@
     },
     "RFC-001-SPA-LAYER-BOUNDARIES": {
       "rfc": "RFC-001",
-      "section": "§7.1",
+      "section": "\u00a77.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4848,7 +4848,7 @@
     },
     "RFC-001-GRANULAR-SUBPATH-IMPORTS": {
       "rfc": "RFC-001",
-      "section": "§7.6",
+      "section": "\u00a77.6",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4908,7 +4908,7 @@
     },
     "RFC-001-NO-INTERNAL-BARRELS": {
       "rfc": "RFC-001",
-      "section": "§4.5",
+      "section": "\u00a74.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4968,7 +4968,7 @@
     },
     "RFC-001-EXPLICIT-PACKAGE-BOUNDARIES": {
       "rfc": "RFC-001",
-      "section": "§4.5",
+      "section": "\u00a74.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5028,7 +5028,7 @@
     },
     "RFC-001-CLEAN-NPM-TARBALL": {
       "rfc": "RFC-001",
-      "section": "§4.5",
+      "section": "\u00a74.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5088,7 +5088,7 @@
     },
     "RFC-001-NO-UNNECESSARY-JS-FILES": {
       "rfc": "RFC-001",
-      "section": "§7.7",
+      "section": "\u00a77.7",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5148,7 +5148,7 @@
     },
     "RFC-001-PREFER-ARROW-FUNCTIONS": {
       "rfc": "RFC-001",
-      "section": "§5.4",
+      "section": "\u00a75.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -5208,7 +5208,7 @@
     },
     "RFC-001-DETERMINISTIC-MODULE-PLACEMENT": {
       "rfc": "RFC-001",
-      "section": "§4.6",
+      "section": "\u00a74.6",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5267,7 +5267,7 @@
     },
     "RFC-001-RUNTIME-ENGINE-HYGIENE": {
       "rfc": "RFC-001",
-      "section": "§4.9",
+      "section": "\u00a74.9",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5326,7 +5326,7 @@
     },
     "RFC-001-BUG-REGRESSION-TEST": {
       "rfc": "RFC-001",
-      "section": "§10.4",
+      "section": "\u00a710.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -5384,7 +5384,7 @@
     },
     "RFC-001-SHARED-CORE-HARNESS-FIRST": {
       "rfc": "RFC-001",
-      "section": "§4.10",
+      "section": "\u00a74.10",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -5442,7 +5442,7 @@
     },
     "RFC-001-NO-REFLECT-ANY-ESCAPE": {
       "rfc": "RFC-001",
-      "section": "§4.11",
+      "section": "\u00a74.11",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5502,7 +5502,7 @@
     },
     "RFC-001-NO-DUCK-TYPE-CLONES": {
       "rfc": "RFC-001",
-      "section": "§4.12",
+      "section": "\u00a74.12",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5561,7 +5561,7 @@
     },
     "RFC-001-REAL-API-TEST-FIDELITY": {
       "rfc": "RFC-001",
-      "section": "§10.3b",
+      "section": "\u00a710.3b",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5620,7 +5620,7 @@
     },
     "RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE": {
       "rfc": "RFC-001",
-      "section": "§4.13",
+      "section": "\u00a74.13",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5680,7 +5680,7 @@
     },
     "RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS": {
       "rfc": "RFC-005",
-      "section": "§2.8",
+      "section": "\u00a72.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5739,7 +5739,7 @@
     },
     "RFC-001-NO-SYNONYM-ALIASES": {
       "rfc": "RFC-001",
-      "section": "§7.11",
+      "section": "\u00a77.11",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -5799,7 +5799,7 @@
     },
     "RFC-002-CONTAINER-WORKLOAD-PORT": {
       "rfc": "RFC-002",
-      "section": "§2.5",
+      "section": "\u00a72.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5857,7 +5857,7 @@
     },
     "RFC-003-STATEFUL-RESOURCE-CLAIM-PORT": {
       "rfc": "RFC-003",
-      "section": "§2.7",
+      "section": "\u00a72.7",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5916,7 +5916,7 @@
     },
     "RFC-001-SINGLE-LIFECYCLE-OWNER": {
       "rfc": "RFC-001",
-      "section": "§4.14",
+      "section": "\u00a74.14",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5976,7 +5976,7 @@
     },
     "RFC-001-PAIRED-GLOBAL-LISTENERS": {
       "rfc": "RFC-001",
-      "section": "§4.15",
+      "section": "\u00a74.15",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6036,7 +6036,7 @@
     },
     "RFC-004-PRE-PUSH-PARITY-GATE": {
       "rfc": "RFC-004",
-      "section": "§4.14",
+      "section": "\u00a74.14",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6094,7 +6094,7 @@
     },
     "RFC-001-SOUND-TYPE-GUARDS": {
       "rfc": "RFC-001",
-      "section": "§4.16",
+      "section": "\u00a74.16",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6153,7 +6153,7 @@
     },
     "RFC-001-LAZY-NON-ENTRY-ROUTES": {
       "rfc": "RFC-001",
-      "section": "§4.17",
+      "section": "\u00a74.17",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6211,7 +6211,7 @@
     },
     "RFC-001-ZERO-DEP-SHARED-CONTRACTS": {
       "rfc": "RFC-001",
-      "section": "§4.18",
+      "section": "\u00a74.18",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6271,7 +6271,7 @@
     },
     "RFC-005-ATOMIC-HYDRATION-AND-ROUTE-COMMIT": {
       "rfc": "RFC-005",
-      "section": "§4.7",
+      "section": "\u00a74.7",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6330,7 +6330,7 @@
     },
     "RFC-001-TOTAL-COUPLED-REGISTRIES": {
       "rfc": "RFC-001",
-      "section": "§6.7",
+      "section": "\u00a76.7",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6390,7 +6390,7 @@
     },
     "RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE": {
       "rfc": "RFC-001",
-      "section": "§6.8",
+      "section": "\u00a76.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6449,7 +6449,7 @@
     },
     "RFC-005-PROD-LAUNCH-UX-FLOOR": {
       "rfc": "RFC-005",
-      "section": "§4.8",
+      "section": "\u00a74.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6508,7 +6508,7 @@
     },
     "RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION": {
       "rfc": "RFC-004",
-      "section": "§3.11",
+      "section": "\u00a73.11",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6566,7 +6566,7 @@
     },
     "RFC-005-BOUNDED-LIVE-STREAM-UI": {
       "rfc": "RFC-005",
-      "section": "§4.9",
+      "section": "\u00a74.9",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6625,7 +6625,7 @@
     },
     "RFC-001-HIGH-SIGNAL-DOCS": {
       "rfc": "RFC-001",
-      "section": "§1 / §10",
+      "section": "\u00a71 / \u00a710",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -6683,7 +6683,7 @@
     },
     "RFC-003-CONSTRAINED-DEVICE-RESILIENCE": {
       "rfc": "RFC-003",
-      "section": "§2.8",
+      "section": "\u00a72.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6741,7 +6741,7 @@
     },
     "RFC-001-TICKET-AND-BOARD-HYGIENE": {
       "rfc": "RFC-001",
-      "section": "§10.4 / §10.12.7 / §10.13",
+      "section": "\u00a710.4 / \u00a710.12.7 / \u00a710.13",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6799,7 +6799,7 @@
     },
     "RFC-004-PLAN-APPROVAL-GATE": {
       "rfc": "RFC-004",
-      "section": "§3.3",
+      "section": "\u00a73.3",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6857,7 +6857,7 @@
     },
     "RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL": {
       "rfc": "RFC-001",
-      "section": "§4.19",
+      "section": "\u00a74.19",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6916,7 +6916,7 @@
     },
     "RFC-004-WAIVER-AND-DISPUTE-GOVERNANCE": {
       "rfc": "RFC-004",
-      "section": "§4.15",
+      "section": "\u00a74.15",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6974,7 +6974,7 @@
     },
     "RFC-001-NO-ORPHAN-DEFERRED-MODULE": {
       "rfc": "RFC-001",
-      "section": "§4.20",
+      "section": "\u00a74.20",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -7033,7 +7033,7 @@
     },
     "RFC-004-FREQUENT-BASE-REBASE": {
       "rfc": "RFC-004",
-      "section": "§4.16",
+      "section": "\u00a74.16",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -7091,7 +7091,7 @@
     },
     "RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES": {
       "rfc": "RFC-001",
-      "section": "§4.21",
+      "section": "\u00a74.21",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -7150,7 +7150,7 @@
     },
     "RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC": {
       "rfc": "RFC-004",
-      "section": "§4.17",
+      "section": "\u00a74.17",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -7204,6 +7204,65 @@
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
+      }
+    },
+    "RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT": {
+      "rfc": "RFC-004",
+      "section": "\u00a74.18",
+      "tier": "MUST",
+      "ts": {
+        "tools": [
+          "tsc",
+          "build-once-gov"
+        ],
+        "applicability": "direct",
+        "exampleRef": "examples/ts/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point",
+        "enforcement": "Enforce via tsc --strict, graph DAG checks, and build-once-gov (hybrid): Acyclic L0/L1/L2 stratification, Check_new(Source_new) = PASS, and Validate(Generate(x)) = PASS."
+      },
+      "python": {
+        "tools": [
+          "ruff",
+          "pyright"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/python/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point",
+        "enforcement": "Enforce via pyright strict mode and ruff import-graph checks: Acyclic L0/L1/L2 stratification, Check_new(Source_new) = PASS, and Validate(Generate(x)) = PASS."
+      },
+      "go": {
+        "tools": [
+          "go vet",
+          "golangci-lint"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/go/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point",
+        "enforcement": "Enforce via go vet and golangci-lint depguard: Acyclic L0/L1/L2 stratification, Check_new(Source_new) = PASS, and Validate(Generate(x)) = PASS."
+      },
+      "rust": {
+        "tools": [
+          "rustc",
+          "clippy"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/rust/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point",
+        "enforcement": "Enforce via rustc crate DAG and clippy lints: Acyclic L0/L1/L2 stratification, Check_new(Source_new) = PASS, and Validate(Generate(x)) = PASS."
+      },
+      "java": {
+        "tools": [
+          "javac",
+          "error-prone"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/java/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point",
+        "enforcement": "Enforce via javac module boundaries and Error Prone: Acyclic L0/L1/L2 stratification, Check_new(Source_new) = PASS, and Validate(Generate(x)) = PASS."
+      },
+      "lean": {
+        "tools": [
+          "lean4",
+          "lake"
+        ],
+        "applicability": "formal-contract",
+        "exampleRef": "examples/lean/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point",
+        "enforcement": "Model as Lean 4 universe stratification (Type 0 : Type 1) and fixed-point Prop theorem verified by lake build: Validate(Generate(x)) = PASS."
       }
     }
   }

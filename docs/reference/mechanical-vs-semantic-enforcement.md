@@ -2,9 +2,9 @@
 
 # Reference — What Can vs. Cannot Be Mechanically Checked (and Why)
 
-**Verification classification of all 116 active rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.75`): 51 static `rfc-score` checks, 13 `hybrid` gates, and 52 `semantic` invariants (+ 39 backwards-compatible aliases).**
+**Verification classification of all 122 active rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.81`): 51 static `rfc-score` checks, 17 `hybrid` gates, and 54 `semantic` invariants (+ 39 backwards-compatible aliases).**
 
-[![Manifest: v2.75](https://img.shields.io/badge/Manifest-v2.75%20(116%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Manifest: v2.81](https://img.shields.io/badge/Manifest-v2.81%20(122%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
 [![Static Mechanical: 62](https://img.shields.io/badge/Static%20Mechanical-62-22c55e.svg)](#tier-1--static-mechanical-checks-rfc-score-56-rules)
 
 **Jump to:** &nbsp; [**← Docs Hub**](../README.md) &nbsp;·&nbsp; [**Tier 1: Static (`56`) →**](#tier-1--static-mechanical-checks-rfc-score-56-rules) &nbsp;·&nbsp; [**Tier 2: Sibling CLI / Hybrid (`14`) →**](#tier-2--mechanically-enforced-by-sibling-clis--hybrid-gates-14-rules) &nbsp;·&nbsp; [**Tier 3: Runtime/Harness (`21`) →**](#tier-3--runtime-hardware--agent-harness-enforced-21-rules) &nbsp;·&nbsp; [**Tier 4: Semantic (`22`) →**](#tier-4--inherently-semantic--human-judgment-22-rules) &nbsp;·&nbsp; [**Where to Go Next →**](#where-to-go-next)
@@ -51,7 +51,7 @@ All `56` static rules run deterministically inside `build-once-gov rfc-score` ac
 
 These sit in sibling CLIs (`engine: "semantic"` or `"hybrid"` in `rfc-manifest.json`) because single-file AST scans lack PR/tracker/compiled context — dedicated CLI subcommands and reusable workflows evaluate deterministic rules (with `hybrid` pairing mechanical triggers with human/semantic rationale review):
 
-- **PR Changeset & Ticket Gates (`check-changeset`, `ticket-create-validate`, `verify`):** `RFC-001-TICKET-FIRST-MANDATORY`, `RFC-001-PR-DIFF-BUDGET`, `RFC-001-ATOMIC-TASK-EFFORT-CAP` (`hybrid`, `ticket-create-validate` / `reusable-ticket-sync.yml` + `## Indivisible Rationale`), `RFC-001-RUNTIME-ENGINE-HYGIENE` (`hybrid`, 3-Class Build & Runtime Engine Selection Policy across `engines`/`devEngines`/`.nvmrc`, CI floor tests, even-LTS alignment, native API bump justification & Class A `node:*` ban — `v2.57`), `RFC-004-PRIVACY-AND-NO-FABRICATION`, `RFC-004-PRE-PUSH-PARITY-GATE` (`build-once-gov verify` tree-digest `.build-once/verified-tree.json` stamp, offline lockfile parity, `ChangeSubmissionPort` pre-submit PR/MR policy, no `--no-verify` — `v2.65`), `RFC-005-PR-VISUAL-EVIDENCE`, `RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`.
+- **PR Changeset & Ticket Gates (`check-changeset`, `ticket-create-validate`, `verify`):** `RFC-001-TICKET-FIRST-MANDATORY`, `RFC-001-PR-DIFF-BUDGET`, `RFC-001-ATOMIC-TASK-EFFORT-CAP` (`hybrid`, `ticket-create-validate` / `reusable-ticket-sync.yml` + `## Indivisible Rationale`), `RFC-001-RUNTIME-ENGINE-HYGIENE` (`hybrid`, 3-Class Build & Runtime Engine Selection Policy across `engines`/`devEngines`/`.nvmrc`, CI floor tests, even-LTS alignment, native API bump justification & Class A `node:*` ban — `v2.57`), `RFC-004-PRIVACY-AND-NO-FABRICATION`, `RFC-004-PRE-PUSH-PARITY-GATE` (`build-once-gov verify` tree-digest `.build-once/verified-tree.json` stamp, offline lockfile parity, `ChangeSubmissionPort` pre-submit PR/MR policy, no `--no-verify` — `v2.65`), `RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT` (`hybrid`, acyclic `L0`/`L1`/`L2` import DAG, Stage-2 self-hosting `Check_new(Source_new) = PASS`, and generator fixed point `Validate(Generate(x)) = PASS` — `v2.81`), `RFC-005-PR-VISUAL-EVIDENCE`, `RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`.
 - **Context Pack Gates (`build-once-agentic context`):** `RFC-006-CONTEXT-BUDGET` (`<= 16,384` B L0), `RFC-006-SINGLE-SOURCE-ADAPTERS` (`context check`).
 - **Delivery FSM & Project Board Parity (`ticket-delivery`, `reconcile-*`):** `RFC-001-DELIVERY-LIFECYCLE-FSM`, `RFC-001-DELIVERY-BOARD-STATUS-PARITY`, `RFC-001-PRIORITY-SCORE-DEFAULT-ORDER`.
 - **Live & Product Spec Contracts:** `RFC-001-POST-DEPLOY-REGRESSION` (paired with live-origin verifier scripts), `RFC-005-PRODUCT-SPEC-CONTRACT` (evaluated deterministically inside `evaluateProductSpecFindings` whenever `spec/product-spec.json` exists), `RFC-005-PROD-LAUNCH-UX-FLOOR` (`hybrid`, static CSS/DOM lint + Automated Launch-Readiness Quality Floor E2E Gate), `RFC-006-HANDOFF-LEDGER` (`hybrid`, event-driven checkpoint triggers, `Updated: <ISO-8601>`, `git worktree list` parity, `HANDOFF.pdf` freshness), and `RFC-005-BOUNDED-LIVE-STREAM-UI` (`hybrid`, `<= 120` DOM ring buffer, `rAF` coalescing, bounded LRU emote cache, queued `AD_BREAK -> Offline | Raid` handoff).
@@ -73,6 +73,16 @@ Turning architecture tradeoffs, explanatory clarity, or visual polish into britt
 
 - **Architecture, Portability & Evolution (`7` rules):** `RFC-001-BACKWARDS-COMPAT-ADDITIVE`, `RFC-001-EXPLICIT-DATA-CONTRACTS`, `RFC-001-ECOSYSTEM-PROPAGATION-MATRIX`, `RFC-002-CLOUD-AGNOSTIC-BOUNDARY`, `RFC-003-PROVIDER-AGNOSTIC-SECURITY-PORTS`, `RFC-004-SHARED-DEPENDENCY-FANOUT`, `RFC-004-CONSUMER-REFERENCE-HYGIENE`.
 - **Documentation Craft, Pedagogy, Operations & Visual Excellence (`15` rules):** `RFC-001-PROBLEM-FIRST-DOCS`, `RFC-001-PEDAGOGICAL-BOUNDARY-PROOF`, `RFC-001-COLD-START-UX`, `RFC-001-QUANTITATIVE-ADOPTION-CASE`, `RFC-001-UI-CRAFT-POLISH`, `RFC-001-ONBOARDING-STACK-FRESHNESS`, `RFC-001-CHANGESET-HUMAN-READABILITY`, `RFC-001-LOSSLESS-MODULAR-DECOMPOSITION`, `RFC-004-AI-ACCOUNTABILITY-AND-VERIFICATION`, `RFC-004-GOODHART-INVARIANT-AUDIT`, `RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT`, `RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION`, `RFC-005-GUIDED-ACCESSIBILITY`, `RFC-006-COST-LEDGER`, `RFC-006-PARALLEL-INDEPENDENT-EXECUTION`.
+
+---
+
+## Why Stage-2 Self-Hosting & Stratification Matter (Plain-Language Note)
+
+Governance tooling cannot rely on honor-system exceptions:
+
+- **Acyclic `L0`/`L1`/`L2` Stratification:** Keeping `L0` (contracts/enums) dependency-free, `L1` (engines/generators) importing only `L0`, and `L2` (CLI/adapters) at the top guarantees the checker can always boot without circular imports.
+- **Stage-2 Dogfooding (`Check_new(Source_new) = PASS`):** A newly updated governance tool must check its own source code and pass cleanly—catching self-referential regressions before downstream repos see them.
+- **Generator Fixed Point (`Validate(Generate(x)) = PASS`):** Generated adapters, manifests, and docs must immediately pass the same validator that checks hand-written files.
 
 ---
 
