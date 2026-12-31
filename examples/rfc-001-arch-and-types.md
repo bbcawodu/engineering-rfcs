@@ -546,6 +546,14 @@ export function resolveView(key: string) {
 // Loose reducer map + raw dispatch string silently no-ops on typos:
 const reducers: Record<string, (s: unknown, p: unknown) => unknown> = { 'NOTIFICATION/PUSH': (s) => s };
 store.dispatch('NOTIFICATIONS/PUSH', { message: 'Saved' });
+
+// Unfrozen bare union + raw >= 3-branch string-literal dispatch chain:
+type TrackSwitchMode = 'instant' | 'smooth' | 'keyframe';
+function runPlayerCommand(cmd: string, mode: TrackSwitchMode) {
+  if (cmd === 'play') return startPlayback(mode === 'instant');
+  else if (cmd === 'pause') return pausePlayback();
+  else if (cmd === 'seek') return seekPlayback();
+}
 ```
 
 **Example (Good):**
@@ -555,6 +563,31 @@ store.dispatch('NOTIFICATIONS/PUSH', { message: 'Saved' });
 export const STORE_ACTIONS = Object.freeze({ NOTIFICATION_PUSH: 'NOTIFICATION/PUSH' } as const);
 export type BuiltInStoreActionType = (typeof STORE_ACTIONS)[keyof typeof STORE_ACTIONS];
 store.dispatch(STORE_ACTIONS.NOTIFICATION_PUSH, { message: 'Saved' });
+
+// Closed-world frozen `as const` enum-objects + derived unions + exhaustive handler table:
+export const TRACK_SWITCH_MODE = /*#__PURE__*/ Object.freeze({
+  INSTANT: 'instant',
+  SMOOTH: 'smooth',
+  KEYFRAME: 'keyframe',
+} as const);
+export type TrackSwitchMode = (typeof TRACK_SWITCH_MODE)[keyof typeof TRACK_SWITCH_MODE];
+export const TRACK_SWITCH_MODES = Object.values(TRACK_SWITCH_MODE);
+
+export const PLAYER_COMMAND = /*#__PURE__*/ Object.freeze({
+  PLAY: 'play',
+  PAUSE: 'pause',
+  SEEK: 'seek',
+} as const);
+export type PlayerCommand = (typeof PLAYER_COMMAND)[keyof typeof PLAYER_COMMAND];
+
+const COMMAND_HANDLERS: Record<PlayerCommand, (mode: TrackSwitchMode) => void> = {
+  [PLAYER_COMMAND.PLAY]: (mode) => startPlayback(mode === TRACK_SWITCH_MODE.INSTANT),
+  [PLAYER_COMMAND.PAUSE]: () => pausePlayback(),
+  [PLAYER_COMMAND.SEEK]: () => seekPlayback(),
+};
+export function runPlayerCommand(cmd: PlayerCommand, mode: TrackSwitchMode) {
+  return COMMAND_HANDLERS[cmd](mode);
+}
 export class UnknownRegistryKeyError extends Error {
   constructor(registry: string, key: string) {
     super(`Missing key "${key}" in ${registry}`);
