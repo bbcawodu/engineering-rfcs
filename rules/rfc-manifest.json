@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.79",
+  "version": "v2.80",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.79: 120 active rules across 39 aliases — polyglot L0 examples, compiler map, no-orphan-deferred-module, and frequent base-branch rebase).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.80: 121 active rules across 39 aliases — strict closed-world state/param types and L0 runtime enum-object upsert).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -2817,6 +2817,28 @@
       "why": "Orphan deferred modules and generic deferred/ buckets accumulate dead code, hide unshipped features, and break domain ownership.",
       "fixSuggestion": "Move deferred modules into domain-owned feature directories and ensure each #deferred/* or *.lazy.ts entry has a live production caller in src/.",
       "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-orphan-deferred-module"
+    },
+    {
+      "id": "RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES",
+      "rfc": "RFC-001",
+      "section": "§4.21",
+      "title": "Forbid wide string, widened string unions, and untyped Record<string, unknown> on closed domain state/params; export frozen L0 enum-objects and runtime guards",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.80/rfcs/rfc-001/01-architecture-and-isolation.md#421-strict-closed-world-state--parameter-types-with-l0-runtime-enum-objects-must--rfc-001-strict-closed-param-and-state-types",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": [
+        "**/*.ts"
+      ],
+      "exclude": [
+        "**/*.d.ts",
+        "**/__tests__/**",
+        "tests/**"
+      ],
+      "engine": "hybrid",
+      "rubric": "Verify finite domain state/param fields (status, state, phase, mode, playMethod, eventName, action) reject wide string and widened unions ('a' | 'b' | string), exported domain functions reject untyped Record<string, unknown> where concrete contracts exist, and L0 contract packages export /*#__PURE__*/ Object.freeze({...} as const) enum-objects + is<Domain> runtime guards alongside union types.",
+      "why": "Wide strings, widened unions, untyped bags, and type-only L0 exports defeat exhaustiveness checks and force downstream packages to re-declare raw string literals.",
+      "fixSuggestion": "Replace wide string / widened unions / Record<string, unknown> with closed union types + concrete interfaces, and export /*#__PURE__*/ Object.freeze({...} as const) enum-objects and is<Domain> guards from L0 contract packages.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-strict-closed-param-and-state-types"
     },
     {
       "id": "RFC-004-FREQUENT-BASE-REBASE",
