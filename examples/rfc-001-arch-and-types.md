@@ -679,3 +679,40 @@ export const routes = {
   settings: () => import('#deferred/settings-view'),
 } as const;
 ```
+
+## RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES
+
+> **Rule:** [RFC-001 (§4.21)](../rfcs/rfc-001/01-architecture-and-isolation.md#421-strict-closed-world-state--parameter-types-with-l0-runtime-enum-objects-must--rfc-001-strict-closed-param-and-state-types)
+
+**Counter-Example (Bad):**
+```ts
+// Wide string, widened union, untyped Record, and type-only L0 export
+export type PlayMethod = 'direct' | 'hls' | string;
+export type SessionStatus = 'idle' | 'active'; // compile-time only: forces raw literals downstream
+
+export function startPlayback(opts: Record<string, unknown>, mode: string): void {
+  if (opts['playMethod'] === 'direct' && mode === 'live') { /* ... */ }
+}
+```
+
+**Example (Good):**
+```ts
+// L0 contract package exports tree-shakeable frozen enum-object + union type + runtime guard
+export const PLAY_METHOD = /*#__PURE__*/ Object.freeze({
+  DIRECT: 'direct',
+  HLS: 'hls',
+} as const);
+export type PlayMethod = (typeof PLAY_METHOD)[keyof typeof PLAY_METHOD];
+export const isPlayMethod = (v: unknown): v is PlayMethod =>
+  v === PLAY_METHOD.DIRECT || v === PLAY_METHOD.HLS;
+
+export interface StartPlaybackOptions {
+  readonly itemId: string;
+  readonly playMethod: PlayMethod;
+  readonly mode: 'vod' | 'live';
+}
+
+export function startPlayback(opts: StartPlaybackOptions): void {
+  if (opts.playMethod === PLAY_METHOD.DIRECT && opts.mode === 'live') { /* ... */ }
+}
+```

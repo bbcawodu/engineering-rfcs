@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 120);
-    assert.equal((manifest as { version?: string }).version, 'v2.79');
+    assert.equal(result.ruleCount, 121);
+    assert.equal((manifest as { version?: string }).version, 'v2.80');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
@@ -619,5 +619,24 @@ describe('evaluateManifestParity', () => {
     assert.equal(frequentRebase.tier, 'SHOULD');
     assert.equal(frequentRebase.engine, 'semantic');
     assert.equal(frequentRebase.examplesRef, 'examples/rfc-004.md#rfc-004-frequent-base-rebase');
+  });
+
+  it('registers v2.80 RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES on RFC-001 §4.21', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string; examplesRef?: string }[];
+    };
+    const closedParam = manifest.rules.find((candidate) => candidate.id === 'RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES');
+    assert.ok(closedParam, 'missing rule RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES');
+    assert.equal(closedParam.rfc, 'RFC-001');
+    assert.equal(closedParam.section, '§4.21');
+    assert.equal(closedParam.tier, 'MUST');
+    assert.equal(closedParam.engine, 'hybrid');
+    assert.equal(closedParam.examplesRef, 'examples/rfc-001-arch-and-types.md#rfc-001-strict-closed-param-and-state-types');
+    assert.ok(
+      closedParam.docUrl.includes(
+        'v2.80/rfcs/rfc-001/01-architecture-and-isolation.md#421-strict-closed-world-state--parameter-types-with-l0-runtime-enum-objects-must--rfc-001-strict-closed-param-and-state-types',
+      ),
+    );
   });
 });

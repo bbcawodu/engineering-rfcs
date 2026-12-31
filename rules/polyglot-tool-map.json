@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "manifestVersion": "v2.79",
-  "totalActiveRules": 120,
+  "manifestVersion": "v2.80",
+  "totalActiveRules": 121,
   "languages": [
     "ts",
     "python",
@@ -7087,6 +7087,65 @@
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-004.md#rfc-004-frequent-base-rebase",
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Rebase feature branches frequently onto origin/main to fail fast on conflicts and prevent stale superseded literals."
+      }
+    },
+    "RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES": {
+      "rfc": "RFC-001",
+      "section": "§4.21",
+      "tier": "MUST",
+      "ts": {
+        "tools": [
+          "tsc",
+          "build-once-gov"
+        ],
+        "applicability": "direct",
+        "exampleRef": "examples/ts/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
+        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (hybrid): Forbid wide string, widened string unions, and untyped Record<string, unknown> on closed domain state/params; export frozen L0 enum-objects and runtime guards."
+      },
+      "python": {
+        "tools": [
+          "ruff",
+          "pyright"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/python/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
+        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Forbid wide str and untyped dict[str, object] on closed domain state/params; export StrEnum/Literal and runtime validators."
+      },
+      "go": {
+        "tools": [
+          "go vet",
+          "golangci-lint"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/go/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
+        "enforcement": "Enforce via go vet and golangci-lint analyzers: Forbid wide string and map[string]any on closed domain state/params; export typed string constants and validators."
+      },
+      "rust": {
+        "tools": [
+          "rustc",
+          "clippy"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/rust/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
+        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Forbid wide String/&str and untyped HashMap on closed domain state/params; export exhaustive enums."
+      },
+      "java": {
+        "tools": [
+          "javac",
+          "error-prone"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/java/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
+        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Forbid wide String and Map<String, Object> on closed domain state/params; export enum and record contracts."
+      },
+      "lean": {
+        "tools": [
+          "lean4",
+          "lake"
+        ],
+        "applicability": "formal-contract",
+        "exampleRef": "examples/lean/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
+        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Forbid wide String on closed domain state/params; model finite domains as inductive types."
       }
     }
   }

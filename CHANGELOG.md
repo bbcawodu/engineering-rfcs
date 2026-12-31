@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.80` — Strict Closed-World State/Param Types & L0 Runtime Enum-Object Upsert (`#216`)
+
+**Manifest:** `121` active rules (`51` static mechanical / `16` hybrid / `54` semantic; `39` aliases; schema `1.1`).
+
+- **Added [`RFC-001 §4.21` (`RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES`, `MUST`, `hybrid`)](./rfcs/rfc-001/01-architecture-and-isolation.md#421-strict-closed-world-state--parameter-types-with-l0-runtime-enum-objects-must--rfc-001-strict-closed-param-and-state-types) & [`examples/rfc-001-arch-and-types.md`](./examples/rfc-001-arch-and-types.md#rfc-001-strict-closed-param-and-state-types) (`Closes #216`):** Forbids wide `string` on finite domain state/lifecycle fields and parameters (`status`, `state`, `phase`, `mode`, `playMethod`, `eventName`, `action`), forbids widened string unions (`'a' | 'b' | string`), forbids untyped `Record<string, unknown>` on exported domain parameters where concrete contracts exist, and codifies the **L0 Runtime Enum-Object & Guard Upsert Principle** requiring L0 contract packages to export tree-shakeable `/*#__PURE__*/ Object.freeze({...} as const)` enum-objects + `is<Domain>` runtime guards alongside union types.
+- **Updated Polyglot Examples & Compiler Map:** Added `RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES` across [`rules/polyglot-tool-map.json`](./rules/polyglot-tool-map.json) and `examples/{ts,python,go,rust,java,lean}/rfc-001.md`.
+
+---
+
 ## `v2.79` — Polyglot L0 Examples, Compiler Map, No-Orphan-Deferred-Module & Frequent Base Rebase (`#214`)
 
 **Manifest:** `120` active rules (`51` static mechanical / `15` hybrid / `54` semantic; `39` aliases; schema `1.1`).
