@@ -84,7 +84,7 @@ describe('evaluateManifestParity', () => {
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
     assert.equal(result.ruleCount, 135);
-    assert.equal((manifest as { version?: string }).version, 'v2.73');
+    assert.equal((manifest as { version?: string }).version, 'v2.74');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -494,6 +494,10 @@ describe('evaluateManifestParity', () => {
 
     const fsmRule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-DELIVERY-LIFECYCLE-FSM');
     assert.ok(fsmRule, 'missing rule RFC-001-DELIVERY-LIFECYCLE-FSM');
+    assert.equal(fsmRule.engine, 'hybrid');
+    assert.ok(fsmRule.rubric.includes('delivery:pr-checks-running'));
+    assert.ok(fsmRule.rubric.includes('delivery:ready-for-review'));
+    assert.ok(fsmRule.rubric.includes('CLEAN'));
     assert.ok(fsmRule.rubric.includes('continue-on-error: true'));
     assert.ok(fsmRule.rubric.includes('drift-audit'));
     assert.ok(fsmRule.rubric.includes('ticket-delivery'));

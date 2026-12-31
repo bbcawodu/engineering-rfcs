@@ -70,7 +70,9 @@ Every tracked work item **MUST** carry **strictly one** active `delivery:*` labe
 
 | # | State Label | Plain-Language Meaning | Automated Trigger & Issue/Timeline Action |
 | :-: | :--- | :--- | :--- |
-| **1** | **`delivery:in-progress`** | *"Work is actively under review in an open PR."* | Initial feature PR opened linking the work item. Atomically strip any prior `delivery:*` label and apply `delivery:in-progress`. |
+| **1** | **`delivery:in-progress`** *(pre-merge: **`delivery:pr-checks-running`** → **`delivery:ready-for-review`**)* | *"Work is actively under review in an open PR."* | Initial feature PR opened linking the work item. Atomically strip any prior `delivery:*` label and apply `delivery:in-progress` (or the granular pre-merge states below). |
+| **1a** | **`delivery:pr-checks-running`** *(pre-merge)* | *"Local verification passed, pushed remotely, PR opened/updated, remote CI running."* | Entered immediately after local verification passes, branch is pushed, and PR is opened/updated while remote CI checks are still running. **MUST NOT** be reported as Ready for Review while any required remote CI check is pending or running. |
+| **1b** | **`delivery:ready-for-review`** *(pre-merge)* | *"All required remote CI checks finished green — ready for human review/merge."* | Entered **only** after all required remote CI checks finish green (`gh pr checks` all passing). Any new push reverts to `delivery:pr-checks-running`. |
 | **2** | **`delivery:merged-pending-prod`** | *"Code merged to `main`, NOT yet proven live in prod (or awaiting remaining verification tiers)."* | PR merged to `main`; awaiting post-merge `main` CI, package publish / static deploy, live-origin regression, and any required verification tiers above `agentic`. |
 | **3** | **`delivery:verification-failed`** | *"Merged code broke post-merge, publish, live prod, or a verification tier—auto-reopened for action."* | Deterministically entered whenever **any** post-merge gate or verification tier (`agentic`, `dev`, or `qa`) records a failure. **Automatically re-opens the work item** (if auto-closed on merge) and records the failing tier, verifier, workflow run URL, and failure class. |
 | **4** | **`delivery:remediating`** | *"A fix PR is actively open to resolve the post-merge failure."* | Automatically entered when a fix PR is opened referencing a `delivery:verification-failed` work item. Merging the fix PR transitions back to `delivery:merged-pending-prod`. |
@@ -78,14 +80,17 @@ Every tracked work item **MUST** carry **strictly one** active `delivery:*` labe
 
 ```mermaid
 stateDiagram-v2
-    state "delivery:in-progress" as InProgress
+    state "delivery:pr-checks-running" as PrChecksRunning
+    state "delivery:ready-for-review" as ReadyForReview
     state "delivery:merged-pending-prod" as MergedPendingProd
     state "delivery:verification-failed" as VerificationFailed
     state "delivery:remediating" as Remediating
     state "delivery:live-verified" as LiveVerified
 
-    [*] --> InProgress: PR opened linking work item
-    InProgress --> MergedPendingProd: PR merged to main
+    [*] --> PrChecksRunning: Local verified, pushed, PR opened/updated
+    PrChecksRunning --> ReadyForReview: All required remote CI checks green
+    ReadyForReview --> PrChecksRunning: New commit pushed
+    ReadyForReview --> MergedPendingProd: PR merged to main
     MergedPendingProd --> MergedPendingProd: Partial post-prod tier recorded in ledger
     MergedPendingProd --> LiveVerified: Post-prod verification floor satisfied
     MergedPendingProd --> VerificationFailed: Any gate or tier failed - auto-reopen
@@ -94,6 +99,9 @@ stateDiagram-v2
     LiveVerified --> VerificationFailed: Scheduled canary live regression - auto-reopen
     LiveVerified --> [*]
 ```
+
+##### Pre-Merge PR State Separation & Transition Notifications (`MUST`)
+Pre-merge PR delivery **MUST** distinguish `delivery:pr-checks-running` (passed local verification + pushed remotely + remote CI running) from `delivery:ready-for-review` (all required remote CI checks finished green and mergeability is `CLEAN` → ready for human review/merge), enforced mechanically via `@build-once-spa/governance` (`ticket-delivery`) and GitHub Actions workflow scaffolds. Agents and CI workflows **MUST notify at every transition** (`PR Opened · Local Verified · Remote CI Running` → `Remote CI Failed` / `Ready for Review · Remote CI Green & Mergeable`) and **MUST only claim a PR is "Ready for Review / Ready to Merge"** once **all** required remote CI checks pass and mergeability is `CLEAN`—never while remote CI checks are still pending or running. (For coarse Project Board projection in §10.12.7, both pre-merge PR states map to `delivery:in-progress` ↔ `In Progress`.)
 
 ##### Four Structural Determinism Invariants (`MUST`)
 1. **Single-State Mutual Exclusion (`MUST`):** Strictly `1` active `delivery:*` label per work item at any time—never add parallel `delivery:verified-*` labels. Every transition atomically strips all other `delivery:*` labels.
