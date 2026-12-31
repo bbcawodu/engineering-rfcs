@@ -84,7 +84,7 @@ describe('evaluateManifestParity', () => {
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
     assert.equal(result.ruleCount, 129);
-    assert.equal((manifest as { version?: string }).version, 'v2.68');
+    assert.equal((manifest as { version?: string }).version, 'v2.69');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -478,5 +478,24 @@ describe('evaluateManifestParity', () => {
     assert.equal(rule.engine, 'ast');
     assert.equal(rule.astRule, 'zero-dep-shared-contracts');
     assert.ok(rule.docUrl.includes('01-architecture-and-isolation.md#418-zero-dependency-wave-0-shared-data-contracts-must--rfc-001-zero-dep-shared-contracts'));
+  });
+
+  it('codifies subtitle fallback/burn-in diagnostics and fail-open PR tracker boundary in v2.69', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rubric: string; fixSuggestion: string }[];
+    };
+    const subtitleRule = manifest.rules.find((candidate) => candidate.id === 'RFC-005-SUBTITLE-DIAGNOSTICS');
+    assert.ok(subtitleRule, 'missing rule RFC-005-SUBTITLE-DIAGNOSTICS');
+    assert.ok(subtitleRule.rubric.includes('SubtitleTrackDeliveryDescriptor'));
+    assert.ok(subtitleRule.rubric.includes('SubtitleDiagnosticState'));
+    assert.ok(subtitleRule.rubric.includes('diffSubtitleTrackManifest'));
+    assert.ok(subtitleRule.rubric.includes('transcode-burn-in'));
+
+    const fsmRule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-DELIVERY-LIFECYCLE-FSM');
+    assert.ok(fsmRule, 'missing rule RFC-001-DELIVERY-LIFECYCLE-FSM');
+    assert.ok(fsmRule.rubric.includes('continue-on-error: true'));
+    assert.ok(fsmRule.rubric.includes('drift-audit'));
+    assert.ok(fsmRule.rubric.includes('ticket-delivery'));
   });
 });

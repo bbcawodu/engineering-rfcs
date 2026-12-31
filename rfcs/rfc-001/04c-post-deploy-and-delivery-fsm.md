@@ -101,6 +101,13 @@ stateDiagram-v2
 3. **Auto-Reopen on Post-Merge Failure (`MUST`):** Entering `delivery:verification-failed` **MUST** automatically re-open the work item if `Closes #N` auto-closed it on merge. Non-terminal lifecycle states (`delivery:in-progress`, `delivery:merged-pending-prod`, `delivery:verification-failed`, `delivery:remediating`) **MUST** remain open; only `delivery:live-verified` closes a work item.
 4. **Immutable Timeline Audit Trail (`MUST`):** Every failure, partial verification tier, and terminal transition **MUST** append or upsert verifiable evidence on the work item timeline.
 
+##### Three-Layer PR Policy vs. Tracker Mutation & Reconciliation Boundary (`MUST`)
+To keep code merges deterministic without letting transient issue-tracker outages block engineering velocity, CI delivery automation **MUST** separate enforcement into three layers:
+
+1. **Deterministic PR Policy Validation (`Fail-Closed`):** Pure policy checks (ticket linkage, required PR checklist sections, and changeset budgets) **MUST** remain fail-closed (`continue-on-error: false`) and re-run on `pull_request` `edited` events so authors can fix metadata and re-verify immediately.
+2. **Synchronous PR-Time Tracker Mutations (`Fail-Open` + Surfaced Warning):** Synchronous PR-time tracker mutations (`ticket-delivery`, `parent-rollup`) **MUST** fail-open (`continue-on-error: true`) while emitting a surfaced `::warning::` annotation and writing failure context to `$GITHUB_STEP_SUMMARY` so transient tracker API, token, or ref errors never block valid code merges.
+3. **Scheduled Reconciliation Jobs (`Fail-Closed` Backstop):** Scheduled and post-merge reconciliation jobs (`drift-audit`, `delivery-status-sync`, `priority-score-sync`, `board-upsert`) **MUST** remain fail-closed (`continue-on-error: false`) as the self-healing backstop that alerts loudly if credentials, permissions, or board state drift.
+
 *See also [`RFC-004 Section 3.7`](../rfc-004/README.md#37-closed-loop-ai-agent-supervision-eliminating-hallucinated-done-must) for how this FSM eliminates the **"Hallucinated Done"** failure mode in autonomous AI coding agents.*
 
 ---
