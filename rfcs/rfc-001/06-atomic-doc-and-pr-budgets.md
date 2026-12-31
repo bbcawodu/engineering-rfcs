@@ -38,7 +38,7 @@
 ## 15.1 Atomic Markdown File Word Budget (`SHOULD`)
 
 - Individual authored Markdown files (`README.md`, `DEMO.md`, `CONTRIBUTING.md`, `docs/**/*.md`, `rfcs/**/*.md`) **SHOULD** stay at or below **`1,750` words** (soft target, ~30% tighter than `2,500`) and **SHOULD NOT** exceed **`3,500` words** (hard ceiling, down from `5,000`; enforced via `RFC-001-DOC-WORD-BUDGET` and `@build-once-spa/governance` `max-words` engine; CLI default cutover tracked separately so existing docs split cleanly without surprise CI breakage).
-- When a file approaches `1,750` words, split it into a concise hub `README.md` plus focused sub-chapters linked via clickable `Section N — Topic` anchors and **"Where to Go Next"** footers—preserving existing inbound anchors where backwards compatibility applies ([Chapter 03 — Section 7.4](./03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-should)).
+- When a file approaches `1,750` words, split it into a concise hub `README.md` plus focused sub-chapters linked via clickable `Section N — Topic` anchors and **"Where to Go Next"** footers—preserving existing inbound anchors where backwards compatibility applies ([Chapter 03 — Section 7.4](./03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-must--should)).
 - **Explicit Exemptions:** Append-only release histories (`CHANGELOG.md`), machine-generated API reference dumps (`dist-docs/`, `portable-knowledge.md`), archived snapshots (`archive/**`), and test fixtures.
 
 ---

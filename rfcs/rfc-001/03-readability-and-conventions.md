@@ -200,15 +200,18 @@ Architectural boundary symbols (`select*`, `is*`/`getIs*`, `mock*`, `create*` fa
 * Every slice **MUST** expose atomic named selectors (`selectIsTTSEnabled`, `selectVideoCapabilityProfile`, `selectIsFetchDeviceInfoDone`) composed cleanly from root slice selectors.
 * Derived readiness predicates (`status !== Status.IDLE && status !== Status.LOADING`) **MUST** live in `selectors/` (or `getters/`), never duplicated in views.
 
-### 7.4 Backwards Compatibility, Additive Evolution & Deprecation Discipline (`SHOULD`)
+### 7.4 Backwards Compatibility, Additive Evolution & Deprecation Discipline (`MUST` / `SHOULD`)
 
-**Problem & Intuition:** Silent breaking changes across shared packages, design tokens, CLI flags, URL query parameters, or wire envelopes cascade across downstream apps and bookmarks—turning a 10-minute library tweak into hours of multi-repo fire-fighting.
+**Problem & Intuition:** Silent breaking changes across shared packages, design tokens, CLI flags, URL query parameters, or wire envelopes cascade across downstream apps and bookmarks—turning a 10-minute library tweak into hours of multi-repo fire-fighting. Conversely, marking internal or pre-`1.0` exports `@deprecated` while the repository's own source files continue importing them ("zombie deprecations") creates permanent dead weight without a migration path.
 
-Across **public APIs, npm package exports, CLI flags, CSS custom properties (`var(--token, fallback)`), URL query parameters, config schemas, and wire contracts**, changes **SHOULD** default to **additive backwards compatibility** whenever practical:
+Across **public APIs, npm package exports, CLI flags, CSS custom properties (`var(--token, fallback)`), URL query parameters, config schemas, and wire contracts**, changes **MUST** obey the following deprecation and additive-evolution contract (`RFC-001-BACKWARDS-COMPAT-ADDITIVE`):
 
-1. **Additive-First Default (`SHOULD`):** Prefer adding new optional fields, new exports, new CLI flags, or semantic CSS tokens with safe fallbacks (`var(--sbc-surface-card, #14161f)`) over renaming or deleting existing contracts in place.
-2. **Deprecation Shims Before Removal (`SHOULD`):** When migrating a contract (e.g., callback injection → Event-Bus emission, legacy alias → canonical token/flag), keep the existing export, alias, or parser shim annotated with `@deprecated` pointing directly to the replacement (`@deprecated Use TTSEvent.emit('speak') instead.`) until downstream consumers migrate cleanly.
-3. **Planned Consolidation & Sunset (`Expand → Migrate → Contract`, `SHOULD`):** Every backwards-compatibility shim, dual-accept parser, or temporary alias **SHOULD** ship with an explicit consolidation exit plan (target removal milestone/semver or tracked follow-up cleanup issue, plus a `@deprecated` sunset note) rather than living forever as unowned dead weight. Revisit open shims during [RFC-004 Section 4.5 — Goodhart's Law Invariant Audits](../rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should) and delete them once downstream consumers have migrated so Smart TV gzip budgets and cognitive load never accumulate permanent shim debt.
+1. **Additive-In-Place First (`SHOULD`):** Do not deprecate an API when an additive backwards-compatible change (optional field, default parameter, function overload, delegating wrapper, or CSS fallback `var(--sbc-surface-card, #14161f)`) resolves the need without breaking callers.
+2. **Zero In-Repo Self-Consumption (`MUST` — AST-Enforced):** A repository **MUST NOT** mark an export `@deprecated` while its own non-test source files still import it. Migrate all in-repo callers to the replacement in the same PR so `@deprecated` shims exist strictly for external downstream consumers.
+3. **Structured `@deprecated` Sunset Contract (`MUST` — AST-Enforced):** Every external `@deprecated` shim **MUST** declare both:
+   - a concrete backwards-compatible replacement (`Use <Replacement> instead`), and
+   - a finite sunset bound (`sunset: <semver|YYYY-MM-DD>` or `tracking: #<issue>`), failing CI once the bound expires.
+   Revisit open shims during [RFC-004 Section 4.5 — Goodhart's Law Invariant Audits](../rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should) and delete them once downstream consumers migrate.
 4. **Explicit Breaking-Change Protocol (`SHOULD`):** When a breaking change is genuinely justified (security fix, architectural simplification, or executing a planned shim sunset), ship all three together:
    - **Explicit notice** in the PR summary, `CHANGELOG.md`, and affected package `README.md` Data Contract;
    - **Migration path / shim** (codemod, dual-accept parser, or clear before/after snippet) where appropriate; and

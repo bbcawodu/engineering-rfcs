@@ -2,18 +2,28 @@
 
 ## RFC-001-BACKWARDS-COMPAT-ADDITIVE
 
-> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-should)
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-must--should)
 
 **Counter-Example (Bad):**
 ```ts
-// Breaking v1 signature without deprecation window
+// Zombie deprecation: missing replacement, missing sunset bound, and still imported internally
+/** @deprecated */
+export const LEGACY_ROUTES = ['/home'] as const;
+
+// Breaking v1 signature instead of additive optional parameter
 export function formatPrice(cents: number, currency: string): string { return `${currency}${cents}`; }
 ```
 
 **Example (Good):**
 ```ts
-/** @deprecated Use options object; positional currency removed in v2. */
-export function formatPrice(cents: number, opts: { currency?: string } = {}): string { return `${opts.currency ?? 'USD'}${cents}`; }
+// 1. Additive-in-place: optional parameter avoids deprecation altogether
+export function formatPrice(cents: number, opts: { currency?: string } = {}): string {
+  return `${opts.currency ?? 'USD'}${cents}`;
+}
+
+// 2. External shim with replacement + finite sunset bound (zero in-repo non-test callers)
+/** @deprecated Use CANONICAL_ROUTES instead. sunset: v2.0.0 */
+export const LEGACY_ROUTES = ['/home'] as const;
 ```
 
 ## RFC-001-SEMANTIC-READABILITY

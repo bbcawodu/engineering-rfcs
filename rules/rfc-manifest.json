@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.84",
+  "version": "v2.85",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.84: 124 active rules across 39 aliases — 46 invariant, 62 org-recommended, 16 personal-preference).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.85: 124 active rules across 39 aliases — 46 invariant, 62 org-recommended, 16 personal-preference).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -213,10 +213,10 @@
       "id": "RFC-001-BACKWARDS-COMPAT-ADDITIVE",
       "rfc": "RFC-001",
       "section": "§7.4",
-      "title": "Backwards Compatibility, Additive Evolution & Deprecation Discipline (Advisory)",
-      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.19/rfcs/rfc-001/03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-should",
-      "tier": "SHOULD",
-      "weight": 4,
+      "title": "Backwards Compatibility, Additive Evolution & Deprecation Discipline",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.85/rfcs/rfc-001/03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-must--should",
+      "tier": "MUST",
+      "weight": 10,
       "appliesTo": [
         "packages/*/src/**/*.ts",
         "src/**/*.ts",
@@ -230,13 +230,13 @@
         "**/__tests__/**",
         "tests/**"
       ],
-      "engine": "semantic",
-      "rubric": "Verify that changes across public APIs, npm exports, CLI flags, CSS custom properties (var(--token, fallback)), URL query parameters, config schemas, and wire contracts default to additive backwards compatibility when appropriate, preserve @deprecated shims/aliases during migrations, and whenever a breaking change is justified include explicit notice (PR/CHANGELOG/README Data Contract), a migration path or deprecation shim where appropriate, and aligned SemVer versioning (exempt for unexported internal helpers and <2 week throwaway prototypes).",
-      "why": "Unannounced breaking changes across shared npm exports, CSS tokens, CLI flags, URL params, and wire contracts silently break downstream apps, bookmarks, and integrations.",
-      "fixSuggestion": "Make contract changes additive by default (optional fields, var(--token, fallback), @deprecated aliases), or document explicit breaking notice, migration path, and SemVer alignment when breaking changes are justified.",
+      "engine": "hybrid",
+      "rubric": "Enforce additive-in-place evolution first (optional fields, defaults, overloads, CSS fallbacks) instead of premature deprecation; forbid in-repo non-test self-consumption of @deprecated exports (AST-enforced); require every external @deprecated shim to declare both a replacement ('Use <Replacement> instead') and a finite sunset bound ('sunset: <semver|YYYY-MM-DD>' or 'tracking: #<issue>'); and require explicit breaking-change notice, migration path, and SemVer alignment when breaking changes are justified.",
+      "why": "Unannounced breaking changes break downstream apps, while zombie @deprecated exports still imported internally and unbounded shims accumulate permanent dead weight.",
+      "fixSuggestion": "Prefer additive optional fields/defaults first; migrate all in-repo callers before marking an export @deprecated; and annotate every external @deprecated shim with 'Use <Replacement> instead' plus 'sunset: <semver|YYYY-MM-DD>' or 'tracking: #<issue>'.",
       "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-backwards-compat-additive",
       "basis": "org-recommended",
-      "evidenceRef": "SemVer-2.0.0#additive-compatibility"
+      "evidenceRef": "SemVer-2.0.0#additive-compatibility; PM-016"
     },
     {
       "id": "RFC-001-SEMANTIC-READABILITY",
