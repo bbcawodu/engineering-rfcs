@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.69` — Subtitle Fallback/Burn-In Diagnostics & Fail-Open PR Tracker Boundary (`#179`, `#182`)
+
+**Manifest:** `129` active rules (`62` static mechanical / `5` hybrid / `62` semantic; `16` aliases; schema `1.1`).
+
+- **Amended [`RFC-005 §2.1` (`RFC-005-SUBTITLE-DIAGNOSTICS`, `SHOULD`)](./rfcs/rfc-005/02-media-and-surface-contracts.md#21-cinema-video-player-reference-contract) & [`examples/rfc-005.md`](./examples/rfc-005.md#rfc-005-subtitle-diagnostics) (`#179`):** Codified `SubtitleTrackDeliveryDescriptor` (`fallbackUrls`, `requiresServerBurnIn`, `codec`), `SubtitleDiagnosticState` (`ok | fallback-active | bitmap-burnin-required | extraction-failed`), `diffSubtitleTrackManifest` + bounded ordered sidecar fallback (`.vtt -> .ass/.srt`), and actionable player diagnostics (`retry` | `transcode-burn-in`).
+- **Amended [`RFC-001 §10.12.5` (`RFC-001-DELIVERY-LIFECYCLE-FSM`, `MUST`)](./rfcs/rfc-001/04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must) & [`examples/rfc-001-readability-and-gates.md`](./examples/rfc-001-readability-and-gates.md#rfc-001-delivery-lifecycle-fsm) (`#182`):** Clarified the three-layer CI boundary: (a) deterministic PR policy validation stays fail-closed and re-runs on `edited`; (b) synchronous PR-time tracker mutations (`ticket-delivery`, `parent-rollup`) fail-open (`continue-on-error: true`) with surfaced `::warning::` + `$GITHUB_STEP_SUMMARY`; (c) scheduled reconciliation jobs (`drift-audit`, `delivery-status-sync`, `priority-score-sync`, `board-upsert`) stay fail-closed as the self-healing backstop.
+
+---
+
 ## `v2.68` — Zero-Dependency Wave-0 Shared Data Contracts & Route Chunk Granularity Matrix (`#180`)
 
 **Manifest:** `129` active rules (`62` static mechanical / `5` hybrid / `62` semantic, up from `61` / `5` / `62`; `16` aliases; schema `1.1`).

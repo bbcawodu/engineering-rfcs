@@ -166,13 +166,23 @@ Main CI green -> deployed to staging -> live-origin `/health` & smoke suite pass
 ## RFC-001-DELIVERY-LIFECYCLE-FSM
 
 **Counter-Example (Bad):**
-```text
-Issue has labels: delivery:in-progress, delivery:review, delivery:done
+```yaml
+- name: PR ticket-delivery (blocks code PRs on transient tracker API outages)
+  run: build-once-gov ticket-delivery --event pr
+- name: Scheduled drift-audit (hides broken credentials in self-healing backstop)
+  continue-on-error: true
+  run: build-once-gov drift-audit
 ```
 
 **Example (Good):**
-```text
-Single active label `delivery:review` transitions deterministically on CI `pull_request` / `merge` events.
+```yaml
+- name: Layer 1 - PR policy validation (fail-closed, re-runs on pull_request edited)
+  run: build-once-gov check-changeset
+- name: Layer 2 - PR ticket-delivery & parent-rollup (fail-open + ::warning:: + $GITHUB_STEP_SUMMARY)
+  continue-on-error: true
+  run: build-once-gov ticket-delivery --warn-on-error && build-once-gov parent-rollup --warn-on-error
+- name: Layer 3 - Scheduled reconciliation backstop (fail-closed: drift-audit, delivery-status-sync, priority-score-sync, board-upsert)
+  run: build-once-gov drift-audit && build-once-gov delivery-status-sync
 ```
 
 ## RFC-001-DOC-WORD-BUDGET
