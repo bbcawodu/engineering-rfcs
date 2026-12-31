@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.83` — Rule Basis Taxonomy (`invariant` | `org-recommended` | `personal-preference`) & Epistemic `evidenceRef` Gate (`#229`)
+
+**Manifest:** `123` active rules (`45` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `18` hybrid / `54` semantic; `39` aliases; schema `1.1`; active rule count unchanged).
+
+- **Closed-World `RULE_BASIS` Contract (`scripts/types.ts`, `scripts/manifestSchema.ts`, `scripts/index.ts`):** Added frozen `RULE_BASIS` enum-object (`INVARIANT: 'invariant'`, `ORG_RECOMMENDED: 'org-recommended'`, `PERSONAL_PREFERENCE: 'personal-preference'`), `RULE_BASES`, derived `RuleBasis` type, and `isRuleBasis` runtime guard. `validateManifestSchema` now requires valid `isRuleBasis(rule.basis)` on every active rule and non-empty `evidenceRef` on every `invariant` and `org-recommended` rule.
+- **Full 123-Rule Classification & Documentation (`rules/rfc-manifest.json`, `README.md`, `docs/reference/rfc-manifest-and-engine-contract.md`):** Classified all `123` active rules with zero deletions/consolidations, attached concrete `PM-###` / spec / SLA `evidenceRef` citations to all `107` `invariant` + `org-recommended` rules, and documented the `brownfield` / `org-recommended` / `author-strict` preset mapping (`Closes #229`).
+
+---
+
 ## `v2.82.1` — Capability-Projected Account Surface & Single-Action Stepped Modal Flow (`#227`)
 
 **Manifest:** `123` active rules (`51` static mechanical / `18` hybrid / `54` semantic; `39` aliases; schema `1.1`; active rule count unchanged).

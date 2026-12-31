@@ -7,6 +7,24 @@ export type RfcRuleEngine = 'ast' | 'file-metric' | 'pattern' | 'graph' | 'hybri
 /** Lifecycle state of a manifest rule entry. */
 export type RuleLifecycle = 'active' | 'deprecated';
 
+/** Closed-world epistemic basis classification for manifest rules. */
+export const RULE_BASIS = /*#__PURE__*/ Object.freeze({
+  INVARIANT: 'invariant',
+  ORG_RECOMMENDED: 'org-recommended',
+  PERSONAL_PREFERENCE: 'personal-preference',
+} as const);
+
+/** Ordered tuple of all valid `RuleBasis` values. */
+export const RULE_BASES = /*#__PURE__*/ Object.freeze(Object.values(RULE_BASIS));
+
+/** Epistemic basis classification for a manifest rule. */
+export type RuleBasis = (typeof RULE_BASIS)[keyof typeof RULE_BASIS];
+
+/** Runtime type guard for `RuleBasis`. */
+export function isRuleBasis(value: unknown): value is RuleBasis {
+  return typeof value === 'string' && (RULE_BASES as readonly string[]).includes(value);
+}
+
 /** Required audit metadata for deprecated rules and retired rule aliases. */
 export interface LifecycleMetadata {
   readonly since: string;
@@ -38,6 +56,8 @@ export interface RfcRule {
   readonly why: string;
   readonly fixSuggestion: string;
   readonly docUrl: string;
+  readonly basis?: RuleBasis;
+  readonly evidenceRef?: string;
   readonly examplesRef?: string;
   readonly lifecycle?: RuleLifecycle;
   readonly deprecation?: RuleDeprecation;

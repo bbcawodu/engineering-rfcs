@@ -1,3 +1,5 @@
+import { isRuleBasis, RULE_BASIS } from './types.ts';
+
 const VALID_ENGINES = new Set(['ast', 'file-metric', 'pattern', 'graph', 'hybrid', 'semantic']);
 const VALID_TIERS = new Set(['MUST', 'SHOULD', 'MAY']);
 
@@ -61,6 +63,19 @@ function validateSingleRule(rule: unknown, seenIds: Set<string>, today: string):
     errors.push(...validateLifecycleMeta('Deprecated rule', label, rule['deprecation'], today));
     if (isRecord(rule['deprecation']) && rule['deprecation']['supersededBy'] === id) {
       errors.push(`${label}: deprecated rule cannot supersede itself`);
+    }
+    if (rule['basis'] !== undefined && !isRuleBasis(rule['basis'])) {
+      errors.push(`${label}: invalid basis "${String(rule['basis'])}"`);
+    }
+  } else {
+    const basis = rule['basis'];
+    if (!isRuleBasis(basis)) {
+      errors.push(`${label}: active rule requires valid basis (${Object.values(RULE_BASIS).join(' | ')})`);
+    } else if (
+      (basis === RULE_BASIS.INVARIANT || basis === RULE_BASIS.ORG_RECOMMENDED) &&
+      !readNonEmptyString(rule, 'evidenceRef')
+    ) {
+      errors.push(`${label}: ${basis} rule requires non-empty evidenceRef`);
     }
   }
 
