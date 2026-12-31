@@ -4,7 +4,7 @@
 
 **Section 4.14, 4.16 & 4.17 — VCS-agnostic tree-digest verification stamps, offline lockfile parity, `ChangeSubmissionPort` pre-submit policy validation, `--no-verify` prohibition, frequent base-branch rebasing, and post-wave context/governance sync.**
 
-[![RFC-004 v1.14](https://img.shields.io/badge/RFC--004-v1.14%20Active-0ea5e9.svg)](./README.md)
+[![RFC-004 v1.15](https://img.shields.io/badge/RFC--004-v1.15%20Active-0ea5e9.svg)](./README.md)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#414-pre-push-parity--pre-submit-pr-policy-gate-must--rfc-004-pre-push-parity-gate)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
@@ -14,7 +14,7 @@
 
 ---
 
-**Rule Examples:** [`RFC-004-PRE-PUSH-PARITY-GATE`](../../examples/rfc-004.md#rfc-004-pre-push-parity-gate)
+**Rule Examples:** [`RFC-004-PRE-PUSH-PARITY-GATE`](../../examples/rfc-004.md#rfc-004-pre-push-parity-gate) · [`RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT`](../../examples/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point)
 
 ### 4.14 Pre-Push Parity & Pre-Submit PR Policy Gate (`MUST` — `RFC-004-PRE-PUSH-PARITY-GATE`)
 
@@ -45,10 +45,23 @@ Long-lived feature branches drift from `origin/main`, accumulating silent semant
 2. **Context Sync & Local Install (`MUST`):** Re-run context sync and local install in the context hub so compiled adapters (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`), rule registries, skills, and on-demand modules match the newly merged wave.
 3. **Downstream Repository Sync (`MUST`):** Run `repo sync` across target repositories so every repository's checked-in agent contracts and governance pins inherit the new invariants on pass 1.
 
+### 4.18 Acyclic Stratification, Stage-2 Self-Hosting & Generator Fixed-Point Gate (`MUST` — `RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT`)
+
+**Rule Examples:** [`RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT`](../../examples/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point)
+
+**Problem Statement:** Self-referential governance engines, code generators, and layered libraries silently break bootstrap determinism when lower layers import upper layers, when a newly modified linter/checker is exempted from checking its own source, or when a generator emits artifacts that fail the repository's own validator.
+
+1. **Acyclic `L0`/`L1`/`L2` Stratification (`MUST`):** Codebases and governance toolchains **MUST** maintain a strict, acyclic dependency DAG across three strata:
+   - **`L0` (Kernel Contracts, Primitives & Enums):** Zero upward imports into `L1` or `L2` (analogous to `Type 0` foundations).
+   - **`L1` (Domain Engines, Validators & Generators):** May import `L0` only; **MUST NOT** import `L2`.
+   - **`L2` (CLI Entrypoints, Adapters & Compositions):** May import `L0` and `L1`.
+2. **Stage-2 Self-Hosting Dogfood Gate (`MUST`):** Whenever a governance checker, linter, or validator (`Check_new`) is modified, CI and pre-push verification **MUST** run the newly built checker against its own modified source (`Check_new(Source_new) = PASS`) with `0` violations—never exempting the checker from its own rules.
+3. **Generator-Validator Round-Trip Fixed Point (`MUST`):** Every code, context-pack, manifest, or documentation generator (`Generate(x)`) **MUST** satisfy the round-trip fixed-point invariant `Validate(Generate(x)) = PASS` (and idempotence `Generate(Generate(x)) == Generate(x)`), verified deterministically in CI.
+
 ---
 
 ## Where to Go Next
 
-- **Status:** You have completed **RFC-004 Chapter 04d** — Pre-Push Parity & Pre-Submit PR Policy Gate (`Section 4.14`).
+- **Status:** You have completed **RFC-004 Chapter 04d** — Pre-Push Parity, Frequent Rebase, Post-Wave Sync & Stage-2 Self-Hosting Fixed-Point Gate (`Sections 4.14, 4.16, 4.17, 4.18`).
 - **Hub:** [**🤖 RFC-004 — AI Usage & Agentic Governance →**](./README.md)
 - **Manifest:** [**⚙️ Executable Rule Manifest →**](../../rules/rfc-manifest.json)

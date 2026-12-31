@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 122);
-    assert.equal((manifest as { version?: string }).version, 'v2.81');
+    assert.equal(result.ruleCount, 123);
+    assert.equal((manifest as { version?: string }).version, 'v2.82');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
@@ -655,6 +655,25 @@ describe('evaluateManifestParity', () => {
     assert.ok(
       postWaveSync.docUrl.includes(
         'v2.81/rfcs/rfc-004/04d-pre-push-parity-gate.md#417-post-wave-context-hub--governance-package-sync-must--rfc-004-post-wave-context-and-gov-sync',
+      ),
+    );
+  });
+
+  it('registers v2.82 RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT on RFC-004 §4.18', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string; examplesRef?: string }[];
+    };
+    const stage2 = manifest.rules.find((candidate) => candidate.id === 'RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT');
+    assert.ok(stage2, 'missing rule RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT');
+    assert.equal(stage2.rfc, 'RFC-004');
+    assert.equal(stage2.section, '§4.18');
+    assert.equal(stage2.tier, 'MUST');
+    assert.equal(stage2.engine, 'hybrid');
+    assert.equal(stage2.examplesRef, 'examples/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point');
+    assert.ok(
+      stage2.docUrl.includes(
+        'v2.82/rfcs/rfc-004/04d-pre-push-parity-gate.md#418-acyclic-stratification-stage-2-self-hosting--generator-fixed-point-gate-must--rfc-004-stage2-self-hosting-fixed-point',
       ),
     );
   });

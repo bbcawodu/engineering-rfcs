@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.82` — Stage-2 Self-Hosting Fixed-Point, Acyclic Stratification & Generator Round-Trip Gate (`#218`)
+
+**Manifest:** `123` active rules (`51` static mechanical / `18` hybrid / `54` semantic; `39` aliases; schema `1.1`).
+
+- **Added [`RFC-004 §4.18` (`RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT`, `MUST`, `hybrid`)](./rfcs/rfc-004/04d-pre-push-parity-gate.md#418-acyclic-stratification-stage-2-self-hosting--generator-fixed-point-gate-must--rfc-004-stage2-self-hosting-fixed-point) & [`examples/rfc-004.md`](./examples/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point) (`Closes #218`):** Enforces acyclic `L0`/`L1`/`L2` stratification (`L0 -> stdlib`, `L1 -> L0`, `L2 -> L0/L1`), Stage-2 self-hosting dogfood verification (`Check_new(Source_new) = PASS`), and generator-validator round-trip fixed points (`Validate(Generate(x)) = PASS`).
+- **Updated Polyglot Examples, Compiler Map & Plain-Language Docs:** Added `RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT` across [`rules/polyglot-tool-map.json`](./rules/polyglot-tool-map.json) and `examples/{ts,python,go,rust,java,lean}/rfc-004.md` (with Lean 4 modeling `Type 0 : Type 1` universe stratification + fixed-point proofs), plus plain-language explanations in [`docs/explanation/architecture-and-domain-model.md`](./docs/explanation/architecture-and-domain-model.md) and [`docs/reference/mechanical-vs-semantic-enforcement.md`](./docs/reference/mechanical-vs-semantic-enforcement.md).
+
+---
+
 ## `v2.81` — Post-Wave Context & Governance Sync + PM-015 (`#220`)
 
 **Manifest:** `122` active rules (`51` static mechanical / `17` hybrid / `54` semantic; `39` aliases; schema `1.1`).
