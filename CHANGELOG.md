@@ -13,6 +13,14 @@
 
 ---
 
+## `v2.70` — Zero-Flash Hydration Readiness & Atomic Route-Commit Contracts (`#184`)
+
+**Manifest:** `130` active rules (`62` static mechanical / `6` hybrid / `62` semantic, up from `62` / `5` / `62`; `16` aliases; schema `1.1`).
+
+- **Added [`RFC-005 §4.7` (`RFC-005-ATOMIC-HYDRATION-AND-ROUTE-COMMIT`, `MUST`, `hybrid`)](./rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md#47-zero-flash-hydration-readiness--atomic-route-commit-contracts-must--rfc-005-atomic-hydration-and-route-commit) & [`examples/rfc-005.md`](./examples/rfc-005.md#rfc-005-atomic-hydration-and-route-commit) (`#184`):** Codified `HydrationReadinessGate` (`'unhydrated' | 'hydrating' | 'ready' | 'dismissed'`), `RouteTransitionPhase` atomic synchronous commit in `applyView()` after `await import(...)`, non-collapsing view-host geometry (`min-block-size >= 50dvh` or `flex: 1`) + `:not(:defined)` overlay guards, hover/focus intent prefetch (`SHOULD`), and headless `CLS <= 0.05` behavioral verification (`MUST`).
+
+---
+
 ## `v2.69` — Subtitle Fallback/Burn-In Diagnostics & Fail-Open PR Tracker Boundary (`#179`, `#182`)
 
 **Manifest:** `129` active rules (`62` static mechanical / `5` hybrid / `62` semantic; `16` aliases; schema `1.1`).

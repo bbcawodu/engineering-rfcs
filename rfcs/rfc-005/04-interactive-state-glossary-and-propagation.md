@@ -106,8 +106,26 @@ Whenever a deployed website or interactive documentation app includes a glossary
 
 ---
 
+## 4.7 Zero-Flash Hydration Readiness & Atomic Route-Commit Contracts (`MUST` — `RFC-005-ATOMIC-HYDRATION-AND-ROUTE-COMMIT`)
+
+Client-rendered Custom Elements and lazy-imported SPA views frequently exhibit two correlated layout-shift defects: (a) **empty-overlay boot flash**, where an async-configured banner, tour, or dialog renders an empty shell in `connectedCallback` before configuration arrives; and (b) **split-frame route tearing**, where layout attributes (`data-active-view`, `data-layout-variant`) flip or the old view unmounts *before* `await import(...)` resolves, collapsing the view host to `0px` and teleporting sibling footers upward until the new chunk mounts.
+
+1. **Zero-Flash Hydration Readiness Gate (`HydrationReadinessGate`, `MUST`):** Async-configured overlay, banner, and walkthrough Custom Elements **MUST** default to `hidden` in shell HTML and short-circuit Shadow DOM painting while required configuration or data is empty or unhydrated (`HydrationReadinessGate`: `'unhydrated' | 'hydrating' | 'ready' | 'dismissed'`). Elements transition out of `hidden` only on `'ready'` and return to `hidden` on `'dismissed'`.
+2. **Atomic Route-Commit State Machine (`RouteTransitionPhase`, `MUST`):** Immediate nav-intent highlight (e.g., `aria-current` or active-link pill) is allowed, but layout/view attributes (`data-active-view`, `data-layout-variant`, `data-panel`) and old-view teardown **MUST** commit in the same synchronous frame as new-view `mount()` / `applyView()`, never before `await import(...)` or async data resolution. Delayed loading indicators (`>= 120ms`) avoid fast-cache flicker.
+3. **Non-Collapsing View-Host Geometry & `:not(:defined)` Guard (`MUST`):** Primary view hosts **MUST** reserve a vertical floor (`min-block-size >= 50dvh` or `flex: 1`) so sibling footers cannot teleport upward during route swaps, and unupgraded dynamic overlays **MUST** be hidden via `:not(:defined)` until Custom Element upgrade completes.
+4. **Hover/Focus Intent Prefetch (`SHOULD`) & Headless Behavioral Gate (`MUST`):** Prefetch lazy route chunks on pointer/focus intent where supported, and verify `CLS <= 0.05` across cold boot and route transitions with zero empty-overlay frames and zero upward footer jumps.
+
+| Failure Mode | Structural Contract | Mechanical Guard |
+| :--- | :--- | :--- |
+| Empty overlay/banner boot flash | `hidden` default + `HydrationReadinessGate` (`'unhydrated' \| 'hydrating' \| 'ready' \| 'dismissed'`) | AST check flags unguarded overlay `connectedCallback` render; `:not(:defined)` CSS rule check |
+| Premature layout/view attribute flip | `RouteTransitionPhase` commits `data-active-view` / `data-layout-variant` + teardown in `applyView()` | AST check flags `data-active-view` / `data-layout-variant` mutation before `await` |
+| Upward footer teleport during swap | View-host `min-block-size >= 50dvh` or `flex: 1` floor + `>= 120ms` spinner delay | CSS lint flags missing view-host vertical floor; headless probe asserts zero upward footer jump |
+| Cold-boot / route-swap layout shift | Atomic commit + non-collapsing geometry + intent prefetch (`SHOULD`) | Headless Chrome behavioral probe asserts `CLS <= 0.05` across boot + tab transitions |
+
+---
+
 ## Where to Go Next
 
-- **Status:** You have completed **RFC-005 Chapter 04 (Section 4)**.
+- **Status:** You have completed **RFC-005 Chapter 04 (Sections 4.1–4.7)**.
 - **Previous Chapter:** [**Chapter 03 — CI/CD, Architecture & Contribution Sync →**](./03-ci-cd-architecture-and-contribution-sync.md)
 - **Navigation:** [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**🎯 RFC-005 Spine →**](./README.md) &nbsp;·&nbsp; [**📐 RFC-001 Chapter 06 →**](../rfc-001/06-atomic-doc-and-pr-budgets.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](../../rules/rfc-manifest.json)

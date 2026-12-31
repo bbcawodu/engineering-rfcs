@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 129);
-    assert.equal((manifest as { version?: string }).version, 'v2.69');
+    assert.equal(result.ruleCount, 130);
+    assert.equal((manifest as { version?: string }).version, 'v2.70');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -497,5 +497,20 @@ describe('evaluateManifestParity', () => {
     assert.ok(fsmRule.rubric.includes('continue-on-error: true'));
     assert.ok(fsmRule.rubric.includes('drift-audit'));
     assert.ok(fsmRule.rubric.includes('ticket-delivery'));
+  });
+
+  it('registers v2.70 RFC-005-ATOMIC-HYDRATION-AND-ROUTE-COMMIT on RFC-005 §4.7', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; docUrl: string }[];
+    };
+    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-005-ATOMIC-HYDRATION-AND-ROUTE-COMMIT');
+    assert.ok(rule, 'missing rule RFC-005-ATOMIC-HYDRATION-AND-ROUTE-COMMIT');
+    assert.equal(rule.rfc, 'RFC-005');
+    assert.equal(rule.section, '§4.7');
+    assert.equal(rule.tier, 'MUST');
+    assert.equal(rule.engine, 'hybrid');
+    assert.equal(rule.astRule, 'atomic-hydration-and-route-commit');
+    assert.ok(rule.docUrl.includes('v2.70/rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md#47-zero-flash-hydration-readiness--atomic-route-commit-contracts-must--rfc-005-atomic-hydration-and-route-commit'));
   });
 });
