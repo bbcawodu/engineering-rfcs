@@ -653,8 +653,29 @@ if (backendId === 'hosted-server') {
 
 **Example (Good):**
 ```ts
+// Example (Good):
 // UI dispatches purely on canonical L0 execution-boundary descriptors with opaque IDs
 if (descriptor.switchMode === 'server-renegotiate') {
   await negotiator.resolveSession({ itemId, audioTrackId: descriptor.id, subtitleTrackId: null, resumePositionSec });
 }
+```
+
+## RFC-001-NO-ORPHAN-DEFERRED-MODULE
+
+> **Rule:** [RFC-001 (§4.20)](../rfcs/rfc-001/01-architecture-and-isolation.md#420-no-orphan-deferred-module-boundary-must--rfc-001-no-orphan-deferred-module)
+
+**Counter-Example (Bad):**
+```ts
+// Generic src/app/deferred/ bucket with zero live production callers (imported only in tests)
+// src/app/deferred/legacy-wizard.lazy.ts -> never referenced by src/routes/
+export function mountLegacyWizard() { /* orphan deferred module */ }
+```
+
+**Example (Good):**
+```ts
+// Domain-owned deferred module with a live production caller via #deferred/* or dynamic import()
+// src/features/settings/settings-view.lazy.ts
+export const routes = {
+  settings: () => import('#deferred/settings-view'),
+} as const;
 ```

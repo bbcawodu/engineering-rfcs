@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.78",
+  "version": "v2.79",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.78: 118 active rules across 39 aliases — time-boxed waiver, exception expiry, and dispute governance).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.79: 120 active rules across 39 aliases — polyglot L0 examples, compiler map, no-orphan-deferred-module, and frequent base-branch rebase).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -2795,6 +2795,49 @@
       "why": "Silent permanent suppressions and ad-hoc overrides rot indefinitely, while ungrounded rule debates waste engineering time without empirical false-positive data.",
       "fixSuggestion": "Declare narrow time-boxed waivers in .build-once/waivers.json (max 90d TTL, tracked issueUrl, non-self approvedBy), fail CI on expiry or malformed metadata, and file empirical data-backed appeals for contested rules.",
       "examplesRef": "examples/rfc-004.md#rfc-004-waiver-and-dispute-governance"
+    },
+    {
+      "id": "RFC-001-NO-ORPHAN-DEFERRED-MODULE",
+      "rfc": "RFC-001",
+      "section": "§4.20",
+      "title": "Require live production callers and domain-owned placement for boot-tier deferred modules",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.79/rfcs/rfc-001/01-architecture-and-isolation.md#420-no-orphan-deferred-module-boundary-must--rfc-001-no-orphan-deferred-module",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": [
+        "src/**/*.ts",
+        "package.json"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**"
+      ],
+      "engine": "hybrid",
+      "rubric": "Verify boot-tier deferred boundaries (#deferred/* imports or *.lazy.ts) have at least one live production caller in src/ (forbidding zero-caller or test-only orphans) and reside in domain-owned modules rather than generic src/app/deferred/ buckets.",
+      "why": "Orphan deferred modules and generic deferred/ buckets accumulate dead code, hide unshipped features, and break domain ownership.",
+      "fixSuggestion": "Move deferred modules into domain-owned feature directories and ensure each #deferred/* or *.lazy.ts entry has a live production caller in src/.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-orphan-deferred-module"
+    },
+    {
+      "id": "RFC-004-FREQUENT-BASE-REBASE",
+      "rfc": "RFC-004",
+      "section": "§4.16",
+      "title": "Rebase feature branches frequently onto origin/main to fail fast on conflicts and prevent stale superseded literals",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.79/rfcs/rfc-004/04d-pre-push-parity-gate.md#416-frequent-base-branch-rebase-invariant-should--rfc-004-frequent-base-rebase",
+      "tier": "SHOULD",
+      "weight": 5,
+      "appliesTo": [
+        "**/*"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**"
+      ],
+      "engine": "semantic",
+      "rubric": "Verify feature branches rebase onto origin/main at task start, after upstream merges, and before pre-push verification so conflicts and stale superseded literals fail fast locally.",
+      "why": "Stale feature branches accumulate merge conflicts and re-introduce superseded manifest counts, version strings, or retired patterns.",
+      "fixSuggestion": "Run git fetch origin main && git rebase origin/main before pre-push verification and after upstream merges.",
+      "examplesRef": "examples/rfc-004.md#rfc-004-frequent-base-rebase"
     }
   ],
   "ruleAliases": [

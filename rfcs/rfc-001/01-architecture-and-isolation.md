@@ -304,6 +304,13 @@ Multi-provider systems fail in two opposite ways: a **too-small kernel** omits e
 * **Zero UI Provider-Identity Branching (`MUST`):** UI and application-kit layers **MUST** dispatch behavior strictly from capability/execution-boundary descriptors on the kernel contract and **MUST NOT** branch on provider identity (`flavor`, `backendId`, `providerId`) or pass vendor wire indices.
 * **Zero Adapter `NotImplemented` Stubs (`MUST`):** Every peer adapter implementing a kernel port **MUST** fulfill the kernel contract cleanly (or gate truly optional domains via explicit capability flags) without throwing `NotImplemented` / `NotSupported` stubs on core port calls.
 
+### 4.20 No-Orphan-Deferred-Module Boundary (`MUST` — `RFC-001-NO-ORPHAN-DEFERRED-MODULE`)
+
+Boot-tier deferred boundaries (`package.json` `"imports"` `#deferred/*` or `*.lazy.ts`) break down when teams stash dead deferred files in generic `src/app/deferred/` folders or wire them only in unit tests.
+
+* **Live Production Callers Required (`MUST`):** Every boot-tier deferred module (`#deferred/*` or `*.lazy.ts`) **MUST** have at least one live production caller in `src/` (zero production callers or test-only wiring is forbidden).
+* **Domain-Owned Module Placement (`MUST`):** Deferred modules **MUST** live in domain-owned modules (such as `src/features/<domain>/*.lazy.ts`) rather than generic `src/app/deferred/` lifecycle buckets. See [No-Orphan-Deferred-Module Examples](../../examples/rfc-001-arch-and-types.md#rfc-001-no-orphan-deferred-module).
+
 ---
 
 ## 5. Abstraction Level & Granularity Specification

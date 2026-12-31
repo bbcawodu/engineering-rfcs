@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 118);
-    assert.equal((manifest as { version?: string }).version, 'v2.78');
+    assert.equal(result.ruleCount, 120);
+    assert.equal((manifest as { version?: string }).version, 'v2.79');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
@@ -597,5 +597,27 @@ describe('evaluateManifestParity', () => {
         'v2.78/rfcs/rfc-004/04e-waiver-and-dispute-governance.md#415-time-boxed-waiver-exception-expiry--dispute-governance-must--rfc-004-waiver-and-dispute-governance',
       ),
     );
+  });
+
+  it('registers v2.79 RFC-001-NO-ORPHAN-DEFERRED-MODULE and RFC-004-FREQUENT-BASE-REBASE', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string; examplesRef?: string }[];
+    };
+    const noOrphan = manifest.rules.find((candidate) => candidate.id === 'RFC-001-NO-ORPHAN-DEFERRED-MODULE');
+    assert.ok(noOrphan, 'missing rule RFC-001-NO-ORPHAN-DEFERRED-MODULE');
+    assert.equal(noOrphan.rfc, 'RFC-001');
+    assert.equal(noOrphan.section, '§4.20');
+    assert.equal(noOrphan.tier, 'MUST');
+    assert.equal(noOrphan.engine, 'hybrid');
+    assert.equal(noOrphan.examplesRef, 'examples/rfc-001-arch-and-types.md#rfc-001-no-orphan-deferred-module');
+
+    const frequentRebase = manifest.rules.find((candidate) => candidate.id === 'RFC-004-FREQUENT-BASE-REBASE');
+    assert.ok(frequentRebase, 'missing rule RFC-004-FREQUENT-BASE-REBASE');
+    assert.equal(frequentRebase.rfc, 'RFC-004');
+    assert.equal(frequentRebase.section, '§4.16');
+    assert.equal(frequentRebase.tier, 'SHOULD');
+    assert.equal(frequentRebase.engine, 'semantic');
+    assert.equal(frequentRebase.examplesRef, 'examples/rfc-004.md#rfc-004-frequent-base-rebase');
   });
 });

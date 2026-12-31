@@ -27,6 +27,14 @@
 
 - **Goodhart & Anti-Ceremony Guardrails (`SHOULD`):** Keep `.build-once/verified-tree.json` strictly local (`.gitignore`-excluded, never committed) and derive the tree digest solely from tracked/staged content plus lockfiles so unrelated editor metadata never invalidates a valid stamp.
 
+### 4.16 Frequent Base-Branch Rebase Invariant (`SHOULD` — `RFC-004-FREQUENT-BASE-REBASE`)
+
+**Rule Examples:** [`RFC-004-FREQUENT-BASE-REBASE`](../../examples/rfc-004.md#rfc-004-frequent-base-rebase)
+
+Long-lived feature branches drift from `origin/main`, accumulating silent semantic conflicts and re-introducing superseded literals, rule counts, or retired patterns after upstream merges.
+
+- **Frequent Rebase onto `origin/main` (`SHOULD`):** Contributors and autonomous agents **SHOULD** rebase feature branches onto `origin/main` at task start, after upstream merges, and immediately before pre-push verification so conflicts and stale-base literals fail fast locally rather than failing in remote CI.
+
 ---
 
 ## Where to Go Next

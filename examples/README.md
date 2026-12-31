@@ -1,6 +1,24 @@
 # Rule Examples & Counter-Examples Catalog
 
+**Jump to Polyglot Catalog:** &nbsp; [**TypeScript →**](./ts/README.md) &nbsp;·&nbsp; [**Python →**](./python/README.md) &nbsp;·&nbsp; [**Go →**](./go/README.md) &nbsp;·&nbsp; [**Rust →**](./rust/README.md) &nbsp;·&nbsp; [**Java →**](./java/README.md) &nbsp;·&nbsp; [**Lean 4 →**](./lean/README.md) &nbsp;·&nbsp; [**⚙️ Polyglot Tool Map →**](../rules/polyglot-tool-map.json)
+
 Out-of-line companion catalog for `rules/rfc-manifest.json` (`examplesRef`). Keeping concrete **Counter-Example (Bad)** and **Example (Good)** pairs out-of-line avoids inflating L0/L1 agent context windows while giving engineers and `rfc-score` deterministic remediation ground truth.
+
+<details>
+<summary><b>Polyglot L0 Coverage (100% of Active Rules across 6 Languages + Native Compiler/Linter Map)</b></summary>
+
+Every active rule in `rules/rfc-manifest.json` is mapped in [`rules/polyglot-tool-map.json`](../rules/polyglot-tool-map.json) across `ts`, `python`, `go`, `rust`, `java`, and `lean` (Lean 4) with an explicit `applicability` tag (`direct` | `idiomatic-analog` | `formal-contract`):
+
+| Language | Native Tools | Directory |
+| :--- | :--- | :--- |
+| **TypeScript** | `tsc`, `eslint`, `build-once-gov` | [`examples/ts/`](./ts/README.md) |
+| **Python** | `pyright`, `ruff`, `mypy` | [`examples/python/`](./python/README.md) |
+| **Go** | `go vet`, `golangci-lint` | [`examples/go/`](./go/README.md) |
+| **Rust** | `rustc`, `clippy` | [`examples/rust/`](./rust/README.md) |
+| **Java** | `javac`, `error-prone`, `spotbugs` | [`examples/java/`](./java/README.md) |
+| **Lean 4** | `lean4`, `lake` | [`examples/lean/`](./lean/README.md) |
+
+</details>
 
 ## Layout & Constraints
 
