@@ -167,6 +167,8 @@ Main CI green -> deployed to staging -> live-origin `/health` & smoke suite pass
 
 **Counter-Example (Bad):**
 ```yaml
+- name: Report Ready for Review immediately after local tests while remote CI is still running
+  run: echo "PR status Ready for Review (delivery:ready-for-review)"
 - name: PR ticket-delivery (blocks code PRs on transient tracker API outages)
   run: build-once-gov ticket-delivery --event pr
 - name: Scheduled drift-audit (hides broken credentials in self-healing backstop)
@@ -176,6 +178,11 @@ Main CI green -> deployed to staging -> live-origin `/health` & smoke suite pass
 
 **Example (Good):**
 ```yaml
+- name: Notify PR Opened · Local Verified · Remote CI Running (delivery:pr-checks-running)
+  run: build-once-gov ticket-delivery --state delivery:pr-checks-running
+- name: Notify Ready for Review · Remote CI Green & Mergeable only when all checks pass & CLEAN
+  if: needs.ci.result == 'success' && github.event.pull_request.mergeable_state == 'clean'
+  run: build-once-gov ticket-delivery --state delivery:ready-for-review
 - name: Layer 1 - PR policy validation (fail-closed, re-runs on pull_request edited)
   run: build-once-gov check-changeset
 - name: Layer 2 - PR ticket-delivery & parent-rollup (fail-open + ::warning:: + $GITHUB_STEP_SUMMARY)

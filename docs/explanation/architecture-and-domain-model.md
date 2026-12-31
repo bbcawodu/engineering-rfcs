@@ -17,7 +17,7 @@
 
 Traditional engineering guidelines fail in predictable ways: prose lives in wikis disconnected from CI, developers and AI tools copy outdated patterns, and teams accumulate rules without retiring obsolete ones.
 
-This repository treats specifications as **versioned, testable artifacts**. Every **normative** *(binding `MUST`/`SHOULD`)* RFC (`RFC-001` through `RFC-007`) pairs human-readable rationale with machine-checked entries in the **executable manifest** ([`rules/rfc-manifest.json`](../../rules/rfc-manifest.json), `v2.73`: `135` rules — `62` static mechanical, `10` hybrid, and `63` semantic) pinned by immutable Git tags (`v2.73`).
+This repository treats specifications as **versioned, testable artifacts**. Every **normative** *(binding `MUST`/`SHOULD`)* RFC (`RFC-001` through `RFC-007`) pairs human-readable rationale with machine-checked entries in the **executable manifest** ([`rules/rfc-manifest.json`](../../rules/rfc-manifest.json), `v2.74`: `135` rules — `62` static mechanical, `11` hybrid, and `62` semantic) pinned by immutable Git tags (`v2.74`).
 
 ---
 
@@ -28,7 +28,7 @@ flowchart LR
   INC["Incident or Drift (PM-001..010)"] --> RFC["Normative RFC Clause (rfcs/rfc-001..007)"]
   RFC --> MAN["Executable Manifest (rules/rfc-manifest.json)"]
   MAN --> PAR["Parity CI Gate (verify-manifest-parity.ts)"]
-  PAR --> TAG["Immutable Tag Release (v2.73)"]
+  PAR --> TAG["Immutable Tag Release (v2.74)"]
   TAG --> CON["Consumer Repo Gates (lint + rfc-score)"]
   CON --> AUD["Goodhart Audit (goodhart-invariant-audit.yml)"]
   AUD --> RFC

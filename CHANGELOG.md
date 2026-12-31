@@ -13,6 +13,14 @@
 
 ---
 
+## `v2.74` — Separate Pre-Merge PR Delivery States (`#198`)
+
+**Manifest:** `135` active rules (`62` static mechanical / `11` hybrid / `62` semantic, up from `62` / `10` / `63`; `16` aliases; schema `1.1`).
+
+- **Amended & Upgraded [`RFC-001 §10.12.5` (`RFC-001-DELIVERY-LIFECYCLE-FSM`, `MUST`, `hybrid`)](./rfcs/rfc-001/04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must) & [`examples/rfc-001-readability-and-gates.md`](./examples/rfc-001-readability-and-gates.md#rfc-001-delivery-lifecycle-fsm) (`#198`):** Separated pre-merge PR delivery into `delivery:pr-checks-running` (passed local verification + pushed remotely + remote CI running) and `delivery:ready-for-review` (all required remote CI checks finished green and mergeability is `CLEAN`), mandated transition notifications (`PR Opened · Local Verified · Remote CI Running` → `Remote CI Failed` / `Ready for Review · Remote CI Green & Mergeable`), and upgraded `engine` from `semantic` to `hybrid` (referencing `@build-once-spa/governance` `ticket-delivery` + GitHub Actions workflow scaffolds).
+
+---
+
 ## `v2.73` — Event-Driven Handoff Ledger Enforcement & Bounded Live-Stream UI (`#195`, `#196`)
 
 **Manifest:** `135` active rules (`62` static mechanical / `10` hybrid / `63` semantic, up from `63` / `8` / `63`; `16` aliases; schema `1.1`).
