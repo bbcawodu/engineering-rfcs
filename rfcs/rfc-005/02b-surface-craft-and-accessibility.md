@@ -48,6 +48,11 @@ A curious 12-year-old opening the app or interactive demo cold **SHOULD** know w
    - Explains *why* each step matters in **one plain sentence** and names the exact control to try.
    - **Auto-checks off `[✓]`** automatically when the user performs the real underlying interaction (never fake "Next" slides that teach passive clicking).
    - Remains **1-click dismissible** (and reopenable via a subtle header/menu button) so returning engineers, designers, and CTOs are never blocked by modal tutorial walls.
+5. **Capability-Projected Account Surface (`SPEC-ACCOUNT-CAP-001`):** Account avatar/triggers **SHOULD** project a capability-driven account menu/hub reflecting active session capabilities—omitting multi-profile switchers for single-user sessions and hiding unsupported actions instead of rendering dead controls.
+6. **Single-Action Stepped Modal Flow (`SPEC-STEPPED-AUTH-001`):** Multi-step connection/auth flows **SHOULD** run inside a centered, dismissible modal (`aria-modal="true"` with Escape/close dismissal and focus restoration) that:
+   - Advances strictly one validated action at a time (`Step 1 -> Step 2`), enforcing a **strict forward gate** that blocks progression on step failure while **preserving user input** and displaying inline recovery feedback;
+   - Provides **history-integrated Back (`←`) navigation** (`history.pushState`/`popstate`) so Back returns to the prior step rather than exiting the app;
+   - Ships **behavioral E2E verification** (zero pixel-diff lock-in) asserting `aria-modal="true"`, strict forward block + preserved input on failure, Back `←` step reversal, and capability-projected account menu omissions.
 
 #### B. High-Schooler Pedagogical Documentation Floor (Grade 9–12, Ages 14–18) — `SPEC-DOC-CLARITY-001`
 

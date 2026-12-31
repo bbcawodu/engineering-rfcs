@@ -13,6 +13,14 @@
 
 ---
 
+## `v2.82.1` — Capability-Projected Account Surface & Single-Action Stepped Modal Flow (`#227`)
+
+**Manifest:** `123` active rules (`51` static mechanical / `18` hybrid / `54` semantic; `39` aliases; schema `1.1`; active rule count unchanged).
+
+- **Folded into [`RFC-005 §2.5` (`RFC-005-GUIDED-ACCESSIBILITY`, `SHOULD`, `semantic`)](./rfcs/rfc-005/02b-surface-craft-and-accessibility.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic), [`examples/rfc-005.md`](./examples/rfc-005.md#rfc-005-guided-accessibility), and [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) (`Closes #227`):** Added **Capability-Projected Account Surface** (omitting multi-profile switchers for single-user sessions) and **Single-Action Stepped Modal Flow** (centered dismissible `aria-modal="true"`, strict forward gate blocking on step failure while preserving input, history-integrated Back `←` navigation, and behavioral E2E verification without pixel-diff lock-in).
+
+---
+
 ## `v2.82` — Stage-2 Self-Hosting Fixed-Point, Acyclic Stratification & Generator Round-Trip Gate (`#218`)
 
 **Manifest:** `123` active rules (`51` static mechanical / `18` hybrid / `54` semantic; `39` aliases; schema `1.1`).
