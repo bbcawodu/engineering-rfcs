@@ -452,35 +452,35 @@ export const dispose = () => ac.abort();
 
 > **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#417-lazy-non-entry-route-code-splitting--barrel-coalescing-guard-must--rfc-001-lazy-non-entry-routes)
 
-**Counter-Example (Bad):** *(Too Coarse)*
+**Counter-Example (Bad):** *(Too Coarse / Static Deferred Import)*
 ```ts
-// 4+ SPA routes all statically imported at the entry bundle (or 7+ loaders coalesced into one barrel)
-import { HomeView } from './routes/home-view.js';
-import { SearchView } from './routes/search-view.js';
-import { SettingsView } from './routes/settings-view.js';
-import { ProfileView } from './routes/profile-view.js';
+// 4+ SPA routes statically imported at boot, or boot path importing src/app/deferred/ or *.lazy.ts statically
+import { HomeView } from './bootstrap/home-view.js';
+import { SearchView } from './deferred/search-view.lazy.js';
+import { SettingsView } from './deferred/settings-view.lazy.js';
+import { ProfileView } from './deferred/profile-view.lazy.js';
 ```
 
 **Counter-Example (Bad):** *(Too Fine)*
 ```ts
 // Over-fine micro-splitting: every sub-panel and helper split into separate dynamic chunks
 export const routeLoaders = {
-  settingsHeader: () => import('./routes/settings/header.js'),
-  settingsSidebar: () => import('./routes/settings/sidebar.js'),
-  settingsFooter: () => import('./routes/settings/footer.js'),
-  settingsForm: () => import('./routes/settings/form.js'),
+  settingsHeader: () => import('./deferred/settings/header.lazy.js'),
+  settingsSidebar: () => import('./deferred/settings/sidebar.lazy.js'),
+  settingsFooter: () => import('./deferred/settings/footer.lazy.js'),
+  settingsForm: () => import('./deferred/settings/form.lazy.js'),
 } as const;
 ```
 
-**Example (Good):** *(Domain-Clustered Sweet Spot)*
+**Example (Good):** *(3-Layer Boot-Tier Boundary & Domain-Clustered Sweet Spot)*
 ```ts
-// Only eagerEntryRoutes (['home']) is static; non-entry routes split by domain feature
-import { HomeView } from './routes/home-view.js';
+// Layer 1: bootstrap/ vs. deferred/*.lazy.ts | Layer 2: AST no-static-deferred-import | Layer 3: 0 deferred markers in dist-lib
+import { HomeView } from './bootstrap/home-view.js';
 export const routeLoaders = {
   home: async () => HomeView,
-  search: () => import('./routes/search-view.js'),
-  settings: () => import('./routes/settings-view.js'),
-  profile: () => import('./routes/profile-view.js'),
+  search: () => import('./deferred/search-view.lazy.js'),
+  settings: () => import('./deferred/settings-view.lazy.js'),
+  profile: () => import('./deferred/profile-view.lazy.js'),
 } as const;
 ```
 
