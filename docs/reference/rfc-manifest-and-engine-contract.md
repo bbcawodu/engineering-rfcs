@@ -2,11 +2,11 @@
 
 # Reference — RFC Manifest & Parity Engine Contract
 
-**Authoritative schema *(required JSON field contract)*, rule-lifecycle/migration contract, epistemic basis taxonomy (`45` `invariant`, `62` `org-recommended`, `16` `personal-preference`), evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.83`, `123` executable rules: `51` static mechanical, `18` hybrid, `54` semantic + `39` aliases).**
+**Authoritative schema *(required JSON field contract)*, rule-lifecycle/migration contract, epistemic basis taxonomy (`46` `invariant`, `62` `org-recommended`, `16` `personal-preference`), evaluation engines, resolution precedence, and CI exit codes for `rules/rfc-manifest.json` (`v2.84`, `124` executable rules: `51` static mechanical, `19` hybrid, `54` semantic + `39` aliases).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Diataxis: Reference](https://img.shields.io/badge/Diataxis-Reference-6366f1.svg)](../README.md)
-[![Manifest: v2.83 (123 Rules)](https://img.shields.io/badge/Manifest-v2.83%20(123%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Manifest: v2.84 (124 Rules)](https://img.shields.io/badge/Manifest-v2.84%20(124%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
 
 **Jump to:** &nbsp; [**📚 Docs Hub →**](../README.md) &nbsp;·&nbsp; [**🧭 Codebase Tour →**](../../CODEBASE_TOUR.md) &nbsp;·&nbsp; [**🧪 Tutorial →**](../tutorials/01-author-and-verify-an-executable-rfc-rule.md) &nbsp;·&nbsp; [**🧠 Architecture →**](../explanation/architecture-and-domain-model.md)
 
@@ -35,11 +35,11 @@ Every entry in `rules[]` inside [`rules/rfc-manifest.json`](../../rules/rfc-mani
 
 ### Rule Basis & Preset Mapping
 
-Every active rule in `rules/rfc-manifest.json` (`123` total) is classified by `basis` (`RULE_BASIS` enum-object + `isRuleBasis` runtime guard) so downstream `@build-once-spa/governance` presets can adopt invariants without forcing house style:
+Every active rule in `rules/rfc-manifest.json` (`124` total) is classified by `basis` (`RULE_BASIS` enum-object + `isRuleBasis` runtime guard) so downstream `@build-once-spa/governance` presets can adopt invariants without forcing house style:
 
 | Basis | Count | Evidence Gate (`evidenceRef`) | `brownfield` | `org-recommended` | `author-strict` |
 | :--- | :---: | :--- | :---: | :---: | :---: |
-| `invariant` | `45` | Required (`PM-###`, spec, or SLA) | `ON` (`MUST`) | `ON` (`MUST`) | `ON` (`MUST`) |
+| `invariant` | `46` | Required (`PM-###`, spec, or SLA) | `ON` (`MUST`) | `ON` (`MUST`) | `ON` (`MUST`) |
 | `org-recommended` | `62` | Required (`PM-###`, spec, or SLA) | `OFF` | `ON` (`SHOULD` / opt-in `MUST`) | `ON` |
 | `personal-preference` | `16` | Optional (house style / solo ergonomics) | `OFF` | `OFF` | `ON` |
 
