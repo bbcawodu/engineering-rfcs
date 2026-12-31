@@ -33,6 +33,7 @@
 | **PM-012** | Pre-inflection 48-hour baseline & bottleneck audit | [PM-012](./PM-012-pre-inflection-48h-baseline-and-bottleneck-audit.md) |
 | **PM-013** | Incomplete handoff, synthetic-DOM Goodharting & literal `\n` PR-body gate escape | [PM-013](./PM-013-incomplete-handoff-goodhart-and-pr-body-gate-escape.md) |
 | **PM-014** | Intuition-to-mechanical-enforcement loop & Wave 1 AST ratchets | [PM-014](./PM-014-intuition-to-mechanical-enforcement-loop.md) |
+| **PM-015** | Ouroboros template drift, generator-validator skew & stale-context cascade | [PM-015](./PM-015-ouroboros-template-drift-and-stale-context-cascade.md) |
 
 ---
 

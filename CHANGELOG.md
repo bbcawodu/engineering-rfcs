@@ -13,6 +13,16 @@
 
 ---
 
+## `v2.81` — Post-Wave Context & Governance Sync + PM-015 (`#220`)
+
+**Manifest:** `122` active rules (`51` static mechanical / `17` hybrid / `54` semantic; `39` aliases; schema `1.1`).
+
+- **Added [`RFC-004 §4.17` (`RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC`, `MUST`, `hybrid`)](./rfcs/rfc-004/04d-pre-push-parity-gate.md#417-post-wave-context-hub--governance-package-sync-must--rfc-004-post-wave-context-and-gov-sync) & [`examples/rfc-004.md`](./examples/rfc-004.md#rfc-004-post-wave-context-and-gov-sync) (`Closes #220`):** Requires bumping the pinned RFC manifest and governance package in the context hub, re-running context sync + local install, and running `repo sync` immediately after a governance/RFC wave merges (and after Zone 1 package publish) so subsequent agents inherit new invariants on pass 1.
+- **Authored [`PM-015`](./docs/post-mortems/PM-015-ouroboros-template-drift-and-stale-context-cascade.md):** Documents Ouroboros self-violation (`C_old` vs. Stage-2 `C_new`), generator-vs-validator contract drift (`PULL_REQUEST_TEMPLATE.md` vs. `operationalChecklistRules.ts`), and stale-context / stale-base cascades.
+- **Updated Polyglot Examples & Compiler Map:** Added `RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC` across [`rules/polyglot-tool-map.json`](./rules/polyglot-tool-map.json) and `examples/{ts,python,go,rust,java,lean}/rfc-004.md`.
+
+---
+
 ## `v2.80` — Strict Closed-World State/Param Types & L0 Runtime Enum-Object Upsert (`#216`)
 
 **Manifest:** `121` active rules (`51` static mechanical / `16` hybrid / `54` semantic; `39` aliases; schema `1.1`).

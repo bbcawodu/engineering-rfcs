@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 121);
-    assert.equal((manifest as { version?: string }).version, 'v2.80');
+    assert.equal(result.ruleCount, 122);
+    assert.equal((manifest as { version?: string }).version, 'v2.81');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
@@ -636,6 +636,25 @@ describe('evaluateManifestParity', () => {
     assert.ok(
       closedParam.docUrl.includes(
         'v2.80/rfcs/rfc-001/01-architecture-and-isolation.md#421-strict-closed-world-state--parameter-types-with-l0-runtime-enum-objects-must--rfc-001-strict-closed-param-and-state-types',
+      ),
+    );
+  });
+
+  it('registers v2.81 RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC on RFC-004 §4.17', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string; examplesRef?: string }[];
+    };
+    const postWaveSync = manifest.rules.find((candidate) => candidate.id === 'RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC');
+    assert.ok(postWaveSync, 'missing rule RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC');
+    assert.equal(postWaveSync.rfc, 'RFC-004');
+    assert.equal(postWaveSync.section, '§4.17');
+    assert.equal(postWaveSync.tier, 'MUST');
+    assert.equal(postWaveSync.engine, 'hybrid');
+    assert.equal(postWaveSync.examplesRef, 'examples/rfc-004.md#rfc-004-post-wave-context-and-gov-sync');
+    assert.ok(
+      postWaveSync.docUrl.includes(
+        'v2.81/rfcs/rfc-004/04d-pre-push-parity-gate.md#417-post-wave-context-hub--governance-package-sync-must--rfc-004-post-wave-context-and-gov-sync',
       ),
     );
   });

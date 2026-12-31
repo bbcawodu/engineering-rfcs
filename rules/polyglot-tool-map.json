@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "manifestVersion": "v2.80",
-  "totalActiveRules": 121,
+  "manifestVersion": "v2.81",
+  "totalActiveRules": 122,
   "languages": [
     "ts",
     "python",
@@ -7146,6 +7146,64 @@
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Forbid wide String on closed domain state/params; model finite domains as inductive types."
+      }
+    },
+    "RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC": {
+      "rfc": "RFC-004",
+      "section": "§4.17",
+      "tier": "MUST",
+      "ts": {
+        "tools": [
+          "build-once-gov"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/ts/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
+        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (hybrid): Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
+      },
+      "python": {
+        "tools": [
+          "ruff",
+          "pyright"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/python/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
+        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
+      },
+      "go": {
+        "tools": [
+          "go vet",
+          "golangci-lint"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/go/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
+        "enforcement": "Enforce via go vet and golangci-lint analyzers: Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
+      },
+      "rust": {
+        "tools": [
+          "rustc",
+          "clippy"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/rust/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
+        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
+      },
+      "java": {
+        "tools": [
+          "javac",
+          "error-prone"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/java/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
+        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
+      },
+      "lean": {
+        "tools": [
+          "lean4",
+          "lake"
+        ],
+        "applicability": "formal-contract",
+        "exampleRef": "examples/lean/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
+        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
       }
     }
   }
