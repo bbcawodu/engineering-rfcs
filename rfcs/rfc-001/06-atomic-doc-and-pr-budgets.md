@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-001-DOC-WORD-BUDGET`](../../examples/rfc-001-readability-and-gates.md#rfc-001-doc-word-budget) · [`RFC-001-PR-DIFF-BUDGET`](../../examples/rfc-001-readability-and-gates.md#rfc-001-pr-diff-budget) · [`RFC-001-CHANGESET-HUMAN-READABILITY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-changeset-human-readability) · [`RFC-001-LOSSLESS-MODULAR-DECOMPOSITION`](../../examples/rfc-001-readability-and-gates.md#rfc-001-lossless-modular-decomposition) · [`RFC-001-ATOMIC-TASK-EFFORT-CAP`](../../examples/rfc-001-readability-and-gates.md#rfc-001-atomic-task-effort-cap) · [`RFC-001-DIRECTORY-LANDING-README`](../../examples/rfc-001-readability-and-gates.md#rfc-001-directory-landing-readme) · [`RFC-001-LIVING-PACKAGE-DOCS-SYNC`](../../examples/rfc-001-readability-and-gates.md#rfc-001-living-package-docs-sync)
+
 ## Everyday Intuition & Measured Problem Statement
 
 **Everyday Analogy (Read Before the Thresholds):** Source code already has an atomic modularity ceiling (`<= 150` LOC soft / `<= 250` LOC hard in [Chapter 01 — Architecture & Layer Isolation](./01-architecture-and-isolation.md)) because a 1,500-line function overwhelms working memory. Documentation and pull requests obey the exact same human cognitive limit—reading a `6,700`-word monolith or reviewing a `+5,000`-line PR is like trying to proofread an entire book chapter in a single breath: reviewers glaze over, rubber-stamp subtle bugs, and stop forming accurate mental models.

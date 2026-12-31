@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES`](../../examples/rfc-004.md#rfc-004-explicit-instructions-and-merge-queues) · [`RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`](../../examples/rfc-004.md#rfc-004-progress-observability-and-pedagogy) · [`RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT`](../../examples/rfc-004.md#rfc-004-skills-tools-inventory-and-audit)
+
 ### 4.10 Explicit Executable Instructions, Ordered Handoffs & Safe Merge Queues (`SHOULD` — `RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES`)
 
 **Problem Statement:** Vague instructions such as *"merge the platform fixes first, then consumers"* or *"platform → shared → composer"* omit exact targets, prerequisites, and stop conditions. A human or agent picking up the handoff can execute the wrong merge order or proceed past an unresolved dependency.

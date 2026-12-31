@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-003-NO-WILDCARD-IAM`](../../examples/rfc-003.md#rfc-003-no-wildcard-iam)
+
 ## 1. Problems Solved (BLUF)
 
 > **Key Terms (Formal & Plain Language):**

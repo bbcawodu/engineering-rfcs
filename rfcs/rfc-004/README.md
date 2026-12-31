@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-004-NO-PLACEHOLDER-STUBS`](../../examples/rfc-004.md#rfc-004-no-placeholder-stubs) · [`RFC-004-PRIVACY-AND-NO-FABRICATION`](../../examples/rfc-004.md#rfc-004-privacy-and-no-fabrication) · [`RFC-004-AI-ACCOUNTABILITY-AND-VERIFICATION`](../../examples/rfc-004.md#rfc-004-ai-accountability-and-verification) · [`RFC-004-GOODHART-INVARIANT-AUDIT`](../../examples/rfc-004.md#rfc-004-goodhart-invariant-audit) · [`RFC-004-SHARED-DEPENDENCY-FANOUT`](../../examples/rfc-004.md#rfc-004-shared-dependency-fanout) · [`RFC-004-EXPLICIT-ZONE1-CONSENT`](../../examples/rfc-004.md#rfc-004-explicit-zone1-consent) · [`RFC-004-CONSUMER-REFERENCE-HYGIENE`](../../examples/rfc-004.md#rfc-004-consumer-reference-hygiene) · [`RFC-004-EXTERNAL-CLAIM-VALIDATION`](../../examples/rfc-004.md#rfc-004-external-claim-validation) · [`RFC-004-COMPOSITION-ROOT-DEFAULTS`](../../examples/rfc-004.md#rfc-004-composition-root-defaults) · [`RFC-004-CLEAN-ROOM-INVARIANT-VERIFICATION`](../../examples/rfc-004.md#rfc-004-clean-room-invariant-verification) · [`RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION`](../../examples/rfc-004.md#rfc-004-instrument-first-release-qualification) · [`RFC-004-PLAN-APPROVAL-GATE`](../../examples/rfc-004.md#rfc-004-plan-approval-gate)
+
 | Field | Value |
 | :--- | :--- |
 | **RFC ID** | `RFC-004` |

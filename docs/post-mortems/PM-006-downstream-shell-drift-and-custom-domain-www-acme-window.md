@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-004-API-FIRST-AND-OUTCOME-ONLY-WEB-GATES`](../../examples/rfc-004.md#rfc-004-api-first-and-outcome-only-web-gates)
+
 ## Metadata
 
 | Field | Value |

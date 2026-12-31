@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-001-SELECTOR-ONLY-STATE`](../../examples/rfc-001-arch-and-types.md#rfc-001-selector-only-state) · [`RFC-001-BACKWARDS-COMPAT-ADDITIVE`](../../examples/rfc-001-readability-and-gates.md#rfc-001-backwards-compat-additive) · [`RFC-001-SEMANTIC-READABILITY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-semantic-readability) · [`RFC-001-STRONGLY-TYPED-FIRST`](../../examples/rfc-001-arch-and-types.md#rfc-001-strongly-typed-first) · [`RFC-001-NO-SIBLING-REPO-PATHS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-no-sibling-repo-paths) · [`RFC-001-STRICT-TSCONFIG`](../../examples/rfc-001-arch-and-types.md#rfc-001-strict-tsconfig) · [`RFC-001-DOMAIN-TYPE-MODULES`](../../examples/rfc-001-readability-and-gates.md#rfc-001-domain-type-modules) · [`RFC-001-SPA-SRC-TOPOLOGY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-spa-src-topology) · [`RFC-001-SPA-LAYER-BOUNDARIES`](../../examples/rfc-001-readability-and-gates.md#rfc-001-spa-layer-boundaries) · [`RFC-001-GRANULAR-SUBPATH-IMPORTS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-granular-subpath-imports) · [`RFC-001-NO-UNNECESSARY-JS-FILES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-unnecessary-js-files) · [`RFC-001-NO-SYNONYM-ALIASES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-synonym-aliases)
+
 ## 7. Canonical File Topologies, Naming & Barrel Specification
 
 ### 7.1 Canonical Directory Topologies (`SHOULD`, Boundary Isolation `MUST`)

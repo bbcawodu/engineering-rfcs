@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-005-GUIDED-ACCESSIBILITY`](../../examples/rfc-005.md#rfc-005-guided-accessibility) · [`RFC-005-PR-VISUAL-EVIDENCE`](../../examples/rfc-005.md#rfc-005-pr-visual-evidence) · [`RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`](../../examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps) · [`RFC-005-LIVING-VISUAL-DOCS`](../../examples/rfc-005.md#rfc-005-living-visual-docs) · [`RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS`](../../examples/rfc-005.md#rfc-005-constructable-styles-and-patchable-elements)
+
 ## 2.5 Universal Cognitive Accessibility & Interactive Guided-Discovery Standard (`SHOULD` — Tier 2 Soft Heuristic)
 
 ### Problem Statement

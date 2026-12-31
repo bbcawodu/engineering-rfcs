@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-006-COLLAB-CLAIMS`](../../examples/rfc-006.md#rfc-006-collab-claims)
+
 ## Problem First
 
 - **G7:** no claim protocol for parallel agents sharing one working tree; no standard handoff format between agent↔agent, model↔model, agent↔human; decisions not logged durably; external collaborators have only `AGENTS.md`; no review etiquette beyond [`RFC-004 Section 4.1`](../rfc-004/README.md#41-lightweight-pr-ai-disclosure--human-verification-note-should).

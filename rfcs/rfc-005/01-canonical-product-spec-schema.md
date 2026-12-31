@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-005-PRODUCT-SPEC-CONTRACT`](../../examples/rfc-005.md#rfc-005-product-spec-contract)
+
 ## 1.1 Single Lightweight Artifact vs. Optional Prose View
 
 Maintaining parallel product documents (a JSON spec *plus* a hand-edited Markdown PRD *plus* Jira tickets) guarantees specification drift within 60 days. To eliminate dual-maintenance drag:

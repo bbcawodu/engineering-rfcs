@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-007-SESSION-OBSERVABILITY-LEDGER`](../../examples/rfc-007.md#rfc-007-session-observability-ledger) · [`RFC-007-AUTOMATED-ROLLBACK-AND-REVERT`](../../examples/rfc-007.md#rfc-007-automated-rollback-and-revert)
+
 ## 4. Structured Agent-Run Observability & Cost Ledger (`SHOULD`)
 
 ### Problem

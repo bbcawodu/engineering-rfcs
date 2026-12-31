@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-007-FOCUSED-CONTEXT-PROFILES`](../../examples/rfc-007.md#rfc-007-focused-context-profiles) · [`RFC-007-LEAST-PRIVILEGE-TOOL-FLOOR`](../../examples/rfc-007.md#rfc-007-least-privilege-tool-floor) · [`RFC-007-COMPACT-MCP-TOOL-FLOOR`](../../examples/rfc-007.md#rfc-007-compact-mcp-tool-floor)
+
 ## Problem Statement (BLUF)
 
 An empirical audit of our engineering RFCs (`RFC-001` through `RFC-006`) revealed an asymmetric agentic control plane:

@@ -7,3 +7,16 @@ Out-of-line companion catalog for `rules/rfc-manifest.json` (`examplesRef`). Kee
 - Grouped by RFC chapter (`rfc-001-arch-and-types.md`, `rfc-001-readability-and-gates.md`, `rfc-002.md`, `rfc-003.md`, `rfc-004.md`, `rfc-005.md`, `rfc-006.md`, `rfc-007.md`), `<= 15` files per directory, `<= 2500` words per file.
 - Every `#<rule-id>` section contains both `**Counter-Example (Bad):**` and `**Example (Good):**` blocks.
 - Verified mechanically by `node scripts/verify-examples-parity.ts --require-all` (`npm run verify:examples`).
+
+## Examples by RFC
+
+| Examples File | Governing RFC Hub | Focus |
+| :--- | :--- | :--- |
+| [`rfc-001-arch-and-types.md`](./rfc-001-arch-and-types.md) | [RFC-001](../rfcs/rfc-001/README.md) | Architecture, DI & Type Safety |
+| [`rfc-001-readability-and-gates.md`](./rfc-001-readability-and-gates.md) | [RFC-001](../rfcs/rfc-001/README.md) | Readability, Budgets & Gates |
+| [`rfc-002.md`](./rfc-002.md) | [RFC-002](../rfcs/rfc-002/README.md) | Cloud & Vendor Agnosticism |
+| [`rfc-003.md`](./rfc-003.md) | [RFC-003](../rfcs/rfc-003/README.md) | Security, IAM & Constrained Devices |
+| [`rfc-004.md`](./rfc-004.md) | [RFC-004](../rfcs/rfc-004/README.md) | Agentic Delivery & Governance |
+| [`rfc-005.md`](./rfc-005.md) | [RFC-005](../rfcs/rfc-005/README.md) | Product Specs & Surface Craft |
+| [`rfc-006.md`](./rfc-006.md) | [RFC-006](../rfcs/rfc-006/README.md) | Context Engineering & Model Switching |
+| [`rfc-007.md`](./rfc-007.md) | [RFC-007](../rfcs/rfc-007/README.md) | Observability, Rollback & Tool Floor |

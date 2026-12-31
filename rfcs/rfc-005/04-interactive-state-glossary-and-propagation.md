@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-005-ATOMIC-HYDRATION-AND-ROUTE-COMMIT`](../../examples/rfc-005.md#rfc-005-atomic-hydration-and-route-commit) · [`RFC-005-PROD-LAUNCH-UX-FLOOR`](../../examples/rfc-005.md#rfc-005-prod-launch-ux-floor) · [`RFC-005-BOUNDED-LIVE-STREAM-UI`](../../examples/rfc-005.md#rfc-005-bounded-live-stream-ui)
+
 ## Everyday Intuition & Recurring Failure Modes
 
 **Everyday Analogy (Read Before the Contracts):** Imagine sitting in a car whose cruise control is locked on—if the dashboard still lets you spin a manual throttle knob that secretly does nothing, you think the car is broken. Or imagine hovering over a bold vocabulary word in a textbook and seeing an empty tooltip box while a "Welcome Tour" banner sits directly on top of the navigation bar. Every one of these defects signals sloppy craft immediately, even when unit tests are 100% green.

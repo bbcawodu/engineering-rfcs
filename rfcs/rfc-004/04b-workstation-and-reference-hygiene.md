@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-004-WORKSTATION-TEARDOWN-HYGIENE`](../../examples/rfc-004.md#rfc-004-workstation-teardown-hygiene) · [`RFC-004-CLICKABLE-REFERENCE-HYGIENE`](../../examples/rfc-004.md#rfc-004-clickable-reference-hygiene)
+
 ### 4.8 Workstation & Dev-Workflow Startup/Teardown Hygiene (`SHOULD` — `RFC-004-WORKSTATION-TEARDOWN-HYGIENE`)
 
 **Problem Statement:** Machine and development-workflow startup degrades as AI agents become daily work: duplicate shell PATH/init blocks, long-lived ad-hoc agent daemons started without owned services, ephemeral `/tmp` teardown scripts, and contradictory runbooks accumulate. Root cause requires measurement, not assumption, and cleanup must not break user workflows or disable OS/security updates.

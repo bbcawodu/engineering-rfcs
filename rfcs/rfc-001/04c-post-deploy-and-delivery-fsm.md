@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-001-POST-DEPLOY-REGRESSION`](../../examples/rfc-001-readability-and-gates.md#rfc-001-post-deploy-regression) · [`RFC-001-DELIVERY-LIFECYCLE-FSM`](../../examples/rfc-001-readability-and-gates.md#rfc-001-delivery-lifecycle-fsm)
+
 ### 10.12 Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate (`MUST`)
 
 #### Problem Statement

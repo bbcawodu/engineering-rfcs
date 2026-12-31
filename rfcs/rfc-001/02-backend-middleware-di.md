@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-001-NO-CONTROLLER-ENV`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-controller-env) · [`RFC-001-TOTAL-COUPLED-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries) · [`RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-test-or-mock-in-prod-bundle)
+
 ## 6. Dependency Injection, Capability Contracts & Backend Architecture
 
 ### 6.1 Client Safe-Default + Spread-Override Capability Contract (`MUST`)

@@ -5,11 +5,11 @@ import { evaluateExamplesParity } from './examplesParity.ts';
 
 const ROOT = process.cwd();
 const MANIFEST_PATH = path.join(ROOT, 'rules', 'rfc-manifest.json');
+const ALLOWED_ROOTS = ['examples', 'rfcs', 'docs'].map((dir) => path.resolve(ROOT, dir));
 
-function readExampleFile(relPath: string): string | null {
+function readRepoDocFile(relPath: string): string | null {
   const resolved = path.resolve(ROOT, relPath);
-  const examplesRoot = path.resolve(ROOT, 'examples');
-  if (!resolved.startsWith(`${examplesRoot}/`)) {
+  if (!ALLOWED_ROOTS.some((rootDir) => resolved.startsWith(`${rootDir}${path.sep}`))) {
     return null;
   }
   if (!fs.existsSync(resolved)) {
@@ -29,7 +29,7 @@ function main(): void {
   const result = evaluateExamplesParity({
     manifest,
     requireAll,
-    readFile: readExampleFile,
+    readFile: readRepoDocFile,
   });
 
   if (!result.ok) {

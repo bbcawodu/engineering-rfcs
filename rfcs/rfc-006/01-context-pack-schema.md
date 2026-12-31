@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-006-CONTEXT-BUDGET`](../../examples/rfc-006.md#rfc-006-context-budget) · [`RFC-006-SINGLE-SOURCE-ADAPTERS`](../../examples/rfc-006.md#rfc-006-single-source-adapters)
+
 ## Problem First
 
 - **G1:** a `37,488`-byte rules file was truncated for another model, so `38.7%` of the rules (`14,490` bytes) never arrived and nothing reported an error.

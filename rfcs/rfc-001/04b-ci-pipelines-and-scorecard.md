@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-001-UI-CRAFT-POLISH`](../../examples/rfc-001-readability-and-gates.md#rfc-001-ui-craft-polish) · [`RFC-001-EXPLICIT-DATA-CONTRACTS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-explicit-data-contracts) · [`RFC-001-ECOSYSTEM-PROPAGATION-MATRIX`](../../examples/rfc-001-readability-and-gates.md#rfc-001-ecosystem-propagation-matrix)
+
 ## 10 (Continued). UI Craft, Onboarding, Data Contracts, Post-Deploy Gates & Delivery FSM
 
 ### 10.8 Cinema-Grade UI Craft, Adaptive Navigation & Visual Polish (`SHOULD` — Tier 2 Soft Heuristic)
