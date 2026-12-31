@@ -14,9 +14,9 @@
 
 ---
 
-**Rule Examples:** [`RFC-001-POST-DEPLOY-REGRESSION`](../../examples/rfc-001-readability-and-gates.md#rfc-001-post-deploy-regression) · [`RFC-001-DELIVERY-LIFECYCLE-FSM`](../../examples/rfc-001-readability-and-gates.md#rfc-001-delivery-lifecycle-fsm)
+### 10.12 Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate (`MUST` — `RFC-001-POST-DEPLOY-REGRESSION`)
 
-### 10.12 Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate (`MUST`)
+> **Examples & Counter-Examples:** [`RFC-001-POST-DEPLOY-REGRESSION`](../../examples/rfc-001-readability-and-gates.md#rfc-001-post-deploy-regression)
 
 #### Problem Statement
 Pre-merge Pull Request checks validate an isolated feature branch against a mocked or localhost build artifact—they **cannot** prove that the merged `main` commit landed cleanly on production infrastructure. Treating *"PR merged"* as *"verified live"* produces four recurring production failures:
@@ -34,7 +34,7 @@ Pre-merge Pull Request checks validate an isolated feature branch against a mock
 Merging a Pull Request **MUST NOT** be treated as *"verified live."* Every deployable SPA, interactive demo, or cross-repo mirror **MUST** execute an automated post-merge and post-deploy regression gate covering all five stages below:
 
 1. **Post-Merge `main` Merge-Gate Execution (`MUST`):** Every push/merge to `main` **MUST** re-run the full deterministic CI merge gate (strict typecheck, lint, unit/wire/CDK suites, coverage safety floors, and bundle-size budgets) on the exact resulting `main` commit so concurrent-PR drift or budget creep is caught immediately.
-2. **Push-Driven Cross-Repo Mirror Dispatch & All-Canonical-Origin `<origin>/version.json` SHA Parity (`MUST`, `PM-004`):** Whenever a source repository deploys through a secondary mirror or root-domain repository (e.g. `owner/portfolio` → `owner/owner.github.io`), relying solely on throttled `schedule: cron` polling is **PROHIBITED** as the primary sync path (`cron` is permitted only as a backup safety-net). The source `main` deploy workflow **MUST** push-dispatch (`repository_dispatch` via short-lived GitHub App token) the downstream mirror immediately after source validation, and an automated post-deploy job **MUST** poll `<canonical-origin>/version.json` across **every** public canonical origin (both subpath and root mirror where both exist) with concurrency-tolerant retry/backoff (e.g., `>= 240s` / `48 × 5s`) asserting that the reported source commit SHA matches the merged source repository `main` SHA.
+2. **Push-Driven Cross-Repo Mirror Dispatch & All-Canonical-Origin `<origin>/version.json` SHA Parity (`MUST`, `PM-004`):** Whenever a source repository deploys through a secondary mirror or root-domain repository (e.g. `owner/portfolio` → `owner/owner.github.io`), relying solely on throttled `schedule: cron` polling is **PROHIBITED** as the primary sync path (`cron` is permitted only as a backup safety-net). The source `main` deploy workflow **MUST** push-dispatch (`repository_dispatch` via short-lived GitHub App token) the downstream mirror immediately after source validation, and an automated post-deploy job **MUST** poll `<canonical-origin>/version.json` across **every** public canonical origin (both subpath and root mirror where both exist) with concurrency-tolerant retry/backoff (e.g., `>= 240s` / `48 × 5s`) asserting that the reported source commit SHA matches the merged source repository `main` SHA. User-facing SPAs **SHOULD** also surface a non-intrusive **User-Visible Build Provenance UI** (e.g. footer badge or diagnostics drawer reading live `version.json` SHA and timestamp) so humans and live smoke checks can confirm deployed build parity on-page.
 3. **Deep-Link HTML Fallback Verification (`MUST`):** The post-deploy workflow **MUST** fetch at least one representative non-root deep-link URL on the canonical public origin and assert a valid HTML SPA shell response (`Content-Type: text/html`, stamped `<meta name="app-base-path">` / root mount container present, and zero raw host `404` error pages).
 4. **Live Headless Chromium Smoke & Regression Against the Deployed Public URL (`MUST`):** Once SHA parity passes, CI **MUST** execute an automated headless Chromium smoke and regression suite directly against the canonical public origin asserting:
    * **`0` browser `console.error` messages** and **`0` uncaught `pageerror` exceptions**,
@@ -46,19 +46,21 @@ Merging a Pull Request **MUST NOT** be treated as *"verified live."* Every deplo
 
 ```mermaid
 flowchart LR
-    PR["PR Checks Green\n(Local dist/ E2E)"] --> MERGE["Merge to main"]
-    MERGE --> MAINCI["1. Post-Merge main CI\n(Typecheck + Coverage + Budgets)"]
-    MAINCI --> DEPLOY["Deploy / Mirror Sync\nto Canonical Origin"]
-    DEPLOY --> SHA["2. Poll origin/version.json\n(Retry until Source SHA Matches)"]
-    SHA --> DEEP["3. Deep-Link HTML Fallback\n(Nested Route -> Stamped Shell)"]
-    DEEP --> CHROME["4. Live Chromium Regression\n(0 Errors/404s, Hydrated DOM,\n0px Overflow, Interactive Probes)"]
-    CHROME --> ALLRUNS["5. All-Run Audit on Exact SHA\n(Every workflow, incl. non-required)"]
+    PR["PR Checks Green (Local dist/ E2E)"] --> MERGE["Merge to main"]
+    MERGE --> MAINCI["1. Post-Merge main CI (Typecheck + Coverage + Budgets)"]
+    MAINCI --> DEPLOY["Deploy / Mirror Sync to Canonical Origin"]
+    DEPLOY --> SHA["2. Poll origin/version.json (Retry until Source SHA Matches)"]
+    SHA --> DEEP["3. Deep-Link HTML Fallback (Nested Route -> Stamped Shell)"]
+    DEEP --> CHROME["4. Live Chromium Regression (0 Errors/404s, Hydrated DOM, 0px Overflow, Interactive Probes)"]
+    CHROME --> ALLRUNS["5. All-Run Audit on Exact SHA (Every workflow, incl. non-required)"]
     ALLRUNS --> LIVE["Verified Live"]
 ```
 
 ---
 
-#### 10.12.5 Deterministic 5-State Ticket Delivery Lifecycle FSM (`MUST`)
+#### 10.12.5 Deterministic 5-State Ticket Delivery Lifecycle FSM (`MUST` — `RFC-001-DELIVERY-LIFECYCLE-FSM`)
+
+> **Examples & Counter-Examples:** [`RFC-001-DELIVERY-LIFECYCLE-FSM`](../../examples/rfc-001-readability-and-gates.md#rfc-001-delivery-lifecycle-fsm)
 
 ##### Plain-Language Problem (For Engineers, Product Designers & QA)
 Native `Closes #N` closes an issue the instant a Pull Request merges to `main`. In real multi-repo teams, that creates a credibility gap: a ticket flips to *"Closed / Done"* even while post-merge `main` CI is red, an npm package publish failed, a CDN wrapper mirror is still serving yesterday's build, or the live production URL has a layout/console regression. Meanwhile, asking humans to manually drag Kanban cards drifts within days.

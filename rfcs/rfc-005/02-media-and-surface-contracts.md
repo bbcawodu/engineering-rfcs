@@ -14,12 +14,12 @@
 
 ---
 
-**Rule Examples:** [`RFC-005-PLAYER-CONTROLS-INTEGRATED`](../../examples/rfc-005.md#rfc-005-player-controls-integrated) · [`RFC-005-SUBTITLE-DIAGNOSTICS`](../../examples/rfc-005.md#rfc-005-subtitle-diagnostics) · [`RFC-005-DISPLAY-MATRIX`](../../examples/rfc-005.md#rfc-005-display-matrix) · [`RFC-005-BOX-CONTAINMENT`](../../examples/rfc-005.md#rfc-005-box-containment) · [`RFC-005-NO-INLINE-STYLES`](../../examples/rfc-005.md#rfc-005-no-inline-styles) · [`RFC-005-THEME-TOKENS`](../../examples/rfc-005.md#rfc-005-theme-tokens)
-
 > [!NOTE]
 > **Opt-In Modularity:** Copy only the contracts matching surfaces your app ships; non-UI libraries copy **none**.
 
-## 2.1 Cinema Video Player Reference Contract
+## 2.1 Cinema Video Player Reference Contract (`RFC-005-PLAYER-CONTROLS-INTEGRATED`)
+
+> **Examples & Counter-Examples:** [`RFC-005-PLAYER-CONTROLS-INTEGRATED`](../../examples/rfc-005.md#rfc-005-player-controls-integrated)
 
 Streaming video players are uniquely prone to silent visual, fullscreen, input, and subtitle regressions because CSS stacking contexts, Shadow DOM boundaries, native fullscreen APIs, and `TextTrack` lifecycles interact in ways unit tests rarely exercise.
 
@@ -83,7 +83,9 @@ Whenever a flagship demo or companion site is featured in a public portfolio ([R
 
 ---
 
-## 2.4 Deterministic Container-Aware Display Matrix & Element-Level Box-Containment Floor (`MUST` for User-Facing Frontends)
+## 2.4 Deterministic Container-Aware Display Matrix & Element-Level Box-Containment Floor (`MUST` for User-Facing Frontends — `RFC-005-NO-INLINE-STYLES` / `RFC-005-THEME-TOKENS`)
+
+> **Examples & Counter-Examples:** [`RFC-005-NO-INLINE-STYLES`](../../examples/rfc-005.md#rfc-005-no-inline-styles) · [`RFC-005-THEME-TOKENS`](../../examples/rfc-005.md#rfc-005-theme-tokens)
 
 ### Problem Statement
 
@@ -105,6 +107,8 @@ Passing a single page-level viewport check (`document.documentElement.scrollWidt
 - **Zero-FOUC First Paint (`FOUC` — Flash of Unstyled Content):** Rendering the initial painted frame already styled in the app's target theme background, typography, and layout shell—using render-blocking inline critical theme CSS in `<head>` plus head-mounted stylesheets—so zero white or unstyled Times New Roman frames ever flash even before JavaScript boots.
 
 ### Normative Deterministic Display Matrix (`MUST` — `RFC-005-DISPLAY-MATRIX`)
+
+> **Examples & Counter-Examples:** [`RFC-005-DISPLAY-MATRIX`](../../examples/rfc-005.md#rfc-005-display-matrix)
 
 Every user-facing web, mobile, and Smart TV/console frontend **MUST** resolve its layout deterministically from **both** `DeviceContext` (populated strictly inside `platform/` per [RFC-001 Section 4.1](../rfc-001/01-architecture-and-isolation.md)) **and** live `ContainerDimensions` measured via `ResizeObserver` + CSS Container Queries (`@container`)—never via one-shot boot-only checks or brittle raw `window.innerWidth` checks alone—while exposing a toggleable `displayMatrix.strictBinding` feature flag with discrete mode and continuous `0 → 1` dogfooding scale overrides:
 
@@ -136,6 +140,8 @@ Six behavioral invariants govern the Display Matrix (**`SPEC-VIS-LAY-001`**):
 
 ### Normative Element-Level Box-Containment Floor (`MUST` — `RFC-005-BOX-CONTAINMENT`)
 
+> **Examples & Counter-Examples:** [`RFC-005-BOX-CONTAINMENT`](../../examples/rfc-005.md#rfc-005-box-containment)
+
 Viewport-level `document.documentElement.scrollWidth <= window.innerWidth` is **not** sufficient to prove visual integrity. Automated headless E2E suites and post-deploy live-origin regression checks (aligned with [RFC-001 Section 10.12](../rfc-001/04b-ci-pipelines-and-scorecard.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must)) **MUST** enforce the **Element-Level Box-Containment Floor (`SPEC-VIS-BOX-001`)** across **mobile (`390px`)**, **tablet (`768px`)**, and **desktop (`1280px` / `1440px`)** breakpoints:
 
 1. **`0` SVG `<text>` Overflows or Margin Kissing (`MUST`):** Every visible SVG `<text>` label enclosed inside a `<rect>` node **MUST** sit strictly inside its enclosing `<rect>` with at least **`4px` of inner padding** on all sides (`textRect.left >= boxRect.left + 4`, `textRect.right <= boxRect.right - 4`, `textRect.top >= boxRect.top + 4`, `textRect.bottom <= boxRect.bottom - 4`).
@@ -145,18 +151,18 @@ Viewport-level `document.documentElement.scrollWidth <= window.innerWidth` is **
 
 ```mermaid
 flowchart LR
-    DEV["DeviceContext\n(clientClass, inputMode,\nreducedMotion, lowMemory)"] --> MATRIX["Deterministic Display Matrix\nPure Layout Resolver"]
-    DIM["Live ContainerDimensions\n(ResizeObserver + @container\nwidth & height)"] --> MATRIX
-    FLAG["Feature Flag strictBinding\ntrue (default): live container\nfalse: mode or 0->1 scale"] --> MATRIX
-    MATRIX --> TV["tv-10ft / tv-compact\n(collapsed-rail, >=48px targets)"]
-    MATRIX --> MOB["mobile-compact (<640px)\n(bottom-bar, 1-col, stacked)"]
-    MATRIX --> DESK["tablet-split / desktop-standard / desktop-wide\n(top-bar, multi-col, horizontal)"]
-    MATRIX --> HGT["Height Clamp (<520px)\n(heroDensity: compact)"]
-    TV --> GATE["Element-Level Containment Gate\n(390/768/1280/1440px + 0->1 sweep)"]
+    DEV["DeviceContext (clientClass, inputMode, reducedMotion, lowMemory)"] --> MATRIX["Deterministic Display Matrix Pure Layout Resolver"]
+    DIM["Live ContainerDimensions (ResizeObserver + @container width & height)"] --> MATRIX
+    FLAG["Feature Flag strictBinding: true = live container, false = mode or 0..1 scale"] --> MATRIX
+    MATRIX --> TV["tv-10ft / tv-compact (collapsed-rail, >=48px targets)"]
+    MATRIX --> MOB["mobile-compact (<640px, bottom-bar, 1-col, stacked)"]
+    MATRIX --> DESK["tablet-split / desktop-standard / desktop-wide (top-bar, multi-col)"]
+    MATRIX --> HGT["Height Clamp (<520px, heroDensity: compact)"]
+    TV --> GATE["Element-Level Containment Gate (390/768/1280/1440px + 0..1 sweep)"]
     MOB --> GATE
     DESK --> GATE
     HGT --> GATE
-    GATE --> FLOOR["0 SVG Text Overflows (<4px pad)\n0 HTML Box Escapes (>+1px)\n0 Cards Stuck at opacity: 0\nZero-FOUC First Paint (JS-Blocked Check)"]
+    GATE --> FLOOR["0 SVG Text Overflows (<4px pad), 0 HTML Box Escapes (>+1px), 0 Stuck Cards, Zero-FOUC"]
 ```
 
 ### Quantitative & Qualitative Before-vs-After Impact Analysis

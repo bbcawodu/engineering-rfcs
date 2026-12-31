@@ -14,9 +14,9 @@
 
 ---
 
-**Rule Examples:** [`RFC-004-WORKSTATION-TEARDOWN-HYGIENE`](../../examples/rfc-004.md#rfc-004-workstation-teardown-hygiene) · [`RFC-004-CLICKABLE-REFERENCE-HYGIENE`](../../examples/rfc-004.md#rfc-004-clickable-reference-hygiene)
-
 ### 4.8 Workstation & Dev-Workflow Startup/Teardown Hygiene (`SHOULD` — `RFC-004-WORKSTATION-TEARDOWN-HYGIENE`)
+
+> **Examples & Counter-Examples:** [`RFC-004-WORKSTATION-TEARDOWN-HYGIENE`](../../examples/rfc-004.md#rfc-004-workstation-teardown-hygiene)
 
 **Problem Statement:** Machine and development-workflow startup degrades as AI agents become daily work: duplicate shell PATH/init blocks, long-lived ad-hoc agent daemons started without owned services, ephemeral `/tmp` teardown scripts, and contradictory runbooks accumulate. Root cause requires measurement, not assumption, and cleanup must not break user workflows or disable OS/security updates.
 
@@ -29,6 +29,8 @@
 - **Applicability & Exemptions:** Applies to personal workstations and agent-run development tooling; stateless CI containers, ephemeral build runners, and repos with no local agent/desktop workflow are exempt.
 
 ### 4.9 Clickable Reference Hygiene (`MUST` — `RFC-004-CLICKABLE-REFERENCE-HYGIENE`)
+
+> **Examples & Counter-Examples:** [`RFC-004-CLICKABLE-REFERENCE-HYGIENE`](../../examples/rfc-004.md#rfc-004-clickable-reference-hygiene)
 
 **Problem Statement:** Responses, handoffs, PR bodies, and runbooks that contain bare issue numbers (`#N`), raw backticked URLs, unlinked file paths, or ambiguous `§` shorthand force humans and agents to search or guess targets—causing wrong-ticket and wrong-file actions.
 

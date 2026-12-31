@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-001-SELECTOR-ONLY-STATE`](../../examples/rfc-001-arch-and-types.md#rfc-001-selector-only-state) · [`RFC-001-BACKWARDS-COMPAT-ADDITIVE`](../../examples/rfc-001-readability-and-gates.md#rfc-001-backwards-compat-additive) · [`RFC-001-SEMANTIC-READABILITY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-semantic-readability) · [`RFC-001-STRONGLY-TYPED-FIRST`](../../examples/rfc-001-arch-and-types.md#rfc-001-strongly-typed-first) · [`RFC-001-NO-SIBLING-REPO-PATHS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-no-sibling-repo-paths) · [`RFC-001-STRICT-TSCONFIG`](../../examples/rfc-001-arch-and-types.md#rfc-001-strict-tsconfig) · [`RFC-001-DOMAIN-TYPE-MODULES`](../../examples/rfc-001-readability-and-gates.md#rfc-001-domain-type-modules) · [`RFC-001-SPA-SRC-TOPOLOGY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-spa-src-topology) · [`RFC-001-SPA-LAYER-BOUNDARIES`](../../examples/rfc-001-readability-and-gates.md#rfc-001-spa-layer-boundaries) · [`RFC-001-GRANULAR-SUBPATH-IMPORTS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-granular-subpath-imports) · [`RFC-001-NO-UNNECESSARY-JS-FILES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-unnecessary-js-files) · [`RFC-001-NO-SYNONYM-ALIASES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-synonym-aliases)
-
 ## 7. Canonical File Topologies, Naming & Barrel Specification
 
 ### 7.1 Canonical Directory Topologies (`SHOULD`, Boundary Isolation `MUST`)
@@ -28,6 +26,8 @@ Full domain slices and backend services **SHOULD** follow the canonical director
 * **Import Depth & Subpath Boundary (`SHOULD` — `RFC-001-SUBPATH-ABSOLUTE-IMPORTS`, `MUST` — `RFC-001-GRANULAR-SUBPATH-IMPORTS`):** Allow `./` and single-level `../` (`maxRelativeDepth: 1`), flag `../../` or deeper traversals, standardize cross-layer imports on Node `package.json` `"imports"` (`#<layer>/...`) and narrowest `@scope/pkg/<subpath>` exports, forbid compiler-only `tsconfig.json` `paths`/`baseUrl`, and uphold `dist-legacy/` browser/npm compatibility per [Section 7.6](#76-module-import-specifier-policy-must--should).
 
 #### Feature / Domain-Level Type Modules (`types.ts` / `types/`) (`SHOULD`, Leaf Purity & Mutual Exclusion `MUST` — `RFC-001-DOMAIN-TYPE-MODULES`)
+
+> **Examples & Counter-Examples:** [`RFC-001-DOMAIN-TYPE-MODULES`](../../examples/rfc-001-readability-and-gates.md#rfc-001-domain-type-modules)
 * **Conditional Promotion Ladder (`SHOULD`):** Organize TypeScript domain interfaces and discriminated unions at any feature, slice, or layer folder level using three graduated tiers instead of ad-hoc `*Types.ts` filenames (e.g., `fooTypes.ts`):
   1. **Inline (`0` shared exported types):** Pure styling, static presets, or a single private file-local helper type stay inline — never create empty boilerplate `types.ts` files.
   2. **Single `<folder>/types.ts` (`<= 150 LOC`):** When a folder defines shared or exported domain contracts (e.g., consumed by `>= 2` sibling modules or part of its public barrel contract), declare them in `<folder>/types.ts` and re-export them from `<folder>/index.ts` (`export type { ... } from './types.ts';`).
@@ -90,6 +90,8 @@ Full domain slices and backend services **SHOULD** follow the canonical director
 ```
 
 #### 7.1.1 Browser SPA Application `src/` Topology (`RFC-001-SPA-SRC-TOPOLOGY` / `RFC-001-SPA-LAYER-BOUNDARIES`)
+
+> **Examples & Counter-Examples:** [`RFC-001-SPA-SRC-TOPOLOGY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-spa-src-topology) · [`RFC-001-SPA-LAYER-BOUNDARIES`](../../examples/rfc-001-readability-and-gates.md#rfc-001-spa-layer-boundaries)
 
 **Problem & Intuition:** Browser SPAs that grow organically accumulate competing homes for the same responsibilities—bootstrap and shell code at the root, binders split between `views/` and `controllers/`, renderers in both `components/` and `views/`, and ad-hoc domain folders. A contributor has to guess where new code belongs, one feature change sprawls across global layers, and cycles or accidental cross-feature coupling creep in. This topology keeps the number of top-level choices small enough to answer four placement questions in order: boot/shell → `app/`; screen/URL → `routes/`; domain behavior → `features/<domain>/`; shared UI or kernel → `components/` or `shared/`. Every layer is optional until needed—never create empty boilerplate folders, and small single-screen apps use only `app/`, one `routes/` screen, the one or two real `features/`, and `shared/`.
 
@@ -195,12 +197,16 @@ Architectural boundary symbols (`select*`, `is*`/`getIs*`, `mock*`, `create*` fa
 | **Test fixtures & SUT** | `mock<DomainType>` / `sut` | `mockDeviceContext`, `mockPlayerContent`, `let sut;` |
 | **Constant / preset / code list** | `UPPER_SNAKE_CASE` | `DEFAULT_VIDEO_CAPABILITY_PROFILE`, `DEVICE_CONTEXT_GETTERS`, `CORRUPT_TOKEN_CODES`, `ROUTE_CATEGORIES` |
 
-### 7.3 Atomic Selector Boundary (`MUST`)
+### 7.3 Atomic Selector Boundary (`MUST` — `RFC-001-SELECTOR-ONLY-STATE`)
+
+> **Examples & Counter-Examples:** [`RFC-001-SELECTOR-ONLY-STATE`](../../examples/rfc-001-arch-and-types.md#rfc-001-selector-only-state)
 * Consumers **MUST NOT** traverse nested state trees (`state.deviceInfo.deviceContext.isTTSEnabled`).
 * Every slice **MUST** expose atomic named selectors (`selectIsTTSEnabled`, `selectVideoCapabilityProfile`, `selectIsFetchDeviceInfoDone`) composed cleanly from root slice selectors.
 * Derived readiness predicates (`status !== Status.IDLE && status !== Status.LOADING`) **MUST** live in `selectors/` (or `getters/`), never duplicated in views.
 
-### 7.4 Backwards Compatibility, Additive Evolution & Deprecation Discipline (`SHOULD`)
+### 7.4 Backwards Compatibility, Additive Evolution & Deprecation Discipline (`SHOULD` — `RFC-001-BACKWARDS-COMPAT-ADDITIVE`)
+
+> **Examples & Counter-Examples:** [`RFC-001-BACKWARDS-COMPAT-ADDITIVE`](../../examples/rfc-001-readability-and-gates.md#rfc-001-backwards-compat-additive)
 
 **Problem & Intuition:** Silent breaking changes across shared packages, design tokens, CLI flags, URL query parameters, or wire envelopes cascade across downstream apps and bookmarks—turning a 10-minute library tweak into hours of multi-repo fire-fighting.
 
@@ -216,7 +222,9 @@ Across **public APIs, npm package exports, CLI flags, CSS custom properties (`va
 
 > **Where *Not* to Over-Shim:** Private internal module helpers (non-exported), unreleased feature branches, and `< 2 week` throwaway prototypes do **not** require deprecation shims—delete dead internal code cleanly rather than accumulating unnecessary compatibility layers.
 
-### 7.5 Semantic Readability, Statement Ordering & Object Contract Documentation (`MUST` / `SHOULD`)
+### 7.5 Semantic Readability, Statement Ordering & Object Contract Documentation (`MUST` / `SHOULD` — `RFC-001-SEMANTIC-READABILITY`)
+
+> **Examples & Counter-Examples:** [`RFC-001-SEMANTIC-READABILITY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-semantic-readability)
 
 Mechanical formatters preserve token hygiene, not cognitive flow. To prevent both dense "walls of code" and subjective PR style bikeshedding, this specification separates **bot-enforced objective floors (`MUST`)** from **collaborative readability guidance (`SHOULD`)**:
 
@@ -330,6 +338,8 @@ Choosing between relative, subpath, and package imports depends on the **module 
 
 #### Granular Subpath & Zero-Bloat Import Rules (`MUST` on New/Modified Files — `RFC-001-GRANULAR-SUBPATH-IMPORTS`)
 
+> **Examples & Counter-Examples:** [`RFC-001-GRANULAR-SUBPATH-IMPORTS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-granular-subpath-imports)
+
 Automated AST lint (`RFC-001-GRANULAR-SUBPATH-IMPORTS`, configurable `mode: 'error'`, `scope: 'new-files' | 'all'`) enforces four rules together:
 
 1. **Cross-Package Narrowest Subpath (`prefer-subpath-import`, `MUST`):** When an imported package declares granular subpaths in `package.json` `"exports"` (e.g., `@openwebclient/primitives/env`, `@openwebclient/ui-kit/lazy-registry`, `@build-once-spa/governance/config`), consumers **MUST** import from the narrowest subpath defining the symbol rather than the package root `.` barrel.
@@ -348,7 +358,9 @@ Automated AST lint (`RFC-001-GRANULAR-SUBPATH-IMPORTS`, configurable `mode: 'err
 * Cross-repo npm dependencies in `package.json` **SHOULD** be declared as **registry semver ranges** (`"^x.y.z"`) ingested via `npm install` against an injectable registry (local Verdaccio for fast incremental development; GitHub Packages, AWS CodeArtifact, Artifactory, or npmjs for CI/production) rather than relative `file:../` symlinks.
 * **Why This Balances Speed & Enterprise Readiness:** Local Verdaccio publishing preserves fast incremental iteration without sacrificing real tarball verification (`"files"` whitelists, `"exports"` maps, compiled `dist/` emit, lockfile integrity hashes, and production parity). Relative `file:` references **MAY** be used only inside single-repo workspace examples or temporary local spikes, never as the resting state of independent consumer repos.
 
-### 7.7 Language-Agnostic Strongly-Typed-First Code, Scripts & Automation (`SHOULD` — Tier 2 Soft Heuristic)
+### 7.7 Language-Agnostic Strongly-Typed-First Code, Scripts & Automation (`SHOULD` — Tier 2 Soft Heuristic · `RFC-001-STRONGLY-TYPED-FIRST` / `RFC-001-STRICT-TSCONFIG` / `RFC-001-NO-UNNECESSARY-JS-FILES`)
+
+> **Examples & Counter-Examples:** [`RFC-001-STRONGLY-TYPED-FIRST`](../../examples/rfc-001-arch-and-types.md#rfc-001-strongly-typed-first) · [`RFC-001-STRICT-TSCONFIG`](../../examples/rfc-001-arch-and-types.md#rfc-001-strict-tsconfig) · [`RFC-001-NO-UNNECESSARY-JS-FILES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-unnecessary-js-files)
 
 #### Problem Statement
 Authoring application modules, CLI utilities, CI verification helpers, IaC, or release automation in untyped dynamic scripts (`.js`/`.mjs`/`.cjs`, unannotated Python, or complex multi-branch Bash/zsh) bypasses static contract verification—allowing CLI flag typos, schema drift, `undefined`/`None` dereferences, and malformed JSON/API payloads to fail only when CI or production runs, even when modern toolchains support zero- or low-friction strict typing out of the box.
@@ -363,7 +375,9 @@ Across **all** language ecosystems, **strongly prefer statically/strongly typed 
 | **Shell / Ops Automation** | Replace untyped Bash/zsh with typed TypeScript, Python (strictly annotated), Go, or Rust CLIs as soon as logic exceeds simple command chaining (`> ~30` lines, or any JSON parsing, branching, retries, or network API calls). | Thin `<= 30`-line wrapper scripts purely chaining CLI invocations or setting environment/PATH plumbing. |
 | **General Cross-Stack Rule** | Whenever a strongly typed option is practical with zero/minimal friction, default to it so contract bugs fail at compile/typecheck time rather than in CI or production. | Legacy runtimes unable to support strict typing (e.g., Node `< 22.18` without a build step) or disposable `< 2 week` spikes. |
 
-### 7.8 No Hardcoded Sibling-Repository Paths & Package-Resolved CLIs (`MUST`)
+### 7.8 No Hardcoded Sibling-Repository Paths & Package-Resolved CLIs (`MUST` — `RFC-001-NO-SIBLING-REPO-PATHS`)
+
+> **Examples & Counter-Examples:** [`RFC-001-NO-SIBLING-REPO-PATHS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-no-sibling-repo-paths)
 
 #### Problem Statement
 CI runners, clean checkouts, and external contributors clone one repository at a time rather than a developer's local parent workspace folder. Authored scripts, config files, and GitHub/GitLab workflow definitions that invoke executables or import assets through hardcoded relative sibling traversal (`../sibling-platform-repo/packages/cli/bin/cli.mjs`) or workstation-specific absolute paths (`/Users/<user>/.../sibling-repo`) pass locally by accident and fail immediately in CI or on any other machine while bypassing published package contracts.
@@ -395,6 +409,8 @@ Route, loader, handler, and component registries typed as `Partial<Record<UnionI
 * **Exemptions:** Open-ended user/API dictionaries (`Record<string, JsonValue>`) in `serializers/`, `parsers/`, and `tests/`.
 
 ### 7.11 No Pure Identity Synonym Aliases or 1:1 Pass-Through Wrappers (`SHOULD` — `RFC-001-NO-SYNONYM-ALIASES`)
+
+> **Examples & Counter-Examples:** [`RFC-001-NO-SYNONYM-ALIASES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-synonym-aliases)
 
 * **Ban Identity Synonyms (`SHOULD`):** App and downstream layers **SHOULD NOT** re-export pure identity type synonyms (`export type AppFoo = SharedFoo;`) or 1:1 pass-through wrapper functions that forward identical parameters unchanged (`no-synonym-aliases`).
 * **Exemptions:** Type aliases that specialize generics (`AppRouteMatch<WorkbenchRouteDefinition>`), wrappers that bind defaults or adapt types, and `@deprecated` SemVer migration aliases with a removal target.

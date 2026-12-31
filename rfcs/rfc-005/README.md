@@ -92,11 +92,11 @@ To guarantee `RFC-005` stays a **force multiplier** rather than bureaucratic ove
 
 ```mermaid
 flowchart LR
-    SPEC["Opt-In Thin Contract\nspec/product-spec.json\n(5-15 SPEC-* Invariants)"] --> BIND["Fast Binding Check (<50ms)\nValid JSON + Every blocking SPEC-*\nReferenced by Real E2E Test"]
-    SPEC --> AGENT["Human Author + AI Agent\n(Reads Contract Before Editing;\nRFC-004 Never Silently Weakens)"]
-    BIND --> E2E["Existing Headless Browser E2E\n(Chromium 3-Viewport + Fullscreen\n+ Keyboard/LRUD + Diagnostics)"]
-    E2E --> GATE["Deterministic PR Merge Gate\n(Fails Only on Real Behavioral\nRegression - Never Pixel Noise)"]
-    STYLE["Visual Polish & Redesigns\n(Colors, Typography, Motion)"] -.->|"100% Unblocked"| GATE
+    SPEC["Opt-In Thin Contract: spec/product-spec.json (5-15 SPEC-* Invariants)"] --> BIND["Fast Binding Check (<50ms): Valid JSON + Every blocking SPEC-* in E2E"]
+    SPEC --> AGENT["Human Author + AI Agent (Reads Contract; RFC-004 Never Silently Weakens)"]
+    BIND --> E2E["Headless Browser E2E (Chromium 3-Viewport + Fullscreen + Keyboard/LRUD + Diagnostics)"]
+    E2E --> GATE["Deterministic PR Merge Gate (Fails Only on Real Behavioral Regression)"]
+    STYLE["Visual Polish & Redesigns (Colors, Typography, Motion)"] -.->|"100% Unblocked"| GATE
 ```
 
 ---

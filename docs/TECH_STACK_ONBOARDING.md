@@ -45,12 +45,12 @@ New contributors and returning engineers lose days when setup knowledge fragment
 
 ```mermaid
 flowchart TD
-    RFC["bbcawodu/engineering-rfcs\nNormative Specs + rules/rfc-manifest.json"] --> L0["Layer 0: build-once-spa/Build-Once-SPA-Platform\n@build-once-spa/* (governance, vite, cdk, deploy-cli, npm-publisher)"]
-    L0 --> L1["Layer 1: openwebclient/openwebclient\n@openwebclient/* + shared-browser-client-components"]
-    L1 --> L2A["Layer 2: openwebclient/best-media-software-system-ever\nWeb, Mobile, Tizen .wgt, webOS .ipk Composer"]
-    L0 --> L2B["Layer 2: openwebclient/openclient-security-plane\nAWS CDK Zero-Trust IAM, KMS, DynamoDB, Edge"]
-    L0 --> L2C["Layer 2: bbcawodu/portfolio\nPersonal Portfolio + Canonical Mirror Sync"]
-    GAPP["Single Multi-Org GitHub App\nRS256 JWT -> 1-hr Per-Owner Tokens"] -.-> L0
+    RFC["bbcawodu/engineering-rfcs: Normative Specs + rules/rfc-manifest.json"] --> L0["Layer 0: build-once-spa/Build-Once-SPA-Platform (@build-once-spa/*)"]
+    L0 --> L1["Layer 1: openwebclient/openwebclient (@openwebclient/* + shared components)"]
+    L1 --> L2A["Layer 2: openwebclient/best-media-software-system-ever (Web, Mobile, TV Composer)"]
+    L0 --> L2B["Layer 2: openwebclient/openclient-security-plane (AWS CDK IAM, KMS, DynamoDB, Edge)"]
+    L0 --> L2C["Layer 2: bbcawodu/portfolio (Personal Portfolio + Canonical Mirror Sync)"]
+    GAPP["Single Multi-Org GitHub App: RS256 JWT -> 1-hr Per-Owner Tokens"] -.-> L0
     GAPP -.-> L1
     GAPP -.-> L2A
     GAPP -.-> L2B

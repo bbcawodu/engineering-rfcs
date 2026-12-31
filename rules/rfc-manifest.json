@@ -845,7 +845,7 @@
       "rfc": "RFC-004",
       "section": "§3.1 / §3.5",
       "title": "Use API/CLI/declarative imports before manual web consoles, outcome-only human web gates, async ACME guards, and apex + www real-browser verification",
-      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/main/docs/post-mortems/PM-006-downstream-shell-drift-and-custom-domain-www-acme-window.md",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-004/README.md#35-zero-fabrication-must--rfc-004-api-first-and-outcome-only-web-gates",
       "tier": "MUST",
       "weight": 10,
       "appliesTo": [

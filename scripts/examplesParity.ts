@@ -21,6 +21,8 @@ const DOC_URL_RE =
   /^https:\/\/github\.com\/bbcawodu\/engineering-rfcs\/blob\/[^/]+\/((?:rfcs|docs)\/[^#\s]+\.md)(?:#[^\s]*)?$/i;
 const COUNTER_EXAMPLE_RE = /\*\*Counter-Example\s*\(Bad\):?\*\*/i;
 const GOOD_EXAMPLE_RE = /\*\*Example\s*\(Good\):?\*\*/i;
+const BUNDLED_RULE_EXAMPLES_RE = /^\*\*Rule Examples:\*\*/m;
+const INLINE_LINK_WINDOW_LINES = 8;
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -172,6 +174,30 @@ export function evaluateExamplesParity(input: ExamplesParityInput): ExamplesPari
     const expectedForwardPath = path.posix.relative(path.posix.dirname(owningDocPath), relPath);
     const expectedForwardRef = `${expectedForwardPath}#${anchor}`;
     const forwardRe = new RegExp(`\\]\\(${escapeRegExp(expectedForwardRef)}\\)`, 'i');
+
+    if (BUNDLED_RULE_EXAMPLES_RE.test(owningDocContent)) {
+      errors.push(
+        `${id}: owning doc "${owningDocPath}" contains a bundled "**Rule Examples:**" strip; move each example link inline within ${INLINE_LINK_WINDOW_LINES} lines of its rule heading.`,
+      );
+    }
+
+    const owningLines = owningDocContent.split('\n');
+    const ruleHeadingRe = new RegExp(`^#{1,6}\\s+.*\\b${escapeRegExp(id)}\\b`);
+    const headingLineIdx = owningLines.findIndex((line) => ruleHeadingRe.test(line));
+    if (headingLineIdx < 0) {
+      errors.push(
+        `${id}: owning doc "${owningDocPath}" is missing rule ID "${id}" inside a Markdown heading.`,
+      );
+    } else {
+      const windowEnd = Math.min(owningLines.length, headingLineIdx + 1 + INLINE_LINK_WINDOW_LINES);
+      const inlineWindow = owningLines.slice(headingLineIdx + 1, windowEnd).join('\n');
+      if (!forwardRe.test(inlineWindow)) {
+        errors.push(
+          `${id}: owning doc "${owningDocPath}" must include inline forward link to "${expectedForwardRef}" within ${INLINE_LINK_WINDOW_LINES} lines of its rule heading.`,
+        );
+      }
+    }
+
     if (!forwardRe.test(owningDocContent)) {
       errors.push(
         `${id}: owning doc "${owningDocPath}" is missing forward link to "${expectedForwardRef}".`,

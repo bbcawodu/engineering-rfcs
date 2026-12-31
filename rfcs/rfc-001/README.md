@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-001-HIGH-SIGNAL-DOCS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-high-signal-docs)
-
 | Field | Value |
 | :--- | :--- |
 | **RFC ID** | `RFC-001` |
@@ -50,7 +48,9 @@
 
 ---
 
-## 1. Executive Summary (BLUF)
+## 1. Executive Summary (BLUF) (`RFC-001-HIGH-SIGNAL-DOCS`)
+
+> **Examples & Counter-Examples:** [`RFC-001-HIGH-SIGNAL-DOCS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-high-signal-docs)
 
 ### 1.1 Baseline State & Enumerated Architectural Gaps
 Without a binding engineering specification, multi-surface client and backend codebases accumulate eight recurring structural gaps—even after superficial "clean-up" refactors that split large files by line count:

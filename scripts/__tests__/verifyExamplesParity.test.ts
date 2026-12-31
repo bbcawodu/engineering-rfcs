@@ -22,9 +22,9 @@ const VALID_MD = [
 ].join('\n');
 
 const VALID_OWNING_DOC = [
-  '# RFC-004',
+  '# RFC-004 (`RFC-004-DEMO`)',
   '',
-  '**Rule Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
+  '> **Examples & Counter-Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
 ].join('\n');
 
 function createReader(overrides: Record<string, string | null> = {}): (p: string) => string | null {
@@ -224,5 +224,79 @@ describe('evaluateExamplesParity', () => {
     assert.equal(strictRes.ok, false);
     assert.ok(strictRes.errors.some((e) => e.includes('RFC-004-UNWIRED: missing required examplesRef')));
     assert.ok(!strictRes.errors.some((e) => e.includes('RFC-004-OLD')));
+  });
+
+  it('fails when active rule ID is missing from owning doc headings', () => {
+    const res = evaluateExamplesParity({
+      manifest: {
+        rules: [
+          {
+            id: 'RFC-004-DEMO',
+            docUrl: DEMO_DOC_URL,
+            examplesRef: 'examples/rfc-004.md#rfc-004-demo',
+          },
+        ],
+      },
+      requireAll: true,
+      readFile: createReader({
+        'rfcs/rfc-004/README.md': [
+          '# RFC-004',
+          '',
+          '> **Examples & Counter-Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
+        ].join('\n'),
+      }),
+    });
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => e.includes('missing rule ID "RFC-004-DEMO" inside a Markdown heading')));
+  });
+
+  it('fails when inline example link is more than 8 lines below its rule heading', () => {
+    const spacer = Array.from({ length: 9 }, (_, i) => `Line ${i + 1}`).join('\n');
+    const res = evaluateExamplesParity({
+      manifest: {
+        rules: [
+          {
+            id: 'RFC-004-DEMO',
+            docUrl: DEMO_DOC_URL,
+            examplesRef: 'examples/rfc-004.md#rfc-004-demo',
+          },
+        ],
+      },
+      requireAll: true,
+      readFile: createReader({
+        'rfcs/rfc-004/README.md': [
+          '# RFC-004 (`RFC-004-DEMO`)',
+          spacer,
+          '> **Examples & Counter-Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
+        ].join('\n'),
+      }),
+    });
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => e.includes('within 8 lines of its rule heading')));
+  });
+
+  it('fails when owning doc contains a bundled Rule Examples strip', () => {
+    const res = evaluateExamplesParity({
+      manifest: {
+        rules: [
+          {
+            id: 'RFC-004-DEMO',
+            docUrl: DEMO_DOC_URL,
+            examplesRef: 'examples/rfc-004.md#rfc-004-demo',
+          },
+        ],
+      },
+      requireAll: true,
+      readFile: createReader({
+        'rfcs/rfc-004/README.md': [
+          '**Rule Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
+          '',
+          '# RFC-004 (`RFC-004-DEMO`)',
+          '> **Examples & Counter-Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
+        ].join('\n'),
+      }),
+    });
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => e.includes('bundled "**Rule Examples:**" strip')));
   });
 });
