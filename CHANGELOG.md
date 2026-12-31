@@ -13,6 +13,16 @@
 
 ---
 
+## `v2.79` — Polyglot L0 Examples, Compiler Map, No-Orphan-Deferred-Module & Frequent Base Rebase (`#214`)
+
+**Manifest:** `120` active rules (`51` static mechanical / `15` hybrid / `54` semantic; `39` aliases; schema `1.1`).
+
+- **Added [`RFC-001 §4.20` (`RFC-001-NO-ORPHAN-DEFERRED-MODULE`, `MUST`, `hybrid`)](./rfcs/rfc-001/01-architecture-and-isolation.md#420-no-orphan-deferred-module-boundary-must--rfc-001-no-orphan-deferred-module) & [`examples/rfc-001-arch-and-types.md`](./examples/rfc-001-arch-and-types.md#rfc-001-no-orphan-deferred-module):** Requires boot-tier deferred modules (`#deferred/*`, `*.lazy.ts`) to have live production callers in `src/` and live in domain-owned modules rather than generic `src/app/deferred/` buckets.
+- **Added [`RFC-004 §4.16` (`RFC-004-FREQUENT-BASE-REBASE`, `SHOULD`, `semantic`)](./rfcs/rfc-004/04d-pre-push-parity-gate.md#416-frequent-base-branch-rebase-invariant-should--rfc-004-frequent-base-rebase) & [`examples/rfc-004.md`](./examples/rfc-004.md#rfc-004-frequent-base-rebase):** Codifies frequent rebasing onto `origin/main` to fail fast on conflicts and prevent stale superseded literals.
+- **Added 100% Polyglot Examples & Compiler Map (`Closes #214`):** Added [`rules/polyglot-tool-map.json`](./rules/polyglot-tool-map.json) and `examples/{ts,python,go,rust,java,lean}/` covering all `120` active rules across TypeScript, Python, Go, Rust, Java, and Lean 4 with GitHub-native jump-bars and `<details><summary>` blocks.
+
+---
+
 ## `v2.76` — Closed-World Action & Dispatch Registries (`#201`)
 
 **Manifest:** `116` active rules (`51` static mechanical / `13` hybrid / `52` semantic; `39` aliases; schema `1.1`).
