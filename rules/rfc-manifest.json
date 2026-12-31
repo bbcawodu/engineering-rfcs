@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.72",
+  "version": "v2.73",
   "name": "Engineering RFC Executable Manifest",
   "description": "Machine-readable RFC-001 v2.29 (including shared-core + isolated reference harness first -> versioned consumer fan-out, bug-fix red-before-patch / green-after-patch regression test acceptance criteria, 5-axis deterministic module & package placement protocol + static graph cohesion checks, anti-generic-bucket boundary & domain-owned asset co-location via dependency-inverted polymorphic providers, 3-class build & runtime engine selection policy + pure-JS upper-bound ban, feature-first browser SPA src topology + one-way layer boundaries AST enforcement, granular narrowest-subpath imports + strict import type + wildcard/self-barrel bans, directory landing READMEs, ticket-first + assign-at-work-start AST enforcement + granular 1:1 co-located unit tests + coverage-scope completeness + subpath/absolute import boundaries + <= 3 pt / <= 1d composite blast-radius ladder & PR-budget calibration + parameterized governance, dependency-ordered fail-closed workflow stage DAGs, workflow job-name vs ruleset check-name parity, clean-room dist-less unit test parity, 5-phase delivery FSM + orthogonal tiered verification/floors, 300/750 PR budgets, all-run post-merge audits, delivery label-board parity, living package-docs sync, computed ROI/Effort Priority Score ordering, Distinguished-Engineer invariants: no Reflect/object any-escapes, no hand-copied *Like duck-type clones, exhaustive typed registries, total coupled registries & closed-world domain closure, production bundle purity with zero test/mock leakage, real-API WebIDL test fidelity, workspace dep/dir hygiene, no pure synonym aliases, single lifecycle ownership without TDZ/inverted boot teardown, paired global window/document listeners, lazy non-entry SPA route code-splitting, and zero-dependency Wave-0 shared data contracts), RFC-002 v1.7 (multi-cloud delivery contracts including AWS, GCP, Microsoft Azure, Cloudflare, and GitHub Pages), RFC-003 v1.9 (provider-agnostic security, KMS, secrets, HTTPS compute, and RealtimeWssPort across AWS, GCP, Microsoft Azure, Cloudflare, and Self-Hosted), RFC-004 v1.15 (including API/CLI-first web gates, explicit per-action Zone 1 consent + default-branch restrictions, universal plan/ticket gate across repo and non-repo multi-step tasks, consumer reference hygiene, clickable references with new-tab-first documentation links & AST validation, workstation & post-merge working-copy/branch hygiene, parallel worktree shared-barrel/spec isolation, single-purpose elevated/unsandboxed command isolation, queue-before-ready persisted merge queues with AST validation + global module install tail gates, human-visible message channel for plans/progress/provenvals/approvals, MUST Running/Why/Result/Next checkpoints, observable method/command provenance and pedagogical narration, high-verbosity harness default via polymorphic config mechanisms with protected-settings prompt fallback, provider-validated claims, repo-wide composition-root defaults AST boundary/profile-aware docs, universal skills/tools/tasks inventory and usage-audit loop unified over the canonical polymorphic harness registry, and 5-step instrument-first release qualification), RFC-005 v1.10 (including constructable stylesheets, PatchableElement & SBC_TOKEN_SCHEMA conformance, effectively-UI dependency bump visual evidence, guided accessibility/glossary/tour/persona/inert-control consolidation, living visual documentation freshness with AST metadata validation, zero-flash hydration readiness & atomic route-commit contracts, and 4-dimension production launch UI/UX quality floor matrix), RFC-006 v1.2 (single-source adapters with manifest pins including installed workstation adapters/skills/modules/hooks verification, polymorphic harness adapter contract across generated adapters, unified skills loading, and protected vs writable config layers, handoff ledger with material-change triggers and 24h/48h freshness AST checks, cost ledger + measured optimization scan, parallel independent execution, claims/assign-at-start), and RFC-007 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance (v2.72: 63 static mechanical / 8 hybrid / 63 semantic across 134 active rules + 16 aliases; RFC-001-BARREL-EXPORTS retired into RFC-001-NO-INTERNAL-BARRELS), package release/publish PR inclusion in merge queues.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
@@ -951,11 +951,11 @@
     {
       "id": "RFC-006-HANDOFF-LEDGER",
       "rfc": "RFC-006",
-      "section": "§2.2",
-      "title": "Maintain a fresh 7-section handoff ledger across session boundaries and material changes (24h/48h window)",
-      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-006/02-model-switch-protocol.md#22-handoff-ledger-seven-required-sections-should",
-      "tier": "SHOULD",
-      "weight": 4,
+      "section": "§2.1–§2.2",
+      "title": "Enforce event-driven handoff ledger checkpoints, Updated ISO-8601 header, live git worktree list parity, 7 sections, and fresh sibling HANDOFF.pdf",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.73/rfcs/rfc-006/02-model-switch-protocol.md#22-handoff-ledger-seven-required-sections-must",
+      "tier": "MUST",
+      "weight": 8,
       "appliesTo": [
         "AGENTS.md",
         ".ai/**/*.md",
@@ -971,10 +971,11 @@
         "**/node_modules/**",
         "**/dist/**"
       ],
-      "engine": "ast",
+      "engine": "hybrid",
       "astRule": "handoff-freshness",
-      "why": "Open PR numbers, branches, decisions, and known failures lived only in chat summaries, degraded across compactions and model switches, or went stale beyond 24h active waves / 48h ceiling after material changes.",
-      "fixSuggestion": "Run build-once-gov context handoff and refresh all 7 sections on session boundaries, material changes (PRs/branches/decisions/blockers), and within 24h active / 48h maximum staleness bounds while keeping the ledger out of L0.",
+      "rubric": "Verify event-driven checkpoint cadence (wave/subagent launch, PR opened/updated/merged, verification milestone/HARD STOP, low-quota <= 15% / pre-compaction / session-end flush; excluding pure read-only Q&A turns), Updated: <ISO-8601> header, live git worktree list parity across workspace repos, open PRs/ordered queue/hard constraints, all 7 required sections, <= 24h active / <= 48h ceiling staleness bounds, and fresh sibling HANDOFF.pdf (pdf_mtime >= md_mtime with %PDF- header).",
+      "why": "Infrequent HANDOFF.md updates lose active worktrees, branch states, and verification evidence during quota exhaustion or multi-tool takeovers, while updating on pure read-only Q&A turns wastes tokens and quota.",
+      "fixSuggestion": "Refresh HANDOFF.md (Updated: <ISO-8601>, live git worktree list parity, open PRs, ordered queue, hard constraints, and all 7 sections) on wave/subagent, PR, milestone/blocker, and <= 15% quota/compaction/end checkpoints, and regenerate sibling HANDOFF.pdf.",
       "examplesRef": "examples/rfc-006.md#rfc-006-handoff-ledger"
     },
     {
@@ -3186,6 +3187,29 @@
       "why": "Ad-hoc remediation or publishing milestone benchmarks before running an unfiltered automated quality probe invites threshold-moving Goodhart drift and ships broken surfaces.",
       "fixSuggestion": "Build and run the automated release-qualification probe first to record T0 failures, fix every defect to 0 violations under the identical probe (T1), wire the suite into CI, and capture final metrics only after qualification passes green.",
       "examplesRef": "examples/rfc-004.md#rfc-004-instrument-first-release-qualification"
+    },
+    {
+      "id": "RFC-005-BOUNDED-LIVE-STREAM-UI",
+      "rfc": "RFC-005",
+      "section": "§4.9",
+      "title": "Enforce bounded live-stream UI (<= 120 DOM nodes ring buffer, rAF coalescing, bounded LRU emote cache, queued AD_BREAK -> Offline | Raid handoff)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.73/rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md#49-bounded-live-stream-ui-coalesced-rendering--queued-handoff-must--rfc-005-bounded-live-stream-ui",
+      "tier": "MUST",
+      "weight": 8,
+      "appliesTo": [
+        "packages/*/src/**/*.ts",
+        "apps/*/src/**/*.ts"
+      ],
+      "exclude": [
+        "**/__tests__/**",
+        "**/*.test.ts"
+      ],
+      "engine": "hybrid",
+      "astRule": "bounded-live-stream-ui",
+      "rubric": "Verify via static AST/runtime lint + headless behavioral probe that live-stream surfaces: (1) cap mounted feed DOM nodes at <= 120 via a fixed-capacity ring buffer; (2) coalesce high-frequency stream/chat/reaction updates into a single requestAnimationFrame flush per frame; (3) store emote/sticker assets in a bounded LRU cache with explicit eviction; and (4) queue terminal Offline or Raid transitions arriving during AD_BREAK for deterministic execution on break completion or abort.",
+      "why": "Unbounded chat DOM appends, per-message layout mutations, unbounded emote Map caches, and unqueued AD_BREAK -> Offline | Raid transitions cause OOM/jank and dropped terminal stream states.",
+      "fixSuggestion": "Use a <= 120-node ring buffer, batch DOM commits in a single requestAnimationFrame flush, evict emotes via a bounded LRU cache, and queue Offline/Raid transitions until AD_BREAK finishes or aborts.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-bounded-live-stream-ui"
     }
   ],
   "ruleAliases": [

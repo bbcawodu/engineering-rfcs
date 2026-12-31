@@ -97,7 +97,7 @@ flowchart LR
 | :--- | :---: | :---: | :--- |
 | `RFC-006-CONTEXT-BUDGET` | `SHOULD` | [1](./01-context-pack-schema.md) | stays `SHOULD` |
 | `RFC-006-SINGLE-SOURCE-ADAPTERS` | `SHOULD` | [1](./01-context-pack-schema.md) | stays `SHOULD` (also covers manifest-pinned RFC versions) |
-| `RFC-006-HANDOFF-LEDGER` | `SHOULD` | [2](./02-model-switch-protocol.md) | stays `SHOULD` |
+| `RFC-006-HANDOFF-LEDGER` | `MUST` | [2](./02-model-switch-protocol.md) | upgraded to `MUST` (`hybrid`, `v2.73`) |
 | `RFC-006-MULTI-TOOL-HANDOFF-ECHO` | `SHOULD` | [2.4](./02-model-switch-protocol.md) | stays `SHOULD` |
 | `RFC-006-COST-LEDGER` | `SHOULD` | [3](./03-cost-efficiency-model.md) | stays `SHOULD` (also covers measured optimization scan) |
 | `RFC-006-COLLAB-CLAIMS` | `SHOULD` | [4](./04-collaboration-and-personal-development.md) | stays `SHOULD` |

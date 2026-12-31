@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.73` — Event-Driven Handoff Ledger Enforcement & Bounded Live-Stream UI (`#195`, `#196`)
+
+**Manifest:** `135` active rules (`62` static mechanical / `10` hybrid / `63` semantic, up from `63` / `8` / `63`; `16` aliases; schema `1.1`).
+
+- **Upgraded [`RFC-006 §2.1–§2.2` (`RFC-006-HANDOFF-LEDGER`, `MUST`, `hybrid`)](./rfcs/rfc-006/02-model-switch-protocol.md#22-handoff-ledger-seven-required-sections-must) & [`examples/rfc-006.md`](./examples/rfc-006.md#rfc-006-handoff-ledger) (`#195`):** Upgraded from `SHOULD`/`ast` to `MUST`/`hybrid` with event-driven checkpoint triggers (wave/subagent launch, PR opened/updated/merged, milestone/HARD STOP, `<= 15%` quota/compaction/session-end flush), explicit read-only Q&A non-trigger, `Updated: <ISO-8601>` header schema, live `git worktree list` parity, and fresh sibling `HANDOFF.pdf` (`pdf_mtime >= md_mtime`, `%PDF-` header).
+- **Added [`RFC-005 §4.9` (`RFC-005-BOUNDED-LIVE-STREAM-UI`, `MUST`, `hybrid`)](./rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md#49-bounded-live-stream-ui-coalesced-rendering--queued-handoff-must--rfc-005-bounded-live-stream-ui) & [`examples/rfc-005.md`](./examples/rfc-005.md#rfc-005-bounded-live-stream-ui) (`#196`):** Codified the 4 bounded live-stream UI invariants: `<= 120` DOM nodes ring buffer, `rAF` coalescing, bounded LRU emote cache, and queued `AD_BREAK -> Offline | Raid` handoff.
+
+---
+
 ## `v2.72` — Production Launch UI/UX Quality Floor & Instrument-First Release Qualification (`#190`, `#191`)
 
 **Manifest:** `134` active rules (`63` static mechanical / `8` hybrid / `63` semantic, up from `63` / `7` / `62`; `16` aliases; schema `1.1`).

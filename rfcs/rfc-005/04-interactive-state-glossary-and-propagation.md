@@ -139,8 +139,21 @@ Every user-facing production website **MUST** satisfy the 4-dimension **UI/UX Qu
 
 ---
 
+## 4.9 Bounded Live-Stream UI, Coalesced Rendering & Queued Handoff (`MUST` — `RFC-005-BOUNDED-LIVE-STREAM-UI`)
+
+High-frequency live-stream surfaces (chat feeds, reaction bursts, emote pickers, and mid-break stream state transitions) **MUST** enforce four bounded-resource and deterministic-handoff invariants (`hybrid`: static AST/runtime lint + headless behavioral probe):
+
+| Invariant | Required Bound / Contract | Failure Mode Prevented |
+| :--- | :--- | :--- |
+| **Bounded DOM Ring Buffer** | Cap mounted live-feed DOM nodes at `<= 120` via fixed-capacity ring buffer eviction before or on commit | Unbounded DOM growth and OOM/jank during long streams |
+| **`rAF` Coalescing** | Coalesce incoming stream/chat/reaction bursts into a single `requestAnimationFrame` flush per frame | Per-message synchronous layout thrashing and frame drops |
+| **Bounded LRU Emote Cache** | Store decoded emote/sticker assets in a bounded LRU cache with explicit max-entry eviction | Unbounded memory retention across channels/raids |
+| **Queued `AD_BREAK -> Offline \| Raid` Handoff** | Queue terminal `Offline` or `Raid` transitions arriving during `AD_BREAK` and execute deterministically on break completion or abort | Dropped or interleaved terminal transitions mid-ad-break |
+
+---
+
 ## Where to Go Next
 
-- **Status:** You have completed **RFC-005 Chapter 04 (Sections 4.1–4.8)**.
+- **Status:** You have completed **RFC-005 Chapter 04 (Sections 4.1–4.9)**.
 - **Previous Chapter:** [**Chapter 03 — CI/CD, Architecture & Contribution Sync →**](./03-ci-cd-architecture-and-contribution-sync.md)
 - **Navigation:** [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**🎯 RFC-005 Spine →**](./README.md) &nbsp;·&nbsp; [**📐 RFC-001 Chapter 06 →**](../rfc-001/06-atomic-doc-and-pr-budgets.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](../../rules/rfc-manifest.json)
