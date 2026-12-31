@@ -366,6 +366,40 @@ Across **all** language ecosystems, **strongly prefer statically/strongly typed 
 | **Shell / Ops Automation** | Replace untyped Bash/zsh with typed TypeScript, Python (strictly annotated), Go, or Rust CLIs as soon as logic exceeds simple command chaining (`> ~30` lines, or any JSON parsing, branching, retries, or network API calls). | Thin `<= 30`-line wrapper scripts purely chaining CLI invocations or setting environment/PATH plumbing. |
 | **General Cross-Stack Rule** | Whenever a strongly typed option is practical with zero/minimal friction, default to it so contract bugs fail at compile/typecheck time rather than in CI or production. | Legacy runtimes unable to support strict typing (e.g., Node `< 22.18` without a build step) or disposable `< 2 week` spikes. |
 
+#### Strict `tsconfig.json`, Workspace Source Conditions & IDE Discoverability (`RFC-001-STRICT-TSCONFIG`)
+
+**Problem & Intuition:** In monorepos where workspace packages export compiled `dist/` artifacts for consumers alongside a custom source condition (such as `"@openclient/source"`) in `package.json#exports`, any app or test `tsconfig.json` that omits `customConditions` (or fails to inherit it from the shared base config) resolves workspace imports against stale `dist/*.d.ts` files instead of live `src/*.ts`—causing `tsc` and IDEs to miss local edits or fail on clean checkouts. Likewise, when an `apps/<app>/` directory contains `.ts` files without a local `apps/<app>/tsconfig.json`, TypeScript language servers and targeted `tsc -p` runs fall back to root defaults and lose app-specific compiler settings and source-condition resolution.
+
+* **Strict Compiler Flags (`SHOULD`):** Every `tsconfig.json` **SHOULD** enable `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitReturns`, `noPropertyAccessFromIndexSignature`, and `verbatimModuleSyntax`.
+* **Workspace Source-Condition Inheritance (`MUST` when workspace packages expose a source condition):** Whenever workspace packages declare a custom source condition in `package.json#exports` (e.g., `"@openclient/source"`), workspace app and test `tsconfig.json` files **MUST** inherit or declare that condition in `compilerOptions.customConditions` (via `"extends"` or explicitly when overriding arrays).
+* **IDE `tsconfig.json` Discoverability (`MUST` for `apps/<app>/`):** Every `apps/<app>/` directory containing `.ts` files **MUST** provide a local `apps/<app>/tsconfig.json` (extending the workspace base tsconfig) so IDEs and `tsc -p` discover the app's compiler options and source conditions automatically.
+
+**Before (Missing `apps/<app>/tsconfig.json` and Omitted `customConditions`):**
+```json
+// apps/web/ has src/*.ts but NO apps/web/tsconfig.json
+// tsconfig.test.json omits customConditions, resolving stale dist/*.d.ts
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["src/**/*.test.ts"]
+}
+```
+
+**After (Local `apps/<app>/tsconfig.json` + Inherited Source `customConditions`):**
+```json
+// apps/web/tsconfig.json — discovered directly by IDEs and `tsc -p apps/web/tsconfig.json`
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "customConditions": ["@openclient/source"],
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts"]
+}
+```
+
 ### 7.8 No Hardcoded Sibling-Repository Paths & Package-Resolved CLIs (`MUST`)
 
 #### Problem Statement
