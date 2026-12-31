@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.71` — Total Coupled Registries & Production Bundle Purity (`#186`, `#187`, `#188`)
+
+**Manifest:** `132` active rules (`63` static mechanical / `7` hybrid / `62` semantic, up from `62` / `6` / `62`; `16` aliases; schema `1.1`).
+
+- **Added [`RFC-001 §6.7` (`RFC-001-TOTAL-COUPLED-REGISTRIES`, `MUST`, `ast`)](./rfcs/rfc-001/02-backend-middleware-di.md#67-total-coupled-registries--closed-world-domain-closure-must--rfc-001-total-coupled-registries), [`docs/explanation/unit-of-abstraction-and-boundary-of-control.md`](./docs/explanation/unit-of-abstraction-and-boundary-of-control.md#51-coupled-registries-span-vs-cospan--pullback--when-to-fuse-vs-split), & [`examples/rfc-001-arch-and-types.md`](./examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries) (`#186`):** Codified the 3-tier closed-world coupled-registry hierarchy (Cohesive Fusion, Generic Type-Locked Span `<TKey extends string>`, and Fail-Fast Boot Totality with `UnknownRegistryKeyError` and zero silent fallback), plus plain-language Span vs. Cospan / Pullback and Fuse-vs-Split guidance.
+- **Added [`RFC-001 §6.8` (`RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`, `MUST`, `hybrid`)](./rfcs/rfc-001/02-backend-middleware-di.md#68-production-bundle-purity-zero-test-or-mock-leakage-must--rfc-001-no-test-or-mock-in-prod-bundle) & [`examples/rfc-001-arch-and-types.md`](./examples/rfc-001-arch-and-types.md#rfc-001-no-test-or-mock-in-prod-bundle) (`#187`, `#188`):** Codified the 3 mechanical production-purity layers (AST import boundary with `allowMockImports` opt-in for demo/dev-sandbox apps, build `tsconfig*.json` test/story exclusions, and post-build `dist/` & bundle-manifest origin scanner) alongside the 4 real-world production-bundle leakage failure modes.
+
+---
+
 ## `v2.70` — Zero-Flash Hydration Readiness & Atomic Route-Commit Contracts (`#184`)
 
 **Manifest:** `130` active rules (`62` static mechanical / `6` hybrid / `62` semantic, up from `62` / `5` / `62`; `16` aliases; schema `1.1`).

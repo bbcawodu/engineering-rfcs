@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 130);
-    assert.equal((manifest as { version?: string }).version, 'v2.70');
+    assert.equal(result.ruleCount, 132);
+    assert.equal((manifest as { version?: string }).version, 'v2.71');
   });
 
   it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
@@ -512,5 +512,29 @@ describe('evaluateManifestParity', () => {
     assert.equal(rule.engine, 'hybrid');
     assert.equal(rule.astRule, 'atomic-hydration-and-route-commit');
     assert.ok(rule.docUrl.includes('v2.70/rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md#47-zero-flash-hydration-readiness--atomic-route-commit-contracts-must--rfc-005-atomic-hydration-and-route-commit'));
+  });
+
+  it('registers v2.71 RFC-001-TOTAL-COUPLED-REGISTRIES and RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE on RFC-001 §6.7 and §6.8', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; docUrl: string }[];
+    };
+    const coupled = manifest.rules.find((candidate) => candidate.id === 'RFC-001-TOTAL-COUPLED-REGISTRIES');
+    assert.ok(coupled, 'missing rule RFC-001-TOTAL-COUPLED-REGISTRIES');
+    assert.equal(coupled.rfc, 'RFC-001');
+    assert.equal(coupled.section, '§6.7');
+    assert.equal(coupled.tier, 'MUST');
+    assert.equal(coupled.engine, 'ast');
+    assert.equal(coupled.astRule, 'total-coupled-registries');
+    assert.ok(coupled.docUrl.includes('v2.71/rfcs/rfc-001/02-backend-middleware-di.md#67-total-coupled-registries--closed-world-domain-closure-must--rfc-001-total-coupled-registries'));
+
+    const prodPurity = manifest.rules.find((candidate) => candidate.id === 'RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE');
+    assert.ok(prodPurity, 'missing rule RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE');
+    assert.equal(prodPurity.rfc, 'RFC-001');
+    assert.equal(prodPurity.section, '§6.8');
+    assert.equal(prodPurity.tier, 'MUST');
+    assert.equal(prodPurity.engine, 'hybrid');
+    assert.equal(prodPurity.astRule, 'no-test-or-mock-in-prod-bundle');
+    assert.ok(prodPurity.docUrl.includes('v2.71/rfcs/rfc-001/02-backend-middleware-di.md#68-production-bundle-purity-zero-test-or-mock-leakage-must--rfc-001-no-test-or-mock-in-prod-bundle'));
   });
 });

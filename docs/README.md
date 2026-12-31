@@ -2,10 +2,10 @@
 
 # Engineering RFCs — Documentation Hub
 
-**Diataxis *(4-quadrant documentation system separating learning tutorials, task how-tos, schema references, and architectural explanations)* navigation hub for problem-first engineering standards, `130` executable manifest rules (`62` static mechanical, `6` hybrid, `62` semantic), post-mortem ratchets, and AI operator workflows.**
+**Diataxis *(4-quadrant documentation system separating learning tutorials, task how-tos, schema references, and architectural explanations)* navigation hub for problem-first engineering standards, `132` executable manifest rules (`63` static mechanical, `7` hybrid, `62` semantic), post-mortem ratchets, and AI operator workflows.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
-[![Manifest: v2.70 (130 Rules)](https://img.shields.io/badge/Manifest-v2.70%20(130%20Rules)-0ea5e9.svg)](../rules/rfc-manifest.json)
+[![Manifest: v2.71 (132 Rules)](https://img.shields.io/badge/Manifest-v2.71%20(132%20Rules)-0ea5e9.svg)](../rules/rfc-manifest.json)
 [![Active RFCs: 7](https://img.shields.io/badge/Active%20RFCs-7-22c55e.svg)](../README.md)
 
 **Jump to:** &nbsp; [**📖 Repo README →**](../README.md) &nbsp;·&nbsp; [**🧭 Codebase Tour →**](../CODEBASE_TOUR.md) &nbsp;·&nbsp; [**🧪 Tutorial →**](./tutorials/01-author-and-verify-an-executable-rfc-rule.md) &nbsp;·&nbsp; [**🤖 AI Playbook →**](./how-to/ai-assisted-development.md) &nbsp;·&nbsp; [**📘 Manifest Contract →**](./reference/rfc-manifest-and-engine-contract.md) &nbsp;·&nbsp; [**🧠 Architecture →**](./explanation/architecture-and-domain-model.md)

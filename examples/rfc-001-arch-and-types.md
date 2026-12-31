@@ -466,3 +466,71 @@ export interface MediaItem {
 | **Runtime-Coupled Import** *(SDK/validator in shared types)* | High (pulls runtime code) | Fails in browser / edge / TV | Low | Never for Wave-0 contracts |
 | **Duplicated Cross-Repo Clone** *(copy-pasted interfaces)* | `0` bytes | Safe locally, brittle globally | High (silent wire mismatch) | Anti-pattern once `>= 2` consumers |
 | **Wave-0 Zero-Dep Types Package** *(`import type` + `as const`)* | `0` bytes | 100% `isomorphic-pure` | Low (single versioned contract) | Ideal for cross-boundary or `>= 2` consumers |
+
+## RFC-001-TOTAL-COUPLED-REGISTRIES
+
+**Counter-Example (Bad):**
+```ts
+// Uncoupled string keys + silent default fallback mask missing view registrations
+const routes: Record<string, string> = { home: '/', settings: '/settings', billing: '/billing' };
+const viewRegistry: Record<string, () => Promise<unknown>> = {
+  home: () => import('./views/home.js'),
+  settings: () => import('./views/settings.js'),
+  // 'billing' omitted — tsc passes and silent fallback redirects to home!
+};
+export function resolveView(key: string) {
+  return viewRegistry[key] ?? viewRegistry.home;
+}
+```
+
+**Example (Good):**
+```ts
+// Tier 1 Cohesive Fusion or Tier 2 Generic Type-Locked Span (<TKey extends string>) + Fail-Fast Boot
+export class UnknownRegistryKeyError extends Error {
+  constructor(registry: string, key: string) {
+    super(`Missing key "${key}" in ${registry}`);
+  }
+}
+
+export function createViewResolver<TKey extends string>(
+  routes: Record<TKey, string>,
+  views: Record<TKey, () => Promise<unknown>>,
+) {
+  assertAllKeysCovered(routes, views); // fail-fast at boot
+  return (key: TKey) => {
+    const loader = views[key];
+    if (!loader) throw new UnknownRegistryKeyError('viewRegistry', key);
+    return loader;
+  };
+}
+```
+
+## RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE
+
+**Counter-Example (Bad):**
+```ts
+// 1. Barrel-hidden mock import + 2. Runtime flag defeating compile-time DCE
+// src/api/index.ts: export * from './mocks';
+import { setupWorker } from 'msw/browser';
+import { faker } from '@faker-js/faker';
+
+export async function initClient(config: { enableMocks: boolean }) {
+  if (config.enableMocks) {
+    // Runtime flag keeps msw + faker + mockServiceWorker.js in production dist/
+    const worker = setupWorker();
+    await worker.start();
+  }
+  return { sampleName: faker.person.fullName() };
+}
+```
+
+**Example (Good):**
+```ts
+// 1. Zero test/mock imports in prod src/ (devDependencies only)
+// 2. Compile-time DCE guard (import.meta.env.DEV) if demo opt-in is used
+// 3. Build tsconfig.build.json excludes **/__tests__/**, **/*.test.*, **/*.spec.*, **/*.stories.*
+// 4. Post-build dist/ & bundle-manifest scanner verifies 0 mockServiceWorker.js / faker / msw markers
+export function createProdClient(transport: HttpTransportPort) {
+  return { fetchProfile: (id: string) => transport.get(`/profiles/${id}`) };
+}
+```
