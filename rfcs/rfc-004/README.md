@@ -152,6 +152,16 @@ flowchart LR
 - **No Prose-Only Behavioral Rules (`MUST`):** Promoting or hardening any cross-harness agent behavior invariant (`plan gate`, `progress checkpoints`, or global context install) **MUST** ship alongside an automated clean-room transfer regression test in the owning tooling package verifying installed L0 adapters, global modules, skills, and rule resolution from an empty non-repository working directory (plus opt-in dual-mode live harness smoke evaluation).
 - **Rationale:** Prose updates alone can pass repo-local unit tests while failing completely when invoked from an empty non-repo folder (such as Desktop).
 
+### 3.11 Instrument-First Release Qualification (`MUST` — `RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION`)
+
+While `RFC-001-BUG-REGRESSION-TEST` covers individual bug fixes and `RFC-001-POST-DEPLOY-REGRESSION` covers post-deploy live-origin checks, every production launch or milestone benchmark **MUST** follow the 5-step **Instrument-First Release Qualification** sequence:
+
+1. **Instrument First:** Define and implement the automated quality-floor / release-qualification probe before remediation or final benchmarking.
+2. **Capture Unfiltered Red Baseline (`T0`):** Run the instrument across every target surface and persist the exact itemized failure report.
+3. **Remediate to Green (`T1`) Under the Identical Probe:** Fix every concrete defect until `0` violations without relaxing thresholds or moving goalposts (anti-Goodhart).
+4. **Lock Permanent CI Ratchet:** Wire the passing qualification suite into CI so future PRs cannot regress below the floor.
+5. **Capture Final Metrics Only Post-Qualification:** Milestone/final performance and engineering-impact benchmarks are valid only after the release-qualification floor passes green (never publishing "final" metrics on a broken surface).
+
 ### 4. Tier 2 Soft Heuristics (`SHOULD` — Strong Defaults)
 
 ### 4.1 Lightweight PR AI Disclosure & Human Verification Note (`SHOULD`)
@@ -255,6 +265,7 @@ Consumer PRs **SHOULD NOT** commit mutable feature-branch refs (`@feat/*`, `@fix
 - [ ] **Executable Instructions, Progress, Provenance & Automation Gating:** Multi-target/dependency-ordered fan-outs persist an ordered linked merge queue (rationale, prerequisites, stop conditions, post-step verification, plan-only consent note, valid example) **before** reporting ready; pin/context completion verifies `install:local` installed-state parity or reports it pending approval; visible work-log baseline (checkpoint/phase, commands + brief why, result/evidence, next; link executed script files with a short summary) at each meaningful checkpoint and an end-state summary at completion; derived answers/audits/verification claims/handoffs include observable `Commands/Method` provenance and `Progress/Checkpoints` in the user-visible message with first-use teaching notes and no fabricated progress/hidden reasoning; tool output, diffs, and file writes alone never satisfy communication; agentic automation follows dependency-ordered fail-closed stage DAGs (`Sections 4.10–4.12`, `RFC-001 Section 10.4.1`).
 - [ ] **Universal Tooling Inventory & Audit:** Universal skills/tools/tasks have one canonical indexed source with owner/entry point/harnesses/pins; repeated (`>=2`) workflows are reused or promoted; stale paths/pins, orphans, install drift, and expired exemptions fail validation and gaps are closed (`Section 4.13`).
 - [ ] **Deterministic Gates Green:** Typecheck, AST lint, coverage floors, and pinned `rfc-score` pass with `0` placeholder stubs (`Sections 3.4 & 3.6`).
+- [ ] **Instrument-First Release Qualification:** Production launches and milestone benchmarks executed the 5-step `Instrument -> Red T0 -> Remediate to Green T1 -> CI Ratchet -> Final Metrics` sequence (`Section 3.11`).
 - [ ] **Zero Fabrication:** All cited URLs, benchmarks, UI walkthrough steps, and facts were verified live (`Section 3.5`).
 - [ ] **Ticket-First Anti-Slop Diff:** Atomic issue created/claimed in the repository where the code lives before the PR and linked (`Closes #<N>`; narrow human-applied exemption only where valid), zero unrequested drive-by rewrites (`Section 4.3`).
 - [ ] **Closed-Loop Delivery Verification:** Issue completion is never claimed live until the CI-driven 5-phase (5-state) FSM + orthogonal tiered verification stamps `delivery:live-verified` after the terminal post-merge/publish/live-origin gate (`Section 3.7` & [`RFC-001 Section 10.12.5`](../rfc-001/04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).

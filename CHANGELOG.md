@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.72` — Production Launch UI/UX Quality Floor & Instrument-First Release Qualification (`#190`, `#191`)
+
+**Manifest:** `134` active rules (`63` static mechanical / `8` hybrid / `63` semantic, up from `63` / `7` / `62`; `16` aliases; schema `1.1`).
+
+- **Added [`RFC-005 §4.8` (`RFC-005-PROD-LAUNCH-UX-FLOOR`, `MUST`, `hybrid`)](./rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md#48-production-launch-uiux-quality-floor-matrix-must--rfc-005-prod-launch-ux-floor) & [`examples/rfc-005.md`](./examples/rfc-005.md#rfc-005-prod-launch-ux-floor) (`#190`):** Codified the 4-dimension UI/UX Quality Floor Matrix (NN/g 10 Heuristics Usability, 5 UI States coverage, `<= 100ms` / `<= 1s` & `CLS <= 0.05` Responsiveness, and WCAG 2.2 Ergonomics `>= 24x24px` / `44px` mobile, `>= 16px` body text, `50–75ch` width) enforced via static lint + Automated Launch-Readiness Quality Floor E2E Gate.
+- **Added [`RFC-004 §3.11` (`RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION`, `MUST`, `semantic`)](./rfcs/rfc-004/README.md#311-instrument-first-release-qualification-must--rfc-004-instrument-first-release-qualification) & [`examples/rfc-004.md`](./examples/rfc-004.md#rfc-004-instrument-first-release-qualification) (`#191`):** Codified the 5-step Instrument-First Release Qualification sequence (`Instrument First -> Red T0 Baseline -> Remediate to Green T1 under Identical Probe -> Lock Permanent CI Ratchet -> Capture Final Metrics Post-Qualification`).
+
+---
+
 ## `v2.71` — Total Coupled Registries & Production Bundle Purity (`#186`, `#187`, `#188`)
 
 **Manifest:** `132` active rules (`63` static mechanical / `7` hybrid / `62` semantic, up from `62` / `6` / `62`; `16` aliases; schema `1.1`).
