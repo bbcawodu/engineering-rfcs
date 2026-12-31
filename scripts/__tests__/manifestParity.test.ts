@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 116);
-    assert.equal((manifest as { version?: string }).version, 'v2.76');
+    assert.equal(result.ruleCount, 117);
+    assert.equal((manifest as { version?: string }).version, 'v2.77');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {

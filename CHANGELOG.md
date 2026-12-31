@@ -34,6 +34,14 @@
 
 ---
 
+## `v2.77` — Maximal Universal L0 Port Kernels (`#203`)
+
+**Manifest:** `117` active rules (`51` static mechanical / `14` hybrid / `52` semantic; `39` aliases; schema `1.1`).
+
+- **Added [`RFC-001 §4.19` (`RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL`, `MUST`, `hybrid`)](./rfcs/rfc-001/01-architecture-and-isolation.md#419-maximal-universal-l0-port-kernels-no-ui-provider-branching--no-adapter-stubs-must--rfc-001-maximal-universal-port-kernel) & [`examples/rfc-001-arch-and-types.md`](./examples/rfc-001-arch-and-types.md#rfc-001-maximal-universal-port-kernel) (`#203`):** Codified maximal vendor-neutral L0 port kernels using opaque IDs and explicit execution-boundary descriptors (`switchMode`), forbidding UI provider-identity branching, vendor wire leaks, and adapter `NotImplemented` stubs.
+
+---
+
 ## `v2.74` — Separate Pre-Merge PR Delivery States (`#198`)
 
 **Manifest:** `135` active rules (`62` static mechanical / `11` hybrid / `62` semantic, up from `62` / `10` / `63`; `16` aliases; schema `1.1`).
