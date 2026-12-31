@@ -5,7 +5,7 @@
 **A 15-minute guided map of all 7 active RFC suites, the 134-rule executable manifest (`63` static mechanical, `8` hybrid, `63` semantic), post-mortem ratchets, and automated CI gates.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Manifest: v2.80 (121 Rules)](https://img.shields.io/badge/Manifest-v2.80%20(121%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
+[![Manifest: v2.81 (122 Rules)](https://img.shields.io/badge/Manifest-v2.81%20(122%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
 [![Active RFCs: 7](https://img.shields.io/badge/Active%20RFCs-7-22c55e.svg)](./README.md)
 
 **Jump to:** &nbsp; [**📖 README →**](./README.md) &nbsp;·&nbsp; [**📚 Docs Hub →**](./docs/README.md) &nbsp;·&nbsp; [**🤖 AI Playbook →**](./docs/how-to/ai-assisted-development.md) &nbsp;·&nbsp; [**📘 Manifest Contract →**](./docs/reference/rfc-manifest-and-engine-contract.md)
