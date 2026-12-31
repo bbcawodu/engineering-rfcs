@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.70",
+  "version": "v2.71",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 v2.28 (including shared-core + isolated reference harness first -> versioned consumer fan-out, bug-fix red-before-patch / green-after-patch regression test acceptance criteria, 5-axis deterministic module & package placement protocol + static graph cohesion checks, anti-generic-bucket boundary & domain-owned asset co-location via dependency-inverted polymorphic providers, 3-class build & runtime engine selection policy + pure-JS upper-bound ban, feature-first browser SPA src topology + one-way layer boundaries AST enforcement, granular narrowest-subpath imports + strict import type + wildcard/self-barrel bans, directory landing READMEs, ticket-first + assign-at-work-start AST enforcement + granular 1:1 co-located unit tests + coverage-scope completeness + subpath/absolute import boundaries + <= 3 pt / <= 1d composite blast-radius ladder & PR-budget calibration + parameterized governance, dependency-ordered fail-closed workflow stage DAGs, workflow job-name vs ruleset check-name parity, clean-room dist-less unit test parity, 5-phase delivery FSM + orthogonal tiered verification/floors, 300/750 PR budgets, all-run post-merge audits, delivery label-board parity, living package-docs sync, computed ROI/Effort Priority Score ordering, Distinguished-Engineer invariants: no Reflect/object any-escapes, no hand-copied *Like duck-type clones, exhaustive typed registries, real-API WebIDL test fidelity, workspace dep/dir hygiene, no pure synonym aliases, single lifecycle ownership without TDZ/inverted boot teardown, paired global window/document listeners, lazy non-entry SPA route code-splitting, and zero-dependency Wave-0 shared data contracts), RFC-002 v1.7 (multi-cloud delivery contracts including AWS, GCP, Microsoft Azure, Cloudflare, and GitHub Pages), RFC-003 v1.9 (provider-agnostic security, KMS, secrets, HTTPS compute, and RealtimeWssPort across AWS, GCP, Microsoft Azure, Cloudflare, and Self-Hosted), RFC-004 v1.14 (including API/CLI-first web gates, explicit per-action Zone 1 consent + default-branch restrictions, universal plan/ticket gate across repo and non-repo multi-step tasks, consumer reference hygiene, clickable references with new-tab-first documentation links & AST validation, workstation & post-merge working-copy/branch hygiene, parallel worktree shared-barrel/spec isolation, single-purpose elevated/unsandboxed command isolation, queue-before-ready persisted merge queues with AST validation + global module install tail gates, human-visible message channel for plans/progress/provenvals/approvals, MUST Running/Why/Result/Next checkpoints, observable method/command provenance and pedagogical narration, high-verbosity harness default via polymorphic config mechanisms with protected-settings prompt fallback, provider-validated claims, repo-wide composition-root defaults AST boundary/profile-aware docs, universal skills/tools/tasks inventory and usage-audit loop unified over the canonical polymorphic harness registry), RFC-005 v1.9 (including constructable stylesheets, PatchableElement & SBC_TOKEN_SCHEMA conformance, effectively-UI dependency bump visual evidence, guided accessibility/glossary/tour/persona/inert-control consolidation, living visual documentation freshness with AST metadata validation, and zero-flash hydration readiness & atomic route-commit contracts), RFC-006 v1.2 (single-source adapters with manifest pins including installed workstation adapters/skills/modules/hooks verification, polymorphic harness adapter contract across generated adapters, unified skills loading, and protected vs writable config layers, handoff ledger with material-change triggers and 24h/48h freshness AST checks, cost ledger + measured optimization scan, parallel independent execution, claims/assign-at-start), and RFC-007 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance (v2.70: 62 static mechanical / 6 hybrid / 62 semantic across 130 active rules + 16 aliases; RFC-001-BARREL-EXPORTS retired into RFC-001-NO-INTERNAL-BARRELS), package release/publish PR inclusion in merge queues.",
+  "description": "Machine-readable RFC-001 v2.29 (including shared-core + isolated reference harness first -> versioned consumer fan-out, bug-fix red-before-patch / green-after-patch regression test acceptance criteria, 5-axis deterministic module & package placement protocol + static graph cohesion checks, anti-generic-bucket boundary & domain-owned asset co-location via dependency-inverted polymorphic providers, 3-class build & runtime engine selection policy + pure-JS upper-bound ban, feature-first browser SPA src topology + one-way layer boundaries AST enforcement, granular narrowest-subpath imports + strict import type + wildcard/self-barrel bans, directory landing READMEs, ticket-first + assign-at-work-start AST enforcement + granular 1:1 co-located unit tests + coverage-scope completeness + subpath/absolute import boundaries + <= 3 pt / <= 1d composite blast-radius ladder & PR-budget calibration + parameterized governance, dependency-ordered fail-closed workflow stage DAGs, workflow job-name vs ruleset check-name parity, clean-room dist-less unit test parity, 5-phase delivery FSM + orthogonal tiered verification/floors, 300/750 PR budgets, all-run post-merge audits, delivery label-board parity, living package-docs sync, computed ROI/Effort Priority Score ordering, Distinguished-Engineer invariants: no Reflect/object any-escapes, no hand-copied *Like duck-type clones, exhaustive typed registries, total coupled registries & closed-world domain closure, production bundle purity with zero test/mock leakage, real-API WebIDL test fidelity, workspace dep/dir hygiene, no pure synonym aliases, single lifecycle ownership without TDZ/inverted boot teardown, paired global window/document listeners, lazy non-entry SPA route code-splitting, and zero-dependency Wave-0 shared data contracts), RFC-002 v1.7 (multi-cloud delivery contracts including AWS, GCP, Microsoft Azure, Cloudflare, and GitHub Pages), RFC-003 v1.9 (provider-agnostic security, KMS, secrets, HTTPS compute, and RealtimeWssPort across AWS, GCP, Microsoft Azure, Cloudflare, and Self-Hosted), RFC-004 v1.14 (including API/CLI-first web gates, explicit per-action Zone 1 consent + default-branch restrictions, universal plan/ticket gate across repo and non-repo multi-step tasks, consumer reference hygiene, clickable references with new-tab-first documentation links & AST validation, workstation & post-merge working-copy/branch hygiene, parallel worktree shared-barrel/spec isolation, single-purpose elevated/unsandboxed command isolation, queue-before-ready persisted merge queues with AST validation + global module install tail gates, human-visible message channel for plans/progress/provenvals/approvals, MUST Running/Why/Result/Next checkpoints, observable method/command provenance and pedagogical narration, high-verbosity harness default via polymorphic config mechanisms with protected-settings prompt fallback, provider-validated claims, repo-wide composition-root defaults AST boundary/profile-aware docs, universal skills/tools/tasks inventory and usage-audit loop unified over the canonical polymorphic harness registry), RFC-005 v1.9 (including constructable stylesheets, PatchableElement & SBC_TOKEN_SCHEMA conformance, effectively-UI dependency bump visual evidence, guided accessibility/glossary/tour/persona/inert-control consolidation, living visual documentation freshness with AST metadata validation, and zero-flash hydration readiness & atomic route-commit contracts), RFC-006 v1.2 (single-source adapters with manifest pins including installed workstation adapters/skills/modules/hooks verification, polymorphic harness adapter contract across generated adapters, unified skills loading, and protected vs writable config layers, handoff ledger with material-change triggers and 24h/48h freshness AST checks, cost ledger + measured optimization scan, parallel independent execution, claims/assign-at-start), and RFC-007 v1.0 compliance rules synced into downstream CI pipelines via @build-once-spa/governance (v2.71: 63 static mechanical / 7 hybrid / 62 semantic across 132 active rules + 16 aliases; RFC-001-BARREL-EXPORTS retired into RFC-001-NO-INTERNAL-BARRELS), package release/publish PR inclusion in merge queues.",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -3093,6 +3093,55 @@
       "why": "Painting unhydrated overlay Custom Elements in connectedCallback or flipping data-active-view/data-layout-variant before await import(...) resolves causes empty-overlay boot flashes, upward footer teleports, and high CLS.",
       "fixSuggestion": "Default async overlays to hidden with :not(:defined) CSS and HydrationReadinessGate ('unhydrated' | 'hydrating' | 'ready' | 'dismissed'), commit route attributes + teardown synchronously inside applyView() after await, and reserve view-host min-block-size >= 50dvh or flex: 1.",
       "examplesRef": "examples/rfc-005.md#rfc-005-atomic-hydration-and-route-commit"
+    },
+    {
+      "id": "RFC-001-TOTAL-COUPLED-REGISTRIES",
+      "rfc": "RFC-001",
+      "section": "§6.7",
+      "title": "Enforce total coupled registries and closed-world domain closure across paired tables with zero silent fallback",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.71/rfcs/rfc-001/02-backend-middleware-di.md#67-total-coupled-registries--closed-world-domain-closure-must--rfc-001-total-coupled-registries",
+      "tier": "MUST",
+      "weight": 8,
+      "appliesTo": [
+        "**/src/**/*.ts"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/__tests__/**",
+        "tests/**"
+      ],
+      "engine": "ast",
+      "astRule": "total-coupled-registries",
+      "why": "Uncoupled generic keys across paired tables (routes vs viewRegistry, navItems vs routes, error codes vs copy) pass tsc even when entries are omitted, and silent default fallbacks inside registry lookups mask miswired handlers as wrong-route redirects.",
+      "fixSuggestion": "Prefer cohesive fusion (defineRoute({ id, path, load })) when no bundle split is needed, or lock paired tables under a shared <TKey extends string> generic span with assertAllKeysCovered at boot and UnknownRegistryKeyError on missing keys; keep unmatched-input fallbacks strictly in outer parsers/routers.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries"
+    },
+    {
+      "id": "RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE",
+      "rfc": "RFC-001",
+      "section": "§6.8",
+      "title": "Forbid test, mock, story, and fixture imports or emitted artifacts in production application bundles",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.71/rfcs/rfc-001/02-backend-middleware-di.md#68-production-bundle-purity-zero-test-or-mock-leakage-must--rfc-001-no-test-or-mock-in-prod-bundle",
+      "tier": "MUST",
+      "weight": 9,
+      "appliesTo": [
+        "**/src/**/*.ts",
+        "**/tsconfig*.json"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/__tests__/**",
+        "**/*.test.ts",
+        "**/*.spec.ts",
+        "**/*.stories.ts"
+      ],
+      "engine": "hybrid",
+      "astRule": "no-test-or-mock-in-prod-bundle",
+      "rubric": "Verify 3 mechanical layers: (1) non-test production source files do not import __tests__, __fixtures__, __mocks__, *.test.*, *.spec.*, *.stories.*, *-mock, *-conformance, msw, @faker-js/faker, vitest, jest, or node:test (unless explicit allowMockImports opt-in is configured for a dedicated demo/dev-sandbox app); (2) non-test build tsconfig*.json files exclude test/story globs; (3) post-build dist/ and bundle-manifest scans verify 0 emitted test/mock files (mockServiceWorker.js, *.test.*) and 0 forbidden mock-package markers.",
+      "why": "Misclassified dependencies, barrel-hidden mock re-exports, runtime feature flags that defeat compile-time DCE, missing tsconfig test exclusions, and size-only budgets allow msw, mockServiceWorker.js, faker, and test fixtures to ship silently into production CDN bundles.",
+      "fixSuggestion": "Move mock/test packages to devDependencies, remove barrel-hidden mock exports, gate dev-only wiring behind compile-time constants (import.meta.env.DEV) or separate dev-sandbox entrypoints, exclude test/story globs from build tsconfig*.json, and run the post-build dist/ & bundle-manifest origin scanner before deploy.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-no-test-or-mock-in-prod-bundle"
     }
   ],
   "ruleAliases": [

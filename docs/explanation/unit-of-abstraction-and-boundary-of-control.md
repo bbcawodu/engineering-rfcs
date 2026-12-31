@@ -108,6 +108,21 @@ Replacing relative labels with two invariant axes removes the ambiguity:
 - **Execution Sandbox Boundary:** Frontend code runs inside a single-origin UI thread, compositor, and CDM enclave; it never assumes server sockets, filesystem paths, or `process.env`.
 - **Failure & Latency Physics:** Frontend optimizes for offline/flaky networks and frame budgets; backend optimizes for thundering-herd backpressure, connection-pool bounds, and DLQ durability.
 
+### 5.1 Coupled Registries: Span vs. Cospan / Pullback & When to Fuse vs. Split
+
+When two or more tables share a finite key domain `K` across a boundary (e.g., `routes` ↔ `viewRegistry`, `navItems` ↔ `routes`, or error codes ↔ recovery copy), choosing the right algebraic shape prevents silent key drift (`RFC-001-TOTAL-COUPLED-REGISTRIES`):
+
+| Shape | Plain-Language Meaning | Concrete Example | Failure Mode If Misapplied |
+| :--- | :--- | :--- | :--- |
+| **Cohesive Fusion** *(Single Product)* | One table holds both metadata and behavior per key `k ∈ K`. | `defineRoute({ id, path, load })` | Unnecessary if fusion forces heavy lazy views into the eager entry chunk. |
+| **Categorical Span** *(`A ← K → B`)* | Shared finite key union `K` (`<TKey extends string>`) projects into two separate tables `A` and `B` with `assertAllKeysCovered(A, B)`. | `RouteMeta<TKey>` + `ViewLoaders<TKey>` locked at `createSpaBootPipeline<..., TKey>` | Drift if `K` is erased to `string` or one table falls back to a silent default. |
+| **Cospan / Pullback** *(`A → C ← B`)* | Two independent sources map into a shared target/router `C` (an open-world outer parser). | Raw URL strings + deep-link aliases → outer router `parseRoute(url)` → `TKey \| 'not-found'` | Leaking unmatched-input fallback logic *inside* the closed-world `TKey` registry masks bugs. |
+
+#### When to Fuse vs. When to Split into a Span
+
+- **Fuse into one definition** when metadata and behavior share the same lifecycle, bundle chunk, and runtime environment (e.g., CLI command metadata + synchronous handler, error code + static recovery copy).
+- **Split into a type-locked Span (`<TKey extends string>`)** when bundle code-splitting, Wave-0/Wave-1 layer isolation, or server/client separation requires metadata to stay lightweight and eager while loaders or drivers stay lazy—and assert `assertAllKeysCovered` at boot with `UnknownRegistryKeyError` on missing keys.
+
 ---
 
 ## 6. Architecture Map: RFC-001, RFC-002, RFC-003 & Overlap Zone

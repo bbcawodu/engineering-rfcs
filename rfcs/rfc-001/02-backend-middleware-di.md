@@ -133,6 +133,33 @@ flowchart LR
    * For expiring external credentials, prefer **proactive TTL-driven background refresh** (`ttl = now + expiresIn - REFRESH_BUFFER`) emitting DynamoDB Stream → SNS → async refresh worker rather than blocking hot user requests.
    * **In-Memory Streaming Archive & Asset MIME Safety (`SHOULD` — Tier 2):** Serverless asset/package ingestion handlers **SHOULD** decompress bounded archives in memory (avoiding `/tmp` exhaustion), skip non-file directory entries and reject path traversal (`..`), assign explicit MIME types, and classify text (`utf8` for `.js`, `.json`, `.html`, `.css`, `.svg`) vs. binary encodings deterministically.
 
+### 6.7 Total Coupled Registries & Closed-World Domain Closure (`MUST` — `RFC-001-TOTAL-COUPLED-REGISTRIES`)
+
+`RFC-001-EXHAUSTIVE-TYPED-REGISTRIES` guarantees that a *single* table covers every member of a union (`Record<KeyUnion, Handler>`), **but leaves a blind spot whenever two or more tables are coupled across a boundary** (e.g., `routes` ↔ `viewRegistry`, `navItems` ↔ `routes`, error codes ↔ recovery copy, CLI commands ↔ handlers, events ↔ payloads, state machines ↔ UI renderers). When paired tables use uncoupled `string` or independent generic keys, or when a dispatcher silently falls back to a default entry (`return core.home`) on a missing key, miswired or missing handlers pass `tsc` and mask bugs as silent wrong-route redirects.
+
+All coupled registries **MUST** enforce **Closed-World Domain Closure** (*"Make Illegal Cross-Table States Unrepresentable"*) via a 3-tier structural hierarchy:
+
+1. **Tier 1 — Cohesive Fusion (Preferred when no bundle split is needed):** Co-locate paired data and behavior in one definition (`defineRoute({ id, path, load })` or a single discriminated registry) so two tables cannot drift.
+2. **Tier 2 — Generic Type-Locked Pairing / Categorical Span (`<TKey extends string>`):** When code-splitting or layering separates metadata from lazy loaders, lock both parameters under one shared generic type parameter at the composition boundary (`createSpaBootPipeline<TEnv, TCtx, TView extends string>`), making both tables total projections over the same finite key domain `K`.
+3. **Tier 3 — Fail-Fast Boot Totality + Zero Silent Fallback:** Assert `assertAllKeysCovered(source, target)` at startup and throw a typed error (`UnknownRegistryKeyError`) on any missing *registered* key—**never** silently return a default fallback entry inside a registry lookup. Unmatched-input fallbacks (e.g., unknown URL path → `404` or default route) belong strictly in the outer parser/router *before* keys enter the closed-world registry.
+
+### 6.8 Production Bundle Purity: Zero Test or Mock Leakage (`MUST` — `RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`)
+
+Production application bundles **MUST NOT** import or emit test runners, mock servers, synthetic data generators, Storybook stories, or test fixtures. Because bundlers follow any reachable import and partial lint or `tsconfig` rules leave cracks, production purity **MUST** be enforced across **3 mechanical layers**:
+
+1. **Static AST Import Boundary (`ast`):** Non-test production source files **MUST NOT** import `__tests__`, `__fixtures__`, `__mocks__`, `*.test.*`, `*.spec.*`, `*.stories.*`, `*-mock`, `*-conformance`, or test/mock packages (`msw`, `@faker-js/faker`, `vitest`, `jest`, `node:test`). Dedicated demo or dev-sandbox apps **MAY** opt in explicitly via `allowMockImports` in governance config; production app shells **MUST NOT**.
+2. **Build `tsconfig*.json` Exclusion:** Non-test `tsconfig*.json` files emitting build artifacts **MUST** exclude `**/__tests__/**`, `**/*.test.*`, `**/*.spec.*`, and `**/*.stories.*`.
+3. **Post-Build `dist/` & Bundle-Manifest Origin Gate (`hybrid`):** Pre-deploy `dist/` scans **MUST** verify `0` emitted test/fixture/mock files (`mockServiceWorker.js`, `*.test.*`, `*.stories.*`) and `0` forbidden mock-package markers in the bundle manifest.
+
+#### Four Real-World Production-Bundle Leakage Failure Modes
+
+| Failure Mode | Why Partial Defense Cracks | Structural Fix |
+| :--- | :--- | :--- |
+| **1. Misclassified `dependencies` & Barrel-Hidden Imports** | Placing mock packages in `dependencies` (instead of `devDependencies`) or re-exporting `export * from './mocks'` through a barrel bypasses naive `no-extraneous-dependencies` and shallow single-file lint checks. | Keep mock/test packages strictly in `devDependencies`, ban internal mock re-exports via AST import boundary, and forbid `export *` barrels. |
+| **2. Runtime Feature Flags Defeating Compile-Time DCE** | Checking `if (config.enableMocks)` at runtime instead of a compile-time constant (`import.meta.env.DEV`) prevents Vite/Webpack/Terser from dead-code-eliminating the mock graph from production chunks. | Gate dev-only wiring exclusively behind compile-time constants (`import.meta.env.DEV`) or separate build entrypoints—never runtime config flags. |
+| **3. Missing Test/Story Exclusions in Build `tsconfig`** | Omitting test/story exclusions emits `*.test.js` or `*.stories.js` into `dist/`, and direct fixture imports from `src/` are still followed by the bundler regardless of `tsconfig` `exclude`. | Exclude `**/__tests__/**`, `**/*.test.*`, `**/*.spec.*`, and `**/*.stories.*` in every build `tsconfig*.json` **and** enforce the AST import boundary. |
+| **4. Size-Only Budgets Without Module-Origin Allowlists** | A `30 KB` mock or `mockServiceWorker.js` asset ships silently to CDN as long as total bundle KB stays under budget. | Pair byte budgets with a post-build `dist/` and bundle-manifest origin scanner that fails on any forbidden test/mock module or worker file. |
+
 ---
 
 ## Where to Go Next
