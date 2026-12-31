@@ -13,6 +13,19 @@
 
 ---
 
+## `v2.75` — Goodhart's Law & Anti-Ceremony Lossless Refactor + Auto-Triggered Combo Audit Gate (`#192`)
+
+**Manifest:** `116` active rules (`51` static mechanical / `13` hybrid / `52` semantic; `39` backwards-compatible aliases; `3,924` total rubric words, `0` rubrics `> 120` words; schema `1.1`; `lastAuditedVersion: v2.75`).
+
+- **Upgraded [`RFC-004 §4.5` (`RFC-004-GOODHART-INVARIANT-AUDIT`, `MUST`, `hybrid`)](./rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-must--auto-triggered-combo-gate) (`Closes #192`):** Codified the Auto-Triggered Goodhart + Anti-Ceremony Combo Analysis & Human-Guarded Changeset Gate with multi-signal triggers (`maxActiveRules: 125`, `maxTotalRubricWords: 5500`, `maxSingleRubricWords: 120`, `maxManifestBytes: 160000`, `maxUpdatesSinceLastAudit: 5`, or overlapping/high-waiver clusters), formal rule lifecycle (`experimental -> active -> deprecated -> retired`), deterministic proposal + Draft PR strictly gated by Zone 1 human approval (never auto-merged), semantic checklist coverage, and single-source manifest stats.
+- **Lossless Consolidations (`135 -> 116` active rules, `+23` `ruleAliases`):**
+  - Aliased `RFC-001-COLOCATED-UNIT-TESTS` → `RFC-001-GRANULAR-COLOCATED-UNIT-TESTS`, `RFC-001-SUBPATH-ABSOLUTE-IMPORTS` → `RFC-001-GRANULAR-SUBPATH-IMPORTS`, `RFC-001-EXHAUSTIVE-TYPED-REGISTRIES` → `RFC-001-TOTAL-COUPLED-REGISTRIES`, and `RFC-001-MODULARITY-TARGET` → `RFC-001-MODULARITY-CEILING`.
+  - Folded `RFC-001-RUNTIME-VERSION-FLOOR-AND-LATEST` + `RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND` → `RFC-001-RUNTIME-ENGINE-HYGIENE`; folded `RFC-001-PLACEMENT-COHESION` + `RFC-001-NO-GENERIC-BUCKETS` + `RFC-001-DOMAIN-OWNED-CO-LOCATION` + `RFC-001-COHESIVE-DIR-BOUNDARIES` → `RFC-001-DETERMINISTIC-MODULE-PLACEMENT`.
+  - Fused doc/UX rules → `RFC-001-HIGH-SIGNAL-DOCS`; device-lab rules → `RFC-003-CONSTRAINED-DEVICE-RESILIENCE`; ticket/board/priority/plan gates → `RFC-001-TICKET-AND-BOARD-HYGIENE` + `RFC-004-PLAN-APPROVAL-GATE`.
+  - Retired contradictory `RFC-004-VERBOSITY-HIGH-DEFAULT` into `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY` (`677w -> 58w`) and compressed all `18` rubrics `> 120` words (`6,882w -> 3,924w` total).
+
+---
+
 ## `v2.74` — Separate Pre-Merge PR Delivery States (`#198`)
 
 **Manifest:** `135` active rules (`62` static mechanical / `11` hybrid / `62` semantic, up from `62` / `10` / `63`; `16` aliases; schema `1.1`).

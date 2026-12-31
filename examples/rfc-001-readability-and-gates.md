@@ -572,3 +572,28 @@ packages/ghost-lib/src/index.ts (no package.json; imported via relative path)
 ```text
 packages/core/package.json declared in workspace and listed in consumer `dependencies`.
 ```
+
+
+## RFC-001-HIGH-SIGNAL-DOCS
+
+**Counter-Example (Bad):**
+```text
+Start README with raw class internals, omit Before/After $/hr comparisons, and leave old Node 18 instructions after bumping to Node 22.
+```
+
+**Example (Good):**
+```text
+Lead with the concrete failure mode, include populated 30s cold-start defaults, Before-vs-After $/eng-hr table, boundary probes, and synced OIDC/App onboarding docs.
+```
+
+## RFC-001-TICKET-AND-BOARD-HYGIENE
+
+**Counter-Example (Bad):**
+```text
+Open a feature PR with `chore:no-ticket`, drag the Kanban column manually to Done, and invent a Priority Score without ROI/effort inputs.
+```
+
+**Example (Good):**
+```text
+Claim #192 -> open PR with `Closes #192` -> run `reconcile-ticket-status` and `reconcile-priority-score` (ROI / effort-days) from canonical `delivery:*` labels.
+```

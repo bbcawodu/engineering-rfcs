@@ -2,9 +2,9 @@
 
 # Reference — What Can vs. Cannot Be Mechanically Checked (and Why)
 
-**Complete verification classification of all 135 rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.74`): 62 static `rfc-score` checks, 23 sibling-CLI/hybrid mechanical gates (12 `semantic` + 11 `hybrid`), 21 runtime/hardware/harness checks, and 29 semantic/human-judgment invariants.**
+**Verification classification of all 116 active rules in [`rules/rfc-manifest.json`](../../rules/rfc-manifest.json) (`v2.75`): 51 static `rfc-score` checks, 13 `hybrid` gates, and 52 `semantic` invariants (+ 39 backwards-compatible aliases).**
 
-[![Manifest: v2.74](https://img.shields.io/badge/Manifest-v2.74%20(135%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
+[![Manifest: v2.75](https://img.shields.io/badge/Manifest-v2.75%20(116%20Rules)-0ea5e9.svg)](../../rules/rfc-manifest.json)
 [![Static Mechanical: 62](https://img.shields.io/badge/Static%20Mechanical-62-22c55e.svg)](#tier-1--static-mechanical-checks-rfc-score-56-rules)
 
 **Jump to:** &nbsp; [**← Docs Hub**](../README.md) &nbsp;·&nbsp; [**Tier 1: Static (`56`) →**](#tier-1--static-mechanical-checks-rfc-score-56-rules) &nbsp;·&nbsp; [**Tier 2: Sibling CLI / Hybrid (`14`) →**](#tier-2--mechanically-enforced-by-sibling-clis--hybrid-gates-14-rules) &nbsp;·&nbsp; [**Tier 3: Runtime/Harness (`21`) →**](#tier-3--runtime-hardware--agent-harness-enforced-21-rules) &nbsp;·&nbsp; [**Tier 4: Semantic (`22`) →**](#tier-4--inherently-semantic--human-judgment-22-rules) &nbsp;·&nbsp; [**Where to Go Next →**](#where-to-go-next)
@@ -15,7 +15,7 @@
 
 ## Why Separate Mechanical vs. Semantic Enforcement?
 
-Mechanical gates fail closed with deterministic exit codes only when the evidence is unambiguous in syntax, file layout, APIs, or live browsers. Forcing static regex or AST heuristics onto architectural tradeoffs, visual taste, or instructional clarity creates false positives and incentivizes Goodhart gaming ([`RFC-004 Section 4.5`](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence)). Every rule in `v2.74` sits in the strongest falsifiable tier that avoids noise:
+Mechanical gates fail closed with deterministic exit codes only when the evidence is unambiguous in syntax, file layout, APIs, or live browsers. Forcing static regex or AST heuristics onto architectural tradeoffs, visual taste, or instructional clarity creates false positives and incentivizes Goodhart gaming ([`RFC-004 Section 4.5`](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-must--auto-triggered-combo-gate)). Every rule in `v2.75` sits in the strongest falsifiable tier that avoids noise:
 
 | Enforcement Tier | Rule Count | Primary Verifier | Why This Tier Fits |
 | :--- | :---: | :--- | :--- |

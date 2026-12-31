@@ -176,38 +176,40 @@ While `RFC-001-BUG-REGRESSION-TEST` covers individual bug fixes and `RFC-001-POS
 ### 4.4 Token, Context & Cost Efficiency Discipline (`SHOULD`)
 - Cost discipline across all 11 dimensions is specified in [RFC-006 Section 3 — AI Cost-Efficiency Model](../rfc-006/03-cost-efficiency-model.md); Tier 1 correctness is never traded for savings.
 
-### 4.5 Post-Mortem & Goodhart's Law Invariant Audit (`SHOULD` — Adaptive Signal-Driven Cadence)
+### 4.5 Post-Mortem & Goodhart's Law Invariant Audit (`MUST` — Auto-Triggered Combo Gate)
 
-**Problem & Intuition:** Even well-engineered CI pipelines drift into **Goodhart's Law** (*"when a measure becomes a target, it ceases to be a good measure"*). Synthetic `dispatchEvent` tests pass while real pointer drags break; `100/100` lint scores and `94%` coverage pass while `68` components wipe Shadow DOM via `innerHTML =` and `162` hardcoded white-alpha literals wash out Light Mode; WebGL reports `0` console errors while `fp16` precision underflows `1/42000` to `0.0` (see inaugural [PM-001 — UI Styling & Slider Regression Wave](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md)). Conversely, over-correcting with a **noisy blind weekly cron** creates *"audit theater"* during quiet weeks and trains engineers to ignore audit tickets.
+**Problem & Intuition:** Even well-engineered CI pipelines drift into **Goodhart's Law** (*"when a measure becomes a target, it ceases to be a good measure"*), while unpruned rule manifests bloat past 130+ rules, inflate context budgets, and breed checkbox ceremony. Synthetic `dispatchEvent` tests pass while real pointer drags break; `100/100` lint scores pass while Shadow DOM styles wash out Light Mode ([PM-001](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md)). Conversely, noisy blind weekly crons create *"audit theater"* during quiet weeks.
 
-To capture real failures with **zero quiet-cycle bureaucracy**, engineering teams **SHOULD** run Post-Mortem & Goodhart's Law Invariant Audits on an **adaptive, signal-driven cadence** (NOT blind weekly cron):
+To capture real failures and prevent rule bloat with **zero quiet-cycle bureaucracy**, engineering teams **MUST** run the **Auto-Triggered Goodhart + Anti-Ceremony Combo Analysis & Human-Guarded Changeset Gate**:
 
-1. **Event-Driven Triggers (Immediate):** Open a blameless post-mortem using [docs/post-mortems/POST_MORTEM_TEMPLATE.md](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md) immediately upon:
-   - **(a) Any "CI-Blind Escape"** — a user-reported live regression that passed green CI;
-   - **(b) Any 3-Strike Recurring Error Class** ([RFC-001 Section 14.1 C](../rfc-001/README.md#c-design-shift-detection--automatic-amendment-triggers)); or
-   - **(c) Any P0/P1 outage or `delivery:verification-failed` reopen** ([RFC-001 Section 10.12.5](../rfc-001/04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
-2. **Throughput / Milestone Trigger:** Run a lightweight Goodhart review every **`~10–15` merged PRs** or at each major release boundary to verify new gates still measure real outcomes.
-3. **Signal-Gated Monthly Safety Net:** Execute [`.github/workflows/goodhart-invariant-audit.yml`](../../.github/workflows/goodhart-invariant-audit.yml) on the **1st Monday of each month (`0 14 1-7 * 1`)**. The workflow queries `delivery:verification-failed` escapes/reopens, `rules/rfc-manifest.json` rule additions, and merged PR throughput since the last audit and **ONLY** opens an audit issue when real signal occurred (`>= 1` regression/reopen/rule-addition OR `>= 10` merged PRs); when quiet, it logs `Quiet cycle — 0 audit theater` and exits `0`.
-4. **Bidirectional Pruning Rule (`SHOULD`):** Every Goodhart audit **SHOULD** evaluate **both** directions—never ratchet monotonically upward into rule bloat:
-   - **Tighten / Replace Gamed Proxies (*False Negatives*):** For every bug that slipped past green CI, document `Green Proxy -> How It Failed Reality -> True Outcome Metric -> Action` and upgrade the test oracle or shared primitive (e.g., replacing synthetic event dispatch with real CDP pointer drags, cross-feature state matrices, and WCAG contrast checks under [RFC-005](../rfc-005/README.md)).
-   - **Downgrade / Prune Dead-Weight Rules (*False Positives*):** Review existing rules and checks with `0` real defect catches over `30+` days or pure checkbox friction; downgrade rigid `MUST` rules to `SHOULD` or delete ceremonial rules altogether.
+1. **Event-Driven & Multi-Signal Triggers (Immediate / Automated):** Trigger a Goodhart & Anti-Ceremony combo audit when **any** of the following fire:
+   - **(a) CI-Blind Escape, 3-Strike, or P0/P1 / `delivery:verification-failed` reopen** ([RFC-001 Section 14.1 C](../rfc-001/README.md#c-design-shift-detection--automatic-amendment-triggers) & [Section 10.12.5](../rfc-001/04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)) — open a blameless post-mortem using [docs/post-mortems/POST_MORTEM_TEMPLATE.md](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md).
+   - **(b) Quantitative Manifest Budget & Drift Thresholds:** `maxActiveRules` (`125`), `maxTotalRubricWords` (`5500`), `maxSingleRubricWords` (`120`), `maxManifestBytes` (`160000`), `maxUpdatesSinceLastAudit` (`5` minor/version bumps since `lastAuditedVersion`), or overlapping/high-waiver rule clusters.
+   - **(c) Signal-Gated Monthly Safety Net:** [`.github/workflows/goodhart-invariant-audit.yml`](../../.github/workflows/goodhart-invariant-audit.yml) runs on the **1st Monday of each month (`0 14 1-7 * 1`)** and **ONLY** triggers when real signal occurred (`>= 1` regression/reopen/rule-addition, `>= 10` merged PRs, or a manifest budget threshold breach); when quiet, it logs `Quiet cycle — 0 audit theater` and exits `0`.
+2. **Formal Rule Lifecycle (`MUST`):** Every manifest rule follows `experimental -> active -> deprecated -> retired`, tracked via `lastAuditedVersion`, `ruleAliases`, and `supersededBy` so consolidated/retired IDs remain backwards-compatible for downstream configs.
+3. **Output & Human-Guarded Zone 1 Gate (`MUST`):** Automated combo analysis emits a **deterministic pruning/tightening proposal + Draft PR** strictly gated by **Zone 1 human approval**—**NEVER auto-merged**.
+4. **Anti-Ceremony Clauses (`MUST`):**
+   - **Semantic Checklist Coverage:** Gates verify semantic intent and observable outcomes—never verbatim wording theater or rigid multi-page boilerplate.
+   - **Single-Source Manifest Stats:** Derive version and rule-count stats from `rules/rfc-manifest.json` (`verify:parity`) instead of manual multi-file badge churn.
+5. **Bidirectional Pruning Rule (`MUST`):** Every audit evaluates **both** directions:
+   - **Tighten / Replace Gamed Proxies (*False Negatives*):** Map `Green Proxy -> How It Failed Reality -> True Outcome Metric -> Action` and upgrade test oracles/primitives.
+   - **Consolidate / Retire Dead-Weight Rules (*False Positives*):** Alias overlapping `SHOULD` siblings into canonical `MUST` rules, compress verbose rubrics (`<= 120` words), and retire rules with `0` real catches over `30+` days.
 
 ```mermaid
 flowchart LR
-    TRIG["Adaptive Signals\n(CI-Blind Escape / 3-Strike / P0-P1 /\n10-15 PRs / 1st-Monday Gate)"] --> CHECK{"Real Signal Since\nLast Audit?"}
-    CHECK -->|"No Signal"| QUIET["Log: Quiet Cycle\n(0 Audit Theater, Exit 0)"]
-    CHECK -->|"Yes (>= 1 Escape/Rule\nor >= 10 PRs)"| AUDIT["Goodhart & Post-Mortem Audit\n(POST_MORTEM_TEMPLATE.md)"]
-    AUDIT --> FN["Tighten Gamed Proxies\n(Outcome-Level Gates & Shared Fixes)"]
-    AUDIT --> FP["Prune Dead-Weight Rules\n(0 Catches in 30+ Days -> Downgrade/Delete)"]
+    TRIG["Multi-Signal Triggers\n(Escape / 3-Strike / 1st-Monday /\n>125 Rules / >5500w / >120w / >160KB / >5 Bumps)"] --> CHECK{"Real Signal or\nThreshold Breach?"}
+    CHECK -->|"No"| QUIET["Log: Quiet Cycle\n(0 Audit Theater, Exit 0)"]
+    CHECK -->|"Yes"| AUDIT["Combo Goodhart + Anti-Ceremony Analysis\n(Tighten Proxies + Prune/Alias Rules)"]
+    AUDIT --> DRAFT["Deterministic Proposal + Draft PR\n(Zone 1 Human-Guarded — NEVER Auto-Merged)"]
 ```
 
 | Cadence Strategy | Quiet-Month Overhead | Escape Feedback Latency | Verdict |
 | :--- | :--- | :--- | :---: |
-| **No Formal Goodhart Audit** | `0 hrs/mo` | Months (same proxy blind spots repeat across waves) | Rejected |
-| **Blind Weekly Cron Audit** | `~2–4 eng-hrs/mo` wasted on empty issues (`~24–48 hrs/yr`) | `<= 7 days`, but high checkbox fatigue | Rejected |
-| **Adaptive Signal-Driven Cadence (`RFC-004 Section 4.5`)** | **`0 hrs/mo`** (`0` issues opened when quiet) | **Immediate on escape/reopen + 1st-Monday safety net** | **ADOPTED** |
+| **No Formal Goodhart Audit** | `0 hrs/mo` | Months (proxy blind spots & rule bloat compound) | Rejected |
+| **Blind Weekly Cron Audit** | `~2–4 eng-hrs/mo` (`~24–48 hrs/yr`) | `<= 7 days`, high checkbox fatigue | Rejected |
+| **Auto-Triggered Combo Gate (`RFC-004 Section 4.5`)** | **`0 hrs/mo`** (`0` issues when quiet) | **Immediate on escape or manifest budget breach** | **ADOPTED** |
 
-> **Where *Not* to Apply:** Skip formal `PM-NNN` write-ups for isolated single-file typos or throwaway `< 2 week` prototypes—reserve post-mortems for CI-Blind Escapes, 3-strike defect classes, P0/P1 incidents, and release-boundary Goodhart sweeps.
+> **Where *Not* to Apply:** Skip formal `PM-NNN` write-ups for isolated single-file typos or throwaway `< 2 week` prototypes—reserve post-mortems for CI-Blind Escapes, 3-strike defect classes, P0/P1 incidents, and manifest threshold breaches.
 
 ### 4.6 Consumer Reference Hygiene & Temporary-Wiring Exception (`SHOULD`)
 

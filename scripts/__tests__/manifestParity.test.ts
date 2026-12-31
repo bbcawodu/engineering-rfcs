@@ -83,11 +83,11 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 135);
-    assert.equal((manifest as { version?: string }).version, 'v2.74');
+    assert.equal(result.ruleCount, 116);
+    assert.equal((manifest as { version?: string }).version, 'v2.75');
   });
 
-  it('registers v2.57 runtime engine hygiene and no-pure-js-engine-upper-bound rules on RFC-001 §4.9', () => {
+  it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
       rules: {
@@ -100,6 +100,7 @@ describe('evaluateManifestParity', () => {
         rubric?: string;
         docUrl: string;
       }[];
+      ruleAliases?: { id: string; canonicalId: string; retiredIn?: string }[];
     };
     const hygiene = manifest.rules.find((candidate) => candidate.id === 'RFC-001-RUNTIME-ENGINE-HYGIENE');
     assert.ok(hygiene, 'missing RFC-001-RUNTIME-ENGINE-HYGIENE');
@@ -110,14 +111,10 @@ describe('evaluateManifestParity', () => {
     assert.ok(hygiene.rubric?.includes('3-Class Package Engine Matrix'));
     assert.ok(hygiene.docUrl.includes('#49-build--runtime-engine-selection-guide--3-class-policy-must--should'));
 
-    const upperBound = manifest.rules.find((candidate) => candidate.id === 'RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND');
-    assert.ok(upperBound, 'missing RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND');
-    assert.equal(upperBound.rfc, 'RFC-001');
-    assert.equal(upperBound.section, '§4.9');
-    assert.equal(upperBound.tier, 'MUST');
-    assert.equal(upperBound.engine, 'ast');
-    assert.equal(upperBound.astRule, 'no-pure-js-engine-upper-bound');
-    assert.ok(upperBound.docUrl.includes('#49-build--runtime-engine-selection-guide--3-class-policy-must--should'));
+    const upperBoundAlias = manifest.ruleAliases?.find((candidate) => candidate.id === 'RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND');
+    assert.ok(upperBoundAlias, 'missing RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND alias');
+    assert.equal(upperBoundAlias.canonicalId, 'RFC-001-RUNTIME-ENGINE-HYGIENE');
+    assert.equal(upperBoundAlias.retiredIn, 'v2.75');
   });
 
   it('registers RFC-002-CONTAINER-WORKLOAD-PORT and RFC-003-STATEFUL-RESOURCE-CLAIM-PORT from issue #151', () => {
@@ -153,7 +150,7 @@ describe('evaluateManifestParity', () => {
     assert.ok(statefulClaim.docUrl.includes('03-provider-agnostic-security-capabilities.md'));
   });
 
-  it('registers v2.56 anti-generic-bucket and domain-owned co-location rules on RFC-001 §4.7 and §4.8', () => {
+  it('folds v2.55/v2.56 placement, cohesion, generic-bucket, and domain-owned co-location into RFC-001-DETERMINISTIC-MODULE-PLACEMENT', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
       rules: {
@@ -163,57 +160,28 @@ describe('evaluateManifestParity', () => {
         tier: string;
         engine: string;
         astRule?: string;
-        graphRule?: string;
-        docUrl: string;
       }[];
-    };
-    const buckets = manifest.rules.find((candidate) => candidate.id === 'RFC-001-NO-GENERIC-BUCKETS');
-    assert.ok(buckets, 'missing RFC-001-NO-GENERIC-BUCKETS');
-    assert.equal(buckets.rfc, 'RFC-001');
-    assert.equal(buckets.section, '§4.7');
-    assert.equal(buckets.tier, 'SHOULD');
-    assert.equal(buckets.engine, 'ast');
-    assert.equal(buckets.astRule, 'no-generic-buckets');
-    assert.ok(buckets.docUrl.includes('#47-domain-named-packages--anti-generic-bucket-boundary-should--rfc-001-no-generic-buckets'));
-
-    const colocation = manifest.rules.find((candidate) => candidate.id === 'RFC-001-DOMAIN-OWNED-CO-LOCATION');
-    assert.ok(colocation, 'missing RFC-001-DOMAIN-OWNED-CO-LOCATION');
-    assert.equal(colocation.rfc, 'RFC-001');
-    assert.equal(colocation.section, '§4.8');
-    assert.equal(colocation.tier, 'SHOULD');
-    assert.equal(colocation.engine, 'graph');
-    assert.equal(colocation.graphRule, 'domain-owned-co-location');
-    assert.ok(colocation.docUrl.includes('#48-domain-owned-asset-co-location--dependency-inverted-composition-should--rfc-001-domain-owned-co-location'));
-  });
-
-  it('registers v2.55 deterministic module placement and cohesion rules on RFC-001 §4.6', () => {
-    const repoRoot = path.resolve('.');
-    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
-      rules: {
-        id: string;
-        rfc: string;
-        section: string;
-        tier: string;
-        engine: string;
-        astRule?: string;
-        graphRule?: string;
-      }[];
+      ruleAliases?: { id: string; canonicalId: string; retiredIn?: string }[];
     };
     const placement = manifest.rules.find((candidate) => candidate.id === 'RFC-001-DETERMINISTIC-MODULE-PLACEMENT');
     assert.ok(placement, 'missing RFC-001-DETERMINISTIC-MODULE-PLACEMENT');
     assert.equal(placement.rfc, 'RFC-001');
     assert.equal(placement.section, '§4.6');
     assert.equal(placement.tier, 'MUST');
-    assert.equal(placement.engine, 'ast');
+    assert.equal(placement.engine, 'hybrid');
     assert.equal(placement.astRule, 'deterministic-module-placement');
 
-    const cohesion = manifest.rules.find((candidate) => candidate.id === 'RFC-001-PLACEMENT-COHESION');
-    assert.ok(cohesion, 'missing RFC-001-PLACEMENT-COHESION');
-    assert.equal(cohesion.rfc, 'RFC-001');
-    assert.equal(cohesion.section, '§4.6');
-    assert.equal(cohesion.tier, 'SHOULD');
-    assert.equal(cohesion.engine, 'graph');
-    assert.equal(cohesion.graphRule, 'placement-cohesion');
+    for (const aliasId of [
+      'RFC-001-PLACEMENT-COHESION',
+      'RFC-001-NO-GENERIC-BUCKETS',
+      'RFC-001-DOMAIN-OWNED-CO-LOCATION',
+      'RFC-001-COHESIVE-DIR-BOUNDARIES',
+    ]) {
+      const alias = manifest.ruleAliases?.find((candidate) => candidate.id === aliasId);
+      assert.ok(alias, `missing alias ${aliasId}`);
+      assert.equal(alias.canonicalId, 'RFC-001-DETERMINISTIC-MODULE-PLACEMENT');
+      assert.equal(alias.retiredIn, 'v2.75');
+    }
   });
 
   it('registers RFC-001-PREFER-ARROW-FUNCTIONS as a v2.54 ast rule on RFC-001 §5.4', () => {
@@ -276,20 +244,21 @@ describe('evaluateManifestParity', () => {
     assert.ok(rule.docUrl.includes('03-readability-and-conventions.md#76-module-import-specifier-policy-must--should'));
   });
 
-  it('registers RFC-004-VERBOSITY-HIGH-DEFAULT on RFC-004 §4.11', () => {
+  it('retires RFC-004-VERBOSITY-HIGH-DEFAULT via ruleAliases into RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY in v2.75', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
-      rules: { id: string; rfc: string; section: string; tier: string; engine: string; weight: number; docUrl: string; rubric?: string }[];
+      rules: { id: string }[];
+      ruleAliases?: { id: string; canonicalId: string; retiredIn?: string }[];
     };
-    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-004-VERBOSITY-HIGH-DEFAULT');
-    assert.ok(rule, 'missing rule RFC-004-VERBOSITY-HIGH-DEFAULT');
-    assert.equal(rule.rfc, 'RFC-004');
-    assert.equal(rule.section, '§4.11');
-    assert.equal(rule.tier, 'SHOULD');
-    assert.equal(rule.engine, 'semantic');
-    assert.equal(rule.weight, 4);
-    assert.ok(rule.docUrl.includes('04c-agent-instructions-observability-and-tooling.md#411-minimal-agent-progress-observability--pedagogical-narration-floor-should--rfc-004-progress-observability-and-pedagogy'));
-    assert.ok(rule.rubric?.includes('build-once-agentic config ensure-verbosity'));
+    assert.equal(
+      manifest.rules.some((candidate) => candidate.id === 'RFC-004-VERBOSITY-HIGH-DEFAULT'),
+      false,
+      'RFC-004-VERBOSITY-HIGH-DEFAULT must be retired from active rules',
+    );
+    const alias = manifest.ruleAliases?.find((candidate) => candidate.id === 'RFC-004-VERBOSITY-HIGH-DEFAULT');
+    assert.ok(alias, 'missing RFC-004-VERBOSITY-HIGH-DEFAULT alias');
+    assert.equal(alias.canonicalId, 'RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY');
+    assert.equal(alias.retiredIn, 'v2.75');
   });
 
   it('registers both v2.50 SPA topology rules as mechanical ast mappings on RFC-001 §7.1', () => {
@@ -370,7 +339,7 @@ describe('evaluateManifestParity', () => {
     const expected: readonly [string, string, string, string | undefined][] = [
       ['RFC-001-NO-REFLECT-ANY-ESCAPE', 'RFC-001', 'ast', 'no-reflect-any-escape'],
       ['RFC-001-NO-DUCK-TYPE-CLONES', 'RFC-001', 'hybrid', undefined],
-      ['RFC-001-EXHAUSTIVE-TYPED-REGISTRIES', 'RFC-001', 'ast', 'exhaustive-typed-registries'],
+      ['RFC-001-TOTAL-COUPLED-REGISTRIES', 'RFC-001', 'ast', 'total-coupled-registries'],
       ['RFC-001-REAL-API-TEST-FIDELITY', 'RFC-001', 'hybrid', undefined],
       ['RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE', 'RFC-001', 'ast', 'workspace-dep-and-dir-hygiene'],
       ['RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS', 'RFC-005', 'hybrid', undefined],
@@ -587,5 +556,27 @@ describe('evaluateManifestParity', () => {
     assert.equal(liveStream.engine, 'hybrid');
     assert.equal(liveStream.astRule, 'bounded-live-stream-ui');
     assert.ok(liveStream.docUrl.includes('v2.73/rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md#49-bounded-live-stream-ui-coalesced-rendering--queued-handoff-must--rfc-005-bounded-live-stream-ui'));
+  });
+
+  it('upgrades RFC-004-GOODHART-INVARIANT-AUDIT (MUST/hybrid) and enforces v2.75 Goodhart budget caps', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      lastAuditedVersion?: string;
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; rubric?: string; lifecycle?: string }[];
+    };
+    assert.equal(manifest.lastAuditedVersion, 'v2.75');
+    const goodhart = manifest.rules.find((candidate) => candidate.id === 'RFC-004-GOODHART-INVARIANT-AUDIT');
+    assert.ok(goodhart, 'missing RFC-004-GOODHART-INVARIANT-AUDIT');
+    assert.equal(goodhart.rfc, 'RFC-004');
+    assert.equal(goodhart.section, '§4.5');
+    assert.equal(goodhart.tier, 'MUST');
+    assert.equal(goodhart.engine, 'hybrid');
+    assert.ok(goodhart.rubric?.includes('maxActiveRules: 125'));
+    assert.ok(goodhart.rubric?.includes('Zone 1 human approval'));
+
+    const active = manifest.rules.filter((r) => r.lifecycle !== 'deprecated');
+    assert.ok(active.length <= 125, `active rules (${active.length}) exceed 125`);
+    const over120 = active.filter((r) => (r.rubric ?? '').trim().split(/\s+/).filter(Boolean).length > 120);
+    assert.equal(over120.length, 0, `rubrics >120w: ${over120.map((r) => r.id).join(', ')}`);
   });
 });
