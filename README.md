@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)](#active-rfc-index)
 [![Active RFCs: 7](https://img.shields.io/badge/Active%20RFCs-7-22c55e.svg)](#active-rfc-index)
-[![Manifest: v2.83 (123 Rules)](https://img.shields.io/badge/Manifest-v2.83%20(123%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
+[![Manifest: v2.84 (124 Rules)](https://img.shields.io/badge/Manifest-v2.84%20(124%20Rules)-0ea5e9.svg)](./rules/rfc-manifest.json)
 
 **Jump to:** &nbsp; [**📐 RFC-001: Style & Testing →**](./rfcs/rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](./rfcs/rfc-002/README.md) &nbsp;·&nbsp; [**🛡️ RFC-003: Zero-Trust IAM & APIs →**](./rfcs/rfc-003/README.md) &nbsp;·&nbsp; [**🤖 RFC-004: AI Governance →**](./rfcs/rfc-004/README.md) &nbsp;·&nbsp; [**🎯 RFC-005: Product Spec →**](./rfcs/rfc-005/README.md) &nbsp;·&nbsp; [**🧠 RFC-006: Agentic Context →**](./rfcs/rfc-006/README.md) &nbsp;·&nbsp; [**🎛️ RFC-007: Agentic Control Plane →**](./rfcs/rfc-007/README.md) &nbsp;·&nbsp; [**🔍 Mechanical vs. Semantic Matrix →**](./docs/reference/mechanical-vs-semantic-enforcement.md) &nbsp;·&nbsp; [**💰 Stakeholder Value & ROI →**](./docs/reference/stakeholder-value-and-roi.md) &nbsp;·&nbsp; [**🔎 Post-Mortems →**](./docs/post-mortems/README.md) &nbsp;·&nbsp; [**🧪 Rule Examples & Counter-Examples →**](./examples/README.md) &nbsp;·&nbsp; [**🧰 Tech Stack Onboarding →**](./docs/TECH_STACK_ONBOARDING.md) &nbsp;·&nbsp; [**⚙️ Rule Manifest →**](./rules/rfc-manifest.json) &nbsp;·&nbsp; [**📚 Docs Hub →**](./docs/README.md) &nbsp;·&nbsp; [**🧭 Codebase Tour →**](./CODEBASE_TOUR.md) &nbsp;·&nbsp; [**🤖 AI Playbook →**](./docs/how-to/ai-assisted-development.md) &nbsp;·&nbsp; [**🤝 Contributing →**](./CONTRIBUTING.md)
 
@@ -48,7 +48,7 @@ Across `RFC-001` through `RFC-007`, every invariant maps to measurable operation
 
 - **Full Role Matrix, Quantitative Pillars & *Where Not to Adopt* Guardrails →** [**Stakeholder Value & Cost-Benefit Reference**](./docs/reference/stakeholder-value-and-roi.md)
 - **Rule Enforcement Classification (`115` Rules) →** [**Mechanical vs. Semantic Enforcement Matrix**](./docs/reference/mechanical-vs-semantic-enforcement.md)
-- **Epistemic Rule Basis (`123` Rules: `45` `invariant` / `62` `org-recommended` / `16` `personal-preference`) →** [**RFC Manifest & Engine Contract**](./docs/reference/rfc-manifest-and-engine-contract.md#rule-basis--preset-mapping) (`brownfield` enforces `invariant`; `org-recommended` adds calibrated org defaults; `author-strict` adds `personal-preference`)
+- **Epistemic Rule Basis (`124` Rules: `46` `invariant` / `62` `org-recommended` / `16` `personal-preference`) →** [**RFC Manifest & Engine Contract**](./docs/reference/rfc-manifest-and-engine-contract.md#rule-basis--preset-mapping) (`brownfield` enforces `invariant`; `org-recommended` adds calibrated org defaults; `author-strict` adds `personal-preference`)
 
 ---
 

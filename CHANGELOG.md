@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.84` — Reactive Closed-Loop Remote CI Settlement (`#235`)
+
+**Manifest:** `124` active rules (`46` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `19` hybrid / `54` semantic; `39` aliases; schema `1.1`).
+
+- **Added [`RFC-004 §4.12.1` (`RFC-004-REACTIVE-CI-SETTLEMENT`, `MUST`, `hybrid`)](./rfcs/rfc-004/04c-agent-instructions-observability-and-tooling.md#4121-reactive-closed-loop-remote-ci-settlement-must--rfc-004-reactive-ci-settlement), [`examples/rfc-004.md`](./examples/rfc-004.md#rfc-004-reactive-ci-settlement), and [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) (`Closes #235`):** Mandates attaching a reactive, zero-token closed-loop CI watcher (`build-once-gov watch-ci --fail-fast --repos ...`) after pushing a branch or opening/updating a PR to monitor exact-SHA required checks and `mergeable` state until settled, eliminating both dropped pending PRs and token-wasting static `sleep` polling.
+- **Cross-Referenced Checklist & Doc Parity:** Added `RFC-004-REACTIVE-CI-SETTLEMENT` to [`rfcs/rfc-004/README.md`](./rfcs/rfc-004/README.md#6-binary-contributor--ai-agent-checklist) Section 6 Binary Checklist and synced manifest badges/counts to `v2.84` (`124` rules).
+
+---
+
 ## `v2.83.1` — Option B Human Primary Checkout Read-Only Boundary (`#231`)
 
 **Manifest:** `123` active rules (`45` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `18` hybrid / `54` semantic; `39` aliases; schema `1.1`; active rule count unchanged).

@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.83",
+  "version": "v2.84",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.83: 123 active rules across 39 aliases — 45 invariant, 62 org-recommended, 16 personal-preference).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.84: 124 active rules across 39 aliases — 46 invariant, 62 org-recommended, 16 personal-preference).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -3132,6 +3132,29 @@
       "examplesRef": "examples/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point",
       "basis": "invariant",
       "evidenceRef": "PM-015"
+    },
+    {
+      "id": "RFC-004-REACTIVE-CI-SETTLEMENT",
+      "rfc": "RFC-004",
+      "section": "§4.12.1",
+      "title": "Enforce reactive, zero-token closed-loop remote CI settlement after pushing a branch or opening/updating a PR",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.84/rfcs/rfc-004/04c-agent-instructions-observability-and-tooling.md#4121-reactive-closed-loop-remote-ci-settlement-must--rfc-004-reactive-ci-settlement",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": [
+        "**/*"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**"
+      ],
+      "engine": "hybrid",
+      "rubric": "Verify that after pushing a branch or opening/updating a PR, agents attach a reactive zero-token CI watcher (e.g., build-once-gov watch-ci --fail-fast --repos ...) that monitors exact-SHA required checks and mergeability until settled, rather than dropping pending PRs or polling with static sleep timers.",
+      "why": "Dropping pending PRs leaves broken or conflicting changes un-triaged, while static sleep loops waste tokens and miss CONFLICTING base-branch drift.",
+      "fixSuggestion": "Run `build-once-gov watch-ci --fail-fast --repos <owner/repo,...>` as a background task after pushing or updating PRs and triage any failure or CONFLICTING state immediately.",
+      "examplesRef": "examples/rfc-004.md#rfc-004-reactive-ci-settlement",
+      "basis": "invariant",
+      "evidenceRef": "RFC-004#3.1"
     }
   ],
   "ruleAliases": [

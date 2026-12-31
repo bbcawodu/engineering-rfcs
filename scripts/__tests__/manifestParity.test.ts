@@ -85,8 +85,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 123);
-    assert.equal((manifest as { version?: string }).version, 'v2.83');
+    assert.equal(result.ruleCount, 124);
+    assert.equal((manifest as { version?: string }).version, 'v2.84');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
@@ -676,6 +676,25 @@ describe('evaluateManifestParity', () => {
     assert.ok(
       stage2.docUrl.includes(
         'v2.82/rfcs/rfc-004/04d-pre-push-parity-gate.md#418-acyclic-stratification-stage-2-self-hosting--generator-fixed-point-gate-must--rfc-004-stage2-self-hosting-fixed-point',
+      ),
+    );
+  });
+
+  it('registers v2.84 RFC-004-REACTIVE-CI-SETTLEMENT on RFC-004 §4.12.1', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string; examplesRef?: string }[];
+    };
+    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-004-REACTIVE-CI-SETTLEMENT');
+    assert.ok(rule, 'missing rule RFC-004-REACTIVE-CI-SETTLEMENT');
+    assert.equal(rule.rfc, 'RFC-004');
+    assert.equal(rule.section, '§4.12.1');
+    assert.equal(rule.tier, 'MUST');
+    assert.equal(rule.engine, 'hybrid');
+    assert.equal(rule.examplesRef, 'examples/rfc-004.md#rfc-004-reactive-ci-settlement');
+    assert.ok(
+      rule.docUrl.includes(
+        'v2.84/rfcs/rfc-004/04c-agent-instructions-observability-and-tooling.md#4121-reactive-closed-loop-remote-ci-settlement-must--rfc-004-reactive-ci-settlement',
       ),
     );
   });

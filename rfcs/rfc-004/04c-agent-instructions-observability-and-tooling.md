@@ -14,7 +14,7 @@
 
 ---
 
-**Rule Examples:** [`RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES`](../../examples/rfc-004.md#rfc-004-explicit-instructions-and-merge-queues) · [`RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`](../../examples/rfc-004.md#rfc-004-progress-observability-and-pedagogy) · [`RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT`](../../examples/rfc-004.md#rfc-004-skills-tools-inventory-and-audit)
+**Rule Examples:** [`RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES`](../../examples/rfc-004.md#rfc-004-explicit-instructions-and-merge-queues) · [`RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`](../../examples/rfc-004.md#rfc-004-progress-observability-and-pedagogy) · [`RFC-004-REACTIVE-CI-SETTLEMENT`](../../examples/rfc-004.md#rfc-004-reactive-ci-settlement) · [`RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT`](../../examples/rfc-004.md#rfc-004-skills-tools-inventory-and-audit)
 
 ### 4.10 Explicit Executable Instructions, Ordered Handoffs & Safe Merge Queues (`SHOULD` — `RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES`)
 
@@ -48,6 +48,18 @@
 - **Agentic Orchestration Boundary (`MUST`):** When an agent invokes commands/scripts as a multi-step pipeline, it **MUST** await each prerequisite gate and stop on failure instead of chaining with shell `;`/`|| true` or proceeding to build/deploy/mutate after a failed check. Cleanup/rollback/reporting/ticket-transition branches may run after failure only when explicitly labeled and must still fail the overall run when required verification failed. Skipped gates never count as passed; metadata-only fast paths and overrides require explicit human approval with recorded reason/owner/expiry.
 - **Parallel Worktree Shared-Barrel & Spec Isolation (`SHOULD`):** When running `>= 2` concurrent worktree lanes, reserve shared root barrels (`src/index.ts`), OpenAPI/spec files, and shared test registries for a single tail PR or additive subpath exports so disjoint shards merge without collisions.
 - **Single-Purpose Elevated/Unsandboxed Command Isolation (`SHOULD`):** Scope unsandboxed or elevated execution (`BypassSandbox: true`) strictly to the single command requiring network, headless browser, or loopback access rather than batching heterogeneous sandboxed and unsandboxed steps together.
+
+#### 4.12.1 Reactive Closed-Loop Remote CI Settlement (`MUST` — `RFC-004-REACTIVE-CI-SETTLEMENT`)
+
+**Problem Statement & Plain-Language Rationale:** Pushing a branch or opening a PR does not mean remote CI is green. Without a reactive settlement loop, agents either drop pending PRs prematurely—leaving broken checks or `CONFLICTING` base-branch drift un-triaged—or poll with static `sleep`/timer loops that burn tokens and still miss merge-conflict drift between checks.
+
+- **Reactive Zero-Token Watcher (`MUST`):** Immediately after pushing a branch or opening/updating a PR, the agent **MUST** attach a reactive, zero-token closed-loop watcher (backgrounded so the user prompt stays free) that monitors exact-SHA (`headRefOid`) required checks and PR `mergeable` state until settled: all required checks passed, first check failure (`--fail-fast`), or `CONFLICTING` mergeability.
+- **Closed-Loop Triage (`MUST`):** On failure or `CONFLICTING` status, the agent **MUST** inspect the failing run logs or rebase onto `origin/main`, push the fix, and re-attach the watcher rather than reporting readiness. Zone 1 consent (`Section 3.3`) remains mandatory before any merge, tag, or publish.
+- **Valid CLI Example:**
+  ```bash
+  build-once-gov watch-ci --fail-fast --repos bbcawodu/engineering-rfcs
+  ```
+- **Counterexample (Invalid):** Running `sleep 60 && gh pr view` in a manual polling loop, or ending the turn with *"CI is pending, let me know if it fails"* without attaching a reactive watcher.
 
 ### 4.13 Universal Skills, Tools & Tasks Inventory, Reuse & Usage-Audit Loop (`SHOULD` — `RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT`)
 

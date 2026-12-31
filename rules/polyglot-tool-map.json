@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "manifestVersion": "v2.83",
-  "totalActiveRules": 123,
+  "manifestVersion": "v2.84",
+  "totalActiveRules": 124,
   "languages": [
     "ts",
     "python",
@@ -7263,6 +7263,65 @@
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point",
         "enforcement": "Model as Lean 4 universe stratification (Type 0 : Type 1) and fixed-point Prop theorem verified by lake build: Validate(Generate(x)) = PASS."
+      }
+    },
+    "RFC-004-REACTIVE-CI-SETTLEMENT": {
+      "rfc": "RFC-004",
+      "section": "\u00a74.12.1",
+      "tier": "MUST",
+      "ts": {
+        "tools": [
+          "build-once-gov",
+          "gh"
+        ],
+        "applicability": "direct",
+        "exampleRef": "examples/ts/rfc-004.md#rfc-004-reactive-ci-settlement",
+        "enforcement": "Enforce via build-once-gov watch-ci --fail-fast --repos ...: reactive zero-token CI settlement until exact-SHA required checks pass, fail fast, or hit CONFLICTING."
+      },
+      "python": {
+        "tools": [
+          "build-once-gov",
+          "gh"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/python/rfc-004.md#rfc-004-reactive-ci-settlement",
+        "enforcement": "Enforce via reactive event-driven CI watcher (build-once-gov watch-ci --fail-fast) rather than time.sleep polling loops."
+      },
+      "go": {
+        "tools": [
+          "build-once-gov",
+          "gh"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/go/rfc-004.md#rfc-004-reactive-ci-settlement",
+        "enforcement": "Enforce via reactive event-driven CI watcher (build-once-gov watch-ci --fail-fast) rather than static time.Sleep polling."
+      },
+      "rust": {
+        "tools": [
+          "build-once-gov",
+          "gh"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/rust/rfc-004.md#rfc-004-reactive-ci-settlement",
+        "enforcement": "Enforce via reactive event-driven CI watcher (build-once-gov watch-ci --fail-fast) rather than std::thread::sleep polling."
+      },
+      "java": {
+        "tools": [
+          "build-once-gov",
+          "gh"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/java/rfc-004.md#rfc-004-reactive-ci-settlement",
+        "enforcement": "Enforce via reactive event-driven CI watcher (build-once-gov watch-ci --fail-fast) rather than Thread.sleep polling."
+      },
+      "lean": {
+        "tools": [
+          "lean4",
+          "lake"
+        ],
+        "applicability": "formal-contract",
+        "exampleRef": "examples/lean/rfc-004.md#rfc-004-reactive-ci-settlement",
+        "enforcement": "Model as Lean 4 inductive settlement state machine verified by lake build: every pushed PR reaches Settled (Passed | Failed | Conflicting) without dropping pending state."
       }
     }
   }
