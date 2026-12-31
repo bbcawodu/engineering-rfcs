@@ -34,6 +34,14 @@
 
 ---
 
+## `v2.78` — Time-Boxed Waiver, Exception Expiry & Dispute Governance (`#193`)
+
+**Manifest:** `118` active rules (`51` static mechanical / `14` hybrid / `53` semantic; `39` aliases; schema `1.1`).
+
+- **Added [`RFC-004 §4.15` (`RFC-004-WAIVER-AND-DISPUTE-GOVERNANCE`, `MUST`, `semantic`)](./rfcs/rfc-004/04e-waiver-and-dispute-governance.md#415-time-boxed-waiver-exception-expiry--dispute-governance-must--rfc-004-waiver-and-dispute-governance) & [`examples/rfc-004.md`](./examples/rfc-004.md#rfc-004-waiver-and-dispute-governance) (`Closes #193`):** Codified `.build-once/waivers.json` (requiring `ruleId`, `scope`, `owner`, `reason`, `issueUrl`, `expiresAt <= 90d`, `approvedBy`), fail-closed CI enforcement when `now > expiresAt` or metadata is missing/malformed, and empirical signal-to-noise / false-positive dispute/appeal governance.
+
+---
+
 ## `v2.77` — Maximal Universal L0 Port Kernels (`#203`)
 
 **Manifest:** `117` active rules (`51` static mechanical / `14` hybrid / `52` semantic; `39` aliases; schema `1.1`).

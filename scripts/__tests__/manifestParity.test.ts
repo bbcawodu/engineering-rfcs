@@ -83,8 +83,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 117);
-    assert.equal((manifest as { version?: string }).version, 'v2.77');
+    assert.equal(result.ruleCount, 118);
+    assert.equal((manifest as { version?: string }).version, 'v2.78');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
@@ -578,5 +578,24 @@ describe('evaluateManifestParity', () => {
     assert.ok(active.length <= 125, `active rules (${active.length}) exceed 125`);
     const over120 = active.filter((r) => (r.rubric ?? '').trim().split(/\s+/).filter(Boolean).length > 120);
     assert.equal(over120.length, 0, `rubrics >120w: ${over120.map((r) => r.id).join(', ')}`);
+  });
+
+  it('registers v2.78 RFC-004-WAIVER-AND-DISPUTE-GOVERNANCE on RFC-004 §4.15', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string; examplesRef?: string }[];
+    };
+    const waiver = manifest.rules.find((candidate) => candidate.id === 'RFC-004-WAIVER-AND-DISPUTE-GOVERNANCE');
+    assert.ok(waiver, 'missing rule RFC-004-WAIVER-AND-DISPUTE-GOVERNANCE');
+    assert.equal(waiver.rfc, 'RFC-004');
+    assert.equal(waiver.section, '§4.15');
+    assert.equal(waiver.tier, 'MUST');
+    assert.equal(waiver.engine, 'semantic');
+    assert.equal(waiver.examplesRef, 'examples/rfc-004.md#rfc-004-waiver-and-dispute-governance');
+    assert.ok(
+      waiver.docUrl.includes(
+        'v2.78/rfcs/rfc-004/04e-waiver-and-dispute-governance.md#415-time-boxed-waiver-exception-expiry--dispute-governance-must--rfc-004-waiver-and-dispute-governance',
+      ),
+    );
   });
 });
