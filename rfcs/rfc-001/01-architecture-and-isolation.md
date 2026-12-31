@@ -292,6 +292,14 @@ Cross-boundary schemas shared between browser clients, constrained devices, Node
 | **Cross-Repo Copy-Pasted Clone** | `0` bytes | High (silent drift) | `0` | Never for shared wire/domain types |
 | **Wave-0 Zero-Dep Types Package** | `0` bytes (`import type`) | Low (single source) | `0` (`"dependencies": {}`) | Cross-boundary or `>= 2` consumers |
 
+### 4.19 Maximal Universal L0 Port Kernels (No UI Provider Branching & No Adapter Stubs) (`MUST` — `RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL`)
+
+Multi-provider systems fail in two opposite ways: a **too-small kernel** omits execution-boundary realities (forcing UI controllers to leak vendor stream indices or branch on `provider === 'server-a'`), while a **bloated union** copies vendor wire fields into shared types or forces adapters to throw `NotImplemented` stubs.
+
+* **Maximal Universal Kernel Span (`MUST`):** Multi-provider domain contracts **MUST** define a minimal, complete L0 port kernel using **opaque string IDs** (`audioTrackId`, `subtitleTrackId: string | null`) and **explicit execution-boundary descriptors** (`switchMode: 'in-band' | 'sidecar' | 'server-renegotiate'`) so every target backend (commercial OTT, local/hosted media servers, and test mocks) is spanned without vendor leakage.
+* **Zero UI Provider-Identity Branching (`MUST`):** UI and application-kit layers **MUST** dispatch behavior strictly from capability/execution-boundary descriptors on the kernel contract and **MUST NOT** branch on provider identity (`flavor`, `backendId`, `providerId`) or pass vendor wire indices.
+* **Zero Adapter `NotImplemented` Stubs (`MUST`):** Every peer adapter implementing a kernel port **MUST** fulfill the kernel contract cleanly (or gate truly optional domains via explicit capability flags) without throwing `NotImplemented` / `NotSupported` stubs on core port calls.
+
 ---
 
 ## 5. Abstraction Level & Granularity Specification

@@ -541,3 +541,21 @@ export function createProdClient(transport: HttpTransportPort) {
   return { fetchProfile: (id: string) => transport.get(`/profiles/${id}`) };
 }
 ```
+
+## RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL
+
+**Counter-Example (Bad):**
+```ts
+// UI leaks vendor wire indices and branches on provider identity
+if (backendId === 'hosted-server') {
+  await backend.resolvePlayback({ subtitleStreamIndex: -1, audioStreamIndex: 2 });
+}
+```
+
+**Example (Good):**
+```ts
+// UI dispatches purely on canonical L0 execution-boundary descriptors with opaque IDs
+if (descriptor.switchMode === 'server-renegotiate') {
+  await negotiator.resolveSession({ itemId, audioTrackId: descriptor.id, subtitleTrackId: null, resumePositionSec });
+}
+```

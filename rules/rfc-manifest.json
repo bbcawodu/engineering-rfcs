@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.76",
+  "version": "v2.77",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.76: 116 active rules across 39 aliases — closed-world action/dispatch registries).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.77: 117 active rules across 39 aliases — maximal universal L0 port kernels).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -2751,6 +2751,29 @@
       "fixSuggestion": "Present a concise numbered plan with ticket links, ordered step summary, and explicit approval question in the user-visible response; end turn; assign/claim only after fresh explicit approval.",
       "rubric": "Verify new multi-step tasks and file creation/edits (repo or ad-hoc; trivial Q&A/single reads exempt) start in planning only: inspect/estimate/upsert unassigned issues, present a concise numbered plan + ordered step summary (targets, prerequisites, verification, stop conditions) + explicit approval question in the user-visible message (file/log-only plans invalid), and END TURN. Start implementation only after fresh explicit user approval (never inferred from urgency or CI); assign/claim tracker issues only when approved implementation begins.",
       "examplesRef": "examples/rfc-004.md#rfc-004-plan-approval-gate"
+    },
+    {
+      "id": "RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL",
+      "rfc": "RFC-001",
+      "section": "§4.19",
+      "title": "Maximize vendor-neutral L0 port kernels with opaque IDs and execution-boundary descriptors (no UI provider branching or adapter NotImplemented stubs)",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.77/rfcs/rfc-001/01-architecture-and-isolation.md#419-maximal-universal-l0-port-kernels-no-ui-provider-branching--no-adapter-stubs-must--rfc-001-maximal-universal-port-kernel",
+      "tier": "MUST",
+      "weight": 8,
+      "appliesTo": [
+        "packages/*/src/**/*.ts",
+        "apps/*/src/**/*.ts"
+      ],
+      "exclude": [
+        "**/__tests__/**",
+        "**/*.test.ts"
+      ],
+      "engine": "hybrid",
+      "astRule": "maximal-universal-port-kernel",
+      "rubric": "Verify multi-provider domain abstractions maximize a vendor-neutral L0 port kernel spanning all target backends using opaque identifiers and explicit execution-boundary/capability descriptors: (1) UI and application layers consume canonical kernel descriptors without duck-type clones, vendor wire primitives, or branching on provider identity; and (2) adapters implement all required kernel methods without throwing NotImplemented or unsupported stubs.",
+      "why": "Thin vendor-leaking wrappers force UI layers to hardcode provider-specific parameters and branch on backend identity, while bloated vendor unions or NotImplemented stubs break substitutability.",
+      "fixSuggestion": "Define a canonical L0 port with opaque IDs and explicit execution-boundary descriptors, implement it across every peer adapter, and remove UI provider-identity branches and adapter NotImplemented stubs.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-maximal-universal-port-kernel"
     }
   ],
   "ruleAliases": [
