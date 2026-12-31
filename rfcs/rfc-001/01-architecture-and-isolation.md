@@ -256,25 +256,27 @@ interface AuthStorePort { getUserById(id: string): Promise<Pick<User, 'id' | 'ro
 
 ### 4.17 Lazy Non-Entry Route Code-Splitting & Barrel Coalescing Guard (`MUST` — `RFC-001-LAZY-NON-ENTRY-ROUTES`)
 
-Eagerly importing every SPA view at the entry point bloats initial JavaScript parse and evaluation time, delays first meaningful paint on constrained devices, and forces users to download code for routes they never visit.
+Eagerly importing every SPA view at the entry point bloats initial JavaScript parse and evaluation time, delays first meaningful paint on constrained devices, and forces users to download code for routes they never visit. Ad-hoc per-file `tsconfig.json` `exclude` denylists drift quickly; instead, enforce a structural **3-Layer Boot-Tier Deferred-Module Boundary**:
 
-* **Eager Entry + Dynamic Non-Entry Routes (`MUST`):** When an SPA defines `>= 4` routes, only the designated `eagerEntryRoutes` (for example `['home']`) **MAY** use static top-level `import` declarations. Every non-entry route **MUST** be loaded lazily via dynamic `import()` (`() => import('./routes/settings-view.js')`) so bundlers emit separate chunks.
+* **Layer 1 — Filesystem Separation (`MUST`):** Isolate boot-critical entry modules (`src/app/bootstrap/`) from deferred feature/route modules (`src/app/deferred/` or `*.lazy.ts`) so the directory topology makes the boot boundary explicit.
+* **Layer 2 — AST `no-static-deferred-import` Gate (`MUST`):** When an SPA defines `>= 4` routes, only designated `eagerEntryRoutes` (for example `['home']`) **MAY** use static top-level `import` declarations. Boot paths **MUST NOT** statically import `src/app/deferred/` or `*.lazy.ts`; every non-entry route **MUST** use dynamic `await import(...)` (`() => import('../deferred/settings-view.lazy.js')`).
+* **Layer 3 — Post-Build Chunk-Origin Assertion (`MUST`):** Release/build verification **MUST** assert `0` deferred-module markers leak into `dist-lib` or initial entry chunks, replacing brittle per-file `tsconfig.json` `exclude` denylists.
 * **Shared-Barrel Coalescing Advisory (`SHOULD`):** When `> 6` dynamic route loaders are registered in a single barrel or route-table file, emit an advisory warning and split or co-locate route loaders by domain feature so one module does not become a monolithic fan-out hub. See the [Route Chunk Granularity Trade-Off Matrix](../../examples/rfc-001-arch-and-types.md#rfc-001-lazy-non-entry-routes) for how too-coarse coalescing and over-fine micro-splitting compare against domain-clustered chunks.
 
 ```ts
-// Bad: static top-level imports for all 4+ SPA routes
-import { HomeView } from './routes/home-view.js';
-import { SearchView } from './routes/search-view.js';
-import { SettingsView } from './routes/settings-view.js';
-import { ProfileView } from './routes/profile-view.js';
+// Bad: static top-level imports for all 4+ SPA routes (or boot path importing deferred/ directly)
+import { HomeView } from './bootstrap/home-view.js';
+import { SearchView } from './deferred/search-view.lazy.js';
+import { SettingsView } from './deferred/settings-view.lazy.js';
+import { ProfileView } from './deferred/profile-view.lazy.js';
 
-// Good: eagerEntryRoutes: ['home'] static, all non-entry routes via dynamic import()
-import { HomeView } from './routes/home-view.js';
+// Good: 3-Layer Boot-Tier Boundary — bootstrap/ static, deferred/*.lazy.ts via dynamic import() only
+import { HomeView } from './bootstrap/home-view.js';
 const routeLoaders = {
   home: async () => HomeView,
-  search: () => import('./routes/search-view.js'),
-  settings: () => import('./routes/settings-view.js'),
-  profile: () => import('./routes/profile-view.js'),
+  search: () => import('./deferred/search-view.lazy.js'),
+  settings: () => import('./deferred/settings-view.lazy.js'),
+  profile: () => import('./deferred/profile-view.lazy.js'),
 } as const;
 ```
 
