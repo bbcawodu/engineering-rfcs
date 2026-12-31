@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-006-HANDOFF-LEDGER`](../../examples/rfc-006.md#rfc-006-handoff-ledger) · [`RFC-006-MULTI-TOOL-HANDOFF-ECHO`](../../examples/rfc-006.md#rfc-006-multi-tool-handoff-echo)
+
 ## Problem First
 
 - **G3:** open PR numbers, branches, board/field IDs, decisions, and known failures lived only in chat summaries and degraded across `3+` `/compact` cycles and model switches.

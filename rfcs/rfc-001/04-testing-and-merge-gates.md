@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-001-TS-NO-ANY`](../../examples/rfc-001-arch-and-types.md#rfc-001-ts-no-any) · [`RFC-001-TS-NO-SUPPRESSION`](../../examples/rfc-001-arch-and-types.md#rfc-001-ts-no-suppression) · [`RFC-001-NO-EMPTY-CATCH`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-empty-catch) · [`RFC-001-NO-COVERAGE-AUTOUPDATE`](../../examples/rfc-001-readability-and-gates.md#rfc-001-no-coverage-autoupdate) · [`RFC-001-WORKFLOW-STAGE-DAG`](../../examples/rfc-001-readability-and-gates.md#rfc-001-workflow-stage-dag) · [`RFC-001-NO-NON-NULL`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-non-null) · [`RFC-001-GRANULAR-COLOCATED-UNIT-TESTS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-granular-colocated-unit-tests) · [`RFC-001-COVERAGE-SCOPE-COMPLETENESS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-coverage-scope-completeness) · [`RFC-001-ASSIGN-AT-WORK-START`](../../examples/rfc-001-readability-and-gates.md#rfc-001-assign-at-work-start) · [`RFC-001-BUG-REGRESSION-TEST`](../../examples/rfc-001-readability-and-gates.md#rfc-001-bug-regression-test) · [`RFC-001-REAL-API-TEST-FIDELITY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-real-api-test-fidelity) · [`RFC-001-TICKET-AND-BOARD-HYGIENE`](../../examples/rfc-001-readability-and-gates.md#rfc-001-ticket-and-board-hygiene)
+
 ## 10. Testing, Fixtures & Code Review Discipline
 
 ### 10.1 Co-Located Unit Tests, `sut` Convention & Expressive Behavioral Grammar (`MUST` / `SHOULD`)

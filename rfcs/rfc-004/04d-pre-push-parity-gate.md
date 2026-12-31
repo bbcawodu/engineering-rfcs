@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-004-PRE-PUSH-PARITY-GATE`](../../examples/rfc-004.md#rfc-004-pre-push-parity-gate)
+
 ### 4.14 Pre-Push Parity & Pre-Submit PR Policy Gate (`MUST` — `RFC-004-PRE-PUSH-PARITY-GATE`)
 
 **Problem Statement:** Pushing unverified commits, mismatched `package.json` / lockfile pairs, or incomplete PR/MR metadata wastes remote CI minutes, triggers avoidable `pr-policy` failures, and creates a false sense of readiness when local hooks are bypassed with `--no-verify`. Enforcing deterministic parity locally—across any VCS or CI host—catches drift before bytes leave the workstation.

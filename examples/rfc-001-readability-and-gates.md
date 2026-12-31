@@ -2,6 +2,8 @@
 
 ## RFC-001-BACKWARDS-COMPAT-ADDITIVE
 
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-should)
+
 **Counter-Example (Bad):**
 ```ts
 // Breaking v1 signature without deprecation window
@@ -15,6 +17,8 @@ export function formatPrice(cents: number, opts: { currency?: string } = {}): st
 ```
 
 ## RFC-001-SEMANTIC-READABILITY
+
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md)
 
 **Counter-Example (Bad):**
 ```ts
@@ -32,6 +36,8 @@ export const computeTickOffset = (ticks: number): number => {
 
 ## RFC-001-NO-COVERAGE-AUTOUPDATE
 
+> **Rule:** [RFC-001 (04-testing-and-merge-gates.md)](../rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must)
+
 **Counter-Example (Bad):**
 ```json
 { "coverage": { "thresholds": { "autoUpdate": true, "lines": 80 } } }
@@ -43,6 +49,8 @@ export const computeTickOffset = (ticks: number): number => {
 ```
 
 ## RFC-001-PROBLEM-FIRST-DOCS
+
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-HIGH-SIGNAL-DOCS`](#rfc-001-high-signal-docs)
 
 **Counter-Example (Bad):**
 ```md
@@ -56,6 +64,8 @@ We built a DAG-driven FSM reconciler using idempotent CAS mutations.
 
 ## RFC-001-PEDAGOGICAL-BOUNDARY-PROOF
 
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-HIGH-SIGNAL-DOCS`](#rfc-001-high-signal-docs)
+
 **Counter-Example (Bad):**
 ```md
 Start the app, click Save, and everything works end-to-end.
@@ -67,6 +77,8 @@ Start the app, click Save, and everything works end-to-end.
 ```
 
 ## RFC-001-COLD-START-UX
+
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-HIGH-SIGNAL-DOCS`](#rfc-001-high-signal-docs)
 
 **Counter-Example (Bad):**
 ```md
@@ -80,6 +92,8 @@ Run `npm install && npm test` (zero secrets required); see Advanced Config for o
 
 ## RFC-001-QUANTITATIVE-ADOPTION-CASE
 
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-HIGH-SIGNAL-DOCS`](#rfc-001-high-signal-docs)
+
 **Counter-Example (Bad):**
 ```md
 This refactor makes builds much faster and cleaner.
@@ -91,6 +105,8 @@ Incremental builds drop from 42s to 9s (-78%), saving ~3.5 engineer-hours/week a
 ```
 
 ## RFC-001-UI-CRAFT-POLISH
+
+> **Rule:** [RFC-001 (04b-ci-pipelines-and-scorecard.md)](../rfcs/rfc-001/04b-ci-pipelines-and-scorecard.md#108-cinema-grade-ui-craft-adaptive-navigation--visual-polish-should--tier-2-soft-heuristic)
 
 **Counter-Example (Bad):**
 ```css
@@ -104,6 +120,8 @@ Incremental builds drop from 42s to 9s (-78%), saving ~3.5 engineer-hours/week a
 
 ## RFC-001-TICKET-FIRST-MANDATORY
 
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-TICKET-AND-BOARD-HYGIENE`](#rfc-001-ticket-and-board-hygiene)
+
 **Counter-Example (Bad):**
 ```text
 PR title: "misc cleanup" (no linked issue)
@@ -116,6 +134,8 @@ PR body: "Closes #142 — enforce bounded diff check in CI"
 
 ## RFC-001-ONBOARDING-STACK-FRESHNESS
 
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-HIGH-SIGNAL-DOCS`](#rfc-001-high-signal-docs)
+
 **Counter-Example (Bad):**
 ```md
 Requires Node 16 and manual `cp .env.example .env` (stale since 2023).
@@ -127,6 +147,8 @@ Requires Node >=22.18 (`.nvmrc`); verified on clean clone `2026-12-01` with `npm
 ```
 
 ## RFC-001-EXPLICIT-DATA-CONTRACTS
+
+> **Rule:** [RFC-001 (04b-ci-pipelines-and-scorecard.md)](../rfcs/rfc-001/04b-ci-pipelines-and-scorecard.md#1010-explicit-data-contracts-for-configurable-abstractions-should--tier-2-soft-heuristic-must-for-published-clis--configs)
 
 **Counter-Example (Bad):**
 ```ts
@@ -141,6 +163,8 @@ export const init = (opts: InitOptions): void => { /* ... */ };
 
 ## RFC-001-ECOSYSTEM-PROPAGATION-MATRIX
 
+> **Rule:** [RFC-001 (04b-ci-pipelines-and-scorecard.md)](../rfcs/rfc-001/04b-ci-pipelines-and-scorecard.md#1011-six-class-ecosystem-propagation-matrix-should--tier-2-soft-heuristic)
+
 **Counter-Example (Bad):**
 ```md
 Updated `@org/core` schema; downstream consumers will catch up later.
@@ -153,6 +177,8 @@ Propagation Matrix: (1) Schema: updated (2) SDK: bumped (3) CLI: synced (4) Docs
 
 ## RFC-001-POST-DEPLOY-REGRESSION
 
+> **Rule:** [RFC-001 (04c-post-deploy-and-delivery-fsm.md)](../rfcs/rfc-001/04c-post-deploy-and-delivery-fsm.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must)
+
 **Counter-Example (Bad):**
 ```text
 Merged to main; skipped live-origin smoke check after deploy.
@@ -164,6 +190,8 @@ Main CI green -> deployed to staging -> live-origin `/health` & smoke suite pass
 ```
 
 ## RFC-001-DELIVERY-LIFECYCLE-FSM
+
+> **Rule:** [RFC-001 (04c-post-deploy-and-delivery-fsm.md)](../rfcs/rfc-001/04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)
 
 **Counter-Example (Bad):**
 ```yaml
@@ -194,6 +222,8 @@ Main CI green -> deployed to staging -> live-origin `/health` & smoke suite pass
 
 ## RFC-001-DOC-WORD-BUDGET
 
+> **Rule:** [RFC-001 (06-atomic-doc-and-pr-budgets.md)](../rfcs/rfc-001/06-atomic-doc-and-pr-budgets.md#151-atomic-markdown-file-word-budget-should)
+
 **Counter-Example (Bad):**
 ```text
 docs/architecture.md: 4,200 words (exceeds 3,500 hard cap)
@@ -205,6 +235,8 @@ docs/architecture.md: 1,450 words; deep-dive split into docs/storage-engine.md (
 ```
 
 ## RFC-001-PR-DIFF-BUDGET
+
+> **Rule:** [RFC-001 (06-atomic-doc-and-pr-budgets.md)](../rfcs/rfc-001/06-atomic-doc-and-pr-budgets.md#152-atomic-pull-request-diff-budget-should)
 
 **Counter-Example (Bad):**
 ```text
@@ -218,6 +250,8 @@ PR #88: +240 / -65 lines (305 total <= 400 soft budget) scoped to one atomic tic
 
 ## RFC-001-CHANGESET-HUMAN-READABILITY
 
+> **Rule:** [RFC-001 (06-atomic-doc-and-pr-budgets.md)](../rfcs/rfc-001/06-atomic-doc-and-pr-budgets.md#1521-human-readability-priority-in-changesets-should)
+
 **Counter-Example (Bad):**
 ```md
 fixed stuff and updated files
@@ -229,6 +263,8 @@ Fix: reject expired tokens in `verifySession()` before cache lookup; adds regres
 ```
 
 ## RFC-001-LOSSLESS-MODULAR-DECOMPOSITION
+
+> **Rule:** [RFC-001 (06-atomic-doc-and-pr-budgets.md)](../rfcs/rfc-001/06-atomic-doc-and-pr-budgets.md#153-lossless-modular-decomposition-over-semantic-truncation-should)
 
 **Counter-Example (Bad):**
 ```md
@@ -242,6 +278,8 @@ Moved failure modes to `02-failure-modes.md` and linked it from `01-overview.md`
 
 ## RFC-001-DELIVERY-BOARD-STATUS-PARITY
 
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-TICKET-AND-BOARD-HYGIENE`](#rfc-001-ticket-and-board-hygiene)
+
 **Counter-Example (Bad):**
 ```text
 Issue #55 closed, but ProjectV2 Status column still says "In Progress".
@@ -253,6 +291,8 @@ Reconciler syncs Issue #55 `closed` + `delivery:done` -> ProjectV2 Status = "Don
 ```
 
 ## RFC-001-PRIORITY-SCORE-DEFAULT-ORDER
+
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-TICKET-AND-BOARD-HYGIENE`](#rfc-001-ticket-and-board-hygiene)
 
 **Counter-Example (Bad):**
 ```text
@@ -266,6 +306,8 @@ Backlog sorted by `Priority Score = ROI / effort_days` (e.g., `8 / 1.5 = 5.33`),
 
 ## RFC-001-ATOMIC-TASK-EFFORT-CAP
 
+> **Rule:** [RFC-001 (06-atomic-doc-and-pr-budgets.md)](../rfcs/rfc-001/06-atomic-doc-and-pr-budgets.md#155-atomic-task-engineering-day-soft-cap-should--rfc-001-atomic-task-effort-cap)
+
 **Counter-Example (Bad):**
 ```text
 Ticket #90: 8 story points, 5 repos, 14 acceptance criteria.
@@ -277,6 +319,8 @@ Ticket #90a: 2 story points, 1 repo, 4 acceptance criteria (<= 3 pts, <= 2 repos
 ```
 
 ## RFC-001-WORKFLOW-STAGE-DAG
+
+> **Rule:** [RFC-001 (04-testing-and-merge-gates.md)](../rfcs/rfc-001/04-testing-and-merge-gates.md#1041-dependency-ordered-fail-closed-workflow-stage-dags-must--rfc-001-workflow-stage-dag)
 
 **Counter-Example (Bad):**
 ```yaml
@@ -292,6 +336,8 @@ jobs:
 
 ## RFC-001-NO-SIBLING-REPO-PATHS
 
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md#78-no-hardcoded-sibling-repository-paths--package-resolved-clis-must)
+
 **Counter-Example (Bad):**
 ```ts
 import { helper } from '../../../other-repo/src/helper.ts';
@@ -303,6 +349,8 @@ import { helper } from '@org/shared-core/helper';
 ```
 
 ## RFC-001-DIRECTORY-LANDING-README
+
+> **Rule:** [RFC-001 (06-atomic-doc-and-pr-budgets.md)](../rfcs/rfc-001/06-atomic-doc-and-pr-budgets.md#156-curated-directory-landing-readmes-should--rfc-001-directory-landing-readme)
 
 **Counter-Example (Bad):**
 ```text
@@ -316,6 +364,8 @@ docs/guides/README.md (concise 15-line table of contents linking each guide)
 
 ## RFC-001-LIVING-PACKAGE-DOCS-SYNC
 
+> **Rule:** [RFC-001 (06-atomic-doc-and-pr-budgets.md)](../rfcs/rfc-001/06-atomic-doc-and-pr-budgets.md#157-living-package--site-docs-sync-should--rfc-001-living-package-docs-sync)
+
 **Counter-Example (Bad):**
 ```md
 README documents `createClient()` which was renamed to `openClient()` in v2.
@@ -327,6 +377,8 @@ README examples match `package.json` `exports` (`openClient()`) and pass doc-lin
 ```
 
 ## RFC-001-RUNTIME-VERSION-FLOOR-AND-LATEST
+
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-RUNTIME-ENGINE-HYGIENE`](#rfc-001-runtime-engine-hygiene)
 
 **Counter-Example (Bad):**
 ```json
@@ -340,6 +392,8 @@ README examples match `package.json` `exports` (`openClient()`) and pass doc-lin
 
 ## RFC-001-COLOCATED-UNIT-TESTS
 
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-GRANULAR-COLOCATED-UNIT-TESTS`](#rfc-001-granular-colocated-unit-tests)
+
 **Counter-Example (Bad):**
 ```text
 tests/unit/parser.test.ts (unit test separated from src/parser.ts)
@@ -351,6 +405,8 @@ src/__tests__/parser.test.ts (unit) and tests/e2e/checkout.spec.ts (E2E)
 ```
 
 ## RFC-001-DOMAIN-TYPE-MODULES
+
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md#feature--domain-level-type-modules-typests--types-should-leaf-purity--mutual-exclusion-must--rfc-001-domain-type-modules)
 
 **Counter-Example (Bad):**
 ```ts
@@ -366,6 +422,8 @@ export interface Invoice { readonly id: string; readonly totalCents: number; }
 
 ## RFC-001-GRANULAR-COLOCATED-UNIT-TESTS
 
+> **Rule:** [RFC-001 (04-testing-and-merge-gates.md)](../rfcs/rfc-001/04-testing-and-merge-gates.md#101-co-located-unit-tests-sut-convention--expressive-behavioral-grammar-must--should)
+
 **Counter-Example (Bad):**
 ```text
 src/a.ts, src/b.ts -> src/__tests__/all.test.ts (monolithic test file)
@@ -377,6 +435,8 @@ src/a.ts -> src/__tests__/a.test.ts; src/b.ts -> src/__tests__/b.test.ts
 ```
 
 ## RFC-001-COVERAGE-SCOPE-COMPLETENESS
+
+> **Rule:** [RFC-001 (04-testing-and-merge-gates.md)](../rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must)
 
 **Counter-Example (Bad):**
 ```json
@@ -390,6 +450,8 @@ src/a.ts -> src/__tests__/a.test.ts; src/b.ts -> src/__tests__/b.test.ts
 
 ## RFC-001-SUBPATH-ABSOLUTE-IMPORTS
 
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-GRANULAR-SUBPATH-IMPORTS`](#rfc-001-granular-subpath-imports)
+
 **Counter-Example (Bad):**
 ```ts
 import { hash } from '../../../shared/crypto.ts';
@@ -401,6 +463,8 @@ import { hash } from '#shared/crypto';
 ```
 
 ## RFC-001-ASSIGN-AT-WORK-START
+
+> **Rule:** [RFC-001 (04-testing-and-merge-gates.md)](../rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must)
 
 **Counter-Example (Bad):**
 ```text
@@ -414,6 +478,8 @@ Issue #101 created unassigned; assigned to @dev when implementation branch start
 
 ## RFC-001-SPA-SRC-TOPOLOGY
 
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md#711-browser-spa-application-src-topology)
+
 **Counter-Example (Bad):**
 ```text
 src/components/UserProfilePageAndApiAndStore.ts
@@ -425,6 +491,8 @@ src/features/profile/ (index.ts, model.ts, ui.ts) + src/app/ + src/routes/ + src
 ```
 
 ## RFC-001-SPA-LAYER-BOUNDARIES
+
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md#711-browser-spa-application-src-topology)
 
 **Counter-Example (Bad):**
 ```ts
@@ -440,6 +508,8 @@ import { formatCents } from '#shared/format';
 
 ## RFC-001-GRANULAR-SUBPATH-IMPORTS
 
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md#76-module-import-specifier-policy-must--should)
+
 **Counter-Example (Bad):**
 ```ts
 import * as utils from '@org/kit';
@@ -453,6 +523,8 @@ import { parseId } from '@org/kit/ids';
 
 ## RFC-001-CLEAN-NPM-TARBALL
 
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#45-explicit-package-boundaries-barrel-elimination--clean-tarball-hygiene-must)
+
 **Counter-Example (Bad):**
 ```json
 { "name": "@org/pkg" }
@@ -464,6 +536,8 @@ import { parseId } from '@org/kit/ids';
 ```
 
 ## RFC-001-PREFER-ARROW-FUNCTIONS
+
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#54-arrow-first-functions-explicit-structural-exceptions--continuous-filter-domain-should--rfc-001-prefer-arrow-functions)
 
 **Counter-Example (Bad):**
 ```ts
@@ -477,6 +551,8 @@ export const double = (n: number): number => n * 2;
 
 ## RFC-001-DETERMINISTIC-MODULE-PLACEMENT
 
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#46-deterministic-module--package-placement-protocol-must--should)
+
 **Counter-Example (Bad):**
 ```text
 src/utils/misc.ts (mixes Node fs CLI helpers with browser DOM formatters)
@@ -488,6 +564,8 @@ src/cli/readConfig.ts (Node) and src/browser/formatLabel.ts (Browser)
 ```
 
 ## RFC-001-PLACEMENT-COHESION
+
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-DETERMINISTIC-MODULE-PLACEMENT`](#rfc-001-deterministic-module-placement)
 
 **Counter-Example (Bad):**
 ```ts
@@ -503,6 +581,8 @@ export const bootApp = (): void => { /* prod-only */ };
 
 ## RFC-001-RUNTIME-ENGINE-HYGIENE
 
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#49-build--runtime-engine-selection-guide--3-class-policy-must--should)
+
 **Counter-Example (Bad):**
 ```text
 .nvmrc says 20, package.json says >=18, CI tests only Node 22.
@@ -514,6 +594,8 @@ export const bootApp = (): void => { /* prod-only */ };
 ```
 
 ## RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND
+
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-RUNTIME-ENGINE-HYGIENE`](#rfc-001-runtime-engine-hygiene)
 
 **Counter-Example (Bad):**
 ```json
@@ -527,6 +609,8 @@ export const bootApp = (): void => { /* prod-only */ };
 
 ## RFC-001-BUG-REGRESSION-TEST
 
+> **Rule:** [RFC-001 (04-testing-and-merge-gates.md)](../rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must)
+
 **Counter-Example (Bad):**
 ```text
 Bug #77 fixed in code; no test added that fails without the patch.
@@ -538,6 +622,8 @@ Bug #77 AC: regression test `handles empty array` fails on base commit and passe
 ```
 
 ## RFC-001-SHARED-CORE-HARNESS-FIRST
+
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#410-shared-core--isolated-harness-first---consumer-fan-out-should--rfc-001-shared-core-harness-first)
 
 **Counter-Example (Bad):**
 ```text
@@ -551,6 +637,8 @@ Authored `retryWithBackoff` in `@org/core`, verified in isolated harness, then c
 
 ## RFC-001-REAL-API-TEST-FIDELITY
 
+> **Rule:** [RFC-001 (04-testing-and-merge-gates.md)](../rfcs/rfc-001/04-testing-and-merge-gates.md#103b-real-api--webidl-test-fidelity-must--rfc-001-real-api-test-fidelity)
+
 **Counter-Example (Bad):**
 ```ts
 // Unit test mocks window.ResizeObserver with a stub; no browser smoke test exists.
@@ -563,6 +651,8 @@ Authored `retryWithBackoff` in `@org/core`, verified in isolated harness, then c
 
 ## RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE
 
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#413-workspace-dependency--directory-hygiene-must--rfc-001-workspace-dep-and-dir-hygiene)
+
 **Counter-Example (Bad):**
 ```text
 packages/ghost-lib/src/index.ts (no package.json; imported via relative path)
@@ -573,8 +663,9 @@ packages/ghost-lib/src/index.ts (no package.json; imported via relative path)
 packages/core/package.json declared in workspace and listed in consumer `dependencies`.
 ```
 
-
 ## RFC-001-HIGH-SIGNAL-DOCS
+
+> **Rule:** [RFC-001 (README.md)](../rfcs/rfc-001/README.md)
 
 **Counter-Example (Bad):**
 ```text
@@ -587,6 +678,8 @@ Lead with the concrete failure mode, include populated 30s cold-start defaults, 
 ```
 
 ## RFC-001-TICKET-AND-BOARD-HYGIENE
+
+> **Rule:** [RFC-001 (04-testing-and-merge-gates.md)](../rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must)
 
 **Counter-Example (Bad):**
 ```text

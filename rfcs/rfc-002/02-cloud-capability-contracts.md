@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-002-CLOUD-AGNOSTIC-BOUNDARY`](../../examples/rfc-002.md#rfc-002-cloud-agnostic-boundary) · [`RFC-002-CONTAINER-WORKLOAD-PORT`](../../examples/rfc-002.md#rfc-002-container-workload-port)
+
 ## Problem Statement
 
 Naming a single cloud vendor's services (`S3`, `CloudFront`, `ACM`, `CodeArtifact`) directly inside normative delivery contracts turns operational vendor restrictions—such as AWS CloudFront account gating, regional quota denials, or enterprise cloud mandates—into **hard project blockers**, while coupling CLIs, smoke tests, and documentation to one provider's APIs.

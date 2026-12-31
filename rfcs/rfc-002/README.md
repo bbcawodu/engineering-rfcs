@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-002-NO-FILE-LINK-DEPS`](../../examples/rfc-002.md#rfc-002-no-file-link-deps)
+
 ## 1. Problems Solved (BLUF)
 
 > **Key Terms (Formal & Plain Language):**

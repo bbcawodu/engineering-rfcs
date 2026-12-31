@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-001-HIGH-SIGNAL-DOCS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-high-signal-docs)
+
 | Field | Value |
 | :--- | :--- |
 | **RFC ID** | `RFC-001` |

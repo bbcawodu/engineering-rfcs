@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { isRecord } from './manifestSchema.ts';
 
 /** Inputs for evaluating `examplesRef` parity against `rules/rfc-manifest.json`. */
@@ -16,8 +17,14 @@ export interface ExamplesParityResult {
 }
 
 const EXAMPLES_REF_RE = /^(examples\/[a-z0-9/_-]+\.md)#([a-z0-9-]+)$/i;
+const DOC_URL_RE =
+  /^https:\/\/github\.com\/bbcawodu\/engineering-rfcs\/blob\/[^/]+\/((?:rfcs|docs)\/[^#\s]+\.md)(?:#[^\s]*)?$/i;
 const COUNTER_EXAMPLE_RE = /\*\*Counter-Example\s*\(Bad\):?\*\*/i;
 const GOOD_EXAMPLE_RE = /\*\*Example\s*\(Good\):?\*\*/i;
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 function toHeadingSlug(headingText: string): string {
   return headingText
@@ -61,7 +68,7 @@ function extractAnchorSection(markdown: string, anchor: string): string | null {
   return lines.slice(startIdx, endIdx).join('\n');
 }
 
-/** Validates `examplesRef` entries in `rules/rfc-manifest.json` against markdown files. */
+/** Validates `examplesRef` entries and bidirectional doc links in `rules/rfc-manifest.json`. */
 export function evaluateExamplesParity(input: ExamplesParityInput): ExamplesParityResult {
   if (!isRecord(input.manifest) || !Array.isArray(input.manifest['rules'])) {
     return {
@@ -74,6 +81,15 @@ export function evaluateExamplesParity(input: ExamplesParityInput): ExamplesPari
 
   const errors: string[] = [];
   const fileCache = new Map<string, string | null>();
+  const getCachedFile = (relPath: string): string | null => {
+    let cached = fileCache.get(relPath);
+    if (cached === undefined) {
+      cached = input.readFile(relPath);
+      fileCache.set(relPath, cached);
+    }
+    return cached;
+  };
+
   let checkedCount = 0;
   let totalActiveCount = 0;
 
@@ -107,12 +123,7 @@ export function evaluateExamplesParity(input: ExamplesParityInput): ExamplesPari
     const relPath = refMatch[1] ?? '';
     const anchor = refMatch[2] ?? '';
 
-    let content = fileCache.get(relPath);
-    if (content === undefined) {
-      content = input.readFile(relPath);
-      fileCache.set(relPath, content);
-    }
-
+    const content = getCachedFile(relPath);
     if (content === null) {
       errors.push(`${id}: examplesRef target "${relPath}" does not exist.`);
       continue;
@@ -129,6 +140,42 @@ export function evaluateExamplesParity(input: ExamplesParityInput): ExamplesPari
     }
     if (!GOOD_EXAMPLE_RE.test(section)) {
       errors.push(`${id}: section "#${anchor}" in "${relPath}" is missing Example (Good).`);
+    }
+
+    const rawDocUrl = rule['docUrl'];
+    const docMatch = typeof rawDocUrl === 'string' ? DOC_URL_RE.exec(rawDocUrl) : null;
+    if (!docMatch) {
+      errors.push(
+        `${id}: invalid or missing docUrl "${String(rawDocUrl ?? '')}" (expected GitHub blob URL under rfcs/ or docs/).`,
+      );
+      continue;
+    }
+
+    const owningDocPath = docMatch[1] ?? '';
+    const owningDocContent = getCachedFile(owningDocPath);
+    if (owningDocContent === null) {
+      errors.push(`${id}: docUrl target "${owningDocPath}" does not exist.`);
+      continue;
+    }
+
+    const expectedBacklinkPath = path.posix.relative(path.posix.dirname(relPath), owningDocPath);
+    const backlinkRe = new RegExp(
+      `\\]\\(${escapeRegExp(expectedBacklinkPath)}(?:#[^)\\s]+)?\\)`,
+      'i',
+    );
+    if (!backlinkRe.test(section)) {
+      errors.push(
+        `${id}: section "#${anchor}" in "${relPath}" is missing relative backlink to "${expectedBacklinkPath}".`,
+      );
+    }
+
+    const expectedForwardPath = path.posix.relative(path.posix.dirname(owningDocPath), relPath);
+    const expectedForwardRef = `${expectedForwardPath}#${anchor}`;
+    const forwardRe = new RegExp(`\\]\\(${escapeRegExp(expectedForwardRef)}\\)`, 'i');
+    if (!forwardRe.test(owningDocContent)) {
+      errors.push(
+        `${id}: owning doc "${owningDocPath}" is missing forward link to "${expectedForwardRef}".`,
+      );
     }
   }
 

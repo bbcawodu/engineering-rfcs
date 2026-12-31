@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-005-PLAYER-CONTROLS-INTEGRATED`](../../examples/rfc-005.md#rfc-005-player-controls-integrated) · [`RFC-005-SUBTITLE-DIAGNOSTICS`](../../examples/rfc-005.md#rfc-005-subtitle-diagnostics) · [`RFC-005-DISPLAY-MATRIX`](../../examples/rfc-005.md#rfc-005-display-matrix) · [`RFC-005-BOX-CONTAINMENT`](../../examples/rfc-005.md#rfc-005-box-containment) · [`RFC-005-NO-INLINE-STYLES`](../../examples/rfc-005.md#rfc-005-no-inline-styles) · [`RFC-005-THEME-TOKENS`](../../examples/rfc-005.md#rfc-005-theme-tokens)
+
 > [!NOTE]
 > **Opt-In Modularity:** Copy only the contracts matching surfaces your app ships; non-UI libraries copy **none**.
 

@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-006-COST-LEDGER`](../../examples/rfc-006.md#rfc-006-cost-ledger) · [`RFC-006-PARALLEL-INDEPENDENT-EXECUTION`](../../examples/rfc-006.md#rfc-006-parallel-independent-execution)
+
 ## Problem First
 
 **G6:** one conversation spawned `70` subagents, each reloading the always-loaded context; the prefix is paid *per turn × per subagent*. Token price is only one of eleven costs. Rework from regressions (the [PM-001](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md) wave) and human attention are usually larger than the model bill.

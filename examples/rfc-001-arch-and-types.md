@@ -2,6 +2,8 @@
 
 ## RFC-001-TS-NO-ANY
 
+> **Rule:** [RFC-001 (04-testing-and-merge-gates.md)](../rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must)
+
 **Counter-Example (Bad):**
 ```ts
 export function parsePayload(raw: any): string {
@@ -21,6 +23,8 @@ export function parsePayload(raw: unknown): string {
 
 ## RFC-001-TS-NO-SUPPRESSION
 
+> **Rule:** [RFC-001 (04-testing-and-merge-gates.md)](../rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must)
+
 **Counter-Example (Bad):**
 ```ts
 // @ts-ignore
@@ -33,6 +37,8 @@ const total: number = computeTotal(items.filter(isPricedItem));
 ```
 
 ## RFC-001-NO-DOUBLE-CAST
+
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md)
 
 **Counter-Example (Bad):**
 ```ts
@@ -47,6 +53,8 @@ const cfg: AppConfig = rawJson;
 
 ## RFC-001-NO-NON-NULL
 
+> **Rule:** [RFC-001 (04-testing-and-merge-gates.md)](../rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must)
+
 **Counter-Example (Bad):**
 ```ts
 const first = items.find((i) => i.active)!;
@@ -59,6 +67,8 @@ if (!first) throw new Error('No active item found');
 ```
 
 ## RFC-001-NO-EMPTY-CATCH
+
+> **Rule:** [RFC-001 (04-testing-and-merge-gates.md)](../rfcs/rfc-001/04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must)
 
 **Counter-Example (Bad):**
 ```ts
@@ -78,6 +88,8 @@ try {
 
 ## RFC-001-NO-REFLECT-ANY-ESCAPE
 
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#411-no-reflectobject-any-escapes-must--rfc-001-no-reflect-any-escape)
+
 **Counter-Example (Bad):**
 ```ts
 const el = document.querySelector('custom-card');
@@ -94,6 +106,8 @@ if (el instanceof CustomCardElement) {
 
 ## RFC-001-NO-DUCK-TYPE-CLONES
 
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#412-no-hand-copied-like-duck-type-clones-must--rfc-001-no-duck-type-clones)
+
 **Counter-Example (Bad):**
 ```ts
 // Duplicated locally instead of importing UserRecord
@@ -107,6 +121,8 @@ export type UserSummary = Pick<UserRecord, 'id' | 'email'>;
 ```
 
 ## RFC-001-SOUND-TYPE-GUARDS
+
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#416-sound-type-guards--boundary-parsers-must--rfc-001-sound-type-guards)
 
 **Counter-Example (Bad):**
 ```ts
@@ -130,6 +146,8 @@ function parseUser(v: unknown): User {
 
 ## RFC-001-STRICT-TSCONFIG
 
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md#77-language-agnostic-strongly-typed-first-code-scripts--automation-should--tier-2-soft-heuristic)
+
 **Counter-Example (Bad):**
 ```json
 { "compilerOptions": { "strict": false, "noImplicitAny": false } }
@@ -141,6 +159,8 @@ function parseUser(v: unknown): User {
 ```
 
 ## RFC-001-STRONGLY-TYPED-FIRST
+
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md#77-language-agnostic-strongly-typed-first-code-scripts--automation-should--tier-2-soft-heuristic)
 
 **Counter-Example (Bad):**
 ```bash
@@ -157,6 +177,8 @@ const data: HealthPayload = parseHealthPayload(await res.json());
 
 ## RFC-001-NO-UNNECESSARY-JS-FILES
 
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md#77-language-agnostic-strongly-typed-first-code-scripts--automation-should--tier-2-soft-heuristic)
+
 **Counter-Example (Bad):**
 ```text
 scripts/release-check.mjs   # untyped JS in a strict TS repo
@@ -168,6 +190,8 @@ scripts/release-check.ts    # strict erasable TypeScript executed natively by No
 ```
 
 ## RFC-001-EXHAUSTIVE-TYPED-REGISTRIES
+
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-TOTAL-COUPLED-REGISTRIES`](#rfc-001-total-coupled-registries)
 
 **Counter-Example (Bad):**
 ```ts
@@ -181,6 +205,8 @@ const ROUTE_MAP = { home: '/', settings: '/settings' } as const satisfies Record
 ```
 
 ## RFC-001-NO-SYNONYM-ALIASES
+
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md#711-no-pure-identity-synonym-aliases-or-11-pass-through-wrappers-should--rfc-001-no-synonym-aliases)
 
 **Counter-Example (Bad):**
 ```ts
@@ -196,6 +222,8 @@ export { fetchUser, type UserId };
 
 ## RFC-001-ZERO-PLATFORM-LEAK
 
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md)
+
 **Counter-Example (Bad):**
 ```ts
 // Inside features/player/controls.ts
@@ -209,6 +237,8 @@ const isTv = deviceContext.capabilities.isTv;
 ```
 
 ## RFC-001-NO-CONTROLLER-ENV
+
+> **Rule:** [RFC-001 (02-backend-middleware-di.md)](../rfcs/rfc-001/02-backend-middleware-di.md)
 
 **Counter-Example (Bad):**
 ```ts
@@ -228,6 +258,8 @@ export function handleCharge(deps: { billingKey: string }) {
 
 ## RFC-001-SELECTOR-ONLY-STATE
 
+> **Rule:** [RFC-001 (03-readability-and-conventions.md)](../rfcs/rfc-001/03-readability-and-conventions.md)
+
 **Counter-Example (Bad):**
 ```ts
 const activeId = store.getState().session.activeUserId;
@@ -240,6 +272,8 @@ const activeId = selectActiveUserId(store.getState());
 
 ## RFC-001-NO-CYCLES
 
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md)
+
 **Counter-Example (Bad):**
 ```text
 auth/session.ts -> billing/invoice.ts -> auth/session.ts
@@ -251,6 +285,8 @@ auth/session.ts -> shared/types.ts <- billing/invoice.ts
 ```
 
 ## RFC-001-MODULARITY-CEILING
+
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md)
 
 **Counter-Example (Bad):**
 ```text
@@ -265,6 +301,8 @@ src/orders/calculate-tax.ts     # 80 LOC
 
 ## RFC-001-MODULARITY-TARGET
 
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-MODULARITY-CEILING`](#rfc-001-modularity-ceiling)
+
 **Counter-Example (Bad):**
 ```text
 src/reports/formatter.ts        # 215 LOC mixing CSV, JSON, and PDF formatting
@@ -277,6 +315,8 @@ src/reports/format-json.ts      # 55 LOC
 ```
 
 ## RFC-001-NO-SIBLING-SHIMS
+
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md)
 
 **Counter-Example (Bad):**
 ```text
@@ -292,6 +332,8 @@ src/auth/login.ts
 
 ## RFC-001-ONE-CLASS-PER-FILE
 
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md)
+
 **Counter-Example (Bad):**
 ```ts
 export class HttpClient {}
@@ -306,6 +348,8 @@ export class HttpClient {}
 
 ## RFC-001-COHESIVE-DIR-BOUNDARIES
 
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-DETERMINISTIC-MODULE-PLACEMENT`](./rfc-001-readability-and-gates.md#rfc-001-deterministic-module-placement)
+
 **Counter-Example (Bad):**
 ```text
 src/utils-a.ts, src/utils-b.ts, ..., src/utils-z.ts   # 26 flat files in src/
@@ -317,6 +361,8 @@ src/auth/login.ts, src/billing/invoice.ts, src/telemetry/logger.ts
 ```
 
 ## RFC-001-NO-INTERNAL-BARRELS
+
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#45-explicit-package-boundaries-barrel-elimination--clean-tarball-hygiene-must)
 
 **Counter-Example (Bad):**
 ```text
@@ -330,6 +376,8 @@ import { hashToken } from './internal/hash-token.ts';
 
 ## RFC-001-EXPLICIT-PACKAGE-BOUNDARIES
 
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#45-explicit-package-boundaries-barrel-elimination--clean-tarball-hygiene-must)
+
 **Counter-Example (Bad):**
 ```json
 { "exports": { "./*": "./dist/*.js" } }
@@ -341,6 +389,8 @@ import { hashToken } from './internal/hash-token.ts';
 ```
 
 ## RFC-001-NO-GENERIC-BUCKETS
+
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-DETERMINISTIC-MODULE-PLACEMENT`](./rfc-001-readability-and-gates.md#rfc-001-deterministic-module-placement)
 
 **Counter-Example (Bad):**
 ```text
@@ -354,6 +404,8 @@ packages/date-formatting/src/format-iso.ts
 
 ## RFC-001-DOMAIN-OWNED-CO-LOCATION
 
+> **Retired Alias (v2.75):** Consolidated into [`RFC-001-DETERMINISTIC-MODULE-PLACEMENT`](./rfc-001-readability-and-gates.md#rfc-001-deterministic-module-placement)
+
 **Counter-Example (Bad):**
 ```text
 packages/shared-ui/src/invoice-tax-banner.ts   # domain asset dumped in generic shared UI
@@ -365,6 +417,8 @@ packages/billing/src/invoice-tax-banner.ts     # owned by billing, composed upwa
 ```
 
 ## RFC-001-SINGLE-LIFECYCLE-OWNER
+
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#414-single-lifecycle-ownership--boot-pipeline-teardown-must--rfc-001-single-lifecycle-owner)
 
 **Counter-Example (Bad):**
 ```ts
@@ -380,6 +434,8 @@ bootPipeline.onDispose(() => ctrl.dispose());
 
 ## RFC-001-PAIRED-GLOBAL-LISTENERS
 
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#415-paired-global-listeners--disposer-cleanup-must--rfc-001-paired-global-listeners)
+
 **Counter-Example (Bad):**
 ```ts
 window.addEventListener('resize', onResize); // never removed
@@ -393,6 +449,8 @@ export const dispose = () => ac.abort();
 ```
 
 ## RFC-001-LAZY-NON-ENTRY-ROUTES
+
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#417-lazy-non-entry-route-code-splitting--barrel-coalescing-guard-must--rfc-001-lazy-non-entry-routes)
 
 **Counter-Example (Bad):** *(Too Coarse)*
 ```ts
@@ -437,6 +495,8 @@ export const routeLoaders = {
 
 ## RFC-001-ZERO-DEP-SHARED-CONTRACTS
 
+> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md#418-zero-dependency-wave-0-shared-data-contracts-must--rfc-001-zero-dep-shared-contracts)
+
 **Counter-Example (Bad):**
 ```ts
 // Wave-0 contract package importing runtime validator + Node built-in, or using catch-all exports
@@ -468,6 +528,8 @@ export interface MediaItem {
 | **Wave-0 Zero-Dep Types Package** *(`import type` + `as const`)* | `0` bytes | 100% `isomorphic-pure` | Low (single versioned contract) | Ideal for cross-boundary or `>= 2` consumers |
 
 ## RFC-001-TOTAL-COUPLED-REGISTRIES
+
+> **Rule:** [RFC-001 (02-backend-middleware-di.md)](../rfcs/rfc-001/02-backend-middleware-di.md#67-total-coupled-registries--closed-world-domain-closure-must--rfc-001-total-coupled-registries)
 
 **Counter-Example (Bad):**
 ```ts
@@ -513,6 +575,8 @@ export function createViewResolver<TKey extends string>(
 ```
 
 ## RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE
+
+> **Rule:** [RFC-001 (02-backend-middleware-di.md)](../rfcs/rfc-001/02-backend-middleware-di.md#68-production-bundle-purity-zero-test-or-mock-leakage-must--rfc-001-no-test-or-mock-in-prod-bundle)
 
 **Counter-Example (Bad):**
 ```ts

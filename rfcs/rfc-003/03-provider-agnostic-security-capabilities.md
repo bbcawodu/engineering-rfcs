@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-003-PROVIDER-AGNOSTIC-SECURITY-PORTS`](../../examples/rfc-003.md#rfc-003-provider-agnostic-security-ports) · [`RFC-003-STATEFUL-RESOURCE-CLAIM-PORT`](../../examples/rfc-003.md#rfc-003-stateful-resource-claim-port)
+
 ## Problem Statement
 
 Hardcoding `aws-sdk` DynamoDB, AWS KMS, and AWS Secrets Manager calls inside domain security services (RFC 8628 device activation, OAuth 2.1 refresh-token family revocation, concurrency stream leases, and partner token vaults) prevents running the security plane on GCP, Cloudflare, or local deterministic wire servers—and forces costly rewrites when cloud economics or enterprise mandates shift.

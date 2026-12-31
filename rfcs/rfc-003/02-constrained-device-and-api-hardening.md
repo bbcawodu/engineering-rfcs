@@ -14,6 +14,8 @@
 
 ---
 
+**Rule Examples:** [`RFC-003-NO-RAW-FETCH-UI`](../../examples/rfc-003.md#rfc-003-no-raw-fetch-ui) · [`RFC-003-ES2017-ERROR-CAUSE`](../../examples/rfc-003.md#rfc-003-es2017-error-cause) · [`RFC-003-CONSTRAINED-DEVICE-RESILIENCE`](../../examples/rfc-003.md#rfc-003-constrained-device-resilience)
+
 ### 2.6 Standardized Client-Side API Consumption, Session Hygiene & OpenAPI Parity (`MUST` / `SHOULD`)
 - **Centralized DI Transport & Zero Raw `fetch` in UI (`MUST`):** UI components and views **MUST NOT** call raw `fetch` directly, mutate ad-hoc `window.*` user globals, or pass raw bearer tokens through component props/arguments. All HTTP requests **MUST** traverse a centralized typed DI HTTP client reading auth headers from scoped session state/selectors and enforcing explicit request cancellation/timeout bounds (`AbortSignal` + `timeoutMs`).
 - **Domain-Distinguishable Errors with Legacy-Safe Preserved `cause` (`MUST`):** Client API transports and domain adapters **MUST** throw structured, domain-distinguishable errors (`HttpApiError` carrying `domain`, `status`, `code`, `retryable`, and explicit instance-assigned `this.cause` so ES2017 Smart TV WebViews never drop root causes when `super(message, { cause })` is unsupported) so UI error screens display stable diagnostic error codes and log each terminal failure once without duplicate console noise.
