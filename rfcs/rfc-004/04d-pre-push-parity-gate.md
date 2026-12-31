@@ -24,6 +24,7 @@
 2. **Offline Lockfile Parity on `package.json` Edits (`MUST`):** Whenever `package.json` is modified, local pre-push and pre-submit checks **MUST** verify lockfile-to-manifest parity offline (e.g., `npm ci --dry-run` / `npm install --package-lock-only --ignore-scripts` parity or lockfile graph check) prior to pushing or opening a PR/MR so broken dependency graphs never reach remote CI.
 3. **Pre-Submit PR/MR Policy Validation via `ChangeSubmissionPort` (`MUST`):** Before creating or updating a remote PR/MR, tooling **MUST** validate PR/MR metadata—conventional title, linked issue/ticket (`Closes #<N>` or tracker reference), required template sections, checklist completeness, diff-size budgets, and Zone 1 safety—through the provider-agnostic `ChangeSubmissionPort` abstraction (`build-once-gov check-changeset`).
 4. **Prohibition of `--no-verify` Hook Bypasses (`MUST`):** Contributors and autonomous agents **MUST NOT** pass `--no-verify` (or equivalent hook-skipping flags) to `git commit` or `git push` to bypass local parity or policy gates. Under [`Section 3.3`](./README.md#33-human-accountability--irreversible-action-validation-gates-must), `--no-verify` is a Zone 1 bypass requiring explicit, single-use human approval for documented emergency recovery only.
+5. **Generator-vs-Validator Fixed-Point Parity (`MUST`):** Whenever tooling both renders a governance artifact (such as a PR/MR template or checklist) and validates it in policy checks, automated unit tests **MUST** assert round-trip fixed-point parity (`validate(generate(artifact)) === PASS` with zero manual edits) so generator and validator contracts cannot drift apart.
 
 - **Goodhart & Anti-Ceremony Guardrails (`SHOULD`):** Keep `.build-once/verified-tree.json` strictly local (`.gitignore`-excluded, never committed) and derive the tree digest solely from tracked/staged content plus lockfiles so unrelated editor metadata never invalidates a valid stamp.
 
@@ -44,6 +45,7 @@ Long-lived feature branches drift from `origin/main`, accumulating silent semant
 1. **Context Hub Pin Bump (`MUST`):** Immediately after a governance or RFC wave merges (and after any Zone 1 package publish completes), bump the pinned RFC manifest version and governance package version in the context hub.
 2. **Context Sync & Local Install (`MUST`):** Re-run context sync and local install in the context hub so compiled adapters (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`), rule registries, skills, and on-demand modules match the newly merged wave.
 3. **Downstream Repository Sync (`MUST`):** Run `repo sync` across target repositories so every repository's checked-in agent contracts and governance pins inherit the new invariants on pass 1.
+4. **Stage-2 Self-Host Validation (`MUST`):** Governance, compiler, and policy-engine repositories **MUST** execute a Stage-2 self-host check—running the freshly built candidate binary (`C_new`) against the repository's own tree before release or publish—rather than relying solely on the previously published binary (`C_old`), preventing Ouroboros self-violations.
 
 ---
 

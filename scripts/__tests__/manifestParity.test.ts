@@ -83,8 +83,9 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 122);
-    assert.equal((manifest as { version?: string }).version, 'v2.81');
+    assert.equal(result.ruleCount, 98);
+    assert.ok(result.ruleCount <= 100, 'active rule count must stay <= 100');
+    assert.equal((manifest as { version?: string }).version, 'v2.82');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
@@ -299,36 +300,30 @@ describe('evaluateManifestParity', () => {
     assert.ok(rule.rubric?.includes('TASK_SIZING_CALIBRATION_DRIFT'));
   });
 
-  it('registers RFC-001-BUG-REGRESSION-TEST as a v2.60 SHOULD rule on RFC-001 §10.4', () => {
+  it('retires RFC-001-BUG-REGRESSION-TEST via ruleAliases into RFC-001-TICKET-AND-BOARD-HYGIENE in v2.82', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
-      rules: { id: string; rfc: string; section: string; tier: string; engine: string; weight: number; docUrl: string; rubric?: string }[];
+      rules: { id: string }[];
+      ruleAliases?: { id: string; canonicalId: string; retiredIn: string }[];
     };
-    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-BUG-REGRESSION-TEST');
-    assert.ok(rule, 'missing rule RFC-001-BUG-REGRESSION-TEST');
-    assert.equal(rule.rfc, 'RFC-001');
-    assert.equal(rule.section, '§10.4');
-    assert.equal(rule.tier, 'SHOULD');
-    assert.equal(rule.engine, 'semantic');
-    assert.equal(rule.weight, 6);
-    assert.ok(rule.docUrl.includes('04-testing-and-merge-gates.md#104-hard-pr--main-merge-gate-governance-must'));
-    assert.ok(rule.rubric?.includes('fail on the unpatched build'));
+    assert.equal(manifest.rules.some((candidate) => candidate.id === 'RFC-001-BUG-REGRESSION-TEST'), false);
+    const alias = manifest.ruleAliases?.find((candidate) => candidate.id === 'RFC-001-BUG-REGRESSION-TEST');
+    assert.ok(alias, 'missing ruleAliases entry for RFC-001-BUG-REGRESSION-TEST');
+    assert.equal(alias.canonicalId, 'RFC-001-TICKET-AND-BOARD-HYGIENE');
+    assert.equal(alias.retiredIn, 'v2.82');
   });
 
-  it('registers RFC-001-SHARED-CORE-HARNESS-FIRST as a v2.61 SHOULD rule on RFC-001 §4.10', () => {
+  it('retires RFC-001-SHARED-CORE-HARNESS-FIRST via ruleAliases into RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL in v2.82', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
-      rules: { id: string; rfc: string; section: string; tier: string; engine: string; weight: number; docUrl: string; rubric?: string }[];
+      rules: { id: string }[];
+      ruleAliases?: { id: string; canonicalId: string; retiredIn: string }[];
     };
-    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-SHARED-CORE-HARNESS-FIRST');
-    assert.ok(rule, 'missing rule RFC-001-SHARED-CORE-HARNESS-FIRST');
-    assert.equal(rule.rfc, 'RFC-001');
-    assert.equal(rule.section, '§4.10');
-    assert.equal(rule.tier, 'SHOULD');
-    assert.equal(rule.engine, 'semantic');
-    assert.equal(rule.weight, 6);
-    assert.ok(rule.docUrl.includes('01-architecture-and-isolation.md#410-shared-core--isolated-harness-first---consumer-fan-out-should--rfc-001-shared-core-harness-first'));
-    assert.ok(rule.rubric?.includes('isolated reference harness'));
+    assert.equal(manifest.rules.some((candidate) => candidate.id === 'RFC-001-SHARED-CORE-HARNESS-FIRST'), false);
+    const alias = manifest.ruleAliases?.find((candidate) => candidate.id === 'RFC-001-SHARED-CORE-HARNESS-FIRST');
+    assert.ok(alias, 'missing ruleAliases entry for RFC-001-SHARED-CORE-HARNESS-FIRST');
+    assert.equal(alias.canonicalId, 'RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL');
+    assert.equal(alias.retiredIn, 'v2.82');
   });
 
   it('registers all 7 v2.62 Distinguished-Engineer invariants from issue #147', () => {
@@ -449,17 +444,17 @@ describe('evaluateManifestParity', () => {
     assert.ok(rule.docUrl.includes('01-architecture-and-isolation.md#418-zero-dependency-wave-0-shared-data-contracts-must--rfc-001-zero-dep-shared-contracts'));
   });
 
-  it('codifies subtitle fallback/burn-in diagnostics and fail-open PR tracker boundary in v2.69', () => {
+  it('retires RFC-005-SUBTITLE-DIAGNOSTICS into RFC-005-PLAYER-CONTROLS-INTEGRATED and preserves v2.69 FSM boundary', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
-      rules: { id: string; rubric: string; fixSuggestion: string }[];
+      rules: { id: string; engine: string; rubric: string; fixSuggestion: string }[];
+      ruleAliases?: { id: string; canonicalId: string; retiredIn: string }[];
     };
-    const subtitleRule = manifest.rules.find((candidate) => candidate.id === 'RFC-005-SUBTITLE-DIAGNOSTICS');
-    assert.ok(subtitleRule, 'missing rule RFC-005-SUBTITLE-DIAGNOSTICS');
-    assert.ok(subtitleRule.rubric.includes('SubtitleTrackDeliveryDescriptor'));
-    assert.ok(subtitleRule.rubric.includes('SubtitleDiagnosticState'));
-    assert.ok(subtitleRule.rubric.includes('diffSubtitleTrackManifest'));
-    assert.ok(subtitleRule.rubric.includes('transcode-burn-in'));
+    assert.equal(manifest.rules.some((candidate) => candidate.id === 'RFC-005-SUBTITLE-DIAGNOSTICS'), false);
+    const alias = manifest.ruleAliases?.find((candidate) => candidate.id === 'RFC-005-SUBTITLE-DIAGNOSTICS');
+    assert.ok(alias, 'missing ruleAliases entry for RFC-005-SUBTITLE-DIAGNOSTICS');
+    assert.equal(alias.canonicalId, 'RFC-005-PLAYER-CONTROLS-INTEGRATED');
+    assert.equal(alias.retiredIn, 'v2.82');
 
     const fsmRule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-DELIVERY-LIFECYCLE-FSM');
     assert.ok(fsmRule, 'missing rule RFC-001-DELIVERY-LIFECYCLE-FSM');
@@ -525,13 +520,12 @@ describe('evaluateManifestParity', () => {
     assert.equal(uxFloor.astRule, 'prod-launch-ux-floor');
     assert.ok(uxFloor.docUrl.includes('v2.72/rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md#48-production-launch-uiux-quality-floor-matrix-must--rfc-005-prod-launch-ux-floor'));
 
-    const relQual = manifest.rules.find((candidate) => candidate.id === 'RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION');
-    assert.ok(relQual, 'missing rule RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION');
-    assert.equal(relQual.rfc, 'RFC-004');
-    assert.equal(relQual.section, '§3.11');
-    assert.equal(relQual.tier, 'MUST');
-    assert.equal(relQual.engine, 'semantic');
-    assert.ok(relQual.docUrl.includes('v2.72/rfcs/rfc-004/README.md#311-instrument-first-release-qualification-must--rfc-004-instrument-first-release-qualification'));
+    const relQualAlias = (manifest as { ruleAliases?: { id: string; canonicalId: string; retiredIn: string }[] }).ruleAliases?.find(
+      (candidate) => candidate.id === 'RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION',
+    );
+    assert.ok(relQualAlias, 'missing ruleAliases entry for RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION');
+    assert.equal(relQualAlias.canonicalId, 'RFC-004-CLEAN-ROOM-INVARIANT-VERIFICATION');
+    assert.equal(relQualAlias.retiredIn, 'v2.82');
   });
 
   it('registers v2.73 RFC-006-HANDOFF-LEDGER (MUST/hybrid) and RFC-005-BOUNDED-LIVE-STREAM-UI on RFC-005 §4.9', () => {
@@ -612,13 +606,12 @@ describe('evaluateManifestParity', () => {
     assert.equal(noOrphan.engine, 'hybrid');
     assert.equal(noOrphan.examplesRef, 'examples/rfc-001-arch-and-types.md#rfc-001-no-orphan-deferred-module');
 
-    const frequentRebase = manifest.rules.find((candidate) => candidate.id === 'RFC-004-FREQUENT-BASE-REBASE');
-    assert.ok(frequentRebase, 'missing rule RFC-004-FREQUENT-BASE-REBASE');
-    assert.equal(frequentRebase.rfc, 'RFC-004');
-    assert.equal(frequentRebase.section, '§4.16');
-    assert.equal(frequentRebase.tier, 'SHOULD');
-    assert.equal(frequentRebase.engine, 'semantic');
-    assert.equal(frequentRebase.examplesRef, 'examples/rfc-004.md#rfc-004-frequent-base-rebase');
+    const frequentRebaseAlias = (manifest as { ruleAliases?: { id: string; canonicalId: string; retiredIn: string }[] }).ruleAliases?.find(
+      (candidate) => candidate.id === 'RFC-004-FREQUENT-BASE-REBASE',
+    );
+    assert.ok(frequentRebaseAlias, 'missing ruleAliases entry for RFC-004-FREQUENT-BASE-REBASE');
+    assert.equal(frequentRebaseAlias.canonicalId, 'RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC');
+    assert.equal(frequentRebaseAlias.retiredIn, 'v2.82');
   });
 
   it('registers v2.80 RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES on RFC-001 §4.21', () => {
