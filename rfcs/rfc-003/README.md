@@ -8,7 +8,7 @@
 ![Normative](https://img.shields.io/badge/Normative-RFC%202119-6366f1.svg)
 ![Security](https://img.shields.io/badge/IAM-Zero%20Wildcards-FF9900.svg)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](../rfc-002/README.md) &nbsp;·&nbsp; [**📺 Chapter 02: Device-Lab & APIs →**](./02-constrained-device-and-api-hardening.md) &nbsp;·&nbsp; [**☁️ Chapter 03: Cloud Security Ports →**](./03-provider-agnostic-security-capabilities.md) &nbsp;·&nbsp; [**🤖 RFC-004: AI Governance →**](../rfc-004/README.md)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**📐 RFC-001: Style & Testing →**](../rfc-001/README.md) &nbsp;·&nbsp; [**🚀 RFC-002: Build-Once SPA →**](../rfc-002/README.md) &nbsp;·&nbsp; [**📺 Chapter 02: Device-Lab & APIs →**](./02-constrained-device-and-api-hardening.md) &nbsp;·&nbsp; [**☁️ Chapter 03: Cloud Security Ports →**](./03-provider-agnostic-security-capabilities.md) &nbsp;·&nbsp; [**🤖 RFC-004: AI Governance →**](../rfc-004/README.md) &nbsp;·&nbsp; [**🧪 Examples →**](../../examples/rfc-003.md)
 
 </div>
 

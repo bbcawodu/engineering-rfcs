@@ -9,7 +9,7 @@
 [![Rules: 6 (6 SHOULD)](https://img.shields.io/badge/Rules-6%20SHOULD-22c55e.svg)](../../rules/rfc-manifest.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
-**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚠️ Problems G1–G8 →**](#1-problem-statement--requirement-map) &nbsp;·&nbsp; [**⚖️ Options & ROI →**](#2-architectural-options--quantitative-comparison) &nbsp;·&nbsp; [**🧱 01 Context Pack →**](./01-context-pack-schema.md) &nbsp;·&nbsp; [**🔁 02 Model Switch →**](./02-model-switch-protocol.md) &nbsp;·&nbsp; [**💸 03 Cost Model →**](./03-cost-efficiency-model.md) &nbsp;·&nbsp; [**🤝 04 Collaboration →**](./04-collaboration-and-personal-development.md) &nbsp;·&nbsp; [**👥 Perspectives →**](#5-who-benefits-6-roles--researcher)
+**Jump to:** &nbsp; [**🏠 RFC Hub →**](../../README.md) &nbsp;·&nbsp; [**⚠️ Problems G1–G8 →**](#1-problem-statement--requirement-map) &nbsp;·&nbsp; [**⚖️ Options & ROI →**](#2-architectural-options--quantitative-comparison) &nbsp;·&nbsp; [**🧱 01 Context Pack →**](./01-context-pack-schema.md) &nbsp;·&nbsp; [**🔁 02 Model Switch →**](./02-model-switch-protocol.md) &nbsp;·&nbsp; [**💸 03 Cost Model →**](./03-cost-efficiency-model.md) &nbsp;·&nbsp; [**🤝 04 Collaboration →**](./04-collaboration-and-personal-development.md) &nbsp;·&nbsp; [**👥 Perspectives →**](#5-who-benefits-6-roles--researcher) &nbsp;·&nbsp; [**🧪 Examples →**](../../examples/rfc-006.md)
 
 </div>
 

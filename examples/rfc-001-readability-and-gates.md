@@ -124,12 +124,12 @@ Incremental builds drop from 42s to 9s (-78%), saving ~3.5 engineer-hours/week a
 
 **Counter-Example (Bad):**
 ```text
-PR title: "misc cleanup" (no linked issue)
+PR title: "misc cleanup" (no linked issue), or `gh pr create --body "## Linked Issue\nCloses #142\n## Overview\n..."` with warn-only `check-pr`
 ```
 
 **Example (Good):**
 ```text
-PR body: "Closes #142 — enforce bounded diff check in CI"
+Write `/tmp/pr-142.md` with `Closes #142` + required sections, run `gh pr create --body-file /tmp/pr-142.md`, and enforce `check-pr` with `mode: 'error'` (fail-closed).
 ```
 
 ## RFC-001-ONBOARDING-STACK-FRESHNESS

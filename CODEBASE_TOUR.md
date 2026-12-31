@@ -23,7 +23,8 @@ Why start here? New contributors and AI tools waste hours guessing where binding
 | `rfcs/rfc-001/` .. `rfcs/rfc-007/` | Normative *(binding `MUST`/`SHOULD`)* problem-first specifications across coding, delivery, security, AI, UX, context, and control planes | [RFC-001 Hub](./rfcs/rfc-001/README.md) · [RFC-007 Hub](./rfcs/rfc-007/README.md) |
 | `rules/rfc-manifest.json` | Machine-readable registry of `117` executable rules (`51` static mechanical, `14` hybrid, `52` semantic + `39` aliases) pinned at `v2.77` | [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) |
 | `scripts/verify-manifest-parity.ts` | Zero-dependency TypeScript script enforcing schema validity and `FM-5` RFC-to-manifest parity | [`verify-manifest-parity.ts`](./scripts/verify-manifest-parity.ts) |
-| `docs/post-mortems/` | Real operational failure analyses (`PM-001` through `PM-010`) and reusable template | [PM-010](./docs/post-mortems/PM-010-recurring-missing-visual-evidence-dependency-bumps.md) |
+| `docs/post-mortems/` | Real operational failure analyses (`PM-001`+) and reusable template | [Post-Mortems Hub](./docs/post-mortems/README.md) |
+| `examples/` | Out-of-line Rule Examples & Counter-Examples catalog (`examplesRef`) | [Examples Index](./examples/README.md) |
 | `docs/TECH_STACK_ONBOARDING.md` | Cross-stack onboarding reference for new engineers | [Tech Stack Onboarding](./docs/TECH_STACK_ONBOARDING.md) |
 | `docs/{tutorials,how-to,reference,explanation}/` | Diataxis guides, AI operator playbook, and manifest contract | [Docs Hub](./docs/README.md) |
 | `.github/workflows/` | Automated parity gate and monthly Goodhart invariant audit | [`rfc-manifest-parity.yml`](./.github/workflows/rfc-manifest-parity.yml) |
@@ -48,7 +49,7 @@ Why start here? New contributors and AI tools waste hours guessing where binding
 
 1. **Debugging a failing CI rule?** Search its rule ID in [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) and follow `docUrl` directly to the normative clause.
 2. **Proposing a standard change?** Follow [Tutorial 01](./docs/tutorials/01-author-and-verify-an-executable-rfc-rule.md) and run `node scripts/verify-manifest-parity.ts --base origin/main`.
-3. **Investigating why a rule exists?** Check `docs/post-mortems/` (`PM-001`..`PM-010`) for the concrete failure that birthed it.
+3. **Investigating why a rule exists?** Check the [Post-Mortems Hub](./docs/post-mortems/README.md) for the concrete failure that birthed it.
 
 ---
 
