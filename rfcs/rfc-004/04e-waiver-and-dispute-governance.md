@@ -14,9 +14,9 @@
 
 ---
 
-**Rule Examples:** [`RFC-004-WAIVER-AND-DISPUTE-GOVERNANCE`](../../examples/rfc-004.md#rfc-004-waiver-and-dispute-governance)
-
 ### 4.15 Time-Boxed Waiver, Exception Expiry & Dispute Governance (`MUST` — `RFC-004-WAIVER-AND-DISPUTE-GOVERNANCE`)
+
+> **Examples & Counter-Examples:** [`RFC-004-WAIVER-AND-DISPUTE-GOVERNANCE`](../../examples/rfc-004.md#rfc-004-waiver-and-dispute-governance)
 
 **Problem Statement:** Org-wide adoption across multiple teams inevitably encounters legitimate legacy boundaries or edge-case exceptions. Without a formal, time-boxed escape hatch, teams resort to permanent silent suppressions (`eslint-disable`, `@ts-expect-error`, or ad-hoc CI skips) that rot indefinitely, or engage in ungrounded debates over rule validity without false-positive data.
 

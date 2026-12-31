@@ -69,10 +69,10 @@ Imagine a car factory whose dashboard lights stay 100% green because its sensors
 
 ```mermaid
 flowchart LR
-    PROXY["Green CI Proxies\n(100/100 RFC, 94% Cov,\n0 Console Errors, Synthetic Events)"] -->|"Goodhart Gap\n(Proxy != User Reality)"| ESCAPE["5 Real Live Escapes\n(Dead Sliders, TV Lock, Light Washout,\nfp16 Underflow, Cross-Feature Drift)"]
-    ESCAPE --> AUDIT["PM-001 Goodhart Audit\n(RFC-004 Section 4.5)"]
-    AUDIT --> OUTCOME["Outcome-Level Gates\n(Real CDP Pointer Drags, 4-Tier Matrix,\nPatchableElement, Semantic Tokens, highp)"]
-    AUDIT --> PRUNE["Bidirectional Pruning\n(Reject Blind Weekly Cron &\nBrittle Pixel-Diff Lock-In)"]
+    PROXY["Green CI Proxies (100/100 RFC, 94% Cov, 0 Console Errors, Synthetic Events)"] -->|"Goodhart Gap: Proxy != User Reality"| ESCAPE["5 Real Live Escapes (Dead Sliders, TV Lock, Light Washout, fp16 Underflow, Cross-Feature Drift)"]
+    ESCAPE --> AUDIT["PM-001 Goodhart Audit (RFC-004 Section 4.5)"]
+    AUDIT --> OUTCOME["Outcome-Level Gates (Real CDP Pointer Drags, 4-Tier Matrix, PatchableElement, Semantic Tokens, highp)"]
+    AUDIT --> PRUNE["Bidirectional Pruning (Reject Blind Weekly Cron & Brittle Pixel-Diff Lock-In)"]
 ```
 
 ### Summary Comparison Table

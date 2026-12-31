@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-007-FOCUSED-CONTEXT-PROFILES`](../../examples/rfc-007.md#rfc-007-focused-context-profiles) · [`RFC-007-LEAST-PRIVILEGE-TOOL-FLOOR`](../../examples/rfc-007.md#rfc-007-least-privilege-tool-floor) · [`RFC-007-COMPACT-MCP-TOOL-FLOOR`](../../examples/rfc-007.md#rfc-007-compact-mcp-tool-floor)
-
 ## Problem Statement (BLUF)
 
 An empirical audit of our engineering RFCs (`RFC-001` through `RFC-006`) revealed an asymmetric agentic control plane:
@@ -42,17 +40,19 @@ An empirical audit of our engineering RFCs (`RFC-001` through `RFC-006`) reveale
 
 ```mermaid
 flowchart LR
-    TASK["Incoming Task\n(taskClass)"] --> CTX["3. Focused Context Profile\n(L0 + Minimal L2 Modules)"]
-    TASK --> FLOOR["4. Least-Privilege Tool Floor\n(Min Tools & Parked Skills)"]
-    CTX --> EXEC["Agent Execution\n(1. Testing + 2. Governance Gates)"]
+    TASK["Incoming Task (taskClass)"] --> CTX["3. Focused Context Profile (L0 + Minimal L2 Modules)"]
+    TASK --> FLOOR["4. Least-Privilege Tool Floor (Min Tools & Parked Skills)"]
+    CTX --> EXEC["Agent Execution (1. Testing + 2. Governance Gates)"]
     FLOOR --> EXEC
-    EXEC --> OBS["5. Session Observability\n(JSONL Cost & Gate Ledger)"]
-    EXEC -->|"delivery:verification-failed"| RB["6. Automated Rollback\n(Origin Restore + Revert PR + Kill Switch)"]
+    EXEC --> OBS["5. Session Observability (JSONL Cost & Gate Ledger)"]
+    EXEC -->|"delivery:verification-failed"| RB["6. Automated Rollback (Origin Restore + Revert PR + Kill Switch)"]
 ```
 
 ---
 
-## 2. Focused Context Profiles per Task Class (`SHOULD`)
+## 2. Focused Context Profiles per Task Class (`SHOULD` — `RFC-007-FOCUSED-CONTEXT-PROFILES`)
+
+> **Examples & Counter-Examples:** [`RFC-007-FOCUSED-CONTEXT-PROFILES`](../../examples/rfc-007.md#rfc-007-focused-context-profiles)
 
 ### Problem
 Loading all on-demand modules or broad repository dumps into every agent turn dilutes attention, degrades Principal-level architectural reasoning, and burns unnecessary prompt tokens.
@@ -70,7 +70,9 @@ Loading all on-demand modules or broad repository dumps into every agent turn di
 
 ---
 
-## 3. Least-Privilege Tool Floor per Task Class (`MUST` / `SHOULD`)
+## 3. Least-Privilege Tool Floor per Task Class (`MUST` / `SHOULD` — `RFC-007-LEAST-PRIVILEGE-TOOL-FLOOR`)
+
+> **Examples & Counter-Examples:** [`RFC-007-LEAST-PRIVILEGE-TOOL-FLOOR`](../../examples/rfc-007.md#rfc-007-least-privilege-tool-floor)
 
 ### Problem
 Granting every agent full read/write/shell/cloud/MCP tool access by default widens blast radius (accidental mutations during read-only audits) and injects thousands of unused tool-schema tokens into every turn (`~4,100` tokens/turn measured for `28` inactive cloud CLI skills).
@@ -90,7 +92,9 @@ Granting every agent full read/write/shell/cloud/MCP tool access by default wide
 2. **Inactive Skill & MCP Parking (`SHOULD`):** Domain-specific skill packs and MCP servers (e.g., AWS CLI skills during non-AWS tasks) **SHOULD** be parked out of active discovery and restored on demand so both blast radius and prompt schema overhead stay minimal.
 3. **Zone 1 Gate Preservation (`MUST`):** Regardless of task class, all Zone 1 canonical public artifact mutations (`RFC-004 §3.3`) remain strictly gated on explicit human approval.
 
-### 3.4 Delta-First `--compact` CLI Output & `<= 600`-Token Stdio MCP Floor (`SHOULD`)
+### 3.4 Delta-First `--compact` CLI Output & `<= 600`-Token Stdio MCP Floor (`SHOULD` — `RFC-007-COMPACT-MCP-TOOL-FLOOR`)
+
+> **Examples & Counter-Examples:** [`RFC-007-COMPACT-MCP-TOOL-FLOOR`](../../examples/rfc-007.md#rfc-007-compact-mcp-tool-floor)
 
 Verbose passing CLI logs and bloated MCP server tool catalogs (`50+` schemas consuming `15,000+` tokens/turn) exhaust agent quota across every harness:
 

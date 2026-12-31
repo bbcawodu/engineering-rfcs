@@ -14,9 +14,9 @@
 
 ---
 
-**Rule Examples:** [`RFC-004-PRE-PUSH-PARITY-GATE`](../../examples/rfc-004.md#rfc-004-pre-push-parity-gate) · [`RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT`](../../examples/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point)
-
 ### 4.14 Pre-Push Parity & Pre-Submit PR Policy Gate (`MUST` — `RFC-004-PRE-PUSH-PARITY-GATE`)
+
+> **Examples & Counter-Examples:** [`RFC-004-PRE-PUSH-PARITY-GATE`](../../examples/rfc-004.md#rfc-004-pre-push-parity-gate)
 
 **Problem Statement:** Pushing unverified commits, mismatched `package.json` / lockfile pairs, or incomplete PR/MR metadata wastes remote CI minutes, triggers avoidable `pr-policy` failures, and creates a false sense of readiness when local hooks are bypassed with `--no-verify`. Enforcing deterministic parity locally—across any VCS or CI host—catches drift before bytes leave the workstation.
 
@@ -30,7 +30,7 @@
 
 ### 4.16 Frequent Base-Branch Rebase Invariant (`SHOULD` — `RFC-004-FREQUENT-BASE-REBASE`)
 
-**Rule Examples:** [`RFC-004-FREQUENT-BASE-REBASE`](../../examples/rfc-004.md#rfc-004-frequent-base-rebase)
+> **Examples & Counter-Examples:** [`RFC-004-FREQUENT-BASE-REBASE`](../../examples/rfc-004.md#rfc-004-frequent-base-rebase)
 
 Long-lived feature branches drift from `origin/main`, accumulating silent semantic conflicts and re-introducing superseded literals, rule counts, or retired patterns after upstream merges.
 
@@ -38,7 +38,7 @@ Long-lived feature branches drift from `origin/main`, accumulating silent semant
 
 ### 4.17 Post-Wave Context Hub & Governance Package Sync (`MUST` — `RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC`)
 
-**Rule Examples:** [`RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC`](../../examples/rfc-004.md#rfc-004-post-wave-context-and-gov-sync)
+> **Examples & Counter-Examples:** [`RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC`](../../examples/rfc-004.md#rfc-004-post-wave-context-and-gov-sync)
 
 **Problem Statement:** When a governance or RFC wave merges and publishes, leaving the context hub or downstream repositories pinned to the previous manifest or governance package version creates a stale-context cascade: subsequent agents load outdated rules and violate newly merged invariants on pass 1.
 
@@ -49,7 +49,7 @@ Long-lived feature branches drift from `origin/main`, accumulating silent semant
 
 ### 4.18 Acyclic Stratification, Stage-2 Self-Hosting & Generator Fixed-Point Gate (`MUST` — `RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT`)
 
-**Rule Examples:** [`RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT`](../../examples/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point)
+> **Examples & Counter-Examples:** [`RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT`](../../examples/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point)
 
 **Problem Statement:** Self-referential governance engines, code generators, and layered libraries silently break bootstrap determinism when lower layers import upper layers, when a newly modified linter/checker is exempted from checking its own source, or when a generator emits artifacts that fail the repository's own validator.
 

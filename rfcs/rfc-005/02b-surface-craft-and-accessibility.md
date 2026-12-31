@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-005-GUIDED-ACCESSIBILITY`](../../examples/rfc-005.md#rfc-005-guided-accessibility) · [`RFC-005-PR-VISUAL-EVIDENCE`](../../examples/rfc-005.md#rfc-005-pr-visual-evidence) · [`RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`](../../examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps) · [`RFC-005-LIVING-VISUAL-DOCS`](../../examples/rfc-005.md#rfc-005-living-visual-docs) · [`RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS`](../../examples/rfc-005.md#rfc-005-constructable-styles-and-patchable-elements)
-
 ## 2.5 Universal Cognitive Accessibility & Interactive Guided-Discovery Standard (`SHOULD` — Tier 2 Soft Heuristic)
 
 ### Problem Statement
@@ -33,6 +31,8 @@ Technically rigorous architectures, security control planes, interactive demos, 
 - **Scaffolding Without Dumbing Down:** Pairing an everyday analogy and plain-English label *alongside* (never instead of) the formal engineering term, formula, or policy trace so every role from middle-schooler to Principal engineer reads the same single source of truth.
 
 ### Normative Dual-Floor Standard (`SHOULD` — `RFC-005-GUIDED-ACCESSIBILITY`)
+
+> **Examples & Counter-Examples:** [`RFC-005-GUIDED-ACCESSIBILITY`](../../examples/rfc-005.md#rfc-005-guided-accessibility)
 
 User-facing web/TV applications, interactive showcase demos, `DEMO.md` walkthroughs, adoption-facing `README.md` hubs, RFCs, and technical/CS study guides **SHOULD** meet two complementary cognitive accessibility floors while preserving full technical depth underneath:
 
@@ -66,14 +66,15 @@ Technical specifications, architecture `README.md` files, onboarding guides, and
    - End every hub, chapter, and walkthrough with a crisp **"Where to Go Next"** footer so readers always have an explicit next step.
 4. **1-Hop Jargon-to-Code Grounding (`SHOULD`):** On first use of formal logic, math, or proof terminology (`∀`/`∃`, `inductive`, `totality`, `Decidable`, `monotonic`, `invariant`, `well-founded`, `soundness/completeness`) in technical docs, RFCs, or study guides, pair a 1-hop plain-language meaning with a concrete code/system equivalent rather than chaining nested formal definitions.
 5. **Opt-In Formal-Spec Companions (`SHOULD` — Anti-Ceremony Guardrail):** Executable formal-proof companions (e.g., Lean 4 / TLA+ models for critical FSMs or security invariants) serve as opt-in design-time oracles and **SHOULD NOT** become blocking CI gates for routine UI/product PRs unless explicitly required by a safety-critical tier.
+6. **User-Visible Build Provenance UI (`SHOULD`):** User-facing SPAs and interactive demos **SHOULD** expose a non-intrusive live build provenance surface (reading `version.json` SHA and build timestamp in a footer or diagnostics drawer, paired with [RFC-001 Section 10.12](../rfc-001/04c-post-deploy-and-delivery-fsm.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must--rfc-001-post-deploy-regression)) so visitors and reviewers can confirm deployed build parity without opening DevTools.
 
 ```mermaid
 flowchart LR
-    COLD["Cold Walk-In Visitor\n(Student, Designer, PM,\nFounder, Engineer, Researcher)"] --> SPLIT{"Choose Depth\n(Zero Lock-In)"}
-    SPLIT -->|"New to System"| UI["Middle-Schooler UI Floor\n1 Primary CTA + Action Verbs\n<150ms Visual Feedback\n3-5 Step Quest Bar (Auto-[✓])"]
-    SPLIT -->|"Reading Docs / RFCs"| DOC["High-Schooler Docs Floor\nEveryday Analogy First\nAcronyms Defined at 1st Use\nWorked Numbers + Next Footer"]
-    SPLIT -->|"Returning Expert / CTO"| EXP["1-Click Dismiss Quest Bar\nDirect Access to Formal Math,\nPolicy Traces & CLI Contracts"]
-    UI --> AHA["< 30s Time-to-First-Aha\nReal Cause-and-Effect Proof"]
+    COLD["Cold Walk-In Visitor (Student, Designer, PM, Founder, Engineer, Researcher)"] --> SPLIT{"Choose Depth (Zero Lock-In)"}
+    SPLIT -->|"New to System"| UI["Middle-Schooler UI Floor: 1 Primary CTA + Action Verbs + <150ms Feedback + 3-5 Step Quest Bar (Auto-OK)"]
+    SPLIT -->|"Reading Docs / RFCs"| DOC["High-Schooler Docs Floor: Everyday Analogy First + Acronyms Defined + Worked Numbers + Next Footer"]
+    SPLIT -->|"Returning Expert / CTO"| EXP["1-Click Dismiss Quest Bar: Direct Access to Formal Math, Policy Traces & CLI Contracts"]
+    UI --> AHA["< 30s Time-to-First-Aha: Real Cause-and-Effect Proof"]
     DOC --> AHA
     EXP --> AHA
 ```
@@ -116,6 +117,8 @@ Text-based Git diffs (`+padding: 12px 16px;`, `-grid-template-columns: ...`) are
 
 ### Normative Standard (`SHOULD` — `MUST` When UI-Scoped · `RFC-005-PR-VISUAL-EVIDENCE` + `RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`)
 
+> **Examples & Counter-Examples:** [`RFC-005-PR-VISUAL-EVIDENCE`](../../examples/rfc-005.md#rfc-005-pr-visual-evidence) · [`RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`](../../examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps)
+
 #### 1. Effectively-UI-Changing Trigger ("When It Makes Sense")
 This invariant triggers when a Pull Request either (a) modifies one or more user-facing visual files matching:
 
@@ -154,12 +157,12 @@ Authors **MUST NOT** commit raw review PNGs/JPEGs into `main` Git history (long-
 
 ```mermaid
 flowchart LR
-    PR["Pull Request Opened"] --> SCOPE{"Effectively UI-changing?\nUI globs (*.css, index.html, *Styles.ts,\n*Render*.ts, src/views/**, src/components/**,\npackages/ui-*/**, workbench/**, examples/*/src/**)\nOR UI/player dependency bump in package.json/lockfile\nOR shared workflow altering rendered surface"}
-    SCOPE -->|"No (Backend / CLI / IaC /\nGovernance / Tests / Docs / non-UI dep)"| EXEMPT["Exempt (N/A)\nZero Visual Evidence Ceremony"]
-    SCOPE -->|"Yes (Effectively UI-Scoped PR)"| ESC{"Verified pixel-neutral\nrefactor/bump?"}
-    ESC -->|"Yes"| HATCH["Escape Hatch\n'No visual change: (1-line reason)'\nor label chore:no-ui-visual-change"]
-    ESC -->|"No (Visual / Layout Change)"| EVID["Add '## Before & After Visual Evidence'\nInline Before (main/live) + After (preview/branch)\nDesktop + Mobile if layout/chrome changed\nDependency bumps: record versions + SHAs"]
-    EVID --> HOST["Zero Git-History Bloat Check\nGitHub PR Attachments / Unlisted Gist / Preview URL\n(NEVER commit raw review PNGs into main)"]
+    PR["Pull Request Opened"] --> SCOPE{"Effectively UI-changing? (UI globs, UI/player dep bump, or shared UI workflow)"}
+    SCOPE -->|"No (Backend / CLI / IaC / Tests / Docs)"| EXEMPT["Exempt (N/A): Zero Visual Evidence Ceremony"]
+    SCOPE -->|"Yes (Effectively UI-Scoped PR)"| ESC{"Verified pixel-neutral refactor or bump?"}
+    ESC -->|"Yes"| HATCH["Escape Hatch: 'No visual change: (1-line reason)' or chore:no-ui-visual-change"]
+    ESC -->|"No (Visual / Layout Change)"| EVID["Add '## Before & After Visual Evidence' (Desktop + Mobile; dep bumps: versions + SHAs)"]
+    EVID --> HOST["Zero Git-History Bloat Check: PR Attachments / Unlisted Gist / Preview URL (Never commit raw PNGs)"]
 ```
 
 ### Quantitative & Qualitative Before-vs-After Impact Analysis
@@ -192,15 +195,20 @@ Durable visual representations of a shipped product—portfolio preview cards, R
 
 ### Normative Standard (`RFC-005-LIVING-VISUAL-DOCS`)
 
+> **Examples & Counter-Examples:** [`RFC-005-LIVING-VISUAL-DOCS`](../../examples/rfc-005.md#rfc-005-living-visual-docs)
+
 - **Portfolio/Provenance Minimum (`SHOULD`, warn-first):** Each applicable visual surface records an owner, source route or capture command, viewport/device when relevant, and last-verified date/commit provenance—auto-derived from capture/deploy metadata where practical rather than a hand-maintained table. Missing metadata is a warning, never fabricated.
 - **Event-First Lifecycle (`SHOULD`):** Refresh when the represented UI, route, design system, package version, or diagrammed architecture materially changes; scheduled review is only a low-noise backstop (for example flagship/landing visuals on a modest cadence—never blanket recapture of every image). Stale assets are marked stale, refreshed from the current live/preview source, or retired so a misleading asset never remains the primary representation.
 - **Reproducible Capture & Accessibility (`SHOULD`):** Prefer reproducible captures or source-generated diagrams over manual one-offs; preserve alt text and captions; keep site-required local assets in optimized formats within size budgets, and use hosted/unlisted-Gist raw URLs for review evidence—never commit raw screenshot dumps or binary bloat.
+- **GitHub Mobile / Android-Safe Mermaid Subset (`SHOULD`):** Keep Mermaid diagrams in Markdown within the mobile/Android-safe subset: single-line or space-separated labels (zero literal `\n` escapes), ASCII operators/punctuation (`->`, `-`, `<=`, `>=`, `!=` instead of Unicode `→`, `—`, `≤`), quoted edge labels when special characters appear (`-->|"label"|`), and zero HTML tags (`<br>`, `<b>`) or inner `direction` directives.
 - **Attestation & Goodhart Guardrails (`MUST`):** Measure accuracy/freshness of representation—never screenshot count, pixel churn, or percentage of freshly captured files. Do not add mandatory pixel-diff locks, image-count KPIs, always-on screenshot daemons, blanket recapture, or blocking CI on subjective image quality. Static AST checks (`living-visual-docs`) verify owner/source/provenance metadata and block raw binary screenshot dumps while keeping subjective quality non-blocking. Allow explicit `"verified current as of <date> / visually unchanged"` notes with reviewer/agent rationale; warn-first for metadata gaps; apply proportionally (exempt tiny internal images).
 - **Propagation & Rollout:** Personal context lives in `ai-context` (`ui-and-device-craft`, `docs-and-ux-copy`, `oss-docs-and-demos`); repo-wide inventory, provenance rollout, and stale-screenshot refresh are tracked separately in platform rollout ticket `#165` and follow the `#142` pin workflow.
 
 ---
 
 ## 2.8 Constructable Stylesheets, `PatchableElement` & Token Schema Conformance (`MUST` — `RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS`)
+
+> **Examples & Counter-Examples:** [`RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS`](../../examples/rfc-005.md#rfc-005-constructable-styles-and-patchable-elements)
 
 * **Non-Destructive Updates (`MUST`):** Stateful Custom Elements implementing `attributeChangedCallback` or reactive `render()`/`update()` cycles **MUST** extend `PatchableElement` (`mountOnce` + `patchText`/`patchAttr`) rather than re-assigning `this.shadowRoot.innerHTML = ...` on updates, preserving focus, carets, and scroll positions.
 * **Constructable Stylesheets (`MUST`):** Shared component styles **MUST** use cached constructable stylesheets (`adoptSharedStyles()` / `applyConstructableStyle()`) instead of per-instance `<style>` template interpolation.

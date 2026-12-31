@@ -14,9 +14,9 @@
 
 ---
 
-**Rule Examples:** [`RFC-003-NO-RAW-FETCH-UI`](../../examples/rfc-003.md#rfc-003-no-raw-fetch-ui) · [`RFC-003-ES2017-ERROR-CAUSE`](../../examples/rfc-003.md#rfc-003-es2017-error-cause) · [`RFC-003-CONSTRAINED-DEVICE-RESILIENCE`](../../examples/rfc-003.md#rfc-003-constrained-device-resilience)
+### 2.6 Standardized Client-Side API Consumption, Session Hygiene & OpenAPI Parity (`MUST` / `SHOULD` — `RFC-003-NO-RAW-FETCH-UI` / `RFC-003-ES2017-ERROR-CAUSE`)
 
-### 2.6 Standardized Client-Side API Consumption, Session Hygiene & OpenAPI Parity (`MUST` / `SHOULD`)
+> **Examples & Counter-Examples:** [`RFC-003-NO-RAW-FETCH-UI`](../../examples/rfc-003.md#rfc-003-no-raw-fetch-ui) · [`RFC-003-ES2017-ERROR-CAUSE`](../../examples/rfc-003.md#rfc-003-es2017-error-cause)
 - **Centralized DI Transport & Zero Raw `fetch` in UI (`MUST`):** UI components and views **MUST NOT** call raw `fetch` directly, mutate ad-hoc `window.*` user globals, or pass raw bearer tokens through component props/arguments. All HTTP requests **MUST** traverse a centralized typed DI HTTP client reading auth headers from scoped session state/selectors and enforcing explicit request cancellation/timeout bounds (`AbortSignal` + `timeoutMs`).
 - **Domain-Distinguishable Errors with Legacy-Safe Preserved `cause` (`MUST`):** Client API transports and domain adapters **MUST** throw structured, domain-distinguishable errors (`HttpApiError` carrying `domain`, `status`, `code`, `retryable`, and explicit instance-assigned `this.cause` so ES2017 Smart TV WebViews never drop root causes when `super(message, { cause })` is unsupported) so UI error screens display stable diagnostic error codes and log each terminal failure once without duplicate console noise.
 - **Log-Level Severity Separation (`SHOULD` — Tier 2 Soft Heuristic):** Log non-critical background enrichment/telemetry failures (watch-history ticks, skip cues, presence) at `warn` and expected business restriction gates (`BEX-*`) at `info`—reserving `error` strictly for genuine technical failures and unrecoverable crashes.
@@ -25,7 +25,9 @@
 - **Pure `async/await` & Required vs. Degraded Parallelism (`SHOULD` — Tier 2 Soft Heuristic):** Client services and state thunks **SHOULD** avoid mixing `async/await` with `.then()/.catch()`, use `Promise.all` for required parallel fetches, and use `Promise.allSettled` with structured `warn` logging for non-critical enrichments (playheads, skip cues, badges) so optional endpoint failures degrade gracefully without crashing primary screens.
 - **OpenAPI 3.1 Contract Parity & Surfaced Docs (`MUST`):** Every HTTP backend service **MUST** maintain an authoritative OpenAPI 3.1 (`*.yaml`) spec verified by automated route-parity tests and surfaced directly in the repository `README.md` with plain-English flow explanations and interactive Swagger/Redoc links.
 
-### 2.8 Device-Lab & Hardware Certification Hardening Invariants (`MUST` / `SHOULD`)
+### 2.8 Device-Lab & Hardware Certification Hardening Invariants (`MUST` / `SHOULD` — `RFC-003-CONSTRAINED-DEVICE-RESILIENCE`)
+
+> **Examples & Counter-Examples:** [`RFC-003-CONSTRAINED-DEVICE-RESILIENCE`](../../examples/rfc-003.md#rfc-003-constrained-device-resilience)
 
 #### Problem Statement: Why Desktop QA Fails Smart TV & WebView Hardware
 Web applications that pass desktop Chromium CI routinely fail real Smart TV device-lab testing and OEM store certification (**Samsung Tizen Seller Office**, **LG webOS Seller Lounge**) as well as constrained **Chromium 53–68 WebViews** and **Apple WebKit / Safari/iOS** environments. Unlike desktop browsers with abundant RAM and permissive APIs, TV WebViews enforce mandatory remote-key registration, strict root-Back exit confirmation dialogs, explicit hardware-decoder suspend/resume on OS overlay transitions, scarce hardware TEE/CDM decryption slots, stateful native player lifecycles (`webapis.avplay`), tight `SourceBuffer` memory ceilings, and OS screensaver timers—the exact hardware failure classes documented across public streaming runtimes (`Shaka Player`, `hls.js`, `dash.js`, Apple WebKit FairPlay Streaming, and W3C Screen Wake Lock). Discovering these defects during OEM store submission or post-launch field telemetry triggers costly 1–2 week reject-fix-resubmit cycles and blocks multi-platform launches.

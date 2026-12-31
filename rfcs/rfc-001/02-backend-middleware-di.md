@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-001-NO-CONTROLLER-ENV`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-controller-env) · [`RFC-001-TOTAL-COUPLED-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries) · [`RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-test-or-mock-in-prod-bundle)
-
 ## 6. Dependency Injection, Capability Contracts & Backend Architecture
 
 ### 6.1 Client Safe-Default + Spread-Override Capability Contract (`MUST`)
@@ -98,7 +96,9 @@ Code targeting Smart TVs, consoles, or embedded browsers:
 * **Legacy-Safe `Error.cause` Assignment (`MUST` — Tier 1):** Browser and legacy-compatible `Error` subclasses (`HttpApiError`) **MUST** assign `this.cause = cause` explicitly as an instance property rather than relying solely on ES2022 `super(message, { cause })`, which older ES2017 Smart TV WebViews silently drop.
 * **Bi-Directional (RTL) Layout & Viewport-Clamped Overlays (`SHOULD` — Tier 2):** Interactive UI controls (seekbars, progress overlays, content rating badges, menus) **SHOULD** use CSS logical properties (`inset-inline-start`, `inset-inline-end`, `border-inline-start`), respect `dir="rtl"` in horizontal scrubbing/navigation math, clamp floating previews within viewport bounds, and declare explicit foreground/background contrast pairs across orientation and theme transitions.
 
-### 6.6 Backend Middleware-Injected Service Architecture (`MUST`)
+### 6.6 Backend Middleware-Injected Service Architecture (`MUST` — `RFC-001-NO-CONTROLLER-ENV`)
+
+> **Examples & Counter-Examples:** [`RFC-001-NO-CONTROLLER-ENV`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-controller-env)
 
 All HTTP APIs, BFF facades, and event-driven serverless microservices **MUST** enforce a strict four-layer separation (`Router → Middleware DI → Thin Controller → Domain Service`):
 
@@ -137,6 +137,8 @@ flowchart LR
 
 ### 6.7 Total Coupled Registries & Closed-World Domain Closure (`MUST` — `RFC-001-TOTAL-COUPLED-REGISTRIES`)
 
+> **Examples & Counter-Examples:** [`RFC-001-TOTAL-COUPLED-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries)
+
 `RFC-001-EXHAUSTIVE-TYPED-REGISTRIES` guarantees that a *single* table covers every member of a union (`Record<KeyUnion, Handler>`), **but leaves a blind spot whenever two or more tables are coupled across a boundary** (e.g., `routes` ↔ `viewRegistry`, `navItems` ↔ `routes`, error codes ↔ recovery copy, CLI commands ↔ handlers, events ↔ payloads, state machines ↔ UI renderers). When paired tables use uncoupled `string` or independent generic keys, or when a dispatcher silently falls back to a default entry (`return core.home`) on a missing key, miswired or missing handlers pass `tsc` and mask bugs as silent wrong-route redirects.
 
 All coupled registries **MUST** enforce **Closed-World Domain Closure** (*"Make Illegal Cross-Table States Unrepresentable"*) via a 3-tier structural hierarchy:
@@ -149,6 +151,8 @@ All coupled registries **MUST** enforce **Closed-World Domain Closure** (*"Make 
 6. **No Loose String-Literal Dispatch Chains:** `>= 3`-branch `if/else-if` or `switch` dispatch chains comparing a loose `string` identifier against raw string literals (`if (cmd === 'download') ...`) **MUST** be replaced by a frozen `as const` command/action map + derived union and exhaustive handler table.
 
 ### 6.8 Production Bundle Purity: Zero Test or Mock Leakage (`MUST` — `RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`)
+
+> **Examples & Counter-Examples:** [`RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-test-or-mock-in-prod-bundle)
 
 Production application bundles **MUST NOT** import or emit test runners, mock servers, synthetic data generators, Storybook stories, or test fixtures. Because bundlers follow any reachable import and partial lint or `tsconfig` rules leave cracks, production purity **MUST** be enforced across **3 mechanical layers**:
 

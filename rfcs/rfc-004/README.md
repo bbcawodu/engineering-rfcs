@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-004-NO-PLACEHOLDER-STUBS`](../../examples/rfc-004.md#rfc-004-no-placeholder-stubs) · [`RFC-004-PRIVACY-AND-NO-FABRICATION`](../../examples/rfc-004.md#rfc-004-privacy-and-no-fabrication) · [`RFC-004-AI-ACCOUNTABILITY-AND-VERIFICATION`](../../examples/rfc-004.md#rfc-004-ai-accountability-and-verification) · [`RFC-004-GOODHART-INVARIANT-AUDIT`](../../examples/rfc-004.md#rfc-004-goodhart-invariant-audit) · [`RFC-004-SHARED-DEPENDENCY-FANOUT`](../../examples/rfc-004.md#rfc-004-shared-dependency-fanout) · [`RFC-004-EXPLICIT-ZONE1-CONSENT`](../../examples/rfc-004.md#rfc-004-explicit-zone1-consent) · [`RFC-004-CONSUMER-REFERENCE-HYGIENE`](../../examples/rfc-004.md#rfc-004-consumer-reference-hygiene) · [`RFC-004-EXTERNAL-CLAIM-VALIDATION`](../../examples/rfc-004.md#rfc-004-external-claim-validation) · [`RFC-004-COMPOSITION-ROOT-DEFAULTS`](../../examples/rfc-004.md#rfc-004-composition-root-defaults) · [`RFC-004-CLEAN-ROOM-INVARIANT-VERIFICATION`](../../examples/rfc-004.md#rfc-004-clean-room-invariant-verification) · [`RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION`](../../examples/rfc-004.md#rfc-004-instrument-first-release-qualification) · [`RFC-004-PLAN-APPROVAL-GATE`](../../examples/rfc-004.md#rfc-004-plan-approval-gate) · [`RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT`](../../examples/rfc-004.md#rfc-004-stage2-self-hosting-fixed-point)
-
 | Field | Value |
 | :--- | :--- |
 | **RFC ID** | `RFC-004` |
@@ -72,11 +70,11 @@ AI coding assistants dramatically accelerate multi-repository velocity, yet **un
 
 ```mermaid
 flowchart LR
-    DEV["Human Author + AI Assistant"] --> CONTRACT["AGENTS.md + CONTRIBUTING.md\n(Inherits RFC-001..004)"]
-    CONTRACT --> LOCAL["Post-Edit Local Verification\n(typecheck, lint, tests, E2E)"]
-    LOCAL --> DET["Deterministic Hard-Fail CI Gate\n(TS, AST Lint, Stub Check, Coverage, rfc-score)"]
-    LOCAL --> ADV["Optional Non-Blocking AI Advisory\n(FM-2 Semantic Review Only)"]
-    DET --> HUMAN["Human Ownership & Merge Sign-Off\n(Irreversible Boundary Gate)"]
+    DEV["Human Author + AI Assistant"] --> CONTRACT["AGENTS.md + CONTRIBUTING.md (Inherits RFC-001..004)"]
+    CONTRACT --> LOCAL["Post-Edit Local Verification (typecheck, lint, tests, E2E)"]
+    LOCAL --> DET["Deterministic Hard-Fail CI Gate (TS, AST Lint, Stub Check, Coverage, rfc-score)"]
+    LOCAL --> ADV["Optional Non-Blocking AI Advisory (FM-2 Semantic Review Only)"]
+    DET --> HUMAN["Human Ownership & Merge Sign-Off (Irreversible Boundary Gate)"]
     ADV -.-> HUMAN
 ```
 
@@ -84,15 +82,21 @@ flowchart LR
 
 ## 3. Tier 1 Hard Invariants (`MUST` — Non-Negotiable)
 
-### 3.1 Evidence-First Verification (Zero Unverified Claims) (`MUST`)
+### 3.1 Evidence-First Verification (Zero Unverified Claims) (`MUST` — `RFC-004-AI-ACCOUNTABILITY-AND-VERIFICATION`)
+
+> **Examples & Counter-Examples:** [`RFC-004-AI-ACCOUNTABILITY-AND-VERIFICATION`](../../examples/rfc-004.md#rfc-004-ai-accountability-and-verification)
 - Neither humans nor AI agents may claim a build, typecheck, lint, test suite, or live deployment is green without **running and observing a passing exit code after the final edit**.
 - For live web deployments, confirm `<canonical-url>/version.json` reports the merged source SHA rather than assuming *"PR merged == live."*
 
-### 3.2 Data Privacy & Secret Isolation Boundary (`MUST`)
+### 3.2 Data Privacy & Secret Isolation Boundary (`MUST` — `RFC-004-PRIVACY-AND-NO-FABRICATION`)
+
+> **Examples & Counter-Examples:** [`RFC-004-PRIVACY-AND-NO-FABRICATION`](../../examples/rfc-004.md#rfc-004-privacy-and-no-fabrication)
 - Never paste raw credentials, `.env` secrets, private keys, customer PII, or private personal records into public prompts, tracked repository files, commit messages, or PR descriptions.
 - Keep all personal/private documents strictly outside Git repositories and enforce automated `publish-safety` scanning (`0` hits) before pushing.
 
-### 3.3 Human Accountability & Irreversible-Action Validation Gates (`MUST`)
+### 3.3 Human Accountability & Irreversible-Action Validation Gates (`MUST` — `RFC-004-EXPLICIT-ZONE1-CONSENT` / `RFC-004-PLAN-APPROVAL-GATE`)
+
+> **Examples & Counter-Examples:** [`RFC-004-EXPLICIT-ZONE1-CONSENT`](../../examples/rfc-004.md#rfc-004-explicit-zone1-consent) · [`RFC-004-PLAN-APPROVAL-GATE`](../../examples/rfc-004.md#rfc-004-plan-approval-gate)
 - Every PR author owns **100% line-by-line comprehension and architectural responsibility** for all AI-assisted code submitted under their identity—*"the AI wrote it"* is never an acceptable review defense.
 - Reserve explicit human approval for irreversible or high-blast-radius boundaries: public Git pushes, remote npm publishes, live AWS/cloud deployments, IAM/security policy shifts, and RFC predicate-tier changes.
 - **Explicit, Per-Action Consent (`MUST` — `RFC-004-EXPLICIT-ZONE1-CONSENT`):** For any Zone 1 action (pushing to `main`/`master`/`release/*`, merging any PR on any remote repository, publishing npm/registry packages, pushing annotated release tags `v*` or GitHub Releases, deploying live sites/cloud infrastructure, mutating repository rulesets/settings/IAM/visibility, creating public repositories/unrequested public issues/public Gists, or adding/removing human-only approval labels), the agent **MUST** first report the exact pending action and target (for example `owner/repo#PR`, `package@version`, tag, or origin) plus current verification status, then wait for the user to explicitly direct that exact action in a new message. Approval is **single-use and target-specific**, and is void when a new commit is pushed after approval, the target changes, or the turn ends. Agents **MUST NOT** infer approval from bug reports, task-completion words (*"finish"*, *"continue"*, *"looks good"*), approval of an earlier plan or different PR, green CI, or any rollout/fan-out rule in this or sibling RFCs. `gh pr merge --auto` and `--admin`, `--no-verify`, and equivalent bypass flags are Zone 1 actions requiring the same explicit approval.
@@ -103,12 +107,16 @@ flowchart LR
 - Blocking CI merge gates **MUST** rely exclusively on deterministic checks (strict TypeScript, AST lint, placeholder-stub pattern guards, coverage safety floors, CDK IAM assertions, and pinned `rfc-score` tags).
 - Any LLM-powered PR review (`--ai-advisory`) **MUST** remain strictly non-blocking so stochastic variance never deadlocks merges.
 
-### 3.5 Zero Fabrication (`MUST`)
+### 3.5 Zero Fabrication (`MUST` — `RFC-004-API-FIRST-AND-OUTCOME-ONLY-WEB-GATES`)
+
+> **Examples & Counter-Examples:** [`RFC-004-API-FIRST-AND-OUTCOME-ONLY-WEB-GATES`](../../examples/rfc-004.md#rfc-004-api-first-and-outcome-only-web-gates)
 - Never invent API methods, benchmark metrics, external URLs, live job/product listings, biographical history, or manual cloud/web UI button labels from stale memory.
 - Verify external docs, live pages, and active local paths/CLI scopes before referencing them—or explicitly mark unmeasured cells `Est. Pending Benchmark` / `Unverified`.
 - **API/CLI-First & Outcome-Only Human Web Gates (`MUST`, [PM-005](../../docs/post-mortems/PM-005-authenticated-saas-console-ui-drift-and-cdn-negative-cache.md), [PM-006](../../docs/post-mortems/PM-006-downstream-shell-drift-and-custom-domain-www-acme-window.md)):** Always execute programmable cloud/DNS/repo work via official CLI, REST API, or declarative import (e.g., RFC 1035 BIND file) rather than manual web consoles; for unavoidable human-only web steps (billing/registrar checkout, signup, MFA), provide an account-agnostic deep link plus exact input values, safety invariants, and success cues without prescribing unverified sidebar/form labels from lagging vendor docs. On async custom-domain DNS/TLS cutovers, state the empirical `15–45 minute` polling window, warn operators **not** to open the newly attached hostname in a browser until `hostState === 'HOST_ACTIVE'` AND `certState === 'CERT_ACTIVE'` (poll the hosting `customDomains` REST API read-only first to prevent `CN=firebaseapp.com` TLS warnings and Fastly `Vary: accept-encoding` negative caching), and verify **both** apex `<domain>` and `www.<domain>` redirect origins on `/` in real headless Chrome (never `curl /version.json` alone).
 
-### 3.6 Zero Placeholder Stubs in Production Code (`MUST`)
+### 3.6 Zero Placeholder Stubs in Production Code (`MUST` — `RFC-004-NO-PLACEHOLDER-STUBS`)
+
+> **Examples & Counter-Examples:** [`RFC-004-NO-PLACEHOLDER-STUBS`](../../examples/rfc-004.md#rfc-004-no-placeholder-stubs)
 - Production source files **MUST NOT** ship unimplemented AI stubs (`TODO: implement`, `TODO: fill in`, `TODO: placeholder`, or `throw new Error('Not implemented')`). Enforced mechanically via `RFC-004-NO-PLACEHOLDER-STUBS` in `rules/rfc-manifest.json` and `@build-once-spa/governance lint`.
 
 ### 3.7 Closed-Loop AI Agent Supervision: Eliminating "Hallucinated Done" (`MUST`)
@@ -122,16 +130,18 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    MERGE["PR Merged to main\n(Closes #N)"] --> PENDING["delivery:merged-pending-prod\n(Merged != Live)"]
-    PENDING --> GATE{"Terminal CI / Live Gate\n(main CI / npm / Live Chromium)"}
-    GATE -->|"Pass"| LIVE["delivery:live-verified\n(Live URL / Version + SHA Proof)"]
-    GATE -->|"Fail"| FAIL["delivery:verification-failed\n(Auto-Reopen #N + Run URL)"]
-    FAIL --> REMED["delivery:remediating\n(Fix PR Opened)"]
+    MERGE["PR Merged to main (Closes #N)"] --> PENDING["delivery:merged-pending-prod (Merged != Live)"]
+    PENDING --> GATE{"Terminal CI / Live Gate (main CI / npm / Live Chromium)"}
+    GATE -->|"Pass"| LIVE["delivery:live-verified (Live URL / Version + SHA Proof)"]
+    GATE -->|"Fail"| FAIL["delivery:verification-failed (Auto-Reopen #N + Run URL)"]
+    FAIL --> REMED["delivery:remediating (Fix PR Opened)"]
     REMED -->|"Fix PR Merged"| PENDING
     LIVE -.->|"Scheduled Canary Fail"| FAIL
 ```
 
-### 3.8 Planning-Stage Shared-Dependency Attribution & Classified Consumer Fan-Out (`MUST`)
+### 3.8 Planning-Stage Shared-Dependency Attribution & Classified Consumer Fan-Out (`MUST` — `RFC-004-SHARED-DEPENDENCY-FANOUT`)
+
+> **Examples & Counter-Examples:** [`RFC-004-SHARED-DEPENDENCY-FANOUT`](../../examples/rfc-004.md#rfc-004-shared-dependency-fanout)
 - **Problem & Generalized Scope:** Recurring regressions escape across single-repo fixes whenever a defect or contract change originates in a shared unit and consumers are patched ad hoc or omitted from rollout (`PM-001`, `PM-003`, `PM-006`). This invariant generalizes across **5 shared-dependency classes**: (1) shared UI & media packages (`@openwebclient/*`, `shared-browser-client-components`), (2) runtime/build/deploy/governance/agentic CLIs (`@build-once-spa/*`), (3) reusable CI/CD workflow contracts (`.github/workflows/reusable-*.yml`), (4) cross-origin API/IAM/CORS contracts (e.g., JWKS `allowedOrigins` and OpenAPI schemas), and (5) executable governance/context schemas & live metadata mirrors (`rules/rfc-manifest.json`, `sync-ecosystem-manifest.ts`).
 - **Planning-Stage Attribution & Classification Gate (`MUST`):** Before implementing any bug fix, feature, contract, workflow, or policy change touching or backed by a shared unit, the plan **MUST**:
   1. Trace whether root-cause ownership resides in an upstream shared unit before proposing consumer-local edits;
@@ -143,7 +153,9 @@ flowchart LR
 - **Upstream-First Defect Fix & Class-A Completion (`MUST`):** Defects rooted in shared units **MUST** be fixed in the owning upstream unit (never papered over with consumer-only workarounds), verified in an isolated reference harness when applicable ([RFC-001 Section 4.10](../rfc-001/01-architecture-and-isolation.md#410-shared-core--isolated-harness-first---consumer-fan-out-should--rfc-001-shared-core-harness-first)), published/deployed topologically, and live-verified across **every** Class A origin before `delivery:live-verified`.
 - **Zone 1 Gate Boundary (`MUST`):** Classified fan-out, topological rollout, and Class-A completion rules govern planning and Zone 2 proposal staging only; they **MUST NOT** be read as authorization to merge, tag, publish, or deploy. Each Zone 1 step still requires explicit per-action consent under [Section 3.3](#33-human-accountability--irreversible-action-validation-gates-must).
 
-### 3.9 External Identity & Protocol Claim Validation (`MUST`)
+### 3.9 External Identity & Protocol Claim Validation (`MUST` — `RFC-004-EXTERNAL-CLAIM-VALIDATION`)
+
+> **Examples & Counter-Examples:** [`RFC-004-EXTERNAL-CLAIM-VALIDATION`](../../examples/rfc-004.md#rfc-004-external-claim-validation)
 
 - **Problem & Generalized Scope:** External providers evolve identity/protocol claim formats—GitHub OIDC immutable subject claims (`repo:<owner>@<owner-id>/<repo>@<repo-id>:ref:refs/heads/<branch>` vs legacy `repo:<owner>/<repo>:ref:...`), cloud trust principals, registry metadata, and API audiences. Hard-coding an assumed legacy string into IAM trust policies, trust conditions, or docs lets pre-merge tests pass against the same assumption while live STS/provider calls reject every deployment (`PM-009`).
 - **Provider-Derived Claims (`MUST` — `RFC-004-EXTERNAL-CLAIM-VALIDATION`):** External identity/protocol claims (`OIDC sub`/`aud`, cloud trust principals, registry metadata) **MUST** be derived from or validated against provider configuration or live provider metadata (e.g., GitHub `actions/oidc/customization/sub`, live STS/OIDC discovery, registry metadata) rather than assumed legacy formats. Where immutable and legacy formats can both occur, synthesize the format required by the target repository/account (pass numeric repository/owner IDs explicitly, validate numeric shape) and test the assumed subject against provider metadata during planning or a non-blocking preflight.
@@ -151,10 +163,14 @@ flowchart LR
 
 ### 3.10 Clean-Room Behavioral Invariant Verification (`MUST` — `RFC-004-CLEAN-ROOM-INVARIANT-VERIFICATION`)
 
+> **Examples & Counter-Examples:** [`RFC-004-CLEAN-ROOM-INVARIANT-VERIFICATION`](../../examples/rfc-004.md#rfc-004-clean-room-invariant-verification)
+
 - **No Prose-Only Behavioral Rules (`MUST`):** Promoting or hardening any cross-harness agent behavior invariant (`plan gate`, `progress checkpoints`, or global context install) **MUST** ship alongside an automated clean-room transfer regression test in the owning tooling package verifying installed L0 adapters, global modules, skills, and rule resolution from an empty non-repository working directory (plus opt-in dual-mode live harness smoke evaluation).
 - **Rationale:** Prose updates alone can pass repo-local unit tests while failing completely when invoked from an empty non-repo folder (such as Desktop).
 
 ### 3.11 Instrument-First Release Qualification (`MUST` — `RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION`)
+
+> **Examples & Counter-Examples:** [`RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION`](../../examples/rfc-004.md#rfc-004-instrument-first-release-qualification)
 
 While `RFC-001-BUG-REGRESSION-TEST` covers individual bug fixes and `RFC-001-POST-DEPLOY-REGRESSION` covers post-deploy live-origin checks, every production launch or milestone benchmark **MUST** follow the 5-step **Instrument-First Release Qualification** sequence:
 
@@ -178,7 +194,9 @@ While `RFC-001-BUG-REGRESSION-TEST` covers individual bug fixes and `RFC-001-POS
 ### 4.4 Token, Context & Cost Efficiency Discipline (`SHOULD`)
 - Cost discipline across all 11 dimensions is specified in [RFC-006 Section 3 — AI Cost-Efficiency Model](../rfc-006/03-cost-efficiency-model.md); Tier 1 correctness is never traded for savings.
 
-### 4.5 Post-Mortem & Goodhart's Law Invariant Audit (`MUST` — Auto-Triggered Combo Gate)
+### 4.5 Post-Mortem & Goodhart's Law Invariant Audit (`MUST` — Auto-Triggered Combo Gate · `RFC-004-GOODHART-INVARIANT-AUDIT`)
+
+> **Examples & Counter-Examples:** [`RFC-004-GOODHART-INVARIANT-AUDIT`](../../examples/rfc-004.md#rfc-004-goodhart-invariant-audit)
 
 **Problem & Intuition:** Even well-engineered CI pipelines drift into **Goodhart's Law** (*"when a measure becomes a target, it ceases to be a good measure"*), while unpruned rule manifests bloat past 130+ rules, inflate context budgets, and breed checkbox ceremony. Synthetic `dispatchEvent` tests pass while real pointer drags break; `100/100` lint scores pass while Shadow DOM styles wash out Light Mode ([PM-001](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md)). Conversely, noisy blind weekly crons create *"audit theater"* during quiet weeks.
 
@@ -199,10 +217,10 @@ To capture real failures and prevent rule bloat with **zero quiet-cycle bureaucr
 
 ```mermaid
 flowchart LR
-    TRIG["Multi-Signal Triggers\n(Escape / 3-Strike / 1st-Monday /\n>125 Rules / >5500w / >120w / >160KB / >5 Bumps)"] --> CHECK{"Real Signal or\nThreshold Breach?"}
-    CHECK -->|"No"| QUIET["Log: Quiet Cycle\n(0 Audit Theater, Exit 0)"]
-    CHECK -->|"Yes"| AUDIT["Combo Goodhart + Anti-Ceremony Analysis\n(Tighten Proxies + Prune/Alias Rules)"]
-    AUDIT --> DRAFT["Deterministic Proposal + Draft PR\n(Zone 1 Human-Guarded — NEVER Auto-Merged)"]
+    TRIG["Multi-Signal Triggers (Escape / 3-Strike / 1st-Monday / >125 Rules / >5500w / >120w / >160KB / >5 Bumps)"] --> CHECK{"Real Signal or Threshold Breach?"}
+    CHECK -->|"No"| QUIET["Log: Quiet Cycle (0 Audit Theater, Exit 0)"]
+    CHECK -->|"Yes"| AUDIT["Combo Goodhart + Anti-Ceremony Analysis (Tighten Proxies + Prune/Alias Rules)"]
+    AUDIT --> DRAFT["Deterministic Proposal + Draft PR (Zone 1 Human-Guarded - NEVER Auto-Merged)"]
 ```
 
 | Cadence Strategy | Quiet-Month Overhead | Escape Feedback Latency | Verdict |
@@ -213,7 +231,9 @@ flowchart LR
 
 > **Where *Not* to Apply:** Skip formal `PM-NNN` write-ups for isolated single-file typos or throwaway `< 2 week` prototypes—reserve post-mortems for CI-Blind Escapes, 3-strike defect classes, P0/P1 incidents, and manifest threshold breaches.
 
-### 4.6 Consumer Reference Hygiene & Temporary-Wiring Exception (`SHOULD`)
+### 4.6 Consumer Reference Hygiene & Temporary-Wiring Exception (`SHOULD` — `RFC-004-CONSUMER-REFERENCE-HYGIENE`)
+
+> **Examples & Counter-Examples:** [`RFC-004-CONSUMER-REFERENCE-HYGIENE`](../../examples/rfc-004.md#rfc-004-consumer-reference-hygiene)
 
 **Problem & Intuition:** Shared packages, CLIs, and reusable workflows often fan out to consumers before the base change has a durable released reference. Pinning a consumer to a mutable feature branch or stale package version looks fast, but leaves temporary "trash" wiring, a mandatory cleanup commit, and a second review/deploy cycle. Conversely, forcing a public publish just to unblock internal fan-out pushes unfinished components into public distribution and adds release ceremony.
 
@@ -233,7 +253,9 @@ Consumer PRs **SHOULD NOT** commit mutable feature-branch refs (`@feat/*`, `@fix
 
 **Anti-Theater Guard (`SHOULD`):** Do not add mandatory CLI gates, approval labels, or parallel release processes upfront for this heuristic; prefer existing release tooling, changesets, and PR review. If temporary-wiring escapes recur (3-strike) or a gate records `0` real catches over `30+` days, apply the Goodhart pruning rule (`Section 4.5`) and only then add or remove a targeted mechanical guard.
 
-### 4.7 Composition-Root Defaults & Profile-Aware Operator Docs (`SHOULD` / `MUST` Boundary)
+### 4.7 Composition-Root Defaults & Profile-Aware Operator Docs (`SHOULD` / `MUST` Boundary — `RFC-004-COMPOSITION-ROOT-DEFAULTS`)
+
+> **Examples & Counter-Examples:** [`RFC-004-COMPOSITION-ROOT-DEFAULTS`](../../examples/rfc-004.md#rfc-004-composition-root-defaults)
 
 **Problem & Intuition:** A reusable stack or library that embeds repository-specific identifiers as defaults silently couples unrelated consumers and pins infrastructure to one org/account; meanwhile operator docs that hardcode a placeholder SSO session name (`--profile org-sso`) look runnable but fail against real workstation profiles (`~/.aws/config`). Both create green-looking artifacts that fail at the human/cloud boundary.
 

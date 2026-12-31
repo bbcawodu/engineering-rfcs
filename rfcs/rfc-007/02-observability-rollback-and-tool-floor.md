@@ -14,9 +14,9 @@
 
 ---
 
-**Rule Examples:** [`RFC-007-SESSION-OBSERVABILITY-LEDGER`](../../examples/rfc-007.md#rfc-007-session-observability-ledger) · [`RFC-007-AUTOMATED-ROLLBACK-AND-REVERT`](../../examples/rfc-007.md#rfc-007-automated-rollback-and-revert)
+## 4. Structured Agent-Run Observability & Cost Ledger (`SHOULD` — `RFC-007-SESSION-OBSERVABILITY-LEDGER`)
 
-## 4. Structured Agent-Run Observability & Cost Ledger (`SHOULD`)
+> **Examples & Counter-Examples:** [`RFC-007-SESSION-OBSERVABILITY-LEDGER`](../../examples/rfc-007.md#rfc-007-session-observability-ledger)
 
 ### Problem
 Without structured telemetry per agent session, teams cannot verify whether model routing (`C0`–`C3`), focused context profiles, or parked skills actually reduced token burn, rework loops, or wall-clock cycle time—forcing reliance on hand-estimated spreadsheets (`Est. Pending Benchmark`).
@@ -41,7 +41,9 @@ Without structured telemetry per agent session, teams cannot verify whether mode
 
 ---
 
-## 5. Automated Origin Rollback, Auto-Revert PR & Kill Switch (`MUST` / `SHOULD`)
+## 5. Automated Origin Rollback, Auto-Revert PR & Kill Switch (`MUST` / `SHOULD` — `RFC-007-AUTOMATED-ROLLBACK-AND-REVERT`)
+
+> **Examples & Counter-Examples:** [`RFC-007-AUTOMATED-ROLLBACK-AND-REVERT`](../../examples/rfc-007.md#rfc-007-automated-rollback-and-revert)
 
 ### Problem
 Today, when post-deploy live verification fails, the Delivery FSM reopens the work item as `delivery:verification-failed`—alerting engineers quickly, but leaving production serving the broken build until a human manually rolls back the host and crafts a revert PR.
@@ -62,9 +64,9 @@ Whenever a post-deploy regression gate fails (`delivery:verification-failed`) on
 
 ```mermaid
 flowchart LR
-    FAIL["Post-Deploy Regression Fails\n(delivery:verification-failed)"] --> STAGE1["1. Origin Rollback\n(StaticHostingAndCdnPort -> lastLiveVerifiedSha)"]
-    STAGE1 --> PROBE["Verify origin/version.json\nMatches Last Good SHA"]
-    FAIL --> STAGE2["2. Open Unmerged revert/ PR\n(Zone 1 Human Merge Required)"]
+    FAIL["Post-Deploy Regression Fails (delivery:verification-failed)"] --> STAGE1["1. Origin Rollback (StaticHostingAndCdnPort -> lastLiveVerifiedSha)"]
+    STAGE1 --> PROBE["Verify origin/version.json Matches Last Good SHA"]
+    FAIL --> STAGE2["2. Open Unmerged revert/ PR (Zone 1 Human Merge Required)"]
     KS["AGENTIC_KILL_SWITCH=1"] -.->|"Halts All Zone 2 Writes"| STAGE2
 ```
 
