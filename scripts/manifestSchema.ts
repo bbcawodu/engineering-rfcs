@@ -3,12 +3,32 @@ import { isRuleBasis, RULE_BASIS } from './types.ts';
 const VALID_ENGINES = new Set(['ast', 'file-metric', 'pattern', 'graph', 'hybrid', 'semantic']);
 const VALID_TIERS = new Set(['MUST', 'SHOULD', 'MAY']);
 
+/** Closed-world lifecycle status values for manifest rules. */
+export const RULE_STATUS = /*#__PURE__*/ Object.freeze({
+  ACTIVE: 'active',
+  DEPRECATED: 'deprecated',
+} as const);
+
+/** Ordered tuple of all valid `RuleStatus` values. */
+export const RULE_STATUSES = /*#__PURE__*/ Object.freeze(Object.values(RULE_STATUS));
+
+/** Lifecycle status value for a manifest rule. */
+export type RuleStatus = (typeof RULE_STATUS)[keyof typeof RULE_STATUS];
+
+/** Runtime type guard for `RuleStatus`. */
+export function isRuleStatus(value: unknown): value is RuleStatus {
+  return typeof value === 'string' && (RULE_STATUSES as readonly string[]).includes(value);
+}
+
+/** Structural plain-object record with unknown property values. */
+export type UnknownRecord = { readonly [key: string]: unknown };
+
 /** Narrows an unknown value to a plain non-array object record. */
-export function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is UnknownRecord {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function readNonEmptyString(record: Record<string, unknown>, key: string): string | null {
+function readNonEmptyString(record: UnknownRecord, key: string): string | null {
   const value = record[key];
   return typeof value === 'string' && value.trim().length > 0 ? value : null;
 }
@@ -55,11 +75,11 @@ function validateSingleRule(rule: unknown, seenIds: Set<string>, today: string):
   }
 
   const lifecycle = rule['lifecycle'];
-  if (lifecycle !== undefined && lifecycle !== 'active' && lifecycle !== 'deprecated') {
+  if (lifecycle !== undefined && !isRuleStatus(lifecycle)) {
     errors.push(`${label}: invalid lifecycle "${String(lifecycle)}"`);
   }
 
-  if (lifecycle === 'deprecated') {
+  if (lifecycle === RULE_STATUS.DEPRECATED) {
     errors.push(...validateLifecycleMeta('Deprecated rule', label, rule['deprecation'], today));
     if (isRecord(rule['deprecation']) && rule['deprecation']['supersededBy'] === id) {
       errors.push(`${label}: deprecated rule cannot supersede itself`);
@@ -133,14 +153,14 @@ export function validateManifestSchema(manifest: unknown, today = new Date().toI
 
   for (const rule of rawRules) {
     errors.push(...validateSingleRule(rule, seenIds, today));
-    if (isRecord(rule) && rule['lifecycle'] === 'deprecated') {
+    if (isRecord(rule) && rule['lifecycle'] === RULE_STATUS.DEPRECATED) {
       const id = readNonEmptyString(rule, 'id');
       if (id) deprecatedIds.add(id);
     }
   }
 
   for (const rule of rawRules) {
-    if (!isRecord(rule) || rule['lifecycle'] !== 'deprecated' || !isRecord(rule['deprecation'])) continue;
+    if (!isRecord(rule) || rule['lifecycle'] !== RULE_STATUS.DEPRECATED || !isRecord(rule['deprecation'])) continue;
     const sup = rule['deprecation']['supersededBy'];
     if (typeof sup === 'string' && sup.length > 0 && !seenIds.has(sup)) {
       errors.push(`${String(rule['id'])}: deprecated rule points to missing supersededBy "${sup}"`);

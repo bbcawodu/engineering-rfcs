@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { isRecord } from './manifestSchema.ts';
+import { isRecord, RULE_STATUS } from './manifestSchema.ts';
 
 /** Inputs for evaluating `examplesRef` parity against `rules/rfc-manifest.json`. */
 export interface ExamplesParityInput {
@@ -97,7 +97,7 @@ export function evaluateExamplesParity(input: ExamplesParityInput): ExamplesPari
     if (!isRecord(rule)) continue;
     const id = typeof rule['id'] === 'string' ? rule['id'] : '(unknown)';
     const lifecycle = rule['lifecycle'];
-    if (lifecycle === 'deprecated') continue;
+    if (lifecycle === RULE_STATUS.DEPRECATED) continue;
 
     totalActiveCount += 1;
     const rawRef = rule['examplesRef'];
