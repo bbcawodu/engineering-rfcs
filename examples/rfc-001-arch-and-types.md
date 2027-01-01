@@ -598,6 +598,12 @@ const COMMAND_HANDLERS: Record<PlayerCommand, (mode: TrackSwitchMode) => void> =
 export function runPlayerCommand(cmd: PlayerCommand, mode: TrackSwitchMode) {
   return COMMAND_HANDLERS[cmd](mode);
 }
+
+// L0 enum guard/parser + Anti-Over-Abstraction boundary (standard DOM tokens stay inline):
+export const isPlayerCommand = createEnumGuard(PLAYER_COMMAND);
+export const parsePlayerCommand = createEnumParser(PLAYER_COMMAND, 'PlayerCommand');
+const btn = document.createElement('button'); // standard DOM/HTML/CSS tokens ('button', 'click', 'hidden') MUST NOT lift
+btn.addEventListener('click', () => runPlayerCommand(PLAYER_COMMAND.PLAY, TRACK_SWITCH_MODE.INSTANT));
 export class UnknownRegistryKeyError extends Error {
   constructor(registry: string, key: string) {
     super(`Missing key "${key}" in ${registry}`);

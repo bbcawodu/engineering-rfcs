@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.86",
+  "version": "v2.87",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.86: 124 active rules across 39 aliases — 46 invariant, 62 org-recommended, 16 personal-preference).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.87: 125 active rules across 39 aliases — 47 invariant, 62 org-recommended, 16 personal-preference).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -2803,8 +2803,8 @@
       ],
       "engine": "ast",
       "astRule": "total-coupled-registries",
-      "why": "Uncoupled string keys across paired tables (routes vs viewRegistry, navItems vs routes) or loose Record<string, Reducer> + raw dispatch string literals pass tsc when entries are omitted or misspelled, and silent fallbacks mask miswired handlers.",
-      "fixSuggestion": "Use cohesive fusion, a shared <TKey extends string> span with assertAllKeysCovered at boot, or frozen canonical action constants (STORE_ACTIONS) with exhaustive Record<TAction, Reducer>; keep unmatched-input fallbacks strictly in outer routers.",
+      "why": "Uncoupled string keys across paired tables (routes vs viewRegistry, navItems vs routes), duplicated >=2-file discriminants/object shapes, or loose Record<string, Reducer> + raw dispatch literals pass tsc when entries drift and mask miswired handlers.",
+      "fixSuggestion": "Use cohesive fusion, a shared <TKey extends string> span with assertAllKeysCovered, or frozen L0 enum-objects + createEnumGuard/createEnumParser + closed-world Record<ClosedEnum, ...> (swept bottom-up L0->L1->L2 after an AST scan); keep standard DOM/HTML/CSS tokens, one-off UI prose, and test mocks inline.",
       "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries",
       "basis": "invariant",
       "evidenceRef": "TS-Handbook#exhaustiveness-checking"
@@ -3088,9 +3088,9 @@
         "tests/**"
       ],
       "engine": "hybrid",
-      "rubric": "Verify finite domain state/param fields (status, state, phase, mode, playMethod, eventName, action) reject wide string and widened unions ('a' | 'b' | string), exported domain functions reject untyped Record<string, unknown> where concrete contracts exist, and L0 contract packages export /*#__PURE__*/ Object.freeze({...} as const) enum-objects + is<Domain> runtime guards alongside union types.",
+      "rubric": "Verify finite domain state/param fields (status, state, phase, mode, playMethod, eventName, action) reject wide string and widened unions ('a' | 'b' | string), exported domain functions reject untyped Record<string, unknown> where concrete contracts exist, >=2-file or cross-boundary discriminants lift to frozen L0 enum-objects + createEnumGuard/createEnumParser and closed-world Record<ClosedEnum, ...> (swept bottom-up L0->L1->L2 from an AST scan), and standard DOM/HTML/CSS tokens ('div', 'click', 'hidden', 'change'), one-off UI prose, and test-only mocks stay inline.",
       "why": "Wide strings, widened unions, untyped bags, and type-only L0 exports defeat exhaustiveness checks and force downstream packages to re-declare raw string literals.",
-      "fixSuggestion": "Replace wide string / widened unions / Record<string, unknown> with closed union types + concrete interfaces, and export /*#__PURE__*/ Object.freeze({...} as const) enum-objects and is<Domain> guards from L0 contract packages.",
+      "fixSuggestion": "Lift >=2-file discriminants and duplicated config objects into frozen /*#__PURE__*/ Object.freeze({...} as const) L0 enum-objects, createEnumGuard/createEnumParser, and closed-world Record<ClosedEnum, ...> bottom-up (L0->L1->L2), while keeping standard DOM/HTML/CSS tokens, one-off UI labels, and test mocks inline.",
       "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-strict-closed-param-and-state-types",
       "basis": "invariant",
       "evidenceRef": "PM-015; TS-Handbook#discriminated-unions"
