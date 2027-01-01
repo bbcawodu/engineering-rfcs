@@ -44,10 +44,10 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `build-once-spa/Build-Once-SPA-Platform` | `64` | `1.333/hr` | `+83,917 / -24,348` | `35` | `2.917/hr` | `2.19x` |
 | `openwebclient/openwebclient` | `36` | `0.750/hr` | `+76,214 / -30,319` | `22` | `1.833/hr` | `2.44x` |
-| `openwebclient/best-media-software-system-ever` | `18` | `0.375/hr` | `+17,123 / -10,475` | `10` | `0.833/hr` | `2.22x` |
+| `openwebclient/best-media-software-system-ever` | `18` | `0.375/hr` | `+17,123 / -10,475` | `8` | `0.667/hr` | `1.78x` |
 | `bbcawodu/engineering-rfcs` | `16` | `0.333/hr` | `+4,594 / -889` | `9` | `0.750/hr` | `2.25x` |
-| `bbcawodu/portfolio` | `10` | `0.208/hr` | `+3,836 / -1,762` | `7` | `0.583/hr` | `2.80x` |
-| `openwebclient/openclient-security-plane` | `6` | `0.125/hr` | `+5,872 / -3,281` | `4` | `0.333/hr` | `2.67x` |
+| `bbcawodu/portfolio` | `10` | `0.208/hr` | `+3,836 / -1,762` | `5` | `0.417/hr` | `2.00x` |
+| `openwebclient/openclient-security-plane` | `6` | `0.125/hr` | `+5,872 / -3,281` | `8` | `0.667/hr` | `5.33x` |
 | `bbcawodu/ComputerScienceGuide` | `4` | `0.083/hr` | `+2,707 / -2,306` | `3` | `0.250/hr` | `3.00x` |
 | **Workspace Total** | **`154`** | **`3.208/hr`** | **`+194,263 / -73,380`** | **`90`** | **`7.500/hr`** | **`2.34x`** |
 
