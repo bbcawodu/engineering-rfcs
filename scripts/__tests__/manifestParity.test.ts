@@ -454,7 +454,7 @@ describe('evaluateManifestParity', () => {
   it('codifies subtitle fallback/burn-in diagnostics and fail-open PR tracker boundary in v2.69', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
-      rules: { id: string; rubric: string; fixSuggestion: string }[];
+      rules: { id: string; engine: string; rubric: string; fixSuggestion: string }[];
     };
     const subtitleRule = manifest.rules.find((candidate) => candidate.id === 'RFC-005-SUBTITLE-DIAGNOSTICS');
     assert.ok(subtitleRule, 'missing rule RFC-005-SUBTITLE-DIAGNOSTICS');

@@ -33,12 +33,23 @@ declare module 'node:fs' {
   }
   export function existsSync(filePath: string): boolean;
   export function readFileSync(filePath: string, encoding: 'utf8'): string;
+  export function readdirSync(dirPath: string): readonly string[];
   export function readdirSync(dirPath: string, options: ReaddirWithFileTypesOptions): readonly Dirent[];
 }
 
 declare module 'node:path' {
+  export const sep: string;
+  export function dirname(filePath: string): string;
   export function join(...paths: readonly string[]): string;
   export function resolve(...paths: readonly string[]): string;
+  export const posix: {
+    dirname(filePath: string): string;
+    relative(from: string, to: string): string;
+  };
+}
+
+declare module 'node:url' {
+  export function fileURLToPath(url: string): string;
 }
 
 declare module 'node:test' {
