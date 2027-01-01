@@ -14,7 +14,7 @@
 
 ---
 
-**Rule Examples:** [`RFC-001-NO-CONTROLLER-ENV`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-controller-env) · [`RFC-001-TOTAL-COUPLED-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries) · [`RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-test-or-mock-in-prod-bundle)
+**Rule Examples:** [`RFC-001-NO-CONTROLLER-ENV`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-controller-env) · [`RFC-001-TOTAL-COUPLED-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries) · [`RFC-001-CANONICAL-CONFIG-DEFAULTS`](../../examples/rfc-001-arch-and-types.md#rfc-001-canonical-config-defaults) · [`RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-test-or-mock-in-prod-bundle)
 
 ## 6. Dependency Injection, Capability Contracts & Backend Architecture
 
@@ -152,6 +152,7 @@ All coupled registries **MUST** enforce **Closed-World Domain Closure** (*"Make 
    * Inline config or dispatch objects duplicated across `>= 2` modules or typed as open `Record<string, ...>` **SHOULD** lift to L0 closed-world `Record<ClosedEnum, ...>` definitions.
 8. **Anti-Over-Abstraction Boundary (`MUST NOT` Lift):** Do **NOT** lift standard DOM/HTML/CSS tokens (`'div'`, `'click'`, `'hidden'`, `'change'`), one-off human-facing UI prose/labels, test-only mock strings, or pedagogical inline literals where direct readability beats indirection.
 9. **Bottom-Up Dependency-Order Sweep & Deterministic AST Audit:** Before sweeping a codebase, run a read-only TypeScript AST scan (`>= 2`-file string discriminants, duplicated `>= 3`-key object signatures across `>= 2` files, and open `Record<string, ...>` dispatch maps) to rank candidates, then execute lifts bottom-up (`L0 contracts → L1 platform/shared → L2 apps`) so downstream consumers bind to canonical L0 exports without circular dependencies.
+10. **Canonical Config Defaults & Anti-Over-Abstraction Boundary (`SHOULD` — `RFC-001-CANONICAL-CONFIG-DEFAULTS`, `astRule: "no-repeated-config-defaults"`, `defaultMode: "warn"`):** Domain/config default literals (timeouts, retry counts, backoff durations, cache TTLs, buffer/chunk limits, pagination caps, ports, and threshold constants) repeated across `>= 2` files or modules **SHOULD** lift into a single frozen canonical config-defaults object (`/*#__PURE__*/ Object.freeze({ ... } as const)`). **Anti-Over-Abstraction Boundary (`MUST NOT` lift):** Exclude trivial structural/math literals (`-1`, `0`, `1`, `2`, `10`, `100`), array/tuple indices, bitmasks (`0x...`, `1 << n`), and single-use local bounds where inline readability beats indirection.
 
 ### 6.8 Production Bundle Purity: Zero Test or Mock Leakage (`MUST` — `RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`)
 

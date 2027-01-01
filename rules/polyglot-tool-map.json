@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "manifestVersion": "v2.87",
-  "totalActiveRules": 125,
+  "manifestVersion": "v2.88",
+  "totalActiveRules": 127,
   "languages": [
     "ts",
     "python",
@@ -7380,6 +7380,126 @@
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-004.md#rfc-004-reactive-ci-settlement",
         "enforcement": "Model as Lean 4 inductive settlement state machine verified by lake build: every pushed PR reaches Settled (Passed | Failed | Conflicting) without dropping pending state."
+      }
+    },
+    "RFC-001-CANONICAL-CONFIG-DEFAULTS": {
+      "rfc": "RFC-001",
+      "section": "\u00a76.7",
+      "tier": "SHOULD",
+      "ts": {
+        "tools": [
+          "tsc",
+          "eslint",
+          "build-once-gov"
+        ],
+        "applicability": "direct",
+        "exampleRef": "examples/ts/rfc-001.md#rfc-001-canonical-config-defaults",
+        "enforcement": "Enforce via build-once-gov (ast: no-repeated-config-defaults, defaultMode: warn): lift repeated config defaults into frozen as const objects while keeping -1, 0, 1, 2, 10, 100, indices, bitmasks, and single-use bounds inline."
+      },
+      "python": {
+        "tools": [
+          "ruff",
+          "pyright"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/python/rfc-001.md#rfc-001-canonical-config-defaults",
+        "enforcement": "Enforce via ruff and pyright: lift repeated config defaults into frozen dataclasses/Final constants while keeping trivial literals inline."
+      },
+      "go": {
+        "tools": [
+          "golangci-lint",
+          "go vet"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/go/rfc-001.md#rfc-001-canonical-config-defaults",
+        "enforcement": "Enforce via golangci-lint (mnd/goconst) and go vet: centralize repeated config defaults while excluding trivial literals and indices."
+      },
+      "rust": {
+        "tools": [
+          "cargo clippy",
+          "rustc"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/rust/rfc-001.md#rfc-001-canonical-config-defaults",
+        "enforcement": "Enforce via cargo clippy: lift repeated domain config defaults into typed const structs while keeping trivial literals inline."
+      },
+      "java": {
+        "tools": [
+          "javac",
+          "error-prone"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/java/rfc-001.md#rfc-001-canonical-config-defaults",
+        "enforcement": "Enforce via javac and Error Prone: centralize repeated config defaults in immutable final records while keeping trivial literals inline."
+      },
+      "lean": {
+        "tools": [
+          "lean4",
+          "lake"
+        ],
+        "applicability": "formal-contract",
+        "exampleRef": "examples/lean/rfc-001.md#rfc-001-canonical-config-defaults",
+        "enforcement": "Model canonical config defaults as a single structure verified by lake build so consumers reference one source of truth."
+      }
+    },
+    "RFC-005-TYPED-UI-COPY-CATALOGS": {
+      "rfc": "RFC-005",
+      "section": "\u00a72b",
+      "tier": "SHOULD",
+      "ts": {
+        "tools": [
+          "tsc",
+          "eslint",
+          "build-once-gov"
+        ],
+        "applicability": "direct",
+        "exampleRef": "examples/ts/rfc-005.md#rfc-005-typed-ui-copy-catalogs",
+        "enforcement": "Enforce via build-once-gov (ast: no-inline-ui-copy, defaultMode: warn): use per-domain *_LABEL_KEY + Readonly<Record<Key, string>> + t?.(key) ?? DEFAULT_LABELS[key] with per-domain tree-shaking."
+      },
+      "python": {
+        "tools": [
+          "ruff",
+          "pyright"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/python/rfc-005.md#rfc-005-typed-ui-copy-catalogs",
+        "enforcement": "Enforce via ruff and pyright: use per-domain Enum/Literal keys with total dict lookup and fallback rather than inline UI strings."
+      },
+      "go": {
+        "tools": [
+          "golangci-lint",
+          "go vet"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/go/rfc-005.md#rfc-005-typed-ui-copy-catalogs",
+        "enforcement": "Enforce via golangci-lint and go vet: use per-domain typed key constants and catalog lookup with default fallback."
+      },
+      "rust": {
+        "tools": [
+          "cargo clippy",
+          "rustc"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/rust/rfc-005.md#rfc-005-typed-ui-copy-catalogs",
+        "enforcement": "Enforce via cargo clippy: use per-domain enum keys and exhaustive match/catalog lookup rather than inline UI strings."
+      },
+      "java": {
+        "tools": [
+          "javac",
+          "error-prone"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/java/rfc-005.md#rfc-005-typed-ui-copy-catalogs",
+        "enforcement": "Enforce via javac and Error Prone: use per-domain EnumMap catalogs and key lookups with default fallback."
+      },
+      "lean": {
+        "tools": [
+          "lean4",
+          "lake"
+        ],
+        "applicability": "formal-contract",
+        "exampleRef": "examples/lean/rfc-005.md#rfc-005-typed-ui-copy-catalogs",
+        "enforcement": "Model per-domain UI copy catalog as a total function LabelKey -> String verified by lake build."
       }
     }
   }
