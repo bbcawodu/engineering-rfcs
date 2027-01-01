@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-005-ATOMIC-HYDRATION-AND-ROUTE-COMMIT`](../../examples/rfc-005.md#rfc-005-atomic-hydration-and-route-commit) · [`RFC-005-PROD-LAUNCH-UX-FLOOR`](../../examples/rfc-005.md#rfc-005-prod-launch-ux-floor) · [`RFC-005-BOUNDED-LIVE-STREAM-UI`](../../examples/rfc-005.md#rfc-005-bounded-live-stream-ui)
-
 ## Everyday Intuition & Recurring Failure Modes
 
 **Everyday Analogy (Read Before the Contracts):** Imagine sitting in a car whose cruise control is locked on—if the dashboard still lets you spin a manual throttle knob that secretly does nothing, you think the car is broken. Or imagine hovering over a bold vocabulary word in a textbook and seeing an empty tooltip box while a "Welcome Tour" banner sits directly on top of the navigation bar. Every one of these defects signals sloppy craft immediately, even when unit tests are 100% green.
@@ -110,6 +108,8 @@ Whenever a deployed website or interactive documentation app includes a glossary
 
 ## 4.7 Zero-Flash Hydration Readiness & Atomic Route-Commit Contracts (`MUST` — `RFC-005-ATOMIC-HYDRATION-AND-ROUTE-COMMIT`)
 
+**Rule Examples:** [`RFC-005-ATOMIC-HYDRATION-AND-ROUTE-COMMIT`](../../examples/rfc-005.md#rfc-005-atomic-hydration-and-route-commit)
+
 Client-rendered Custom Elements and lazy-imported SPA views frequently exhibit two correlated layout-shift defects: (a) **empty-overlay boot flash**, where an async-configured banner, tour, or dialog renders an empty shell in `connectedCallback` before configuration arrives; and (b) **split-frame route tearing**, where layout attributes (`data-active-view`, `data-layout-variant`) flip or the old view unmounts *before* `await import(...)` resolves, collapsing the view host to `0px` and teleporting sibling footers upward until the new chunk mounts.
 
 1. **Zero-Flash Hydration Readiness Gate (`HydrationReadinessGate`, `MUST`):** Async-configured overlay, banner, and walkthrough Custom Elements **MUST** default to `hidden` in shell HTML and short-circuit Shadow DOM painting while required configuration or data is empty or unhydrated (`HydrationReadinessGate`: `'unhydrated' | 'hydrating' | 'ready' | 'dismissed'`). Elements transition out of `hidden` only on `'ready'` and return to `hidden` on `'dismissed'`.
@@ -128,6 +128,8 @@ Client-rendered Custom Elements and lazy-imported SPA views frequently exhibit t
 
 ## 4.8 Production Launch UI/UX Quality Floor Matrix (`MUST` — `RFC-005-PROD-LAUNCH-UX-FLOOR`)
 
+**Rule Examples:** [`RFC-005-PROD-LAUNCH-UX-FLOOR`](../../examples/rfc-005.md#rfc-005-prod-launch-ux-floor)
+
 Every user-facing production website **MUST** satisfy the 4-dimension **UI/UX Quality Floor Matrix** before launch (`hybrid`: static lint + Automated Launch-Readiness Quality Floor E2E Gate):
 
 | Dimension | Accepted Baseline / Framework | Top-Tier Floor |
@@ -142,6 +144,8 @@ Every user-facing production website **MUST** satisfy the 4-dimension **UI/UX Qu
 ---
 
 ## 4.9 Bounded Live-Stream UI, Coalesced Rendering & Queued Handoff (`MUST` — `RFC-005-BOUNDED-LIVE-STREAM-UI`)
+
+**Rule Examples:** [`RFC-005-BOUNDED-LIVE-STREAM-UI`](../../examples/rfc-005.md#rfc-005-bounded-live-stream-ui)
 
 High-frequency live-stream surfaces (chat feeds, reaction bursts, emote pickers, and mid-break stream state transitions) **MUST** enforce four bounded-resource and deterministic-handoff invariants (`hybrid`: static AST/runtime lint + headless behavioral probe):
 

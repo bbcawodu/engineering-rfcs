@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-002-NO-FILE-LINK-DEPS`](../../examples/rfc-002.md#rfc-002-no-file-link-deps)
-
 ## 1. Problems Solved (BLUF)
 
 > **Key Terms (Formal & Plain Language):**
@@ -71,6 +69,9 @@ Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in stric
 - **Ephemeral Preview Billing Hygiene (`SHOULD` — Tier 2 Soft Heuristic):** S3 artifact buckets hosting `/previews/*` **SHOULD** enforce automated S3 Lifecycle expiration (`14–30` days) and PR-close prefix cleanup so forgotten preview artifacts never accumulate unbounded storage bills.
 
 ### 2.4 Injectable Package Registry & Topological Publish-Before-Consume (`MUST` / `SHOULD`)
+
+**Rule Examples:** [`RFC-002-NO-FILE-LINK-DEPS`](../../examples/rfc-002.md#rfc-002-no-file-link-deps)
+
 - **Toolchain Version Determinism (`SHOULD` — Tier 2 Soft Heuristic):** Every Node/TypeScript repository **SHOULD** pin its exact runtime baseline via a root `.nvmrc` aligned with `package.json` `"engines"` across local dev and CI workflows to eliminate cross-machine `package-lock.json` churn.
 - **Self-Contained Clean-Checkout Typecheck (`MUST` — Tier 1):** Monorepo root `typecheck` scripts **MUST** emit internal workspace `.d.ts` declarations (`build:packages`) prior to downstream workspace typechecking so clean CI checkouts never fail with `TS2307`.
 - **Zero Sibling-Repo CI Paths (`MUST` — Tier 1):** Downstream repositories **MUST NOT** depend on `../<sibling-repo>/...` paths in CI scripts; shared governance CLIs (`check-quality`, `lint`, `coverage-gate`) **MUST** be shipped inside published Layer 0 packages (`@build-once-spa/deploy-cli`).

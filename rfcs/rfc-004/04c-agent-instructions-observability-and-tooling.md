@@ -14,9 +14,9 @@
 
 ---
 
-**Rule Examples:** [`RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES`](../../examples/rfc-004.md#rfc-004-explicit-instructions-and-merge-queues) · [`RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`](../../examples/rfc-004.md#rfc-004-progress-observability-and-pedagogy) · [`RFC-004-REACTIVE-CI-SETTLEMENT`](../../examples/rfc-004.md#rfc-004-reactive-ci-settlement) · [`RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT`](../../examples/rfc-004.md#rfc-004-skills-tools-inventory-and-audit)
-
 ### 4.10 Explicit Executable Instructions, Ordered Handoffs & Safe Merge Queues (`SHOULD` — `RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES`)
+
+**Rule Examples:** [`RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES`](../../examples/rfc-004.md#rfc-004-explicit-instructions-and-merge-queues)
 
 **Problem Statement:** Vague instructions such as *"merge the platform fixes first, then consumers"* or *"platform → shared → composer"* omit exact targets, prerequisites, and stop conditions. A human or agent picking up the handoff can execute the wrong merge order or proceed past an unresolved dependency.
 
@@ -29,6 +29,8 @@
 - **Goodhart & Anti-Ceremony Guardrails:** Reject template theater—filled headings with vague filler do not satisfy this rule—and do not force a rigid multi-page template for trivial one-step suggestions or copy long runbook prose into every response. Apply full specificity only where ambiguity or ordering risk exists, link canonical runbooks, and keep examples short and current. Static AST checks (`explicit-merge-queue`) alongside `build-once-agentic context handoff --check <path> --require merge-queue` deterministically validate persisted queues and explicit no-queue exemptions; the checks are prevention aids, not substitutes for writing the queue before declaring readiness. For PR bodies, declare context-triggered sections through `changesetPolicy.conditionalPrBodySections` (matching changed files/labels) rendered dynamically by `render-checklist` and enforced by existing `check-changeset` only when triggered—keeping `PULL_REQUEST_TEMPLATE.md` free of always-present fields and avoiding bespoke parsers.
 
 ### 4.11 Minimal Agent Progress Observability & Pedagogical Narration Floor (`MUST` — `RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`)
+
+**Rule Examples:** [`RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY`](../../examples/rfc-004.md#rfc-004-progress-observability-and-pedagogy)
 
 **Problem Statement:** Agent harnesses expose wildly different live progress transparency—some stream human-level summaries while others stay opaque—so users cannot tell what is happening, why, or when something is stuck, and do not learn recurring workflow patterns as work unfolds. Tool-call traces an agent can see are not guaranteed to be visible to the human; rules that assume they are visible can be satisfied entirely in invisible channels.
 
@@ -51,6 +53,8 @@
 
 #### 4.12.1 Reactive Closed-Loop Remote CI Settlement (`MUST` — `RFC-004-REACTIVE-CI-SETTLEMENT`)
 
+**Rule Examples:** [`RFC-004-REACTIVE-CI-SETTLEMENT`](../../examples/rfc-004.md#rfc-004-reactive-ci-settlement)
+
 **Problem Statement & Plain-Language Rationale:** Pushing a branch or opening a PR does not mean remote CI is green. Without a reactive settlement loop, agents either drop pending PRs prematurely—leaving broken checks or `CONFLICTING` base-branch drift un-triaged—or poll with static `sleep`/timer loops that burn tokens and still miss merge-conflict drift between checks.
 
 - **Reactive Zero-Token Watcher (`MUST`):** Immediately after pushing a branch or opening/updating a PR, the agent **MUST** attach a reactive, zero-token closed-loop watcher (backgrounded so the user prompt stays free) that monitors exact-SHA (`headRefOid`) required checks and PR `mergeable` state until settled: all required checks passed, first check failure (`--fail-fast`), or `CONFLICTING` mergeability.
@@ -62,6 +66,8 @@
 - **Counterexample (Invalid):** Running `sleep 60 && gh pr view` in a manual polling loop, or ending the turn with *"CI is pending, let me know if it fails"* without attaching a reactive watcher.
 
 ### 4.13 Universal Skills, Tools & Tasks Inventory, Reuse & Usage-Audit Loop (`SHOULD` — `RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT`)
+
+**Rule Examples:** [`RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT`](../../examples/rfc-004.md#rfc-004-skills-tools-inventory-and-audit)
 
 **Problem Statement:** Universal agent skills, reusable CLI tools, task runbooks, and recurring workflows drift out of sync: skills point at stale versions/paths, multiple harnesses receive different subsets, repeated workflows are re-implemented as ad-hoc `/tmp` scripts, and nothing audits usage or closes gaps.
 

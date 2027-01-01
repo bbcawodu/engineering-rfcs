@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-001-NO-CONTROLLER-ENV`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-controller-env) · [`RFC-001-TOTAL-COUPLED-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries) · [`RFC-001-CANONICAL-CONFIG-DEFAULTS`](../../examples/rfc-001-arch-and-types.md#rfc-001-canonical-config-defaults) · [`RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-test-or-mock-in-prod-bundle)
-
 ## 6. Dependency Injection, Capability Contracts & Backend Architecture
 
 ### 6.1 Client Safe-Default + Spread-Override Capability Contract (`MUST`)
@@ -100,6 +98,8 @@ Code targeting Smart TVs, consoles, or embedded browsers:
 
 ### 6.6 Backend Middleware-Injected Service Architecture (`MUST`)
 
+**Rule Examples:** [`RFC-001-NO-CONTROLLER-ENV`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-controller-env)
+
 All HTTP APIs, BFF facades, and event-driven serverless microservices **MUST** enforce a strict four-layer separation (`Router → Middleware DI → Thin Controller → Domain Service`):
 
 ```mermaid
@@ -137,6 +137,8 @@ flowchart LR
 
 ### 6.7 Total Coupled Registries & Closed-World Domain Closure (`MUST` — `RFC-001-TOTAL-COUPLED-REGISTRIES`)
 
+**Rule Examples:** [`RFC-001-TOTAL-COUPLED-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries) · [`RFC-001-CANONICAL-CONFIG-DEFAULTS`](../../examples/rfc-001-arch-and-types.md#rfc-001-canonical-config-defaults)
+
 `RFC-001-EXHAUSTIVE-TYPED-REGISTRIES` guarantees that a *single* table covers every member of a union (`Record<KeyUnion, Handler>`), **but leaves a blind spot whenever two or more tables are coupled across a boundary** (e.g., `routes` ↔ `viewRegistry`, `navItems` ↔ `routes`, error codes ↔ recovery copy, CLI commands ↔ handlers, events ↔ payloads, state machines ↔ UI renderers). When paired tables use uncoupled `string` or independent generic keys, or when a dispatcher silently falls back to a default entry (`return core.home`) on a missing key, miswired or missing handlers pass `tsc` and mask bugs as silent wrong-route redirects.
 
 All coupled registries **MUST** enforce **Closed-World Domain Closure** (*"Make Illegal Cross-Table States Unrepresentable"*) via a 3-tier structural hierarchy:
@@ -155,6 +157,8 @@ All coupled registries **MUST** enforce **Closed-World Domain Closure** (*"Make 
 10. **Canonical Config Defaults & Anti-Over-Abstraction Boundary (`SHOULD` — `RFC-001-CANONICAL-CONFIG-DEFAULTS`, `astRule: "no-repeated-config-defaults"`, `defaultMode: "warn"`):** Domain/config default literals (timeouts, retry counts, backoff durations, cache TTLs, buffer/chunk limits, pagination caps, ports, and threshold constants) repeated across `>= 2` files or modules **SHOULD** lift into a single frozen canonical config-defaults object (`/*#__PURE__*/ Object.freeze({ ... } as const)`). **Anti-Over-Abstraction Boundary (`MUST NOT` lift):** Exclude trivial structural/math literals (`-1`, `0`, `1`, `2`, `10`, `100`), array/tuple indices, bitmasks (`0x...`, `1 << n`), and single-use local bounds where inline readability beats indirection.
 
 ### 6.8 Production Bundle Purity: Zero Test or Mock Leakage (`MUST` — `RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`)
+
+**Rule Examples:** [`RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-test-or-mock-in-prod-bundle)
 
 Production application bundles **MUST NOT** import or emit test runners, mock servers, synthetic data generators, Storybook stories, or test fixtures. Because bundlers follow any reachable import and partial lint or `tsconfig` rules leave cracks, production purity **MUST** be enforced across **3 mechanical layers**:
 

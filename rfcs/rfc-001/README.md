@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-001-HIGH-SIGNAL-DOCS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-high-signal-docs)
-
 | Field | Value |
 | :--- | :--- |
 | **RFC ID** | `RFC-001` |
@@ -140,6 +138,13 @@ Adopt **Option 1 (Layered Capability-Contract, Plugin-Registry & Middleware-DI A
    * Classify every client error across five enums (separating `BusinessRestrictionErrorCodes` from technical alerts with automatic route/service prefixes) and name watcher/middleware functions (see [Chapter 01: Section 4.4 — Named Watchers](./01-architecture-and-isolation.md#44-self-registering-plugin-lifecycle--named-reactive-watchers-must) and [Chapter 03: Section 8.3 — Five-Tier Errors](./03-readability-and-conventions.md#83-five-tier-structured-client-error-taxonomy-must)).
 8. **R8 (Solves G8 / P8 — Build-Once Runtime Invariants, Fixtures & Live Preview Verification):**
    * Enforce runtime base-path/asset resolution, staged bootstrap gates, 1:1 co-located `__tests__/`, reusable `mockFactory<T>` `__fixtures__/`, config-permutation tests, and live preview verification under the PR Quality Contract (see [Chapter 01: Section 9 — Build-Once Runtime](./01-architecture-and-isolation.md#9-build-once-environment-agnostic--operational-invariants) and [Chapter 04: Section 10 — Testing & Merge Gates](./04-testing-and-merge-gates.md#10-testing-fixtures--code-review-discipline)).
+
+### 1.4 High-Signal Documentation & Co-Located Rule Examples (`SHOULD` / `MUST` — `RFC-001-HIGH-SIGNAL-DOCS`)
+
+**Rule Examples:** [`RFC-001-HIGH-SIGNAL-DOCS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-high-signal-docs)
+
+- **Problem-First & Cold-Start Accessibility (`SHOULD`):** Lead with concrete failure modes, plain-language definitions, populated cold-start defaults, Before-vs-After quantitative framing, and `Where to Go Next` footers.
+- **Co-Located Rule Example Links (`MUST`):** Every owning RFC or post-mortem document **MUST** place each rule's `**Rule Examples:**` link directly inside its owning rule section (`#<docAnchor>`), and **MUST NOT** dump rule example links into a top-of-page preamble block before the first section heading (enforced mechanically by `npm run verify:examples`).
 
 ---
 

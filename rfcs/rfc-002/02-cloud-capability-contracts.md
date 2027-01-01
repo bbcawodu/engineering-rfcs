@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-002-CLOUD-AGNOSTIC-BOUNDARY`](../../examples/rfc-002.md#rfc-002-cloud-agnostic-boundary) · [`RFC-002-CONTAINER-WORKLOAD-PORT`](../../examples/rfc-002.md#rfc-002-container-workload-port)
-
 ## Problem Statement
 
 Naming a single cloud vendor's services (`S3`, `CloudFront`, `ACM`, `CodeArtifact`) directly inside normative delivery contracts turns operational vendor restrictions—such as AWS CloudFront account gating, regional quota denials, or enterprise cloud mandates—into **hard project blockers**, while coupling CLIs, smoke tests, and documentation to one provider's APIs.
@@ -25,6 +23,8 @@ This chapter establishes **six provider-agnostic delivery, CI, and container wor
 ---
 
 ## 1. Six Delivery, CI & Container Workload Capability Contracts (`MUST` / `SHOULD`)
+
+**Rule Examples:** [`RFC-002-CLOUD-AGNOSTIC-BOUNDARY`](../../examples/rfc-002.md#rfc-002-cloud-agnostic-boundary)
 
 ### 1.1 `StaticHostingAndCdnPort` (`hosting+CDN`)
 Every static SPA hosting adapter **MUST** satisfy the following portable contract:
@@ -54,6 +54,9 @@ Every PR preview adapter **MUST** satisfy:
 - **Least-Privilege Permission Boundaries (`MUST`):** Federated deploy roles are bounded to the exact hosting project/site/bucket or registry scope required by that pipeline.
 
 ### 1.6 `ContainerWorkloadPort` (`container workload` / `L4 PaaS`)
+
+**Rule Examples:** [`RFC-002-CONTAINER-WORKLOAD-PORT`](../../examples/rfc-002.md#rfc-002-container-workload-port)
+
 Every L4 container runtime adapter **MUST** satisfy the following cloud-agnostic contract without leaking Kubernetes `PodSpec`, `Deployment`, or cloud-vendor-specific APIs (`ECS TaskDefinition`, `Cloud Run Service`, `AKS`) into application manifests:
 - **Compute & Artifact Identity (`MUST`):** Declares bounded CPU/memory requests and hard limits, an immutable container image digest (`@sha256:...`), exposed container port(s), and non-secret configuration bindings (secrets flow strictly via `StatefulResourceClaimPort` / `SecretAndConfigVaultPort`).
 - **Ingress & Routing (`MUST`):** Declares host and path-prefix HTTP(S) routing, automated TLS termination, split-cache / BFF headers, and explicit CORS bounds.

@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-006-COST-LEDGER`](../../examples/rfc-006.md#rfc-006-cost-ledger) · [`RFC-006-PARALLEL-INDEPENDENT-EXECUTION`](../../examples/rfc-006.md#rfc-006-parallel-independent-execution)
-
 ## Problem First
 
 **G6:** one conversation spawned `70` subagents, each reloading the always-loaded context; the prefix is paid *per turn × per subagent*. Token price is only one of eleven costs. Rework from regressions (the [PM-001](../../docs/post-mortems/PM-001-ui-styling-and-slider-regression-wave.md) wave) and human attention are usually larger than the model bill.
@@ -55,6 +53,8 @@
 
 ## 3.3 AI Cost Ledger (`SHOULD`)
 
+**Rule Examples:** [`RFC-006-COST-LEDGER`](../../examples/rfc-006.md#rfc-006-cost-ledger)
+
 At each milestone (see the `~10–15` PR cadence in `RFC-004 Section 4.5`), record a short **AI cost ledger**: for each of the 11 dimensions the observed metric or `Est. Pending Benchmark`, the lever applied, and the next adjustment. Store it with the post-mortem or release notes.
 
 | Rule ID | Tier | Check |
@@ -88,6 +88,8 @@ AI coding agents and governance/agentic CLIs (`RFC-006-COST-LEDGER`) **SHOULD** 
   - Emit **zero** boilerplate on turns where measured dimensions are healthy and no real qualitative handoff candidate exists, never auto-mutate protected settings or out-of-scope infrastructure without approval, and never trade Tier 1 correctness for savings.
 
 ## 3.6 Parallel Execution of Independent Tasks (`SHOULD` — `RFC-006-PARALLEL-INDEPENDENT-EXECUTION`)
+
+**Rule Examples:** [`RFC-006-PARALLEL-INDEPENDENT-EXECUTION`](../../examples/rfc-006.md#rfc-006-parallel-independent-execution)
 
 Agents and workspace automation **SHOULD** run genuinely independent operations concurrently across three layers instead of serializing them:
 

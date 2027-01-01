@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-006-HANDOFF-LEDGER`](../../examples/rfc-006.md#rfc-006-handoff-ledger) · [`RFC-006-MULTI-TOOL-HANDOFF-ECHO`](../../examples/rfc-006.md#rfc-006-multi-tool-handoff-echo)
-
 ## Problem First
 
 - **G3:** open PR numbers, branches, board/field IDs, decisions, and known failures lived only in chat summaries and degraded across `3+` `/compact` cycles and model switches.
@@ -48,6 +46,8 @@ flowchart LR
 
 ## 2.2 Handoff Ledger: Seven Required Sections (`MUST`)
 
+**Rule Examples:** [`RFC-006-HANDOFF-LEDGER`](../../examples/rfc-006.md#rfc-006-handoff-ledger)
+
 Default path `HANDOFF.md` / `.ai/handoff.md` (git-ignored or outside git; **never** in L0). Every ledger **MUST** satisfy the machine-checkable header and parity schema:
 
 - **`Updated: <ISO-8601>` header:** Machine-parseable UTC timestamp on `HANDOFF.md` within `<= 24h` active / `<= 48h` ceiling bounds.
@@ -74,6 +74,8 @@ The ledger **MUST NOT** contain secrets or absolute local paths ([`RFC-004 Secti
 - Any scratch script reused `>= 2` times **SHOULD** be promoted to a typed tool in a repository ([`RFC-001 Section 7.7`](../rfc-001/03-readability-and-conventions.md#77-language-agnostic-strongly-typed-first-code-scripts--automation-should--tier-2-soft-heuristic)).
 
 ## 2.4 Multi-Tool Handoff, Privacy Egress Pre-Check & Turn-1 Context Echo (`MUST` / `SHOULD`)
+
+**Rule Examples:** [`RFC-006-MULTI-TOOL-HANDOFF-ECHO`](../../examples/rfc-006.md#rfc-006-multi-tool-handoff-echo)
 
 When switching coding harnesses mid-session (e.g., Antigravity -> Freebuff, OpenCode, Claude Code, Codex CLI, Gemini CLI, Cursor, Copilot, or Aider/Ollama) to protect subscription quota or match a freedom/cost tier:
 

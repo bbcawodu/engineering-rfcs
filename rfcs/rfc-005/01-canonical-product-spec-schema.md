@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-005-PRODUCT-SPEC-CONTRACT`](../../examples/rfc-005.md#rfc-005-product-spec-contract)
-
 ## 1.1 Single Lightweight Artifact vs. Optional Prose View
 
 Maintaining parallel product documents (a JSON spec *plus* a hand-edited Markdown PRD *plus* Jira tickets) guarantees specification drift within 60 days. To eliminate dual-maintenance drag:
@@ -43,6 +41,8 @@ Every invariant in `spec/product-spec.json` belongs to one of four behavioral ca
 ---
 
 ## 1.3 Explicit Configuration & Data Contract (`spec/product-spec.json`)
+
+**Rule Examples:** [`RFC-005-PRODUCT-SPEC-CONTRACT`](../../examples/rfc-005.md#rfc-005-product-spec-contract)
 
 In accordance with [RFC-001 Section 10.10 — Explicit Data Contracts](../rfc-001/04b-ci-pipelines-and-scorecard.md#1010-explicit-data-contracts-for-configurable-abstractions-should--tier-2-soft-heuristic-must-for-published-clis--configs), `spec/product-spec.json` defines a strict, minimal, zero-ambiguity schema:
 

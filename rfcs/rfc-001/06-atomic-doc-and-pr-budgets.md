@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-001-DOC-WORD-BUDGET`](../../examples/rfc-001-readability-and-gates.md#rfc-001-doc-word-budget) · [`RFC-001-PR-DIFF-BUDGET`](../../examples/rfc-001-readability-and-gates.md#rfc-001-pr-diff-budget) · [`RFC-001-CHANGESET-HUMAN-READABILITY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-changeset-human-readability) · [`RFC-001-LOSSLESS-MODULAR-DECOMPOSITION`](../../examples/rfc-001-readability-and-gates.md#rfc-001-lossless-modular-decomposition) · [`RFC-001-ATOMIC-TASK-EFFORT-CAP`](../../examples/rfc-001-readability-and-gates.md#rfc-001-atomic-task-effort-cap) · [`RFC-001-DIRECTORY-LANDING-README`](../../examples/rfc-001-readability-and-gates.md#rfc-001-directory-landing-readme) · [`RFC-001-LIVING-PACKAGE-DOCS-SYNC`](../../examples/rfc-001-readability-and-gates.md#rfc-001-living-package-docs-sync)
-
 ## Everyday Intuition & Measured Problem Statement
 
 **Everyday Analogy (Read Before the Thresholds):** Source code already has an atomic modularity ceiling (`<= 150` LOC soft / `<= 250` LOC hard in [Chapter 01 — Architecture & Layer Isolation](./01-architecture-and-isolation.md)) because a 1,500-line function overwhelms working memory. Documentation and pull requests obey the exact same human cognitive limit—reading a `6,700`-word monolith or reviewing a `+5,000`-line PR is like trying to proofread an entire book chapter in a single breath: reviewers glaze over, rubber-stamp subtle bugs, and stop forming accurate mental models.
@@ -37,6 +35,8 @@
 
 ## 15.1 Atomic Markdown File Word Budget (`SHOULD`)
 
+**Rule Examples:** [`RFC-001-DOC-WORD-BUDGET`](../../examples/rfc-001-readability-and-gates.md#rfc-001-doc-word-budget)
+
 - Individual authored Markdown files (`README.md`, `DEMO.md`, `CONTRIBUTING.md`, `docs/**/*.md`, `rfcs/**/*.md`) **SHOULD** stay at or below **`1,750` words** (soft target, ~30% tighter than `2,500`) and **SHOULD NOT** exceed **`3,500` words** (hard ceiling, down from `5,000`; enforced via `RFC-001-DOC-WORD-BUDGET` and `@build-once-spa/governance` `max-words` engine; CLI default cutover tracked separately so existing docs split cleanly without surprise CI breakage).
 - When a file approaches `1,750` words, split it into a concise hub `README.md` plus focused sub-chapters linked via clickable `Section N — Topic` anchors and **"Where to Go Next"** footers—preserving existing inbound anchors where backwards compatibility applies ([Chapter 03 — Section 7.4](./03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-must--should)).
 - **Explicit Exemptions:** Append-only release histories (`CHANGELOG.md`), machine-generated API reference dumps (`dist-docs/`, `portable-knowledge.md`), archived snapshots (`archive/**`), and test fixtures.
@@ -45,11 +45,15 @@
 
 ## 15.2 Atomic Pull Request Diff Budget (`SHOULD`)
 
+**Rule Examples:** [`RFC-001-PR-DIFF-BUDGET`](../../examples/rfc-001-readability-and-gates.md#rfc-001-pr-diff-budget)
+
 - Authored Pull Requests **SHOULD** target **`<= 300` changed lines** (`warnLines: 300`, down from `400`) and **SHOULD NOT** exceed **`750` changed lines** (`maxLines: 750`, down from `1,000`; enforced via `RFC-001-PR-DIFF-BUDGET` and `@build-once-spa/governance check-pr`). The `spa-app` preset soft warning is **`warnLines: 560`** (rounded from `562.5`, down from `750`) and inherits the **`750`** hard ceiling. Count only authored human-reviewed diff lines and preserve existing exclusions.
 - **Automatic Exclusions:** Lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `Cargo.lock`), generated build artifacts (`dist/`, `dist-lib/`, `dist-packages/`), and `__baselines__/**`.
 - **Auditable Escape Hatch:** When an atomic mechanical migration or vendored schema import cannot be cleanly sliced below `750` lines, apply the human-only `chore:large-diff-approved` label with a 1-line justification in the PR `## Description` (agents never self-apply it; reviewed during the next `RFC-004 Section 4.5` Goodhart audit).
 
 ### 15.2.1 Human Readability Priority in Changesets (`SHOULD`)
+
+**Rule Examples:** [`RFC-001-CHANGESET-HUMAN-READABILITY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-changeset-human-readability)
 
 - **Problem:** A small diff line count alone does not guarantee reviewability. Hand-minified single-line CSS/HTML/JSON strings inside `.ts` files, formatting churn mixed into behavioral logic, and jargon-first PR or `.changeset/*.md` headers force reviewers to decode noise instead of verifying intent—even when the PR stays under `300` lines.
 - **Normative Standard (`RFC-001-CHANGESET-HUMAN-READABILITY`):** Every changeset artifact (authored source diffs, Pull/Merge Request descriptions, and `.changeset/*.md` release notes) **SHOULD** prioritize human comprehension first:
@@ -61,6 +65,8 @@
 ---
 
 ## 15.3 Lossless Modular Decomposition Over Semantic Truncation (`SHOULD`)
+
+**Rule Examples:** [`RFC-001-LOSSLESS-MODULAR-DECOMPOSITION`](../../examples/rfc-001-readability-and-gates.md#rfc-001-lossless-modular-decomposition)
 
 - **Anti-Goodhart Clause on All Size Budgets (`RFC-001-LOSSLESS-MODULAR-DECOMPOSITION`):** When modifying code, documentation, or pull requests to comply with atomic size limits (`<= 150` / `<= 250` LOC for source files, `<= 1,750` / `<= 3,500` words for Markdown docs, or `<= 300` / `<= 750` changed lines for PRs), authors and AI agents **MUST NOT** truncate, delete nuance/examples/stated baselines, compress explanations into cryptic shorthand, or strip JSDoc/type clarity solely to satisfy a numeric threshold.
 - **Required Remedy — Break Out Into Linked Files:** Whenever legitimate domain substance outgrows a single file or changeset budget, preserve **100% of semantic meaning** by decomposing into cohesive, cross-linked files:
@@ -87,6 +93,8 @@
 
 ## 15.5 Atomic Task Engineering-Day Soft Cap (`SHOULD` — `RFC-001-ATOMIC-TASK-EFFORT-CAP`)
 
+**Rule Examples:** [`RFC-001-ATOMIC-TASK-EFFORT-CAP`](../../examples/rfc-001-readability-and-gates.md#rfc-001-atomic-task-effort-cap)
+
 - **Composite Blast-Radius Ladder (`SHOULD`, Configurable Defaults):** Size work items before creating or accepting them using three measurable axes—effort points (`<= 3` pts `S`/`M` ≈ `<= 1` engineering day / `~8` focused hours), affected repository count, and acceptance criteria (ACs) or rollout phases—evaluated mechanically by `@build-once-spa/governance` (`ticket-create-validate` / `reusable-ticket-sync.yml`, `engine: "hybrid"`):
   - **Task / Bug (`type:task` / `type:bug`):** `<= 3` effort points (`S` / `M`), `1–2` repos, `<= 8` ACs.
   - **Story Promotion Trigger (`type:story`):** `effortPoints > 3` (`L` / `5 pts`) **OR** `repos >= 3` **OR** `acceptanceCriteria >= 9` → emit **`TASK_EXCEEDS_SOFT_CAP`** advisory recommending decomposition into `<= 3 pt` atomic tasks.
@@ -101,10 +109,14 @@
 
 ## 15.6 Curated Directory Landing READMEs (`SHOULD` — `RFC-001-DIRECTORY-LANDING-README`)
 
+**Rule Examples:** [`RFC-001-DIRECTORY-LANDING-README`](../../examples/rfc-001-readability-and-gates.md#rfc-001-directory-landing-readme)
+
 - **Applicability Rule (`SHOULD`):** User-browsable documentation collections and hubs **SHOULD** ship a concise landing `README.md`: `docs/` quadrants (`docs/explanation/`, `docs/how-to/`, `docs/reference/`, `docs/tutorials/`), `docs/post-mortems/`, RFC/ADR indexes (`rfcs/`, `adr/`), curated top-level package/module collections (`packages/*/`), and complex source-domain directories (`src/<domain>/README.md`) where a parent hub does not already cover navigation. Each landing page states the directory's purpose, an index of contents with relative links, brief how-to-use/contribute guidance, and a `Where to Go Next` footer where appropriate—without duplicating child prose. Exemplar: [`docs/post-mortems/README.md`](../../docs/post-mortems/README.md) indexes the template and recorded post-mortems instead of restating them.
 - **Explicit Exemptions (Anti-Boilerplate Boundary):** Do **NOT** require landing READMEs in leaf asset/static folders, generated outputs (`dist/`, `dist-docs/`, `dist-packages/`, `node_modules/`), archives, test/fixture folders (`__tests__/`, `__fixtures__/`), source helper subfolders (`utils/`, `hooks/`), empty directories, or trivial one-file folders already linked from a parent hub README. Mechanical `directory-landing-readme` checks flag only applicable documentation/hub directories and support narrow reason-bearing exemptions; roll out warn-first and start with one exemplar before fanning out.
 
 ## 15.7 Living Package & Site Docs Sync (`SHOULD` — `RFC-001-LIVING-PACKAGE-DOCS-SYNC`)
+
+**Rule Examples:** [`RFC-001-LIVING-PACKAGE-DOCS-SYNC`](../../examples/rfc-001-readability-and-gates.md#rfc-001-living-package-docs-sync)
 
 - **Surface & Link Freshness (`SHOULD`):** Package and site `README.md` / `DEMO.md` files **SHOULD** stay synchronized with current exported public APIs, subpaths, and CLI commands, and remove or update dangling symbol/file references whenever public contracts change (mechanically enforced via `RFC-001-LIVING-PACKAGE-DOCS-SYNC`).
 

@@ -24,6 +24,8 @@ const VALID_MD = [
 const VALID_OWNING_DOC = [
   '# RFC-004',
   '',
+  '## Demo',
+  '',
   '**Rule Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
 ].join('\n');
 
@@ -173,10 +175,86 @@ describe('evaluateExamplesParity', () => {
         ],
       },
       requireAll: true,
-      readFile: createReader({ 'rfcs/rfc-004/README.md': '# RFC-004\n\nNo example links here.' }),
+      readFile: createReader({ 'rfcs/rfc-004/README.md': '# RFC-004\n\n## Demo\n\nNo example links here.' }),
     });
     assert.equal(res.ok, false);
-    assert.ok(res.errors.some((e) => e.includes('missing forward link')));
+    assert.ok(res.errors.some((e) => e.includes('must be co-located inside section "#demo"')));
+  });
+
+  it('fails when top-of-page preamble contains a Rule Examples block', () => {
+    const preambleDumpDoc = [
+      '# RFC-004',
+      '',
+      '**Rule Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
+      '',
+      '## Demo',
+      '',
+      '**Rule Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
+    ].join('\n');
+
+    const res = evaluateExamplesParity({
+      manifest: {
+        rules: [
+          {
+            id: 'RFC-004-DEMO',
+            docUrl: DEMO_DOC_URL,
+            examplesRef: 'examples/rfc-004.md#rfc-004-demo',
+          },
+        ],
+      },
+      requireAll: true,
+      readFile: createReader({ 'rfcs/rfc-004/README.md': preambleDumpDoc }),
+    });
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => e.includes('top-of-page "**Rule Examples:**" block')));
+  });
+
+  it('fails when forward link is placed in the wrong section', () => {
+    const wrongSectionDoc = [
+      '# RFC-004',
+      '',
+      '## Demo',
+      '',
+      'Normative text without the example link.',
+      '',
+      '## Other Section',
+      '',
+      '**Rule Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
+    ].join('\n');
+
+    const res = evaluateExamplesParity({
+      manifest: {
+        rules: [
+          {
+            id: 'RFC-004-DEMO',
+            docUrl: DEMO_DOC_URL,
+            examplesRef: 'examples/rfc-004.md#rfc-004-demo',
+          },
+        ],
+      },
+      requireAll: true,
+      readFile: createReader({ 'rfcs/rfc-004/README.md': wrongSectionDoc }),
+    });
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => e.includes('must be co-located inside section "#demo"')));
+  });
+
+  it('fails when docUrl contains a broken section anchor', () => {
+    const res = evaluateExamplesParity({
+      manifest: {
+        rules: [
+          {
+            id: 'RFC-004-DEMO',
+            docUrl: 'https://github.com/bbcawodu/engineering-rfcs/blob/v2.76/rfcs/rfc-004/README.md#missing-section',
+            examplesRef: 'examples/rfc-004.md#rfc-004-demo',
+          },
+        ],
+      },
+      requireAll: true,
+      readFile: createReader(),
+    });
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => e.includes('docUrl anchor "#missing-section" was not found')));
   });
 
   it('fails when docUrl target file does not exist on disk', () => {

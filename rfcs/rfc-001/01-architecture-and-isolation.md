@@ -14,11 +14,13 @@
 
 ---
 
-**Rule Examples:** [`RFC-001-NO-DOUBLE-CAST`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-double-cast) · [`RFC-001-ZERO-PLATFORM-LEAK`](../../examples/rfc-001-arch-and-types.md#rfc-001-zero-platform-leak) · [`RFC-001-MODULARITY-CEILING`](../../examples/rfc-001-arch-and-types.md#rfc-001-modularity-ceiling) · [`RFC-001-NO-CYCLES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-cycles) · [`RFC-001-NO-SIBLING-SHIMS`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-sibling-shims) · [`RFC-001-ONE-CLASS-PER-FILE`](../../examples/rfc-001-arch-and-types.md#rfc-001-one-class-per-file) · [`RFC-001-NO-INTERNAL-BARRELS`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-internal-barrels) · [`RFC-001-EXPLICIT-PACKAGE-BOUNDARIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-explicit-package-boundaries) · [`RFC-001-CLEAN-NPM-TARBALL`](../../examples/rfc-001-readability-and-gates.md#rfc-001-clean-npm-tarball) · [`RFC-001-PREFER-ARROW-FUNCTIONS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-prefer-arrow-functions) · [`RFC-001-DETERMINISTIC-MODULE-PLACEMENT`](../../examples/rfc-001-readability-and-gates.md#rfc-001-deterministic-module-placement) · [`RFC-001-RUNTIME-ENGINE-HYGIENE`](../../examples/rfc-001-readability-and-gates.md#rfc-001-runtime-engine-hygiene) · [`RFC-001-SHARED-CORE-HARNESS-FIRST`](../../examples/rfc-001-readability-and-gates.md#rfc-001-shared-core-harness-first) · [`RFC-001-NO-REFLECT-ANY-ESCAPE`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-reflect-any-escape) · [`RFC-001-NO-DUCK-TYPE-CLONES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-duck-type-clones) · [`RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE`](../../examples/rfc-001-readability-and-gates.md#rfc-001-workspace-dep-and-dir-hygiene) · [`RFC-001-SINGLE-LIFECYCLE-OWNER`](../../examples/rfc-001-arch-and-types.md#rfc-001-single-lifecycle-owner) · [`RFC-001-PAIRED-GLOBAL-LISTENERS`](../../examples/rfc-001-arch-and-types.md#rfc-001-paired-global-listeners) · [`RFC-001-SOUND-TYPE-GUARDS`](../../examples/rfc-001-arch-and-types.md#rfc-001-sound-type-guards) · [`RFC-001-LAZY-NON-ENTRY-ROUTES`](../../examples/rfc-001-arch-and-types.md#rfc-001-lazy-non-entry-routes) · [`RFC-001-ZERO-DEP-SHARED-CONTRACTS`](../../examples/rfc-001-arch-and-types.md#rfc-001-zero-dep-shared-contracts) · [`RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL`](../../examples/rfc-001-arch-and-types.md#rfc-001-maximal-universal-port-kernel) · [`RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES`](../../examples/rfc-001-arch-and-types.md#rfc-001-strict-closed-param-and-state-types)
-
 ## 4. Architectural Invariants & Layer Isolation
 
+**Rule Examples:** [`RFC-001-NO-DOUBLE-CAST`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-double-cast)
+
 ### 4.1 The Zero-Platform-Awareness Law (`MUST`)
+
+**Rule Examples:** [`RFC-001-ZERO-PLATFORM-LEAK`](../../examples/rfc-001-arch-and-types.md#rfc-001-zero-platform-leak)
 
 > **Invariant:** Shared UI components, domain logic, routing, state reducers, and core media orchestration **MUST NOT** inspect `navigator.userAgent`, `window.<vendorApi>`, `process.env.TARGET_PLATFORM`, or branch on `device === '...'` / `backend === '...'`.
 
@@ -114,6 +116,8 @@ For modular client ecosystems (media players, editors, multi-surface shells) com
 
 ### 4.5 Explicit Package Boundaries, Barrel Elimination & Clean Tarball Hygiene (`MUST`)
 
+**Rule Examples:** [`RFC-001-NO-INTERNAL-BARRELS`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-internal-barrels) · [`RFC-001-EXPLICIT-PACKAGE-BOUNDARIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-explicit-package-boundaries) · [`RFC-001-CLEAN-NPM-TARBALL`](../../examples/rfc-001-readability-and-gates.md#rfc-001-clean-npm-tarball)
+
 Three complementary structural invariants prevent bundle bloat, init cycles, accidental deep-import coupling, and leaked test/source artifacts in published npm packages:
 
 1. **No Internal-Only `index.ts` Barrels (`MUST` — `RFC-001-NO-INTERNAL-BARRELS`):**
@@ -128,6 +132,8 @@ Three complementary structural invariants prevent bundle bloat, init cycles, acc
    * Monorepo-only development conditions (such as `@openclient/source`) **MUST** be stripped from staged `package.json` `"exports"` and `"imports"` during release publish staging so published manifests point solely to shipped `./dist/*` files.
 
 ### 4.6 Deterministic Module & Package Placement Protocol (`MUST` / `SHOULD`)
+
+**Rule Examples:** [`RFC-001-DETERMINISTIC-MODULE-PLACEMENT`](../../examples/rfc-001-readability-and-gates.md#rfc-001-deterministic-module-placement)
 
 Ad-hoc module placement leaks build/test helpers into production client bundles, induces dependency cycles, and strands orphan utilities in the wrong package wave. Every new or relocated module **MUST** pass the following **5-Axis Decision Procedure** in order:
 
@@ -158,6 +164,8 @@ Centralizing cross-cutting assets (such as AI/operator `skills`, code/doc `templ
 
 ### 4.9 Build & Runtime Engine Selection Guide & 3-Class Policy (`MUST` / `SHOULD`)
 
+**Rule Examples:** [`RFC-001-RUNTIME-ENGINE-HYGIENE`](../../examples/rfc-001-readability-and-gates.md#rfc-001-runtime-engine-hygiene)
+
 Misconfigured `package.json#engines` fields break downstream installs, block Node LTS upgrades, or leak `node:*` APIs into browser and TV bundles. Every package **MUST** govern build and runtime targets via six factors and the 3-Class Matrix (`RFC-001-RUNTIME-ENGINE-HYGIENE`, `RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND`):
 
 1. **Runtime (`engines`) vs. Dev/CI (`devEngines` + `.nvmrc`) Separation (`MUST`):** `engines` declares the *minimum supported consumer runtime*; `devEngines` and `.nvmrc` pin the *repo build/CI toolchain* (e.g., Node `>= 22.18` for native `.ts`). Never bump consumer `engines` merely to match dev tooling.
@@ -175,6 +183,8 @@ Misconfigured `package.json#engines` fields break downstream installs, block Nod
 | **Class C: Private Apps & Roots** | Deployable SPAs, composers, private roots (`"private": true`) | Matches repo toolchain (`>=22.18.0`); no pure-JS upper bounds | `.nvmrc` + `devEngines` (`onFail: "error"`) in CI | App `browserslist` + build-once runtime bundle |
 
 ### 4.10 Shared-Core + Isolated Harness First -> Consumer Fan-Out (`SHOULD` — `RFC-001-SHARED-CORE-HARNESS-FIRST`)
+
+**Rule Examples:** [`RFC-001-SHARED-CORE-HARNESS-FIRST`](../../examples/rfc-001-readability-and-gates.md#rfc-001-shared-core-harness-first)
 
 Building shared capabilities directly inside a downstream product application couples reusable contracts to app-specific routing, state, or deployment assumptions—making every second consumer expensive and forcing slow, flaky full-app test suites to carry unit/integration coverage. Conversely, authoring a shared library without an isolated proving ground hides integration defects until downstream release. Reusable capabilities **SHOULD** follow a three-layer progression:
 
@@ -198,6 +208,8 @@ Building shared capabilities directly inside a downstream product application co
 
 ### 4.11 No Reflect/Object Any-Escapes (`MUST` — `RFC-001-NO-REFLECT-ANY-ESCAPE`)
 
+**Rule Examples:** [`RFC-001-NO-REFLECT-ANY-ESCAPE`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-reflect-any-escape)
+
 Using `Reflect.get({ ... }, ...)`, `Reflect.set(root, ...)`, or `const holder: object = el` to launder DOM/WebIDL or domain types bypasses `no-any` and `no-double-cast` checks, causing silent property and WebIDL brand mismatches at runtime.
 
 * **Ban (`MUST`):** Source modules **MUST NOT** use `Reflect.get`, `Reflect.set`, `Reflect.construct`, or `const holder: object =` widening wrappers on DOM/WebIDL or domain objects to bypass TypeScript property checks (`no-reflect-any-escape`).
@@ -206,6 +218,8 @@ Using `Reflect.get({ ... }, ...)`, `Reflect.set(root, ...)`, or `const holder: o
 
 ### 4.12 No Hand-Copied `*Like` Duck-Type Clones (`MUST` — `RFC-001-NO-DUCK-TYPE-CLONES`)
 
+**Rule Examples:** [`RFC-001-NO-DUCK-TYPE-CLONES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-duck-type-clones)
+
 Duplicating canonical workspace interfaces as local `*Like` structural clones causes silent contract drift when the upstream type evolves.
 
 * **Canonical Imports (`MUST`):** Downstream packages and apps **MUST** import canonical domain types via `import type` from the owning package instead of hand-copying `*Like` structural clones (`>= 70%` property overlap with an existing reachable workspace type).
@@ -213,11 +227,15 @@ Duplicating canonical workspace interfaces as local `*Like` structural clones ca
 
 ### 4.13 Workspace Dependency & Directory Hygiene (`MUST` — `RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE`)
 
+**Rule Examples:** [`RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE`](../../examples/rfc-001-readability-and-gates.md#rfc-001-workspace-dep-and-dir-hygiene)
+
 * **Declared Workspace Imports (`MUST`):** Every workspace package import (`@scope/pkg`) in `packages/<name>/src/**` **MUST** be declared in `packages/<name>/package.json` (`dependencies` or `peerDependencies`; `devDependencies` permitted for `test/**`).
 * **No Ghost Package Directories (`MUST`):** Every immediate subdirectory of `packages/*` **MUST** contain a valid `package.json`; stale `dist/`-only ghost directories are forbidden (`workspace-dep-and-dir-hygiene`).
 * **Shared Test Harnesses (`SHOULD`):** Consolidate duplicated `>= 40` LOC test harness helpers across sibling packages into a shared test-support subpath.
 
 ### 4.14 Single Lifecycle Ownership & Boot-Pipeline Teardown (`MUST` — `RFC-001-SINGLE-LIFECYCLE-OWNER`)
+
+**Rule Examples:** [`RFC-001-SINGLE-LIFECYCLE-OWNER`](../../examples/rfc-001-arch-and-types.md#rfc-001-single-lifecycle-owner)
 
 Self-referential initializer closures (`const x = fn({ ... x ... })`) capture `x` in the Temporal Dead Zone (TDZ), throwing `ReferenceError` at runtime or binding stale uninitialized references. Similarly, attaching duplicate `pagehide` -> `dispose()` listeners or disposing a parent boot pipeline from inside a child phase causes inverted teardown order and leaked handles.
 
@@ -226,12 +244,16 @@ Self-referential initializer closures (`const x = fn({ ... x ... })`) capture `x
 
 ### 4.15 Paired Global Listeners & Disposer Cleanup (`MUST` — `RFC-001-PAIRED-GLOBAL-LISTENERS`)
 
+**Rule Examples:** [`RFC-001-PAIRED-GLOBAL-LISTENERS`](../../examples/rfc-001-arch-and-types.md#rfc-001-paired-global-listeners)
+
 Global `window` and `document` event listeners outlive component unmounts and SPA route transitions unless explicitly removed, accumulating duplicate handlers and retaining detached DOM/player closures in memory.
 
 * **Paired Global Listener Cleanup (`MUST`):** Every non-test `window.addEventListener` or `document.addEventListener` call **MUST** have a paired `removeEventListener`, an `{ signal }` `AbortController` option, or `{ once: true }` (`paired-global-listeners`).
 * **RFC-003 Leaf-Service Suspend/Beacon Hook Preservation (`MUST`):** Leaf services implementing `RFC-003` Section 2.8 suspend/beacon hooks (`visibilitychange` / `pagehide` decoder suspend, `sendBeacon` / `keepalive` flush, focus recovery) remain valid when they return an explicit disposer function that invokes `removeEventListener` for every registered listener.
 
 ### 4.16 Sound Type Guards & Boundary Parsers (`MUST` — `RFC-001-SOUND-TYPE-GUARDS`)
+
+**Rule Examples:** [`RFC-001-SOUND-TYPE-GUARDS`](../../examples/rfc-001-arch-and-types.md#rfc-001-sound-type-guards)
 
 Under-validated `value is T` predicates, `as*` domain coercion helpers, and `*Like` structural duck-type clones let malformed runtime values pass TypeScript's type checker and fail later with missing properties or silent contract drift.
 
@@ -282,6 +304,8 @@ const routeLoaders = {
 
 ### 4.18 Zero-Dependency Wave-0 Shared Data Contracts (`MUST` — `RFC-001-ZERO-DEP-SHARED-CONTRACTS`)
 
+**Rule Examples:** [`RFC-001-ZERO-DEP-SHARED-CONTRACTS`](../../examples/rfc-001-arch-and-types.md#rfc-001-zero-dep-shared-contracts)
+
 Cross-boundary schemas shared between browser clients, constrained devices, Node services, and serverless functions break or bloat consumers when they transitively import runtime SDKs, DOM globals, or Node built-ins—while copy-pasting interfaces across repositories causes silent wire drift.
 
 * **Zero Runtime Dependency Hull (`MUST`):** A Wave-0 shared contract package **MUST** declare `"dependencies": {}` (or omit `"dependencies"`), set `"sideEffects": false`, and expose type-only or pure constant exports so `import type` compiles to `0` runtime bytes across browser, constrained-device, Node, and serverless runtimes.
@@ -297,6 +321,8 @@ Cross-boundary schemas shared between browser clients, constrained devices, Node
 | **Wave-0 Zero-Dep Types Package** | `0` bytes (`import type`) | Low (single source) | `0` (`"dependencies": {}`) | Cross-boundary or `>= 2` consumers |
 
 ### 4.19 Maximal Universal L0 Port Kernels (No UI Provider Branching & No Adapter Stubs) (`MUST` — `RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL`)
+
+**Rule Examples:** [`RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL`](../../examples/rfc-001-arch-and-types.md#rfc-001-maximal-universal-port-kernel)
 
 Multi-provider systems fail in two opposite ways: a **too-small kernel** omits execution-boundary realities (forcing UI controllers to leak vendor stream indices or branch on `provider === 'server-a'`), while a **bloated union** copies vendor wire fields into shared types or forces adapters to throw `NotImplemented` stubs.
 
@@ -342,6 +368,8 @@ The difference between **shallow splitting** and **true engineering abstraction*
 
 ### 5.1 The Four-Tier Module Granularity Table & Two-Threshold Size Policy
 
+**Rule Examples:** [`RFC-001-MODULARITY-CEILING`](../../examples/rfc-001-arch-and-types.md#rfc-001-modularity-ceiling)
+
 Line count is a **cohesion heuristic**, not an end in itself. Artificial micro-splitting ("helper explosion") hurts readability just as much as 800-line spaghetti monoliths. `RFC-001` therefore separates a **soft cohesion target** from a **hard anti-monolith ceiling**:
 
 * **Soft Target (`<= 150 LOC`, `SHOULD`):** Healthy default budget for a single-responsibility module. Crossing `150 LOC` triggers an explicit cohesion check during review (*"Does this file hold two independent axes of variation or two test boundaries?"*)—not an automatic CI failure.
@@ -356,6 +384,8 @@ Line count is a **cohesion heuristic**, not an end in itself. Artificial micro-s
 | **T4** | **Staged Gate / Thin Controller / Router / CDK Stack** | `15–150 LOC` | `250 LOC` | **Client Gates & Views**: enforce one readiness invariant or wire buses/hooks/slots. **Backend Router & Controllers / IaC**: compose middleware/resources, validate input, delegate to ONE service method, map errors to response envelopes. | Gate tests (unready vs. ready); controller/IaC tests covering validation, happy path, IAM/resource invariants, and error mapping. |
 
 ### 5.2 Granular Decomposition Rules (`MUST` / `SHOULD`)
+
+**Rule Examples:** [`RFC-001-NO-CYCLES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-cycles) · [`RFC-001-NO-SIBLING-SHIMS`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-sibling-shims) · [`RFC-001-ONE-CLASS-PER-FILE`](../../examples/rfc-001-arch-and-types.md#rfc-001-one-class-per-file)
 
 1. **No Junk-Drawer `*Utils.ts` Monoliths (`MUST NOT`):**
    * **Anti-Pattern:** A single `deviceDetectionUtils.ts` combining user-agent regexes, vendor API checks, hardware queries, and fallback logic for 5 platforms.
@@ -389,6 +419,8 @@ When identical domain accessors or transformations repeat across symmetrical sta
 ---
 
 ### 5.4 Arrow-First Functions, Explicit Structural Exceptions & Continuous Filter Domain (`SHOULD` — `RFC-001-PREFER-ARROW-FUNCTIONS`)
+
+**Rule Examples:** [`RFC-001-PREFER-ARROW-FUNCTIONS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-prefer-arrow-functions)
 
 Standard `function` declarations/expressions bind `this` dynamically at the call site, expose implicit `arguments`, can be called with `new`, and hoist out of source order—making execution depend on *how* a helper is invoked instead of solely its lexical inputs. Defaulting to lexical arrow functions (`const fn = (...) => ...`) eliminates dynamic `this` binding, reinforces `Section 7.5` causal ordering (temporal dead zone), and preserves stack-trace `.name` inference via `const` bindings.
 

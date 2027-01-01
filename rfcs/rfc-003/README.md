@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-003-NO-WILDCARD-IAM`](../../examples/rfc-003.md#rfc-003-no-wildcard-iam)
-
 ## 1. Problems Solved (BLUF)
 
 > **Key Terms (Formal & Plain Language):**
@@ -71,6 +69,9 @@
 - **Key Rotation & JWT Lifetime Bounds (`MUST`):** Every signed JWT header **MUST** carry `kid`, `/.well-known/jwks.json` **MUST** support publishing overlapping active and retiring public keys during KMS rotation (preventing global viewer lockouts), and short-lived access/playback JWTs **MUST** enforce a hard maximum TTL (`<= 900s` / `15 min`).
 
 ### 2.3 Per-Function Least-Privilege IAM & OIDC Boundaries (`MUST`)
+
+**Rule Examples:** [`RFC-003-NO-WILDCARD-IAM`](../../examples/rfc-003.md#rfc-003-no-wildcard-iam)
+
 - Every Lambda function **MUST** own an isolated IAM role with **zero** wildcard actions (`*` / `service:*`) and **zero** wildcard resources (`*`).
   - **Reasoned exception (`rfc-allow`):** a few AWS APIs mandate `Resource: "*"` (e.g., `sts:GetServiceBearerToken`, which must be scoped by an `sts:AWSServiceName` condition instead). Suppress the scanner for exactly that line with `// rfc-allow RFC-003-NO-WILDCARD-IAM: <non-empty reason>` on the line directly above it. The reason is required (an empty reason never suppresses), scope is the next line only and only that rule ID, and every active `rfc-allow` is reviewed in the RFC-004 §4.5 Goodhart audit. Never obfuscate code to dodge the pattern.
 - DynamoDB single-table access **MUST** be restricted via `ForAllValues:StringLike` on `dynamodb:LeadingKeys` (`DEVICE#*`/`TOKEN#*` vs. `LEASE#*` vs. `VAULT#*`) paired with `Null: { "dynamodb:LeadingKeys": "false" }` so missing-key requests never evaluate vacuously true.
