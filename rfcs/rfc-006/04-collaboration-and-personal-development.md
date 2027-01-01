@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-006-COLLAB-CLAIMS`](../../examples/rfc-006.md#rfc-006-collab-claims)
-
 ## Problem First
 
 - **G7:** no claim protocol for parallel agents sharing one working tree; no standard handoff format between agent↔agent, model↔model, agent↔human; decisions not logged durably; external collaborators have only `AGENTS.md`; no review etiquette beyond [`RFC-004 Section 4.1`](../rfc-004/README.md#41-lightweight-pr-ai-disclosure--human-verification-note-should).
@@ -26,6 +24,8 @@
 ---
 
 ## 4.1 Claims (`SHOULD`)
+
+**Rule Examples:** [`RFC-006-COLLAB-CLAIMS`](../../examples/rfc-006.md#rfc-006-collab-claims)
 
 - **One writer per working tree.** Parallel agents **SHOULD** use isolated `share`/`branch` workspaces (or separate worktrees), never the same checkout.
 - **Creation ≠ work start (`MUST` — `RFC-001-ASSIGN-AT-WORK-START`):** Creating, planning, or upserting a backlog/triage ticket—and issue templates—**MUST** default unassigned unless the human explicitly asks for assignment. When implementation actually begins—before writing code, creating a branch, opening a PR, or mutating task state—the executor **MUST** assign/claim the tracker issue if unassigned (if already assigned to someone else, leave ownership unchanged and coordinate; never overwrite an existing assignee).

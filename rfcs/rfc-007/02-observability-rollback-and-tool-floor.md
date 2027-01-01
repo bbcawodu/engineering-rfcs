@@ -14,9 +14,9 @@
 
 ---
 
-**Rule Examples:** [`RFC-007-SESSION-OBSERVABILITY-LEDGER`](../../examples/rfc-007.md#rfc-007-session-observability-ledger) · [`RFC-007-AUTOMATED-ROLLBACK-AND-REVERT`](../../examples/rfc-007.md#rfc-007-automated-rollback-and-revert)
-
 ## 4. Structured Agent-Run Observability & Cost Ledger (`SHOULD`)
+
+**Rule Examples:** [`RFC-007-SESSION-OBSERVABILITY-LEDGER`](../../examples/rfc-007.md#rfc-007-session-observability-ledger)
 
 ### Problem
 Without structured telemetry per agent session, teams cannot verify whether model routing (`C0`–`C3`), focused context profiles, or parked skills actually reduced token burn, rework loops, or wall-clock cycle time—forcing reliance on hand-estimated spreadsheets (`Est. Pending Benchmark`).
@@ -42,6 +42,8 @@ Without structured telemetry per agent session, teams cannot verify whether mode
 ---
 
 ## 5. Automated Origin Rollback, Auto-Revert PR & Kill Switch (`MUST` / `SHOULD`)
+
+**Rule Examples:** [`RFC-007-AUTOMATED-ROLLBACK-AND-REVERT`](../../examples/rfc-007.md#rfc-007-automated-rollback-and-revert)
 
 ### Problem
 Today, when post-deploy live verification fails, the Delivery FSM reopens the work item as `delivery:verification-failed`—alerting engineers quickly, but leaving production serving the broken build until a human manually rolls back the host and crafts a revert PR.

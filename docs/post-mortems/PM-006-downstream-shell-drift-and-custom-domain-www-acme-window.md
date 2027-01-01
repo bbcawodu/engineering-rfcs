@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-004-API-FIRST-AND-OUTCOME-ONLY-WEB-GATES`](../../examples/rfc-004.md#rfc-004-api-first-and-outcome-only-web-gates)
-
 ## Metadata
 
 | Field | Value |
@@ -84,6 +82,8 @@ https://github.com/openwebclient/best-media-software-system-ever/pull/48
 ---
 
 ## 4. Process Upgrades (4-Pillar Synchronization)
+
+**Rule Examples:** [`RFC-004-API-FIRST-AND-OUTCOME-ONLY-WEB-GATES`](../../examples/rfc-004.md#rfc-004-api-first-and-outcome-only-web-gates)
 
 - **Pillar 1 — RFC & Specification (`bbcawodu/engineering-rfcs`):** Published `PM-006`, amended [RFC-005 Section 4.5](../../rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md#45-shared-component-first-then-propagate-must-on-defects--should-on-new-capabilities) to require downstream fork deletion, `spec/product-spec.json` selector reconciliation, and collection-route verification during upstream UI propagation waves, amended [RFC-004 Section 3.5](../../rfcs/rfc-004/README.md#35-zero-fabrication-must) to codify the `15–45m` async custom-domain ACME window + no-early-browser-visit guard + `www.` redirect verification, and synchronized `RFC-005-SHARED-FIRST-PROPAGATION` & `RFC-004-API-FIRST-AND-OUTCOME-ONLY-WEB-GATES` in `rules/rfc-manifest.json`.
 - **Pillar 2 — Shared Primitives & Consumer Parity (`openwebclient`):** Replaced ~540 lines of forked consumer shell markup in `best-media-software-system-ever` (`#47`, `#48`) with shared `<sbc-side-nav>` `Lab ▾` / `bottom-bar` and `<sbc-layout-inspector hide-trigger>`, and added `/libraries/:id` `contentKind: 'collection'` routing.

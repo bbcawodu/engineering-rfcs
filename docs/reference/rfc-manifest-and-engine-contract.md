@@ -28,6 +28,7 @@ Every entry in `rules[]` inside [`rules/rfc-manifest.json`](../../rules/rfc-mani
 | `why` | `string` | Yes | Non-empty plain-English explanation | Printed in CLI/CI diagnostics so fixes teach intent |
 | `fixSuggestion` | `string` | Yes | Non-empty actionable remediation | Printed alongside violations in compact reports |
 | `docUrl` | `string` | Yes | Durable URL + `#anchor` to the normative clause | Direct traceability link back to the normative clause; preserve historical pinned URLs |
+| `examplesRef` | `string` | Yes (active) | `examples/<file>.md#<rule-id>` | Bidirectional parity: target section has Bad/Good examples + backlink, and owning doc co-locates the forward `**Rule Examples:**` link inside the `docUrl` `#anchor` section (never in a top-of-page preamble; enforced by `npm run verify:examples`) |
 | `basis` | `RuleBasis` | Yes (active) | `'invariant' \| 'org-recommended' \| 'personal-preference'` | Closed-world epistemic basis validated by `isRuleBasis` |
 | `evidenceRef` | `string` | Yes (`invariant` / `org-recommended`) | Non-empty `PM-###`, security/compiler spec, or measured SLA/benchmark | Required for `invariant` and `org-recommended` rules; optional for `personal-preference` |
 | `lifecycle` | `'active' \| 'deprecated'` | No | Defaults to `active` | Deprecated rules require `deprecation: { since, reason, owner, supersededBy?, reviewBy?, expiresAt? }`; expired metadata fails validation |

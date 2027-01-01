@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-007-FOCUSED-CONTEXT-PROFILES`](../../examples/rfc-007.md#rfc-007-focused-context-profiles) · [`RFC-007-LEAST-PRIVILEGE-TOOL-FLOOR`](../../examples/rfc-007.md#rfc-007-least-privilege-tool-floor) · [`RFC-007-COMPACT-MCP-TOOL-FLOOR`](../../examples/rfc-007.md#rfc-007-compact-mcp-tool-floor)
-
 ## Problem Statement (BLUF)
 
 An empirical audit of our engineering RFCs (`RFC-001` through `RFC-006`) revealed an asymmetric agentic control plane:
@@ -54,6 +52,8 @@ flowchart LR
 
 ## 2. Focused Context Profiles per Task Class (`SHOULD`)
 
+**Rule Examples:** [`RFC-007-FOCUSED-CONTEXT-PROFILES`](../../examples/rfc-007.md#rfc-007-focused-context-profiles)
+
 ### Problem
 Loading all on-demand modules or broad repository dumps into every agent turn dilutes attention, degrades Principal-level architectural reasoning, and burns unnecessary prompt tokens.
 
@@ -71,6 +71,8 @@ Loading all on-demand modules or broad repository dumps into every agent turn di
 ---
 
 ## 3. Least-Privilege Tool Floor per Task Class (`MUST` / `SHOULD`)
+
+**Rule Examples:** [`RFC-007-LEAST-PRIVILEGE-TOOL-FLOOR`](../../examples/rfc-007.md#rfc-007-least-privilege-tool-floor)
 
 ### Problem
 Granting every agent full read/write/shell/cloud/MCP tool access by default widens blast radius (accidental mutations during read-only audits) and injects thousands of unused tool-schema tokens into every turn (`~4,100` tokens/turn measured for `28` inactive cloud CLI skills).
@@ -91,6 +93,8 @@ Granting every agent full read/write/shell/cloud/MCP tool access by default wide
 3. **Zone 1 Gate Preservation (`MUST`):** Regardless of task class, all Zone 1 canonical public artifact mutations (`RFC-004 §3.3`) remain strictly gated on explicit human approval.
 
 ### 3.4 Delta-First `--compact` CLI Output & `<= 600`-Token Stdio MCP Floor (`SHOULD`)
+
+**Rule Examples:** [`RFC-007-COMPACT-MCP-TOOL-FLOOR`](../../examples/rfc-007.md#rfc-007-compact-mcp-tool-floor)
 
 Verbose passing CLI logs and bloated MCP server tool catalogs (`50+` schemas consuming `15,000+` tokens/turn) exhaust agent quota across every harness:
 

@@ -14,11 +14,11 @@
 
 ---
 
-**Rule Examples:** [`RFC-001-UI-CRAFT-POLISH`](../../examples/rfc-001-readability-and-gates.md#rfc-001-ui-craft-polish) · [`RFC-001-EXPLICIT-DATA-CONTRACTS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-explicit-data-contracts) · [`RFC-001-ECOSYSTEM-PROPAGATION-MATRIX`](../../examples/rfc-001-readability-and-gates.md#rfc-001-ecosystem-propagation-matrix)
-
 ## 10 (Continued). UI Craft, Onboarding, Data Contracts, Post-Deploy Gates & Delivery FSM
 
 ### 10.8 Cinema-Grade UI Craft, Adaptive Navigation & Visual Polish (`SHOULD` — Tier 2 Soft Heuristic)
+
+**Rule Examples:** [`RFC-001-UI-CRAFT-POLISH`](../../examples/rfc-001-readability-and-gates.md#rfc-001-ui-craft-polish)
 
 #### Problem Statement
 Mechanically passing apps (`0` console errors, `0` asset 404s, high unit-test coverage) still read like "developer prototypes" when desktop web views keep permanent sidebars expanded, wrap heroes inside bordered gradient cards, expose dev/build telemetry on the consumer home screen, use emojis instead of crisp vector icons, or rely on flat neon CSS gradients instead of real imagery.
@@ -43,6 +43,8 @@ Even well-tested multi-repository ecosystems stall new contributors and create r
 
 ### 10.10 Explicit Data Contracts for Configurable Abstractions (`SHOULD` — Tier 2 Soft Heuristic; `MUST` for Published CLIs & Configs)
 
+**Rule Examples:** [`RFC-001-EXPLICIT-DATA-CONTRACTS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-explicit-data-contracts)
+
 #### Problem Statement
 Configurable packages, CLIs, presets, runtime payloads, and Infrastructure-as-Code (IaC) constructs frequently ship with only a single happy-path usage snippet in their `README.md`. Without an explicit **Configuration & Data Contract** *(plain language: the complete reference of every knob, default value, override rule, and error code)*, downstream engineers and AI agents cannot discover supported fields, merge behavior, or failure modes without reading internal `src/` files—causing silent misconfiguration, broken upgrades, and stalled adoption.
 
@@ -62,6 +64,8 @@ Whenever authoring or updating any configurable package, CLI, plugin, runtime co
 | **AI & Human Parity** | Agents hallucinate nonexistent flags or wrong env var names | Machine-readable contract in `README.md` keeps human & AI usage aligned with `src/` |
 
 ### 10.11 Six-Class Ecosystem Propagation Matrix (`SHOULD` — Tier 2 Soft Heuristic)
+
+**Rule Examples:** [`RFC-001-ECOSYSTEM-PROPAGATION-MATRIX`](../../examples/rfc-001-readability-and-gates.md#rfc-001-ecosystem-propagation-matrix)
 
 #### Problem Statement
 Teams commonly trigger cross-repo follow-ups *only* for breaking API changes. As a result, non-breaking but high-impact shifts—such as visual craft upgrades, newly shipped configurable capabilities, runtime/packaging boundary updates, governance rule additions, and recurring error-class fixes—silently rot across docs, interactive demos, portfolio showcases, RFCs, AI operating rules, and downstream consumers.

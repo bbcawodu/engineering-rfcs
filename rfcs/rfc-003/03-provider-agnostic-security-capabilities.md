@@ -14,8 +14,6 @@
 
 ---
 
-**Rule Examples:** [`RFC-003-PROVIDER-AGNOSTIC-SECURITY-PORTS`](../../examples/rfc-003.md#rfc-003-provider-agnostic-security-ports) · [`RFC-003-STATEFUL-RESOURCE-CLAIM-PORT`](../../examples/rfc-003.md#rfc-003-stateful-resource-claim-port)
-
 ## Problem Statement
 
 Hardcoding `aws-sdk` DynamoDB, AWS KMS, and AWS Secrets Manager calls inside domain security services (RFC 8628 device activation, OAuth 2.1 refresh-token family revocation, concurrency stream leases, and partner token vaults) prevents running the security plane on GCP, Cloudflare, or local deterministic wire servers—and forces costly rewrites when cloud economics or enterprise mandates shift.
@@ -25,6 +23,8 @@ This chapter defines the **5 stateful, cryptographic, real-time, and managed-cla
 ---
 
 ## 1. Five Security, Persistence, WSS & Stateful Claim Contracts (`MUST` / `SHOULD`)
+
+**Rule Examples:** [`RFC-003-PROVIDER-AGNOSTIC-SECURITY-PORTS`](../../examples/rfc-003.md#rfc-003-provider-agnostic-security-ports)
 
 ### 1.1 `DocumentAndTtlKvStorePort` (`document DB`)
 Every persistence adapter backing auth tokens, device codes, stream leases, or partner vaults **MUST** satisfy:
@@ -53,6 +53,9 @@ Every authenticated bidirectional WebSocket (`wss://`) transport adapter support
 - **Local RFC-6455 Wire Determinism (`SHOULD`):** Provides a deterministic local Node.js RFC-6455 WSS wire server adapter alongside cloud adapters (such as Azure Web PubSub) so handshake, auth rejection, heartbeat, and broadcast tests run offline with zero cloud spend.
 
 ### 1.5 `StatefulResourceClaimPort` (`stateful claim` / `L4-over-L3`)
+
+**Rule Examples:** [`RFC-003-STATEFUL-RESOURCE-CLAIM-PORT`](../../examples/rfc-003.md#rfc-003-stateful-resource-claim-port)
+
 Every adapter provisioning managed stateful dependencies for an L4 workload **MUST** satisfy:
 - **Canonical Resource Classes (`MUST`):** Supports requesting `database` (relational/NoSQL), `cache` (TTL/KV/Redis-compatible), `objectStore` (private bucket/blob), and `secretReference` (bound into `SecretAndConfigVaultPort`) without leaking cloud-vendor resource schemas or Kubernetes CRDs into application manifests.
 - **Explicit Ownership & Lifecycle Policy (`MUST`):** Every claim declares an owning service/domain, environment tier, and explicit `deletionPolicy` (`Retain` **MUST** be enforced for production claims to prevent accidental data loss; `Delete` is permitted only for ephemeral preview/test claims).

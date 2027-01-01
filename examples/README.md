@@ -23,7 +23,8 @@ Every active rule in `rules/rfc-manifest.json` is mapped in [`rules/polyglot-too
 ## Layout & Constraints
 
 - Grouped by RFC chapter (`rfc-001-arch-and-types.md`, `rfc-001-readability-and-gates.md`, `rfc-002.md`, `rfc-003.md`, `rfc-004.md`, `rfc-005.md`, `rfc-006.md`, `rfc-007.md`), `<= 15` files per directory, `<= 2500` words per file.
-- Every `#<rule-id>` section contains both `**Counter-Example (Bad):**` and `**Example (Good):**` blocks.
+- Every `#<rule-id>` section contains both `**Counter-Example (Bad):**` and `**Example (Good):**` blocks plus a relative backlink to its owning doc.
+- Owning docs (`rfcs/**` and `docs/**`) **MUST** co-locate each rule's `**Rule Examples:**` forward link directly inside its owning rule section (`docUrl` `#anchor`) and **MUST NOT** place a `**Rule Examples:**` block in the top-of-page preamble before the first section heading.
 - Verified mechanically by `node scripts/verify-examples-parity.ts --require-all` (`npm run verify:examples`).
 
 ## Examples by RFC

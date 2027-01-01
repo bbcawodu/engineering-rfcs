@@ -14,9 +14,9 @@
 
 ---
 
-**Rule Examples:** [`RFC-005-GUIDED-ACCESSIBILITY`](../../examples/rfc-005.md#rfc-005-guided-accessibility) · [`RFC-005-PR-VISUAL-EVIDENCE`](../../examples/rfc-005.md#rfc-005-pr-visual-evidence) · [`RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`](../../examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps) · [`RFC-005-LIVING-VISUAL-DOCS`](../../examples/rfc-005.md#rfc-005-living-visual-docs) · [`RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS`](../../examples/rfc-005.md#rfc-005-constructable-styles-and-patchable-elements) · [`RFC-005-TYPED-UI-COPY-CATALOGS`](../../examples/rfc-005.md#rfc-005-typed-ui-copy-catalogs)
-
 ## 2.5 Universal Cognitive Accessibility & Interactive Guided-Discovery Standard (`SHOULD` — Tier 2 Soft Heuristic)
+
+**Rule Examples:** [`RFC-005-GUIDED-ACCESSIBILITY`](../../examples/rfc-005.md#rfc-005-guided-accessibility)
 
 ### Problem Statement
 
@@ -97,6 +97,8 @@ flowchart LR
 ---
 
 ## 2.6 Before & After Visual Evidence on UI Pull Requests (`SHOULD` — `MUST` When UI-Scoped)
+
+**Rule Examples:** [`RFC-005-PR-VISUAL-EVIDENCE`](../../examples/rfc-005.md#rfc-005-pr-visual-evidence) · [`RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`](../../examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps)
 
 ### Problem Statement
 
@@ -181,6 +183,8 @@ flowchart LR
 
 ## 2.7 Living Visual Documentation & Screenshot Freshness (`SHOULD` — RFC-005 §2.7)
 
+**Rule Examples:** [`RFC-005-LIVING-VISUAL-DOCS`](../../examples/rfc-005.md#rfc-005-living-visual-docs)
+
 ### Problem Statement
 
 Durable visual representations of a shipped product—portfolio preview cards, README/DEMO screenshots, feature galleries, architecture/flow diagrams, and walkthrough images—silently age into shelfware while PR-time visual evidence (`Section 2.6`) only proves a point-in-time diff. Without an explicit definition, ownership, provenance, and refresh trigger, stale screenshots keep presenting an outdated product as the primary representation.
@@ -202,6 +206,8 @@ Durable visual representations of a shipped product—portfolio preview cards, R
 
 ## 2.8 Constructable Stylesheets, `PatchableElement` & Token Schema Conformance (`MUST` — `RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS`)
 
+**Rule Examples:** [`RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS`](../../examples/rfc-005.md#rfc-005-constructable-styles-and-patchable-elements)
+
 * **Non-Destructive Updates (`MUST`):** Stateful Custom Elements implementing `attributeChangedCallback` or reactive `render()`/`update()` cycles **MUST** extend `PatchableElement` (`mountOnce` + `patchText`/`patchAttr`) rather than re-assigning `this.shadowRoot.innerHTML = ...` on updates, preserving focus, carets, and scroll positions.
 * **Constructable Stylesheets (`MUST`):** Shared component styles **MUST** use cached constructable stylesheets (`adoptSharedStyles()` / `applyConstructableStyle()`) instead of per-instance `<style>` template interpolation.
 * **Token Schema Conformance (`MUST`):** Every `var(--sbc-*)` custom property referenced in component CSS/TS **MUST** be declared in `SBC_TOKEN_SCHEMA`.
@@ -210,6 +216,8 @@ Durable visual representations of a shipped product—portfolio preview cards, R
 ---
 
 ## 2.9 Typed UI Copy Catalogs & Tree-Shakeable i18n Keys (`SHOULD` — `RFC-005-TYPED-UI-COPY-CATALOGS`)
+
+**Rule Examples:** [`RFC-005-TYPED-UI-COPY-CATALOGS`](../../examples/rfc-005.md#rfc-005-typed-ui-copy-catalogs)
 
 * **Per-Domain Key Enum-Objects (`SHOULD`, `astRule: "no-inline-ui-copy"`, `defaultMode: "warn"`):** User-facing UI copy (button labels, empty/error states, aria labels, headings, status badges) **SHOULD NOT** be scattered as raw inline string literals inside components; instead, each UI domain **SHOULD** declare a frozen `as const` key enum-object (`*_LABEL_KEY`) with a derived union type (`type DomainLabelKey = (typeof DOMAIN_LABEL_KEY)[keyof typeof DOMAIN_LABEL_KEY]`).
 * **Total Default Catalog + Translator Fallback:** Pair every `*_LABEL_KEY` map with an exhaustive `Readonly<Record<DomainLabelKey, string>>` default catalog (`DEFAULT_LABELS`) and resolve copy via optional translator lookup with deterministic fallback: `t?.(key) ?? DEFAULT_LABELS[key]`.

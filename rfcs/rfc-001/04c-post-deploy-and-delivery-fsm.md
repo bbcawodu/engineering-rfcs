@@ -14,9 +14,9 @@
 
 ---
 
-**Rule Examples:** [`RFC-001-POST-DEPLOY-REGRESSION`](../../examples/rfc-001-readability-and-gates.md#rfc-001-post-deploy-regression) · [`RFC-001-DELIVERY-LIFECYCLE-FSM`](../../examples/rfc-001-readability-and-gates.md#rfc-001-delivery-lifecycle-fsm)
-
 ### 10.12 Mandatory Post-Merge CI & Post-Deploy Live Origin Regression Gate (`MUST`)
+
+**Rule Examples:** [`RFC-001-POST-DEPLOY-REGRESSION`](../../examples/rfc-001-readability-and-gates.md#rfc-001-post-deploy-regression)
 
 #### Problem Statement
 Pre-merge Pull Request checks validate an isolated feature branch against a mocked or localhost build artifact—they **cannot** prove that the merged `main` commit landed cleanly on production infrastructure. Treating *"PR merged"* as *"verified live"* produces four recurring production failures:
@@ -59,6 +59,8 @@ flowchart LR
 ---
 
 #### 10.12.5 Deterministic 5-State Ticket Delivery Lifecycle FSM (`MUST`)
+
+**Rule Examples:** [`RFC-001-DELIVERY-LIFECYCLE-FSM`](../../examples/rfc-001-readability-and-gates.md#rfc-001-delivery-lifecycle-fsm)
 
 ##### Plain-Language Problem (For Engineers, Product Designers & QA)
 Native `Closes #N` closes an issue the instant a Pull Request merges to `main`. In real multi-repo teams, that creates a credibility gap: a ticket flips to *"Closed / Done"* even while post-merge `main` CI is red, an npm package publish failed, a CDN wrapper mirror is still serving yesterday's build, or the live production URL has a layout/console regression. Meanwhile, asking humans to manually drag Kanban cards drifts within days.
