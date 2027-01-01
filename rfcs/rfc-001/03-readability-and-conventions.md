@@ -497,6 +497,9 @@ Async data and entitlement states **MUST** distinguish three semantically differ
   * Page-unload teardown requests (`beforeunload` / `unload`) **MUST** use unload-safe browser primitives (`fetch` with keepalive / `sendBeacon`, not `axios`) with an inline comment explaining why, guarded by an idempotency boolean (`let clearRequestSent = false`) and paired with symmetric `removeEventListener` cleanup.
 
 ### 8.3 Five-Tier Structured Client Error Taxonomy (`MUST`)
+
+**Rule Examples:** [`RFC-001-FIVE-TIER-ERROR-TAXONOMY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-five-tier-error-taxonomy)
+
 Raw untyped `throw new Error('Something failed')` is **PROHIBITED** in production client paths. Surfaced errors **MUST** be classified across five orthogonal enums inside a dedicated `ErrorManager` slice:
 
 1. **Category (`ErrorCategories`):** `API`, `APPLICATION_CRASH`, `ERROR_SCREEN`, `NETWORK`, `ADS`, `VIDEO_PLAYER`, `DEEPLINK`, `VOICE_SEARCH`.

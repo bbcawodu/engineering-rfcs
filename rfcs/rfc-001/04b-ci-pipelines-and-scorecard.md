@@ -33,6 +33,8 @@ Mechanically passing apps (`0` console errors, `0` asset 404s, high unit-test co
 
 ### 10.9 Full Tech Stack Onboarding, Scalable Identity Defaults & Living Setup Freshness (`SHOULD` — Tier 2 Soft Heuristic)
 
+**Rule Examples:** [`RFC-001-ONBOARDING-STACK-FRESHNESS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-onboarding-stack-freshness)
+
 #### Problem Statement
 Even well-tested multi-repository ecosystems stall new contributors and create recurring operational outages when setup steps drift behind real infrastructure—such as documenting legacy personal access tokens (`PAT`s) after moving to a multi-org GitHub App, omitting `.nvmrc` / headless Chromium / AWS CDK bootstrap prerequisites, or leaving onboarding prose scattered across unrelated READMEs.
 

@@ -126,6 +126,8 @@ To keep code merges deterministic without letting transient issue-tracker outage
 
 #### 10.12.6 Tiered Verification Trust Hierarchy (`QA > dev > agentic`) & Ledger (`MUST` / `SHOULD`)
 
+**Rule Examples:** [`RFC-001-POST-DEPLOY-REGRESSION`](../../examples/rfc-001-readability-and-gates.md#rfc-001-post-deploy-regression)
+
 ##### Problem Statement
 Treating all verification as a single binary boolean conflates three fundamentally different trust levels: an automated CI/agent smoke check (`agentic`), an interactive developer check (`dev`), and an independent QA/product acceptance check (`qa`). Solo OSS repositories need frictionless automated completion, whereas production teams shipping regulated or consumer-facing apps need **all 3 tiers** before promoting to production and again after production deploy before marking a task Done.
 
@@ -155,6 +157,9 @@ Treating all verification as a single binary boolean conflates three fundamental
    * **SHA-Bound Idempotent Verification Ledger (`SHOULD`):** Tier results `(stage, tier, status, commitSha, verifier, recordedAt, evidenceUrl)` are persisted in a single idempotent ledger comment (`<!-- bos-verification-ledger -->`) via `TaskTrackerAdapter.upsertIdempotentComment` (portable across GitHub Markdown and Jira ADF). A new `commitSha` invalidates prior SHA sign-offs for that stage; any tier reporting `fail` transitions immediately to `delivery:verification-failed` and auto-reopens the work item.
 
 #### 10.12.7 Delivery Label ↔ Project Board Status Single-Source Parity (`MUST`)
+
+**Rule Examples:** [`RFC-001-DELIVERY-BOARD-STATUS-PARITY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-delivery-board-status-parity)
+
 The single active `delivery:*` label is the **single source of truth** for ticket lifecycle state; every GitHub Projects v2 `Status` column (personal and organization boards alike) is a **projection** that **MUST** mirror it.
 
 | Canonical Ticket State | Required Project Board `Status` |

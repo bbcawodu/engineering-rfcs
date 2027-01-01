@@ -35,6 +35,8 @@
 
 ## 4.2 Handoff / Handback Format (`SHOULD`)
 
+**Rule Examples:** [`RFC-006-HANDOFF-LEDGER`](../../examples/rfc-006.md#rfc-006-handoff-ledger)
+
 Every agent↔agent, model↔model, or agent↔human handoff **SHOULD** use these fields:
 
 | Field | Content |
@@ -49,6 +51,8 @@ Every agent↔agent, model↔model, or agent↔human handoff **SHOULD** use thes
 A handback to a human **SHOULD** happen only on real decisions: irreversible actions, ambiguity that changes the outcome, or policy changes.
 
 ## 4.3 AI-PR Review Etiquette, Onboarding & Human Ownership (`SHOULD`)
+
+**Rule Examples:** [`RFC-006-AI-PR-REVIEW-OWNERSHIP`](../../examples/rfc-006.md#rfc-006-ai-pr-review-ownership)
 
 - **Author:** disclose AI assistance via the PR-template checkbox, keep one atomic issue per PR, attach post-edit evidence ([`RFC-004 Section 3.1`](../rfc-004/README.md#31-evidence-first-verification-zero-unverified-claims-must)).
 - **Reviewer:** review the diff and the evidence, not the prose; ask for a failing test before a fix; treat AI advisory comments as non-blocking ([`FM-2`](../rfc-004/README.md#34-deterministic-hard-fail-ci-gates-only-must--fm-2)).
@@ -67,6 +71,8 @@ A handback to a human **SHOULD** happen only on real decisions: irreversible act
 | `RFC-004-EXPLICIT-ZONE1-CONSENT` | `MUST` | Explicit, single-use, target-specific consent for Zone 1 actions (including no direct `main`/`master` push or agent PR merge on any remote repo, no `--auto`/`--admin`/`--no-verify` bypass, rulesets + `pre-push` hooks); approval void on new commit/target change; no inferred consent; mandatory stop at the Zone 2 handoff boundary |
 
 ## 4.5 Personal Development Loop (`SHOULD`)
+
+**Rule Examples:** [`RFC-006-PERSONAL-DEV-LOOP`](../../examples/rfc-006.md#rfc-006-personal-dev-loop)
 
 1. **Invariant ratchet:** after any correction from a human or a failed check, promote the lesson into a persistent invariant (rule, test, or audit script) rather than leaving it in chat ([`RFC-001 Section 14.1 C`](../rfc-001/README.md#c-design-shift-detection--automatic-amendment-triggers)).
 2. **Milestone retros** reuse the [`RFC-004 Section 4.5`](../rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence) Goodhart audit, including pruning rules that caught nothing in `30+` days.

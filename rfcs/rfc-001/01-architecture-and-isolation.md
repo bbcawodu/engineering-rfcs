@@ -108,6 +108,9 @@ When multiple orthogonal concerns react to the same domain lifecycle (e.g., play
 * Removing or swapping any subscriber (e.g., sunsetting a presence feature or swapping an analytics vendor) **MUST** require editing only the Tier 3/Tier 4 composition wiring—zero edits to the playback engine or shared UI components.
 
 ### 4.4 Self-Registering Plugin Lifecycle & Named Reactive Watchers (`MUST`)
+
+**Rule Examples:** [`RFC-001-PLUGIN-LIFECYCLE`](../../examples/rfc-001-arch-and-types.md#rfc-001-plugin-lifecycle)
+
 For modular client ecosystems (media players, editors, multi-surface shells) composed from independently published packages:
 * **Plugin Factory Contract (`MUST`):** Each feature package exports a factory `(hostContext, config) => Plugin` that:
   1. Synchronously validates `config` (throwing `TypeError` on missing required endpoints/keys),
@@ -371,6 +374,8 @@ export const isPlayMethod = (v: unknown): v is PlayMethod =>
 export interface StartPlaybackOptions { readonly itemId: string; readonly playMethod: PlayMethod; }
 export function startPlayback(opts: StartPlaybackOptions): void { /* ... */ }
 ```
+
+> **Callsite Semantic Provenance (Non-Normative):** When refactoring call sites to consume closed-world L0 enum-objects, preserve the semantic origin of every value—distinct domain concepts that happen to share a runtime string (such as a route key versus an analytics surface tag) stay bound to their own owning enum-object rather than being aliased to an unrelated constant merely because the literal string matches.
 
 ---
 

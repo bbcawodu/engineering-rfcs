@@ -767,3 +767,45 @@ const ctx = { id: '1', isTTSEnabled: false, manufacturer: 'Test', /* ...27 more 
 // Composable mockFactory<T> builder: override only the 1–2 fields under test
 const ctx = mockDeviceContext({ isTTSEnabled: true });
 ```
+
+## RFC-001-FIVE-TIER-ERROR-TAXONOMY
+
+> **Rule:** [RFC-001 (§8.3)](../rfcs/rfc-001/03-readability-and-conventions.md#83-five-tier-structured-client-error-taxonomy-must)
+
+**Counter-Example (Bad):**
+```ts
+// Untyped error hides business restriction inside technical crash telemetry
+throw new Error('Subscription required to play stream');
+```
+
+**Example (Good):**
+```ts
+// Five-tier classification separates BEX-* business rules from technical crashes
+errorManager.report({
+  category: ErrorCategories.VIDEO_PLAYER,
+  serviceCode: ErrorCodesService.PS,
+  appCode: AppErrorCodes.PLAY_STREAM_ERROR,
+  businessCode: BusinessRestrictionErrorCodes.BEX_PREMIUM_REQUIRED,
+  routePrefix: ErrorPrefixes.PL,
+});
+```
+
+## RFC-001-FOUR-QUADRANT-TEST-MATRIX
+
+> **Rule:** [RFC-001 (§10.3)](../rfcs/rfc-001/04-testing-and-merge-gates.md#103-four-quadrant-behavioral-matrix--three-tier-test-pyramid-must)
+
+**Counter-Example (Bad):**
+```ts
+// Only tests happy path; ignores boundary permutations, retries, and isolation
+it('loads profile', async () => { expect(await loadProfile('u1')).toBeDefined(); });
+```
+
+**Example (Good):**
+```ts
+it('handles nominal, invalid config, 429 no-retry, and token-reuse isolation', async () => {
+  expect(() => createProfileClient({} as never)).toThrow(TypeError);
+  await expect(loadProfile('u1')).resolves.toMatchObject({ id: 'u1' });
+  await expect(loadProfile('rate-limited')).rejects.toMatchObject({ status: 429, retried: false });
+  await expect(loadProfile('revoked-family')).rejects.toMatchObject({ code: 'TOKEN_REUSE_REVOKED' });
+});
+```

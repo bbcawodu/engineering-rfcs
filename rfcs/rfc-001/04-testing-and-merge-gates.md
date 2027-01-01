@@ -54,6 +54,9 @@
 * Tests **MUST** pass only the 1–3 fields relevant to the assertion so schema evolutions update **one fixture factory** instead of breaking dozens of test files.
 
 ### 10.3 Four-Quadrant Behavioral Matrix & Three-Tier Test Pyramid (`MUST`)
+
+**Rule Examples:** [`RFC-001-FOUR-QUADRANT-TEST-MATRIX`](../../examples/rfc-001-readability-and-gates.md#rfc-001-four-quadrant-test-matrix)
+
 Every production repository **MUST** implement all applicable tiers of the **Three-Tier Test Pyramid** rather than relying solely on isolated unit tests:
 1. **Tier 1 — Granular Unit Tests (`__tests__/`):** Verify all four behavioral quadrants per unit:
    * **Nominal Happy Path:** Valid inputs produce expected domain output, state transitions, and emitted events.
