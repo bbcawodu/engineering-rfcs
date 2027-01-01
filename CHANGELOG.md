@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.88` — Canonical Config Defaults (`RFC-001 §6.7`) & Typed UI Copy Catalogs (`RFC-005 §2b`) (`#258`)
+
+**Manifest:** `127` active rules (`47` `invariant` / `64` `org-recommended` / `16` `personal-preference`; `53` static mechanical / `21` hybrid / `53` semantic; `39` aliases; schema `1.1`).
+
+- **Added [`RFC-001-CANONICAL-CONFIG-DEFAULTS` (`RFC-001 §6.7`, `SHOULD`, `ast: no-repeated-config-defaults`, `defaultMode: "warn"`)](./rfcs/rfc-001/02-backend-middleware-di.md#67-total-coupled-registries--closed-world-domain-closure-must--rfc-001-total-coupled-registries):** Requires lifting domain/config default literals repeated across `>= 2` files into frozen `as const` canonical defaults objects, with an explicit anti-over-abstraction boundary excluding `-1, 0, 1, 2, 10, 100`, indices, bitmasks, and single-use local bounds ([`examples/rfc-001-arch-and-types.md`](./examples/rfc-001-arch-and-types.md#rfc-001-canonical-config-defaults)).
+- **Added [`RFC-005-TYPED-UI-COPY-CATALOGS` (`RFC-005 §2b`, `SHOULD`, `ast: no-inline-ui-copy`, `defaultMode: "warn"`)](./rfcs/rfc-005/02b-surface-craft-and-accessibility.md#29-typed-ui-copy-catalogs--tree-shakeable-i18n-keys-should--rfc-005-typed-ui-copy-catalogs):** Organizes UI copy into per-domain `*_LABEL_KEY` frozen `as const` enum-objects, `Readonly<Record<Key, string>>` `DEFAULT_LABELS` catalogs, and `t?.(key) ?? DEFAULT_LABELS[key]` lookups, preserving per-domain tree-shaking for Smart TV bundles ([`examples/rfc-005.md`](./examples/rfc-005.md#rfc-005-typed-ui-copy-catalogs)).
+
+---
+
 ## `v2.87` — L0 Literal/Object Lifting Criterion, Anti-Over-Abstraction Boundary & Bottom-Up AST Audit (`#242`)
 
 **Manifest:** `125` active rules (`47` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `21` hybrid / `53` semantic; `39` aliases; schema `1.1`; active rule count unchanged).

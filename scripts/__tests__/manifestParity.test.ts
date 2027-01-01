@@ -85,8 +85,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 125);
-    assert.equal((manifest as { version?: string }).version, 'v2.87');
+    assert.equal(result.ruleCount, 127);
+    assert.equal((manifest as { version?: string }).version, 'v2.88');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
@@ -573,11 +573,11 @@ describe('evaluateManifestParity', () => {
     assert.equal(goodhart.section, '§4.5');
     assert.equal(goodhart.tier, 'MUST');
     assert.equal(goodhart.engine, 'hybrid');
-    assert.ok(goodhart.rubric?.includes('maxActiveRules: 125'));
+    assert.ok(goodhart.rubric?.includes('maxActiveRules: 130'));
     assert.ok(goodhart.rubric?.includes('Zone 1 human approval'));
 
     const active = manifest.rules.filter((r) => r.lifecycle !== 'deprecated');
-    assert.ok(active.length <= 125, `active rules (${active.length}) exceed 125`);
+    assert.ok(active.length <= 130, `active rules (${active.length}) exceed 130`);
     const over120 = active.filter((r) => (r.rubric ?? '').trim().split(/\s+/).filter(Boolean).length > 120);
     assert.equal(over120.length, 0, `rubrics >120w: ${over120.map((r) => r.id).join(', ')}`);
   });
@@ -736,5 +736,32 @@ describe('evaluateManifestParity', () => {
         'rfcs/rfc-005/03-ci-cd-architecture-and-contribution-sync.md#35-transitive-surface-impact-propagation-mapped-regression-execution--surface-matched-visual-proof-must--rfc-005-transitive-surface-impact-and-visual-proof',
       ),
     );
+  });
+
+  it('registers v2.88 RFC-001-CANONICAL-CONFIG-DEFAULTS and RFC-005-TYPED-UI-COPY-CATALOGS', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; defaultMode?: string; docUrl: string; examplesRef?: string }[];
+    };
+
+    const configDefaults = manifest.rules.find((candidate) => candidate.id === 'RFC-001-CANONICAL-CONFIG-DEFAULTS');
+    assert.ok(configDefaults, 'missing rule RFC-001-CANONICAL-CONFIG-DEFAULTS');
+    assert.equal(configDefaults.rfc, 'RFC-001');
+    assert.equal(configDefaults.section, '§6.7');
+    assert.equal(configDefaults.tier, 'SHOULD');
+    assert.equal(configDefaults.engine, 'ast');
+    assert.equal(configDefaults.astRule, 'no-repeated-config-defaults');
+    assert.equal(configDefaults.defaultMode, 'warn');
+    assert.equal(configDefaults.examplesRef, 'examples/rfc-001-arch-and-types.md#rfc-001-canonical-config-defaults');
+
+    const uiCopy = manifest.rules.find((candidate) => candidate.id === 'RFC-005-TYPED-UI-COPY-CATALOGS');
+    assert.ok(uiCopy, 'missing rule RFC-005-TYPED-UI-COPY-CATALOGS');
+    assert.equal(uiCopy.rfc, 'RFC-005');
+    assert.equal(uiCopy.section, '§2b');
+    assert.equal(uiCopy.tier, 'SHOULD');
+    assert.equal(uiCopy.engine, 'ast');
+    assert.equal(uiCopy.astRule, 'no-inline-ui-copy');
+    assert.equal(uiCopy.defaultMode, 'warn');
+    assert.equal(uiCopy.examplesRef, 'examples/rfc-005.md#rfc-005-typed-ui-copy-catalogs');
   });
 });

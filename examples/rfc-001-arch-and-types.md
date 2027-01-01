@@ -732,3 +732,35 @@ export function startPlayback(opts: StartPlaybackOptions): void {
   if (opts.playMethod === PLAY_METHOD.DIRECT && opts.mode === 'live') { /* ... */ }
 }
 ```
+
+
+## RFC-001-CANONICAL-CONFIG-DEFAULTS
+
+> **Rule:** [RFC-001 (02-backend-middleware-di.md)](../rfcs/rfc-001/02-backend-middleware-di.md#67-total-coupled-registries--closed-world-domain-closure-must--rfc-001-total-coupled-registries)
+
+**Counter-Example (Bad):**
+```ts
+// Domain config defaults scattered across multiple modules — silent drift when tuned;
+// conversely, lifting trivial 0 / 1 / 100 / index literals would be over-abstraction.
+// fileA.ts
+const retriesA = opts.retries ?? 3;
+const timeoutA = opts.timeoutMs ?? 15_000;
+// fileB.ts
+const retriesB = opts.retries ?? 3;
+const timeoutB = opts.timeoutMs ?? 15_000;
+```
+
+**Example (Good):**
+```ts
+// Frozen canonical defaults object for cross-file domain config; trivial literals stay inline.
+export const HTTP_CLIENT_DEFAULTS = /*#__PURE__*/ Object.freeze({
+  RETRIES: 3,
+  TIMEOUT_MS: 15_000,
+  BACKOFF_BASE_MS: 250,
+} as const);
+
+// Trivial structural/math literals (-1, 0, 1, 2, 10, 100), indices, bitmasks, and single-use local bounds stay inline:
+const firstItem = items[0];
+const hasFlag = (mask & 0x04) !== 0;
+const percent = Math.min(100, Math.max(0, rawScore));
+```

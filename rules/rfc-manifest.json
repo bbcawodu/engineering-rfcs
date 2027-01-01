@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.87",
+  "version": "v2.88",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.87: 125 active rules across 39 aliases — 47 invariant, 62 org-recommended, 16 personal-preference).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.88: 127 active rules across 39 aliases — 47 invariant, 64 org-recommended, 16 personal-preference).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -719,9 +719,9 @@
         "**/*.d.ts"
       ],
       "engine": "hybrid",
-      "rubric": "Enforce Auto-Triggered Goodhart + Anti-Ceremony Combo Analysis & Human-Guarded Changeset Gate (RFC-004 §4.5, Closes #192): trigger audit on CI-Blind Escapes, 3-strike error classes, P0/P1/delivery:verification-failed reopens, OR manifest thresholds (maxActiveRules: 125, maxTotalRubricWords: 5500, maxSingleRubricWords: 120, maxManifestBytes: 160000, maxUpdatesSinceLastAudit: 5 bumps since lastAuditedVersion, or overlapping/high-waiver rule clusters). Manage formal rule lifecycle (experimental -> active -> deprecated -> retired) via ruleAliases/supersededBy. Output deterministic pruning/tightening proposal + Draft PR strictly gated by Zone 1 human approval (NEVER auto-merged). Enforce anti-ceremony clauses: semantic checklist coverage (no verbatim wording theater) and single-source manifest stats (no multi-file manual badge churn).",
-      "why": "Optimizing synthetic proxies lets real regressions ship while unchecked rule growth (>125 rules, >5500 rubric words) and ceremony theater erode developer trust and inflate context/CI overhead.",
-      "fixSuggestion": "Trigger Goodhart + Anti-Ceremony combo audits on escapes or manifest thresholds (125 rules, 5500 rubric words, 120w/rubric, 160KB manifest, 5 bumps), manage rule lifecycles via aliases, and open a Draft PR gated strictly by Zone 1 human approval.",
+      "rubric": "Enforce Auto-Triggered Goodhart + Anti-Ceremony Combo Analysis & Human-Guarded Changeset Gate (RFC-004 §4.5, Closes #192): trigger audit on CI-Blind Escapes, 3-strike error classes, P0/P1/delivery:verification-failed reopens, OR manifest thresholds (maxActiveRules: 130, maxTotalRubricWords: 5500, maxSingleRubricWords: 120, maxManifestBytes: 160000, maxUpdatesSinceLastAudit: 5 bumps since lastAuditedVersion, or overlapping/high-waiver rule clusters). Manage formal rule lifecycle (experimental -> active -> deprecated -> retired) via ruleAliases/supersededBy. Output deterministic pruning/tightening proposal + Draft PR strictly gated by Zone 1 human approval (NEVER auto-merged). Enforce anti-ceremony clauses: semantic checklist coverage (no verbatim wording theater) and single-source manifest stats (no multi-file manual badge churn).",
+      "why": "Optimizing synthetic proxies lets real regressions ship while unchecked rule growth (>130 rules, >5500 rubric words) and ceremony theater erode developer trust and inflate context/CI overhead.",
+      "fixSuggestion": "Trigger Goodhart + Anti-Ceremony combo audits on escapes or manifest thresholds (130 rules, 5500 rubric words, 120w/rubric, 160KB manifest, 5 bumps), manage rule lifecycles via aliases, and open a Draft PR gated strictly by Zone 1 human approval.",
       "examplesRef": "examples/rfc-004.md#rfc-004-goodhart-invariant-audit",
       "basis": "invariant",
       "evidenceRef": "PM-001; PM-013"
@@ -3186,6 +3186,59 @@
       "examplesRef": "examples/rfc-004.md#rfc-004-reactive-ci-settlement",
       "basis": "invariant",
       "evidenceRef": "RFC-004#3.1"
+    },
+    {
+      "id": "RFC-001-CANONICAL-CONFIG-DEFAULTS",
+      "rfc": "RFC-001",
+      "section": "§6.7",
+      "title": "Lift repeated domain/config default literals into frozen canonical defaults objects while keeping trivial literals inline",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.88/rfcs/rfc-001/02-backend-middleware-di.md#67-total-coupled-registries--closed-world-domain-closure-must--rfc-001-total-coupled-registries",
+      "tier": "SHOULD",
+      "weight": 6,
+      "appliesTo": [
+        "**/src/**/*.ts"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/__tests__/**",
+        "tests/**"
+      ],
+      "engine": "ast",
+      "astRule": "no-repeated-config-defaults",
+      "defaultMode": "warn",
+      "why": "Scattering repeated timeouts, retry counts, TTLs, buffer limits, or threshold literals across >=2 files causes silent drift when defaults are tuned; conversely, lifting trivial structural literals (-1, 0, 1, 2, 10, 100), indices, bitmasks, or single-use bounds creates over-abstraction noise.",
+      "fixSuggestion": "Lift domain/config default literals repeated across >=2 files into a frozen canonical `as const` defaults object, and keep trivial literals (-1, 0, 1, 2, 10, 100), indices, bitmasks, and single-use local bounds inline.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-canonical-config-defaults",
+      "basis": "org-recommended",
+      "evidenceRef": "TS-Handbook#as-const; PM-016"
+    },
+    {
+      "id": "RFC-005-TYPED-UI-COPY-CATALOGS",
+      "rfc": "RFC-005",
+      "section": "§2b",
+      "title": "Organize UI copy into per-domain *_LABEL_KEY enum-objects, Readonly<Record<Key, string>> catalogs, and t?.(key) ?? DEFAULT_LABELS[key] lookups",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.88/rfcs/rfc-005/02b-surface-craft-and-accessibility.md#29-typed-ui-copy-catalogs--tree-shakeable-i18n-keys-should--rfc-005-typed-ui-copy-catalogs",
+      "tier": "SHOULD",
+      "weight": 6,
+      "appliesTo": [
+        "packages/*/src/**/*.ts",
+        "apps/*/src/**/*.ts"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/__tests__/**",
+        "tests/**"
+      ],
+      "engine": "ast",
+      "astRule": "no-inline-ui-copy",
+      "defaultMode": "warn",
+      "why": "Inline UI copy literals block localization, drift across components, and resist static key auditing, while a single monolithic app-wide string dictionary defeats dead-code elimination on constrained Smart TV (Tizen/webOS) player bundles.",
+      "fixSuggestion": "Declare a per-domain frozen `*_LABEL_KEY` enum-object + `Readonly<Record<Key, string>>` `DEFAULT_LABELS` catalog, resolve via `t?.(key) ?? DEFAULT_LABELS[key]`, and keep catalogs split per domain so Smart TV bundles tree-shake unused copy.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-typed-ui-copy-catalogs",
+      "basis": "org-recommended",
+      "evidenceRef": "W3C-I18N-Best-Practices; RFC-005#2.9"
     }
   ],
   "ruleAliases": [

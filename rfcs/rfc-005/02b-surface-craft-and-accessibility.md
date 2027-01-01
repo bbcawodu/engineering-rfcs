@@ -14,7 +14,7 @@
 
 ---
 
-**Rule Examples:** [`RFC-005-GUIDED-ACCESSIBILITY`](../../examples/rfc-005.md#rfc-005-guided-accessibility) · [`RFC-005-PR-VISUAL-EVIDENCE`](../../examples/rfc-005.md#rfc-005-pr-visual-evidence) · [`RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`](../../examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps) · [`RFC-005-LIVING-VISUAL-DOCS`](../../examples/rfc-005.md#rfc-005-living-visual-docs) · [`RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS`](../../examples/rfc-005.md#rfc-005-constructable-styles-and-patchable-elements)
+**Rule Examples:** [`RFC-005-GUIDED-ACCESSIBILITY`](../../examples/rfc-005.md#rfc-005-guided-accessibility) · [`RFC-005-PR-VISUAL-EVIDENCE`](../../examples/rfc-005.md#rfc-005-pr-visual-evidence) · [`RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`](../../examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps) · [`RFC-005-LIVING-VISUAL-DOCS`](../../examples/rfc-005.md#rfc-005-living-visual-docs) · [`RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS`](../../examples/rfc-005.md#rfc-005-constructable-styles-and-patchable-elements) · [`RFC-005-TYPED-UI-COPY-CATALOGS`](../../examples/rfc-005.md#rfc-005-typed-ui-copy-catalogs)
 
 ## 2.5 Universal Cognitive Accessibility & Interactive Guided-Discovery Standard (`SHOULD` — Tier 2 Soft Heuristic)
 
@@ -206,6 +206,14 @@ Durable visual representations of a shipped product—portfolio preview cards, R
 * **Constructable Stylesheets (`MUST`):** Shared component styles **MUST** use cached constructable stylesheets (`adoptSharedStyles()` / `applyConstructableStyle()`) instead of per-instance `<style>` template interpolation.
 * **Token Schema Conformance (`MUST`):** Every `var(--sbc-*)` custom property referenced in component CSS/TS **MUST** be declared in `SBC_TOKEN_SCHEMA`.
 * **Exemptions:** Stateless one-shot leaf icons/badges rendering once in `connectedCallback` without reactive updates, and `<style data-sbc-sheet="true">` SSR/legacy fallbacks inside `ui-kit`/`ui-tokens`.
+
+---
+
+## 2.9 Typed UI Copy Catalogs & Tree-Shakeable i18n Keys (`SHOULD` — `RFC-005-TYPED-UI-COPY-CATALOGS`)
+
+* **Per-Domain Key Enum-Objects (`SHOULD`, `astRule: "no-inline-ui-copy"`, `defaultMode: "warn"`):** User-facing UI copy (button labels, empty/error states, aria labels, headings, status badges) **SHOULD NOT** be scattered as raw inline string literals inside components; instead, each UI domain **SHOULD** declare a frozen `as const` key enum-object (`*_LABEL_KEY`) with a derived union type (`type DomainLabelKey = (typeof DOMAIN_LABEL_KEY)[keyof typeof DOMAIN_LABEL_KEY]`).
+* **Total Default Catalog + Translator Fallback:** Pair every `*_LABEL_KEY` map with an exhaustive `Readonly<Record<DomainLabelKey, string>>` default catalog (`DEFAULT_LABELS`) and resolve copy via optional translator lookup with deterministic fallback: `t?.(key) ?? DEFAULT_LABELS[key]`.
+* **Smart TV Per-Domain Tree-Shaking Invariant (`MUST` preserve domain split):** Keep copy catalogs partitioned **per domain** (e.g., `playerLabels`, `authLabels`, `settingsLabels`)—never a single monolithic `ALL_APP_STRINGS` dictionary—so Smart TV and constrained-memory bundles (`Tizen`, `webOS`) tree-shake unused feature copy out of player/entrypoint chunks.
 
 ---
 
