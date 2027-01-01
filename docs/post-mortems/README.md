@@ -41,6 +41,6 @@
 
 ## Where to Go Next
 
-- **Goodhart & Post-Mortem Audit Status (`#44`, `v2.63`):** `PM-001`..`PM-010` codified; `PM-012` historical (`48h` baseline); `PM-011` promoted into `RFC-001 §10.4.1`, `RFC-004 §4.8`, and `RFC-004 §4.12`; dead contradictory rule `RFC-001-BARREL-EXPORTS` retired via `ruleAliases` into `RFC-001-NO-INTERNAL-BARRELS`.
+- **Goodhart & Post-Mortem Audit Status (`#44`, `v2.63`):** `PM-001`..`PM-010` codified; `PM-012` historical (`48h` baseline); `PM-011` promoted into `RFC-001 §10.4.1`, `RFC-004 §4.8`, and `RFC-004 §4.12` (see 1-page [**CS-001 Case Study →**](../case-studies/CS-001-parallel-agentic-dag-velocity-quality-inflection.md)); dead contradictory rule `RFC-001-BARREL-EXPORTS` retired via `ruleAliases` into `RFC-001-NO-INTERNAL-BARRELS`.
 - **Author a New Post-Mortem:** Start from [POST_MORTEM_TEMPLATE.md](./POST_MORTEM_TEMPLATE.md).
 - **Review Invariant Policy:** Read [RFC-004 §4.5](../../rfcs/rfc-004/README.md#45-post-mortem--goodharts-law-invariant-audit-should--adaptive-signal-driven-cadence).
