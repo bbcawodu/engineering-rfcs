@@ -303,4 +303,130 @@ describe('evaluateExamplesParity', () => {
     assert.ok(strictRes.errors.some((e) => e.includes('RFC-004-UNWIRED: missing required examplesRef')));
     assert.ok(!strictRes.errors.some((e) => e.includes('RFC-004-OLD')));
   });
+
+  it('fails when a heading mentioning the rule ID or retired alias lacks the link in its direct body', () => {
+    const nestedDoc = [
+      '# RFC-004',
+      '',
+      '## Demo',
+      '',
+      '### Sub-heading (`RFC-004-DEMO`)',
+      '',
+      '#### Deeper sub-heading',
+      '',
+      '**Rule Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
+    ].join('\n');
+
+    const res = evaluateExamplesParity({
+      manifest: {
+        rules: [
+          {
+            id: 'RFC-004-DEMO',
+            docUrl: DEMO_DOC_URL,
+            examplesRef: 'examples/rfc-004.md#rfc-004-demo',
+          },
+        ],
+      },
+      requireAll: true,
+      readFile: createReader({ 'rfcs/rfc-004/README.md': nestedDoc }),
+    });
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => e.includes('direct body of heading')));
+
+    const aliasDoc = [
+      '# RFC-004',
+      '',
+      '## Demo',
+      '',
+      '**Rule Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
+      '',
+      '### Legacy Section (`RFC-004-LEGACY`)',
+      '',
+      'Missing direct link here.',
+    ].join('\n');
+
+    const aliasRes = evaluateExamplesParity({
+      manifest: {
+        ruleAliases: [{ id: 'RFC-004-LEGACY', canonicalId: 'RFC-004-DEMO' }],
+        rules: [
+          {
+            id: 'RFC-004-DEMO',
+            docUrl: DEMO_DOC_URL,
+            examplesRef: 'examples/rfc-004.md#rfc-004-demo',
+          },
+        ],
+      },
+      requireAll: true,
+      readFile: createReader({ 'rfcs/rfc-004/README.md': aliasDoc }),
+    });
+    assert.equal(aliasRes.ok, false);
+    assert.ok(aliasRes.errors.some((e) => e.includes('direct body of heading')));
+  });
+
+  it('rejects a single Rule Examples line containing 3 or more links', () => {
+    const wallDoc = [
+      '# RFC-004',
+      '',
+      '## Demo',
+      '',
+      '**Rule Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo) · [`B`](../../examples/rfc-004.md#b) · [`C`](../../examples/rfc-004.md#c)',
+    ].join('\n');
+
+    const res = evaluateExamplesParity({
+      manifest: {
+        rules: [
+          {
+            id: 'RFC-004-DEMO',
+            docUrl: DEMO_DOC_URL,
+            examplesRef: 'examples/rfc-004.md#rfc-004-demo',
+          },
+        ],
+      },
+      requireAll: true,
+      readFile: createReader({ 'rfcs/rfc-004/README.md': wallDoc }),
+    });
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => e.includes('contains 3 links')));
+  });
+
+  it('requires exact anchor slug match on blob/main/ while keeping prefix tolerance on pinned tags', () => {
+    const prefixDoc = [
+      '# RFC-004',
+      '',
+      '## Demo Extended Title',
+      '',
+      '**Rule Examples:** [`RFC-004-DEMO`](../../examples/rfc-004.md#rfc-004-demo)',
+    ].join('\n');
+
+    const pinnedRes = evaluateExamplesParity({
+      manifest: {
+        rules: [
+          {
+            id: 'RFC-004-DEMO',
+            docUrl: 'https://github.com/bbcawodu/engineering-rfcs/blob/v2.76/rfcs/rfc-004/README.md#demo',
+            examplesRef: 'examples/rfc-004.md#rfc-004-demo',
+          },
+        ],
+      },
+      requireAll: true,
+      readFile: createReader({ 'rfcs/rfc-004/README.md': prefixDoc }),
+    });
+    assert.equal(pinnedRes.ok, true);
+
+    const mainRes = evaluateExamplesParity({
+      manifest: {
+        rules: [
+          {
+            id: 'RFC-004-DEMO',
+            docUrl: 'https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-004/README.md#demo',
+            examplesRef: 'examples/rfc-004.md#rfc-004-demo',
+          },
+        ],
+      },
+      requireAll: true,
+      readFile: createReader({ 'rfcs/rfc-004/README.md': prefixDoc }),
+    });
+    assert.equal(mainRes.ok, false);
+    assert.ok(mainRes.errors.some((e) => e.includes('was not found')));
+  });
 });

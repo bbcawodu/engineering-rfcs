@@ -18,6 +18,8 @@
 
 ### 6.1 Client Safe-Default + Spread-Override Capability Contract (`MUST`)
 
+**Rule Examples:** [`RFC-001-SAFE-DEFAULT-CAPABILITY-CONTRACT`](../../examples/rfc-001-arch-and-types.md#rfc-001-safe-default-capability-contract)
+
 Every client capability contract (`DeviceContext`, `AppConfiguration`) **MUST** define a complete, immutable `initialState` where **every callback, hook, async loader, and UI slot has a safe no-op or standard-browser fallback**:
 
 ```ts
@@ -74,20 +76,32 @@ export const getDeviceContext = async (): Promise<ContextDevice> => {
 ```
 
 ### 6.2 Declarative Capability Profiles Over Identity Conditionals (`MUST`)
+
+**Rule Examples:** [`RFC-001-ZERO-PLATFORM-LEAK`](../../examples/rfc-001-arch-and-types.md#rfc-001-zero-platform-leak)
+
 * **MUST NOT:** Write `if (device.manufacturer === 'Samsung' && device.version === '4.0') { buffer = 15; }` inside playback or UI code.
 * **MUST:** Define typed, JSDoc-documented **Capability Profiles** (`VideoCapabilityProfile`) in `types/device.ts` with named presets in `constants/device.ts` (`DEFAULT_VIDEO_CAPABILITY_PROFILE`, `LOW_SPEC_VIDEO_CAPABILITY_PROFILE`), attach them inside `getDeviceContext`, and consume **only** the profile flags (`reduceVideoMemory`, `legacyDeviceCompatibility`, `adVideoMaxResolution`, `adVideoMaxBitrate`).
 * **Cross-Reference JSDoc (`SHOULD`):** Document non-obvious capability fields with `@property` tags and `{@link ...}` pointers to the consuming engine module.
 
 ### 6.3 Backend Adapter Dependency Injection on Clients (`MUST`)
+
+**Rule Examples:** [`RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL`](../../examples/rfc-001-arch-and-types.md#rfc-001-maximal-universal-port-kernel)
+
 * All client domain features (catalog, detail, search, watchlist, playhead, profiles, auth, playback manifest resolution) **MUST** consume a single normalized `MediaBackendContract` injected at Tier 4, never raw vendor DTOs.
 * Swapping backends (e.g., proprietary OTT API vs. open media server API vs. in-memory/MSW mock) **MUST** require zero edits to UI components, controllers, or views.
 * Wire-format quirks (snake_case keys, pagination wrappers, image URL transforms) **MUST** be normalized at the adapter boundary.
 
 ### 6.4 Registry Maps & Build-Time Variant Overrides (`SHOULD`)
+
+**Rule Examples:** [`RFC-001-TOTAL-COUPLED-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries)
+
 * Dispatch platform context factories through an explicit lookup map (`DEVICE_CONTEXT_GETTERS[contextKey]`) rather than sprawling `switch` blocks.
 * Where a constrained platform requires excluding sibling platform bundles at compile time, file-suffix resolution overrides (`contextGetters.<target>.ts`) **MAY** be used while preserving identical exported signatures.
 
 ### 6.5 Legacy & Constrained Runtime Safety (`MUST`)
+
+**Rule Examples:** [`RFC-003-ES2017-ERROR-CAUSE`](../../examples/rfc-003.md#rfc-003-es2017-error-cause) · [`RFC-003-CONSTRAINED-DEVICE-RESILIENCE`](../../examples/rfc-003.md#rfc-003-constrained-device-resilience)
+
 Code targeting Smart TVs, consoles, or embedded browsers:
 * **MUST** import deterministic polyfills first in the Tier 4 entrypoint before any application code.
 * **MUST NOT** call modern host APIs (`window.crypto.randomUUID`, `globalThis`, vendor globals `window.tizen`/`window.webOS`/`window.VIZIO`/`window.Hisense`) without presence guards and graceful fallbacks.
@@ -137,7 +151,7 @@ flowchart LR
 
 ### 6.7 Total Coupled Registries & Closed-World Domain Closure (`MUST` — `RFC-001-TOTAL-COUPLED-REGISTRIES`)
 
-**Rule Examples:** [`RFC-001-TOTAL-COUPLED-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries) · [`RFC-001-CANONICAL-CONFIG-DEFAULTS`](../../examples/rfc-001-arch-and-types.md#rfc-001-canonical-config-defaults)
+**Rule Examples:** [`RFC-001-TOTAL-COUPLED-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries)
 
 `RFC-001-EXHAUSTIVE-TYPED-REGISTRIES` guarantees that a *single* table covers every member of a union (`Record<KeyUnion, Handler>`), **but leaves a blind spot whenever two or more tables are coupled across a boundary** (e.g., `routes` ↔ `viewRegistry`, `navItems` ↔ `routes`, error codes ↔ recovery copy, CLI commands ↔ handlers, events ↔ payloads, state machines ↔ UI renderers). When paired tables use uncoupled `string` or independent generic keys, or when a dispatcher silently falls back to a default entry (`return core.home`) on a missing key, miswired or missing handlers pass `tsc` and mask bugs as silent wrong-route redirects.
 
@@ -154,7 +168,7 @@ All coupled registries **MUST** enforce **Closed-World Domain Closure** (*"Make 
    * Inline config or dispatch objects duplicated across `>= 2` modules or typed as open `Record<string, ...>` **SHOULD** lift to L0 closed-world `Record<ClosedEnum, ...>` definitions.
 8. **Anti-Over-Abstraction Boundary (`MUST NOT` Lift):** Do **NOT** lift standard DOM/HTML/CSS tokens (`'div'`, `'click'`, `'hidden'`, `'change'`), one-off human-facing UI prose/labels, test-only mock strings, or pedagogical inline literals where direct readability beats indirection.
 9. **Bottom-Up Dependency-Order Sweep & Deterministic AST Audit:** Before sweeping a codebase, run a read-only TypeScript AST scan (`>= 2`-file string discriminants, duplicated `>= 3`-key object signatures across `>= 2` files, and open `Record<string, ...>` dispatch maps) to rank candidates, then execute lifts bottom-up (`L0 contracts → L1 platform/shared → L2 apps`) so downstream consumers bind to canonical L0 exports without circular dependencies.
-10. **Canonical Config Defaults & Anti-Over-Abstraction Boundary (`SHOULD` — `RFC-001-CANONICAL-CONFIG-DEFAULTS`, `astRule: "no-repeated-config-defaults"`, `defaultMode: "warn"`):** Domain/config default literals (timeouts, retry counts, backoff durations, cache TTLs, buffer/chunk limits, pagination caps, ports, and threshold constants) repeated across `>= 2` files or modules **SHOULD** lift into a single frozen canonical config-defaults object (`/*#__PURE__*/ Object.freeze({ ... } as const)`). **Anti-Over-Abstraction Boundary (`MUST NOT` lift):** Exclude trivial structural/math literals (`-1`, `0`, `1`, `2`, `10`, `100`), array/tuple indices, bitmasks (`0x...`, `1 << n`), and single-use local bounds where inline readability beats indirection.
+10. **Canonical Config Defaults & Anti-Over-Abstraction Boundary (`SHOULD` — `RFC-001-CANONICAL-CONFIG-DEFAULTS`, `astRule: "no-repeated-config-defaults"`, `defaultMode: "warn"`, [`RFC-001-CANONICAL-CONFIG-DEFAULTS`](../../examples/rfc-001-arch-and-types.md#rfc-001-canonical-config-defaults)):** Domain/config default literals (timeouts, retry counts, backoff durations, cache TTLs, buffer/chunk limits, pagination caps, ports, and threshold constants) repeated across `>= 2` files or modules **SHOULD** lift into a single frozen canonical config-defaults object (`/*#__PURE__*/ Object.freeze({ ... } as const)`). **Anti-Over-Abstraction Boundary (`MUST NOT` lift):** Exclude trivial structural/math literals (`-1`, `0`, `1`, `2`, `10`, `100`), array/tuple indices, bitmasks (`0x...`, `1 << n`), and single-use local bounds where inline readability beats indirection.
 
 ### 6.8 Production Bundle Purity: Zero Test or Mock Leakage (`MUST` — `RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE`)
 

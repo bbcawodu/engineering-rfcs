@@ -37,6 +37,8 @@ This chapter closes four recurring live-site escape modes observed across deploy
 
 ## 4.1 Inert-Control State-Binding Invariant (`SHOULD`)
 
+**Rule Examples:** [`RFC-005-GUIDED-ACCESSIBILITY`](../../examples/rfc-005.md#rfc-005-guided-accessibility)
+
 - Whenever an interactive control's effect is suppressed by current application state (e.g., manual layout preset/dimension/scale overrides while `strictBinding === true`, or a media scrubber/frame-step control while `readyState === 0` / no source loaded), the control **SHOULD** (`RFC-005-GUIDED-ACCESSIBILITY`, consolidating inert-control state binding; scheduled to promote to `MUST` post-Wave-3 rollout):
   1. Render visibly disabled (`disabled` attribute and/or `aria-disabled="true"` with muted disabled styling);
   2. Surface a plain-language reason explaining *why* it is disabled and *how* to enable it (inline caption, `title`, or `aria-describedby` tooltip, e.g., *"Turn off Strict Binding to override layout manually"*);
@@ -65,6 +67,8 @@ Whenever a deployed website or interactive documentation app includes a glossary
 
 ## 4.3 Dedicated-Slot Guided Walkthrough Containment (`SHOULD`)
 
+**Rule Examples:** [`RFC-005-GUIDED-ACCESSIBILITY`](../../examples/rfc-005.md#rfc-005-guided-accessibility)
+
 - Interactive Guided Walkthrough / Quest Bars ([Chapter 02b — Section 2.5](./02b-surface-craft-and-accessibility.md#25-universal-cognitive-accessibility--interactive-guided-discovery-standard-should--tier-2-soft-heuristic)) **SHOULD** (`RFC-005-GUIDED-ACCESSIBILITY`, consolidating the dedicated tour slot; scheduled to promote to `MUST` post-Wave-3 rollout) occupy a **dedicated document-flow layout slot** (never floating `position: fixed/absolute` on top of primary navigation, interactive controls, or content cards) across `320px → 1920px`, collapsing cleanly to `0px` height upon 1-click dismissal.
 
 ---
@@ -81,6 +85,8 @@ Whenever a deployed website or interactive documentation app includes a glossary
 ---
 
 ## 4.5 Shared-Component-First, Then Propagate (`MUST` on Defects / `SHOULD` on New Capabilities)
+
+**Rule Examples:** [`RFC-004-SHARED-DEPENDENCY-FANOUT`](../../examples/rfc-004.md#rfc-004-shared-dependency-fanout)
 
 - Governing generalized contract: [RFC-004 Section 3.8 — Planning-Stage Shared-Dependency Attribution & Classified Consumer Fan-Out](../rfc-004/README.md#38-planning-stage-shared-dependency-attribution--classified-consumer-fan-out-must).
 - For any UI component, player control, layout matrix, glossary tooltip, persona lens, navigation shell, or distributed-system client object shared across `>= 2` surfaces (`RFC-004-SHARED-DEPENDENCY-FANOUT`, promoted to **`MUST`** on UI/behavioral defects and Class A consumer fan-out; `SHOULD` on Class B discretionary polish; `EXEMPT` on Class C disjoint-subpath consumers; obligation preserved from the retired `RFC-005` alias):

@@ -16,8 +16,6 @@
 
 ## 4. Architectural Invariants & Layer Isolation
 
-**Rule Examples:** [`RFC-001-NO-DOUBLE-CAST`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-double-cast)
-
 ### 4.1 The Zero-Platform-Awareness Law (`MUST`)
 
 **Rule Examples:** [`RFC-001-ZERO-PLATFORM-LEAK`](../../examples/rfc-001-arch-and-types.md#rfc-001-zero-platform-leak)
@@ -84,6 +82,9 @@ flowchart TD
 ```
 
 ### 4.2 Unidirectional Dependency Rule (`MUST`)
+
+**Rule Examples:** [`RFC-001-UNIDIRECTIONAL-DEPENDENCIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-unidirectional-dependencies)
+
 * **Tier 1 (Atomic Utilities, Types, Enums, Constants, Fixtures):**
   * **MUST NOT** import from Tiers 2, 3, or 4.
 * **Tier 2 (Domain Slices, Plugins, UI Components, Event Subscribers):**
@@ -98,6 +99,9 @@ flowchart TD
   * Boot the staged pipeline and delegate build-once/base-path/deploy mechanics to dedicated platform packages.
 
 ### 4.3 Event-Bus Lateral Decoupling (`MUST`)
+
+**Rule Examples:** [`RFC-001-EVENT-BUS-DECOUPLING`](../../examples/rfc-001-arch-and-types.md#rfc-001-event-bus-decoupling)
+
 When multiple orthogonal concerns react to the same domain lifecycle (e.g., playback triggering analytics, QoS beacons, watch-history checkpoints, rich presence, ad breaks, maturity gates, concurrent-stream checks, and TTS announcements):
 * Subsystems **MUST** communicate via scoped, typed Event Buses (e.g., `eventBusPlayer`, `eventBusAds`) rather than direct imperative cross-calls.
 * Each subscriber **MUST** own its registration and symmetric teardown (`unsubscribe` / `clearTimeout` / `removeEventListener`) and **MUST** fail safely without crashing the core playback path.
@@ -116,17 +120,15 @@ For modular client ecosystems (media players, editors, multi-surface shells) com
 
 ### 4.5 Explicit Package Boundaries, Barrel Elimination & Clean Tarball Hygiene (`MUST`)
 
-**Rule Examples:** [`RFC-001-NO-INTERNAL-BARRELS`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-internal-barrels) · [`RFC-001-EXPLICIT-PACKAGE-BOUNDARIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-explicit-package-boundaries) · [`RFC-001-CLEAN-NPM-TARBALL`](../../examples/rfc-001-readability-and-gates.md#rfc-001-clean-npm-tarball)
-
 Three complementary structural invariants prevent bundle bloat, init cycles, accidental deep-import coupling, and leaked test/source artifacts in published npm packages:
 
-1. **No Internal-Only `index.ts` Barrels (`MUST` — `RFC-001-NO-INTERNAL-BARRELS`):**
+1. **No Internal-Only `index.ts` Barrels (`MUST` — `RFC-001-NO-INTERNAL-BARRELS`, [`RFC-001-NO-INTERNAL-BARRELS`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-internal-barrels)):**
    * Internal-only `index.ts` / `index.mts` barrel files are **PROHIBITED** inside packages and applications.
    * An `index.ts` file is permitted **only** when it is explicitly declared as a public entrypoint in its owning `package.json` `"exports"` map (or listed in a reviewed configuration allowlist). Intra-package imports **MUST** target direct leaf modules (`./foo.ts`), never internal folder barrels (`./sub/index.ts`).
-2. **Explicit Subpath Exports & Ban on Wildcard `"./*"` Exports (`MUST` — `RFC-001-EXPLICIT-PACKAGE-BOUNDARIES`):**
+2. **Explicit Subpath Exports & Ban on Wildcard `"./*"` Exports (`MUST` — `RFC-001-EXPLICIT-PACKAGE-BOUNDARIES`, [`RFC-001-EXPLICIT-PACKAGE-BOUNDARIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-explicit-package-boundaries)):**
    * Publishable (non-private) packages **MUST** declare explicit `"exports"` entrypoints and subpaths.
    * Catch-all wildcard export keys (`"./*"`, `"./**"`, `"./dist/*"`) are **PROHIBITED** because they expose arbitrary compiled internals under `dist/` and make internal file reorganization a breaking change. Cross-package imports **MUST** use declared `"exports"` subpaths only.
-3. **Fail-Closed `package.json` `"files"` & Clean npm Tarballs (`MUST` — `RFC-001-CLEAN-NPM-TARBALL`):**
+3. **Fail-Closed `package.json` `"files"` & Clean npm Tarballs (`MUST` — `RFC-001-CLEAN-NPM-TARBALL`, [`RFC-001-CLEAN-NPM-TARBALL`](../../examples/rfc-001-readability-and-gates.md#rfc-001-clean-npm-tarball)):**
    * Every non-private package **MUST** declare an explicit `"files"` allowlist in `package.json` paired with negative exclusions for test/build artifacts (`!dist/**/__tests__/**`, `!dist/**/__fixtures__/**`, `!dist/**/*.test.*`, `!dist/**/*.spec.*`, `!dist/**/*.tsbuildinfo`, `!dist/**/*.map` unless an explicit `inlineSources` opt-in is configured).
    * Packed tarballs audited via `npm pack --dry-run --json` **MUST NOT** ship raw `src/` directories (without an explicit pure-TS opt-in), tests, fixtures (`__fixtures__/`), sourcemaps, local ledgers (`HANDOFF*`, `*.log`), or credentials/env files (`.env*`, `*.pem`, `*.key`, `.npmrc`, `*.local.*`).
    * Monorepo-only development conditions (such as `@openclient/source`) **MUST** be stripped from staged `package.json` `"exports"` and `"imports"` during release publish staging so published manifests point solely to shipped `./dist/*` files.
@@ -147,6 +149,8 @@ Ad-hoc module placement leaks build/test helpers into production client bundles,
 
 ### 4.7 Domain-Named Packages & Anti-Generic-Bucket Boundary (`SHOULD` — `RFC-001-NO-GENERIC-BUCKETS`)
 
+**Rule Examples:** [`RFC-001-DETERMINISTIC-MODULE-PLACEMENT`](../../examples/rfc-001-readability-and-gates.md#rfc-001-deterministic-module-placement)
+
 Generic catch-all package and top-level directory names (`utils`, `helpers`, `common`, `shared`, `misc`, `core`, `skills`, `general`) obscure ownership boundaries and become magnetic junk drawers that pull unrelated dependencies into every consumer's transitive graph.
 
 * **Domain-Named Boundaries (`SHOULD`):** Name packages and top-level repository/package directories after the concrete domain capability they own (e.g., `telemetry-sdk`, `media-playback`, `schema-validation`) rather than generic catch-all buckets.
@@ -155,6 +159,8 @@ Generic catch-all package and top-level directory names (`utils`, `helpers`, `co
   2. **Thin Polymorphic Registry / Index Predicate:** The entrypoint passes a pure, thin polymorphic registry or re-export index predicate (declaring interface contracts and delegating registration to domain-owned providers with zero accumulated domain implementations).
 
 ### 4.8 Domain-Owned Asset Co-Location & Dependency-Inverted Composition (`SHOULD` — `RFC-001-DOMAIN-OWNED-CO-LOCATION`)
+
+**Rule Examples:** [`RFC-001-DETERMINISTIC-MODULE-PLACEMENT`](../../examples/rfc-001-readability-and-gates.md#rfc-001-deterministic-module-placement)
 
 Centralizing cross-cutting assets (such as AI/operator `skills`, code/doc `templates`, or validation `schemas`) into a single non-domain bucket detaches them from the code that evolves them, forces upside-down references into downstream packages outside the bucket's dependency graph, and concentrates unrelated domains into one brittle directory.
 
@@ -259,7 +265,7 @@ Under-validated `value is T` predicates, `as*` domain coercion helpers, and `*Li
 
 * **Banned Patterns (`MUST NOT`):**
   * **Partial-field `value is T` predicates:** Type predicates that omit required properties of `T` and falsely narrow `unknown` or union values.
-  * **`as*` domain coercion helpers:** Functions such as `asUser` or `asDeviceConfig` that cast or paper over missing/incompatible fields. Replace with validated `parse*` boundary parsers, canonical lookup by ID, or narrow `Pick<T, ...>` contracts.
+  * **`as*` domain coercion helpers:** Functions such as `asUser` or `asDeviceConfig` that cast or paper over missing/incompatible fields (see [`RFC-001-NO-DOUBLE-CAST`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-double-cast)). Replace with validated `parse*` boundary parsers, canonical lookup by ID, or narrow `Pick<T, ...>` contracts.
   * **`*Like` structural duck-type clones:** Local structural copies of reachable domain types (reinforcing [`RFC-001-NO-DUCK-TYPE-CLONES`](#412-no-hand-copied-like-duck-type-clones-must--rfc-001-no-duck-type-clones)). Import the canonical type `T`, use `Pick<T, ...>`, or name genuine DI boundaries `*Port`. **Exemption:** TypeScript stdlib `ArrayLike` only.
 * **Allowed Patterns (`MUST` / `MAY`):** `instanceof` narrowing, discriminated-union tag guards with exhaustive checks, full-field `is*` predicates validating every required property of `T`, `parse*` boundary parsers, and `*Port` DI interfaces.
 
@@ -277,6 +283,8 @@ interface AuthStorePort { getUserById(id: string): Promise<Pick<User, 'id' | 'ro
 ```
 
 ### 4.17 Lazy Non-Entry Route Code-Splitting & Barrel Coalescing Guard (`MUST` — `RFC-001-LAZY-NON-ENTRY-ROUTES`)
+
+**Rule Examples:** [`RFC-001-LAZY-NON-ENTRY-ROUTES`](../../examples/rfc-001-arch-and-types.md#rfc-001-lazy-non-entry-routes)
 
 Eagerly importing every SPA view at the entry point bloats initial JavaScript parse and evaluation time, delays first meaningful paint on constrained devices, and forces users to download code for routes they never visit. Ad-hoc per-file `tsconfig.json` `exclude` denylists drift quickly; instead, enforce a structural **3-Layer Boot-Tier Deferred-Module Boundary**:
 
@@ -332,12 +340,16 @@ Multi-provider systems fail in two opposite ways: a **too-small kernel** omits e
 
 ### 4.20 No-Orphan-Deferred-Module Boundary (`MUST` — `RFC-001-NO-ORPHAN-DEFERRED-MODULE`)
 
+**Rule Examples:** [`RFC-001-NO-ORPHAN-DEFERRED-MODULE`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-orphan-deferred-module)
+
 Boot-tier deferred boundaries (`package.json` `"imports"` `#deferred/*` or `*.lazy.ts`) break down when teams stash dead deferred files in generic `src/app/deferred/` folders or wire them only in unit tests.
 
 * **Live Production Callers Required (`MUST`):** Every boot-tier deferred module (`#deferred/*` or `*.lazy.ts`) **MUST** have at least one live production caller in `src/` (zero production callers or test-only wiring is forbidden).
 * **Domain-Owned Module Placement (`MUST`):** Deferred modules **MUST** live in domain-owned modules (such as `src/features/<domain>/*.lazy.ts`) rather than generic `src/app/deferred/` lifecycle buckets. See [No-Orphan-Deferred-Module Examples](../../examples/rfc-001-arch-and-types.md#rfc-001-no-orphan-deferred-module).
 
 ### 4.21 Strict Closed-World State & Parameter Types with L0 Runtime Enum-Objects (`MUST` — `RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES`)
+
+**Rule Examples:** [`RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES`](../../examples/rfc-001-arch-and-types.md#rfc-001-strict-closed-param-and-state-types)
 
 Finite domain states and parameters collapse into untyped stringly-typed APIs when authored as wide `string`, widened `'a' | 'b' | string` unions, or `Record<string, unknown>` bags—and compile-time-only `export type` definitions in L0 contract packages force downstream consumers to re-declare raw string literals.
 
@@ -385,9 +397,7 @@ Line count is a **cohesion heuristic**, not an end in itself. Artificial micro-s
 
 ### 5.2 Granular Decomposition Rules (`MUST` / `SHOULD`)
 
-**Rule Examples:** [`RFC-001-NO-CYCLES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-cycles) · [`RFC-001-NO-SIBLING-SHIMS`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-sibling-shims) · [`RFC-001-ONE-CLASS-PER-FILE`](../../examples/rfc-001-arch-and-types.md#rfc-001-one-class-per-file)
-
-1. **No Junk-Drawer `*Utils.ts` Monoliths (`MUST NOT`):**
+1. **No Junk-Drawer `*Utils.ts` Monoliths (`MUST NOT` — [`RFC-001-NO-CYCLES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-cycles)):**
    * **Anti-Pattern:** A single `deviceDetectionUtils.ts` combining user-agent regexes, vendor API checks, hardware queries, and fallback logic for 5 platforms.
    * **Spec:** Decompose by **signal source** inside a dedicated directory:
      ```text
@@ -397,14 +407,17 @@ Line count is a **cohesion heuristic**, not an end in itself. Artificial micro-s
        ├── deviceAPI.ts      # Pure runtime vendor-API presence checks (~3–15 LOC)
        └── deviceHardware.ts # Optional async hardware/SDK capability probes
      ```
-2. **One Capability Probe = One File (`SHOULD`):**
+2. **One Capability Probe = One File (`SHOULD` — [`RFC-001-NO-SIBLING-SHIMS`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-sibling-shims)):**
    * Inside `supportedDevices/<platform>/`, each non-trivial capability (`getAdsConfig`, `getAuthDeviceID`, `getIsTTSEnabled`, `getScreenSize`, `getModelDetails`, `exitAppCallback`, `speakUsingTTS`, `load<Platform>Scripts`) **SHOULD** reside in its own atomic file so `getDeviceContext` reads like a scannable declarative manifest.
-3. **Single-Responsibility Composition Wrappers (`MUST`):**
+3. **Single-Responsibility Composition Wrappers (`MUST` — [`RFC-001-ONE-CLASS-PER-FILE`](../../examples/rfc-001-arch-and-types.md#rfc-001-one-class-per-file)):**
    * Every bootstrap stage or provider boundary **MUST** earn its own dedicated file whose name states its exact job (`MountApp`, `InitStoreFocusApp`, `InitDeviceInfo`, `InitDeviceInfoDependentModules`, `AppRouter`, `RouteSwitch`).
 4. **Magic Strings & Numbers Prohibited (`MUST NOT`):**
    * User-agent tokens, storage keys, error codes, upstream retry/corrupt status code lists, sort-key prefixes, route prefixes, DRM system names, and fallback sentinels (`NOT_SET_CONSTANT`, `DEFAULT_DEVICE_TYPE`) **MUST** live in `enums.*`, `constants/*`, or named readonly class/module constants.
 
 ### 5.3 Higher-Order Parametric Factories with Greppable Symbol Comments (`SHOULD`)
+
+**Rule Examples:** [`RFC-001-PARAMETRIC-FACTORIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-parametric-factories)
+
 When identical domain accessors or transformations repeat across symmetrical state slots (e.g., `currentEpisode*` and `nextEpisode*`):
 * **MUST NOT** copy-paste 15 near-identical getters or selectors per slot.
 * **SHOULD** write ONE parametric factory (`createEpisodeGetters(slotName = 'currentEpisode')`) that generates the computed keys—**AND MUST place explicit greppable comments above each computed key** so static search (`grep` / IDE global find) continues to locate every generated symbol:

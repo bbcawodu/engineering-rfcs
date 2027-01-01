@@ -38,7 +38,7 @@ const total: number = computeTotal(items.filter(isPricedItem));
 
 ## RFC-001-NO-DOUBLE-CAST
 
-> **Rule:** [RFC-001 (01-architecture-and-isolation.md)](../rfcs/rfc-001/01-architecture-and-isolation.md)
+> **Rule:** [RFC-001 (§4.16)](../rfcs/rfc-001/01-architecture-and-isolation.md#416-sound-type-guards--boundary-parsers-must--rfc-001-sound-type-guards)
 
 **Counter-Example (Bad):**
 ```ts
@@ -763,4 +763,73 @@ export const HTTP_CLIENT_DEFAULTS = /*#__PURE__*/ Object.freeze({
 const firstItem = items[0];
 const hasFlag = (mask & 0x04) !== 0;
 const percent = Math.min(100, Math.max(0, rawScore));
+```
+
+## RFC-001-UNIDIRECTIONAL-DEPENDENCIES
+
+> **Rule:** [RFC-001 (§4.2)](../rfcs/rfc-001/01-architecture-and-isolation.md#42-unidirectional-dependency-rule-must)
+
+**Counter-Example (Bad):**
+```ts
+// Tier 2 playback plugin imports Tier 3 View and sibling Analytics plugin directly
+import { PlayerView } from '../views/PlayerView.ts';
+import { trackPlay } from '../analytics/tracker.ts';
+```
+
+**Example (Good):**
+```ts
+// Tier 2 plugin imports only Tier 1 contracts and emits on typed EventBus
+import type { PlaybackEvent } from '../types/playback.ts';
+import { eventBusPlayer } from '../bus/playerBus.ts';
+```
+
+## RFC-001-EVENT-BUS-DECOUPLING
+
+> **Rule:** [RFC-001 (§4.3)](../rfcs/rfc-001/01-architecture-and-isolation.md#43-event-bus-lateral-decoupling-must)
+
+**Counter-Example (Bad):**
+```ts
+// Playback engine calls analytics, watch-history, and paywall directly
+function onPlay(id: string): void { analytics.send(id); history.save(id); paywall.check(id); }
+```
+
+**Example (Good):**
+```ts
+// Orthogonal subscribers own their registration and symmetric teardown
+const unsub = eventBusPlayer.on('play', ({ id }) => analytics.send(id));
+export const destroy = (): void => unsub();
+```
+
+## RFC-001-PARAMETRIC-FACTORIES
+
+> **Rule:** [RFC-001 (§5.3)](../rfcs/rfc-001/01-architecture-and-isolation.md#53-higher-order-parametric-factories-with-greppable-symbol-comments-should)
+
+**Counter-Example (Bad):**
+```ts
+// Copy-pasted getters per slot without parametric factory
+const currentEpisodeName = (s: State) => s.currentEpisode.name;
+const nextEpisodeName = (s: State) => s.nextEpisode.name;
+```
+
+**Example (Good):**
+```ts
+// Parametric factory with greppable symbol comments above computed keys
+// currentEpisodeName / nextEpisodeName
+const createEpisodeName = (slot: 'currentEpisode' | 'nextEpisode') => (s: State) => s[slot].name;
+```
+
+## RFC-001-SAFE-DEFAULT-CAPABILITY-CONTRACT
+
+> **Rule:** [RFC-001 (§6.1)](../rfcs/rfc-001/02-backend-middleware-di.md#61-client-safe-default--spread-override-capability-contract-must)
+
+**Counter-Example (Bad):**
+```ts
+// Platform adapter omits defaults, forcing `if (ctx.exitAppCallback)` checks everywhere
+export const getTizenContext = () => ({ manufacturer: 'Samsung' });
+```
+
+**Example (Good):**
+```ts
+// Spread safe-default initialState first and override only diverging capabilities
+export const getTizenContext = () => ({ ...initialState.deviceContext, manufacturer: 'Samsung', exitAppCallback });
 ```

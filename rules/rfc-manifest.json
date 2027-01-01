@@ -59,9 +59,9 @@
     {
       "id": "RFC-001-NO-DOUBLE-CAST",
       "rfc": "RFC-001",
-      "section": "§4",
+      "section": "§4.16",
       "title": "Forbid unsafe double casts (`as unknown as T`) outside boundary bridges",
-      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.6/rfcs/rfc-001/01-architecture-and-isolation.md",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-001/01-architecture-and-isolation.md#416-sound-type-guards--boundary-parsers-must--rfc-001-sound-type-guards",
       "tier": "MUST",
       "weight": 10,
       "appliesTo": [
@@ -655,7 +655,7 @@
       "rfc": "RFC-004",
       "section": "§3.2",
       "title": "Enforce AI data privacy, zero secret leakage, and zero fabricated evidence (Advisory)",
-      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.8/rfcs/rfc-004/README.md#32-data-privacy-secret--ip-isolation-boundary-must",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-004/README.md#32-data-privacy--secret-isolation-boundary-must",
       "tier": "MUST",
       "weight": 15,
       "appliesTo": [
@@ -2120,7 +2120,7 @@
       "rfc": "RFC-001",
       "section": "§7.1",
       "title": "Enforce the opt-in feature-first browser SPA src/ topology and entry barrels",
-      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.50/rfcs/rfc-001/03-readability-and-conventions.md#711-browser-spa-application-src-topology",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.50/rfcs/rfc-001/03-readability-and-conventions.md#711-browser-spa-application-src-topology-rfc-001-spa-src-topology--rfc-001-spa-layer-boundaries",
       "tier": "MUST",
       "weight": 10,
       "appliesTo": [
@@ -2146,7 +2146,7 @@
       "rfc": "RFC-001",
       "section": "§7.1",
       "title": "Enforce one-way app -> routes -> features -> components -> shared SPA layer boundaries",
-      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.50/rfcs/rfc-001/03-readability-and-conventions.md#711-browser-spa-application-src-topology",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.50/rfcs/rfc-001/03-readability-and-conventions.md#711-browser-spa-application-src-topology-rfc-001-spa-src-topology--rfc-001-spa-layer-boundaries",
       "tier": "SHOULD",
       "weight": 5,
       "appliesTo": [
