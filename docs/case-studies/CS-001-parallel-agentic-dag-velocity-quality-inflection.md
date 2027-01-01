@@ -6,16 +6,16 @@
 
 ## Before (PM-012, 48h) vs. After (PM-011, 12h)
 
-| Repository | PM-012 (48h) PRs | PM-012 Rate | PM-011 (12h) PRs | PM-011 Rate | Rate Delta | PM-011 LOC (+ / -) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `build-once-spa/Build-Once-SPA-Platform` | 64 | 1.333/hr | 35 | 2.917/hr | 2.19x | +20,502 / -1,875 |
-| `openwebclient/openwebclient` | 36 | 0.750/hr | 22 | 1.833/hr | 2.44x | +16,408 / -8,019 |
-| `bbcawodu/engineering-rfcs` | 16 | 0.333/hr | 9 | 0.750/hr | 2.25x | +796 / -109 |
-| `openwebclient/best-media-software-system-ever` | 18 | 0.375/hr | 8 | 0.667/hr | 1.78x | +1,151 / -987 |
-| `openwebclient/openclient-security-plane` | 6 | 0.125/hr | 8 | 0.667/hr | 5.33x | +8,566 / -222 |
-| `bbcawodu/portfolio` | 10 | 0.208/hr | 5 | 0.417/hr | 2.00x | +1,123 / -702 |
-| `bbcawodu/ComputerScienceGuide` | 4 | 0.083/hr | 3 | 0.250/hr | 3.00x | +54 / -42 |
-| **Workspace Total (7 Repositories)** | **154** | **3.208/hr** | **90** | **7.500/hr** | **2.34x** | **+48,600 / -11,956** |
+| Repository | PM-012 PRs (Rate) | PM-012 LOC (+ / -) | PM-011 PRs (Rate) | PM-011 LOC (+ / -) | Rate Delta |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `Build-Once-SPA-Platform` | 64 (1.333/hr) | +83,917 / -24,348 | 35 (2.917/hr) | +20,502 / -1,875 | 2.19x |
+| `openwebclient` | 36 (0.750/hr) | +76,214 / -30,319 | 22 (1.833/hr) | +16,408 / -8,019 | 2.44x |
+| `engineering-rfcs` | 16 (0.333/hr) | +4,594 / -889 | 9 (0.750/hr) | +796 / -109 | 2.25x |
+| `best-media-software-system-ever` | 18 (0.375/hr) | +17,123 / -10,475 | 8 (0.667/hr) | +1,151 / -987 | 1.78x |
+| `openclient-security-plane` | 6 (0.125/hr) | +5,872 / -3,281 | 8 (0.667/hr) | +8,566 / -222 | 5.33x |
+| `portfolio` | 10 (0.208/hr) | +3,836 / -1,762 | 5 (0.417/hr) | +1,123 / -702 | 2.00x |
+| `ComputerScienceGuide` | 4 (0.083/hr) | +2,707 / -2,306 | 3 (0.250/hr) | +54 / -42 | 3.00x |
+| **Workspace Total (7 Repos)** | **154 (3.208/hr)** | **+194,263 / -73,380** | **90 (7.500/hr)** | **+48,600 / -11,956** | **2.34x** |
 
 ## Four Mechanical Unlocks Behind the Inflection
 
