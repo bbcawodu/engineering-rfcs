@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
-import { isRecord, validateManifestSchema } from '../manifestSchema.ts';
+import { isRecord, isRuleStatus, RULE_STATUS, RULE_STATUSES, validateManifestSchema } from '../manifestSchema.ts';
 import { isRuleBasis, RULE_BASIS } from '../types.ts';
 
 function createValidRule(overrides: Record<string, unknown> = {}): Record<string, unknown> {
@@ -27,6 +27,18 @@ describe('isRecord', () => {
     assert.equal(isRecord(null), false);
     assert.equal(isRecord([]), false);
     assert.equal(isRecord('str'), false);
+  });
+});
+
+describe('isRuleStatus', () => {
+  it('accepts RULE_STATUS values and rejects unknown or non-string values', () => {
+    assert.deepEqual(RULE_STATUSES, ['active', 'deprecated']);
+    assert.equal(isRuleStatus(RULE_STATUS.ACTIVE), true);
+    assert.equal(isRuleStatus(RULE_STATUS.DEPRECATED), true);
+    assert.equal(isRuleStatus('archived'), false);
+    assert.equal(isRuleStatus(null), false);
+    assert.equal(isRuleStatus(undefined), false);
+    assert.equal(isRuleStatus(42), false);
   });
 });
 
