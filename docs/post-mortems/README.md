@@ -36,6 +36,7 @@
 | **PM-015** | Ouroboros template drift, generator-validator skew & stale-context cascade | [PM-015](./PM-015-ouroboros-template-drift-and-stale-context-cascade.md) |
 | **PM-016** | Abstraction tangling, zombie deprecations, tested-but-unwired primitives & pre-`await` shell mutation | [PM-016](./PM-016-abstraction-tangling-and-zombie-deprecations.md) |
 | **PM-017** | Transitive surface impact blindspot, missing mapped regressions & pre-commit `check-changeset` parity (`PR #447`) | [PM-017](./PM-017-transitive-surface-impact-and-precommit-parity.md) |
+| **PM-018** | Agentic strictness friction, 20+ min stall loops & high-fan-out release/ruleset propagation (`#250`) | [PM-018](./PM-018-agentic-strictness-stall-loops-and-release-propagation.md) |
 
 ---
 
