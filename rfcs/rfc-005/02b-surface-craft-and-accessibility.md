@@ -16,8 +16,6 @@
 
 ## 2.5 Universal Cognitive Accessibility & Interactive Guided-Discovery Standard (`SHOULD` — Tier 2 Soft Heuristic)
 
-**Rule Examples:** [`RFC-005-GUIDED-ACCESSIBILITY`](../../examples/rfc-005.md#rfc-005-guided-accessibility)
-
 ### Problem Statement
 
 Technically rigorous architectures, security control planes, interactive demos, and engineering specifications routinely fail to transfer value to cold walk-in audiences—not because the underlying engineering is weak, but because author-centric presentation imposes avoidable cognitive friction:
@@ -33,6 +31,8 @@ Technically rigorous architectures, security control planes, interactive demos, 
 - **Scaffolding Without Dumbing Down:** Pairing an everyday analogy and plain-English label *alongside* (never instead of) the formal engineering term, formula, or policy trace so every role from middle-schooler to Principal engineer reads the same single source of truth.
 
 ### Normative Dual-Floor Standard (`SHOULD` — `RFC-005-GUIDED-ACCESSIBILITY`)
+
+**Rule Examples:** [`RFC-005-GUIDED-ACCESSIBILITY`](../../examples/rfc-005.md#rfc-005-guided-accessibility)
 
 User-facing web/TV applications, interactive showcase demos, `DEMO.md` walkthroughs, adoption-facing `README.md` hubs, RFCs, and technical/CS study guides **SHOULD** meet two complementary cognitive accessibility floors while preserving full technical depth underneath:
 
@@ -98,8 +98,6 @@ flowchart LR
 
 ## 2.6 Before & After Visual Evidence on UI Pull Requests (`SHOULD` — `MUST` When UI-Scoped)
 
-**Rule Examples:** [`RFC-005-PR-VISUAL-EVIDENCE`](../../examples/rfc-005.md#rfc-005-pr-visual-evidence) · [`RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`](../../examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps)
-
 ### Problem Statement
 
 Text-based Git diffs (`+padding: 12px 16px;`, `-grid-template-columns: ...`) are structurally blind to how pixels actually compose in a real browser. Without side-by-side visual evidence attached to UI-modifying Pull Requests, four recurring review failures degrade both engineering velocity and product craft:
@@ -117,6 +115,8 @@ Text-based Git diffs (`+padding: 12px 16px;`, `-grid-template-columns: ...`) are
 - **Zero Git-History Bloat Invariant:** Hosting review screenshots outside the Git object database (GitHub PR drag-and-drop attachments, ephemeral Gist/evidence URLs, or preview deployment URLs) so `main` stays lean and fast to clone forever.
 
 ### Normative Standard (`SHOULD` — `MUST` When UI-Scoped · `RFC-005-PR-VISUAL-EVIDENCE` + `RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`)
+
+**Rule Examples:** [`RFC-005-PR-VISUAL-EVIDENCE`](../../examples/rfc-005.md#rfc-005-pr-visual-evidence) · [`RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS`](../../examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps)
 
 #### 1. Effectively-UI-Changing Trigger ("When It Makes Sense")
 This invariant triggers when a Pull Request either (a) modifies one or more user-facing visual files matching:
@@ -183,8 +183,6 @@ flowchart LR
 
 ## 2.7 Living Visual Documentation & Screenshot Freshness (`SHOULD` — RFC-005 §2.7)
 
-**Rule Examples:** [`RFC-005-LIVING-VISUAL-DOCS`](../../examples/rfc-005.md#rfc-005-living-visual-docs)
-
 ### Problem Statement
 
 Durable visual representations of a shipped product—portfolio preview cards, README/DEMO screenshots, feature galleries, architecture/flow diagrams, and walkthrough images—silently age into shelfware while PR-time visual evidence (`Section 2.6`) only proves a point-in-time diff. Without an explicit definition, ownership, provenance, and refresh trigger, stale screenshots keep presenting an outdated product as the primary representation.
@@ -195,6 +193,8 @@ Durable visual representations of a shipped product—portfolio preview cards, R
 - **Explicitly Exempt (`N/A`):** Transient PR Before/After evidence (`Section 2.6`), historical archives/changelogs/incident captures, generated artifacts controlled by another source, and repos/surfaces where visuals are not appropriate (pure CLIs, backend-only services, machine schemas).
 
 ### Normative Standard (`RFC-005-LIVING-VISUAL-DOCS`)
+
+**Rule Examples:** [`RFC-005-LIVING-VISUAL-DOCS`](../../examples/rfc-005.md#rfc-005-living-visual-docs)
 
 - **Portfolio/Provenance Minimum (`SHOULD`, warn-first):** Each applicable visual surface records an owner, source route or capture command, viewport/device when relevant, and last-verified date/commit provenance—auto-derived from capture/deploy metadata where practical rather than a hand-maintained table. Missing metadata is a warning, never fabricated.
 - **Event-First Lifecycle (`SHOULD`):** Refresh when the represented UI, route, design system, package version, or diagrammed architecture materially changes; scheduled review is only a low-noise backstop (for example flagship/landing visuals on a modest cadence—never blanket recapture of every image). Stale assets are marked stale, refreshed from the current live/preview source, or retired so a misleading asset never remains the primary representation.

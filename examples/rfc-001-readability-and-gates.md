@@ -700,3 +700,70 @@ Open a feature PR with `chore:no-ticket`, drag the Kanban column manually to Don
 ```text
 Claim #192 -> open PR with `Closes #192` -> run `reconcile-ticket-status` and `reconcile-priority-score` (ROI / effort-days) from canonical `delivery:*` labels.
 ```
+
+## RFC-001-NAMING-GRAMMAR
+
+> **Rule:** [RFC-001 (§7.2)](../rfcs/rfc-001/03-readability-and-conventions.md#72-naming-grammar-must-for-boundaries-should-for-internal-helpers)
+
+**Counter-Example (Bad):**
+```ts
+// Ambiguous boundary names that hide return type and role
+export const checkTizen = () => Boolean(window.tizen);
+export const deviceData = (s: RootState) => s.device.context;
+```
+
+**Example (Good):**
+```ts
+// Canonical verb prefixes: getIs* / is* predicates, select* selectors, create* factories
+export const getIsTizen = (): boolean => Boolean(window.tizen);
+export const selectDeviceContext = (s: RootState): DeviceContext => s.device.context;
+```
+
+## RFC-001-TRI-STATE-ASYNC
+
+> **Rule:** [RFC-001 (§8.1)](../rfcs/rfc-001/03-readability-and-conventions.md#81-tri-state-async-modeling-must)
+
+**Counter-Example (Bad):**
+```ts
+// Collapses loading/unknown (`undefined`) into `false`, flashing wrong paywall state
+const withAds = Boolean(!account?.isPremium);
+```
+
+**Example (Good):**
+```ts
+// Distinguishes `undefined` (loading), `null` (failed), and concrete boolean/array
+const withAds: boolean | undefined = account ? !account.isPremium : undefined;
+```
+
+## RFC-001-SELF-HEALING-BOUNDARIES
+
+> **Rule:** [RFC-001 (§8.4)](../rfcs/rfc-001/03-readability-and-conventions.md#84-self-healing-boundaries-corruption-quarantine--partial-failure-fan-out-must)
+
+**Counter-Example (Bad):**
+```ts
+// First malformed item crashes the entire catalog rail
+return payload.items.map((item) => item.stream.url.trim());
+```
+
+**Example (Good):**
+```ts
+// Quarantine malformed items, log structured diagnostic, and guard iterables
+const items = Array.isArray(payload.items) ? payload.items : [];
+return items.filter((item) => Boolean(item?.stream?.url));
+```
+
+## RFC-001-FIXTURE-FACTORIES
+
+> **Rule:** [RFC-001 (§10.2)](../rfcs/rfc-001/04-testing-and-merge-gates.md#102-composable-fixture-factory-contract-must)
+
+**Counter-Example (Bad):**
+```ts
+// Raw 30-field object literal duplicated in every test file
+const ctx = { id: '1', isTTSEnabled: false, manufacturer: 'Test', /* ...27 more fields */ };
+```
+
+**Example (Good):**
+```ts
+// Composable mockFactory<T> builder: override only the 1–2 fields under test
+const ctx = mockDeviceContext({ isTTSEnabled: true });
+```

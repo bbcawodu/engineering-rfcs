@@ -18,6 +18,8 @@
 
 ### 7.1 Canonical Directory Topologies (`SHOULD`, Boundary Isolation `MUST`)
 
+**Rule Examples:** [`RFC-001-DETERMINISTIC-MODULE-PLACEMENT`](../../examples/rfc-001-readability-and-gates.md#rfc-001-deterministic-module-placement)
+
 Full domain slices and backend services **SHOULD** follow the canonical directory layouts below; small single-purpose packages **MAY** flatten unused subdirectories provided layer isolation, explicit barrel `index.ts` exports, and zero junk-drawer `*Utils` monoliths (**`MUST`**) are preserved.
 
 #### Nested `package.json`, Filesystem-to-Package Bijection & Domain Documentation Boundary (`MUST` / `SHOULD`)
@@ -181,6 +183,8 @@ New code?
 
 ### 7.2 Naming Grammar (`MUST` for Boundaries, `SHOULD` for Internal Helpers)
 
+**Rule Examples:** [`RFC-001-NAMING-GRAMMAR`](../../examples/rfc-001-readability-and-gates.md#rfc-001-naming-grammar)
+
 Architectural boundary symbols (`select*`, `is*`/`getIs*`, `mock*`, `create*` factories) **MUST** follow the naming grammar below; internal stylistic verb prefixes (`watchThen*`, `initDeps*`) **SHOULD** follow it where they improve scanability without pedantic verbosity:
 
 | Symbol Kind | Required Naming Pattern | Examples |
@@ -328,8 +332,6 @@ export function extractGamepadActions(
 
 ### 7.6 Module Import Specifier Policy (`MUST` / `SHOULD`)
 
-**Rule Examples:** [`RFC-001-GRANULAR-SUBPATH-IMPORTS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-granular-subpath-imports)
-
 **Problem & Intuition:** Root-barrel (`import { ... } from '@scope/pkg'`), wildcard namespace imports (`import * as ns from '@scope/pkg'`), and wildcard re-exports (`export * from '...'` / `export type * from '...'`) pull unrelated transitive modules into consumer graphs—causing `> 20 KB` gzip bundle bloat, silent public API leakage, symbol collisions, unnecessary TypeScript/AST compiler work, and circular initialization pressure. `RFC-001-SUBPATH-ABSOLUTE-IMPORTS` validates `../` traversal depth and `package.json` `"imports"` mappings, and `RFC-001-NO-INTERNAL-BARRELS` bans internal-only `index.ts` barrels outside declared `package.json` `"exports"`, so this section adds four complementary granular-import rules (`RFC-001-GRANULAR-SUBPATH-IMPORTS`) that enforce narrowest-subpath tree-shaking.
 
 Choosing between relative, subpath, and package imports depends on the **module boundary** and **runtime target** (Node ESM + published TypeScript libraries vs. bundled apps):
@@ -344,6 +346,8 @@ Choosing between relative, subpath, and package imports depends on the **module 
 | **Compiler-only aliases (`tsconfig.json` `paths` / `baseUrl`)** | Forbidden (`MUST NOT` in published libs; `SHOULD NOT` anywhere) | `@/core/store` *(prohibited)* | `tsc` does **not** rewrite `paths`/`baseUrl` in emitted `dist/` ESM files and Node native type-stripping ignores them, crashing downstream consumers at runtime. |
 
 #### Granular Subpath & Zero-Bloat Import Rules (`MUST` on New/Modified Files — `RFC-001-GRANULAR-SUBPATH-IMPORTS`)
+
+**Rule Examples:** [`RFC-001-GRANULAR-SUBPATH-IMPORTS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-granular-subpath-imports)
 
 Automated AST lint (`RFC-001-GRANULAR-SUBPATH-IMPORTS`, configurable `mode: 'error'`, `scope: 'new-files' | 'all'`) enforces four rules together:
 
@@ -365,7 +369,7 @@ Automated AST lint (`RFC-001-GRANULAR-SUBPATH-IMPORTS`, configurable `mode: 'err
 
 ### 7.7 Language-Agnostic Strongly-Typed-First Code, Scripts & Automation (`SHOULD` — Tier 2 Soft Heuristic)
 
-**Rule Examples:** [`RFC-001-STRONGLY-TYPED-FIRST`](../../examples/rfc-001-arch-and-types.md#rfc-001-strongly-typed-first) · [`RFC-001-STRICT-TSCONFIG`](../../examples/rfc-001-arch-and-types.md#rfc-001-strict-tsconfig) · [`RFC-001-NO-UNNECESSARY-JS-FILES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-unnecessary-js-files)
+**Rule Examples:** [`RFC-001-STRONGLY-TYPED-FIRST`](../../examples/rfc-001-arch-and-types.md#rfc-001-strongly-typed-first)
 
 #### Problem Statement
 Authoring application modules, CLI utilities, CI verification helpers, IaC, or release automation in untyped dynamic scripts (`.js`/`.mjs`/`.cjs`, unannotated Python, or complex multi-branch Bash/zsh) bypasses static contract verification—allowing CLI flag typos, schema drift, `undefined`/`None` dereferences, and malformed JSON/API payloads to fail only when CI or production runs, even when modern toolchains support zero- or low-friction strict typing out of the box.
@@ -375,12 +379,14 @@ Across **all** language ecosystems, **strongly prefer statically/strongly typed 
 
 | Ecosystem | Strongly-Typed-First Default (`SHOULD`) | Narrowly Scoped Exceptions |
 | :--- | :--- | :--- |
-| **JavaScript / Node.js** | Strict erasable TypeScript (`*.ts`, including `scripts/*.ts` run natively on Node `>= 22.18` via built-in type-stripping with zero build step and checked by `npm run typecheck`, zero `: any` / `as any` / `@ts-*` escapes). Unnecessary `.js`, `.mjs`, and `.cjs` files are prohibited; every retained JS file MUST carry a documented rationale (`RFC-001-STRONGLY-TYPED-FIRST`, `RFC-001-NO-UNNECESSARY-JS-FILES`). | Thin `package.json#bin` entry shims where Node's loader requires a JS entrypoint (e.g., `bin/cli.mjs` delegating to compiled `dist/`), or third-party config/legacy adapters whose loader genuinely cannot consume `.ts`. |
+| **JavaScript / Node.js** | Strict erasable TypeScript (`*.ts`, including `scripts/*.ts` run natively on Node `>= 22.18` via built-in type-stripping with zero build step and checked by `npm run typecheck`, zero `: any` / `as any` / `@ts-*` escapes). Unnecessary `.js`, `.mjs`, and `.cjs` files are prohibited; every retained JS file MUST carry a documented rationale (`RFC-001-STRONGLY-TYPED-FIRST`, [`RFC-001-NO-UNNECESSARY-JS-FILES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-unnecessary-js-files)). | Thin `package.json#bin` entry shims where Node's loader requires a JS entrypoint (e.g., `bin/cli.mjs` delegating to compiled `dist/`), or third-party config/legacy adapters whose loader genuinely cannot consume `.ts`. |
 | **Python** | Full PEP 484/604 static type annotations (`from __future__ import annotations`, explicit parameter & return types, `dataclass` / `TypedDict` / `Protocol`), checked via `mypy --strict` or `pyright`. | Throwaway interactive notebooks or `< 25` line one-off scratch snippets outside shared repositories. |
 | **Shell / Ops Automation** | Replace untyped Bash/zsh with typed TypeScript, Python (strictly annotated), Go, or Rust CLIs as soon as logic exceeds simple command chaining (`> ~30` lines, or any JSON parsing, branching, retries, or network API calls). | Thin `<= 30`-line wrapper scripts purely chaining CLI invocations or setting environment/PATH plumbing. |
 | **General Cross-Stack Rule** | Whenever a strongly typed option is practical with zero/minimal friction, default to it so contract bugs fail at compile/typecheck time rather than in CI or production. | Legacy runtimes unable to support strict typing (e.g., Node `< 22.18` without a build step) or disposable `< 2 week` spikes. |
 
 #### Strict `tsconfig.json`, Workspace Source Conditions & IDE Discoverability (`RFC-001-STRICT-TSCONFIG`)
+
+**Rule Examples:** [`RFC-001-STRICT-TSCONFIG`](../../examples/rfc-001-arch-and-types.md#rfc-001-strict-tsconfig)
 
 **Problem & Intuition:** In monorepos where workspace packages export compiled `dist/` artifacts for consumers alongside a custom source condition (such as `"@openclient/source"`) in `package.json#exports`, any app or test `tsconfig.json` that omits `customConditions` (or fails to inherit it from the shared base config) resolves workspace imports against stale `dist/*.d.ts` files instead of live `src/*.ts`—causing `tsc` and IDEs to miss local edits or fail on clean checkouts. Likewise, when an `apps/<app>/` directory contains `.ts` files without a local `apps/<app>/tsconfig.json`, TypeScript language servers and targeted `tsc -p` runs fall back to root defaults and lose app-specific compiler settings and source-condition resolution.
 
@@ -427,6 +433,8 @@ CI runners, clean checkouts, and external contributors clone one repository at a
 
 ### 7.9 Runtime Version Floor & Latest Feasible Versions (`SHOULD` — `RFC-001-RUNTIME-VERSION-FLOOR-AND-LATEST`)
 
+**Rule Examples:** [`RFC-001-RUNTIME-ENGINE-HYGIENE`](../../examples/rfc-001-readability-and-gates.md#rfc-001-runtime-engine-hygiene)
+
 * **Single-Source Committed Floor (`SHOULD`):** Every managed repository **SHOULD** declare its minimum runtime version consistently in `.nvmrc` and `package.json#engines` (or matching toolchain manifest) rather than relying on developer-local globals, following the 3-Class Engine Selection Policy in [Chapter 01: Section 4.9](./01-architecture-and-isolation.md#49-build--runtime-engine-selection-guide--3-class-policy-must--should) (`RFC-001-RUNTIME-ENGINE-HYGIENE`, `RFC-001-NO-PURE-JS-ENGINE-UPPER-BOUND`).
 * **Latest Feasible Baseline With Constrained-Device Exceptions (`SHOULD`):** Workspaces and dependencies **SHOULD** track the latest feasible LTS/stable runtime and package versions unless pinned to an older target by a documented compatibility constraint (such as Smart TV ES2017 / legacy WebView caps or AWS Lambda runtime support windows) with owner and review cadence.
 * **Allowed Narrow Exceptions:** Checked-in test fixtures (`__tests__/`, `tests/`, `__fixtures__/`), historical post-mortems/changelogs, or explicit repository-level `lint.siblingPaths.allowedFiles` allowlist entries reviewed with a documented reason (for example, local workstation installer scripts).
@@ -440,6 +448,8 @@ execFileSync('npx', ['@scope/cli', 'lint']);
 ```
 
 ### 7.10 Exhaustive Typed Registries, Constant Maps & Single-Scheme Storage Keys (`MUST` — `RFC-001-EXHAUSTIVE-TYPED-REGISTRIES`)
+
+**Rule Examples:** [`RFC-001-TOTAL-COUPLED-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries)
 
 Route, loader, handler, and component registries typed as `Partial<Record<UnionId, ...>>` or `Record<string, ...>` allow missing handlers and typoed keys to pass `tsc` silently.
 
@@ -459,6 +469,9 @@ Route, loader, handler, and component registries typed as `Partial<Record<UnionI
 ## 8. Control Flow, State Invariants & Defensive Programming
 
 ### 8.1 Tri-State Async Modeling (`MUST`)
+
+**Rule Examples:** [`RFC-001-TRI-STATE-ASYNC`](../../examples/rfc-001-readability-and-gates.md#rfc-001-tri-state-async)
+
 Async data and entitlement states **MUST** distinguish three semantically different values:
 
 | Value | Semantic Meaning | Example |
@@ -468,6 +481,9 @@ Async data and entitlement states **MUST** distinguish three semantically differ
 | Concrete value (`T`, `[]`, `true`, `false`) | **Resolved valid domain state** | `skipEvents = []` (feature disabled or empty), `withAds = true` |
 
 ### 8.2 Two-Tier Boundary Validation & Linear Control Flow (`MUST`)
+
+**Rule Examples:** [`RFC-001-NO-EMPTY-CATCH`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-empty-catch) · [`RFC-001-SEMANTIC-READABILITY`](../../examples/rfc-001-readability-and-gates.md#rfc-001-semantic-readability)
+
 * **Tier A — Fatal Startup / Factory Validation (`MUST throw TypeError`):**
   * Plugin factories (`VideoPlayerCatalog(context, config)`, `RichPresence(context, config)`), store initializers, and service constructors **MUST** validate required configuration synchronously and throw an explicit `TypeError` naming every required field (`config must contain titleServiceBase, playbackServiceBase, ...`).
 * **Tier B — Non-Fatal Background / Telemetry Runtime Validation (`MUST warn + early return`):**
@@ -490,6 +506,9 @@ Raw untyped `throw new Error('Something failed')` is **PROHIBITED** in productio
 5. **Route Prefix Map (`ErrorPrefixes` + `ROUTE_CATEGORIES`):** Maps active route (`/video` → `PL`, `/detail` → `CD`, `/watchlist` → `WL`) automatically onto error codes.
 
 ### 8.4 Self-Healing Boundaries, Corruption Quarantine & Partial-Failure Fan-Out (`MUST`)
+
+**Rule Examples:** [`RFC-001-SELF-HEALING-BOUNDARIES`](../../examples/rfc-001-readability-and-gates.md#rfc-001-self-healing-boundaries)
+
 1. **Self-Healing Data Boundaries & Central Node Hydration:**
    * Route all external, persisted, or user-authored graph/document/DTO data through a single normalization boundary (`addMissingPropsToNode`, `normalizeCatalogItem`) **regardless of entry path** (creation, paste, hydration, or remote sync) so required defaults are guaranteed present before rendering.
    * Heal missing structural invariants with safe typed defaults so downstream renderers never crash.
