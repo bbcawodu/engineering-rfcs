@@ -2,7 +2,7 @@
   "schemaVersion": "1.1",
   "version": "v2.86",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.85: 124 active rules across 39 aliases — 46 invariant, 62 org-recommended, 16 personal-preference).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.86: 124 active rules across 39 aliases — 46 invariant, 62 org-recommended, 16 personal-preference).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
