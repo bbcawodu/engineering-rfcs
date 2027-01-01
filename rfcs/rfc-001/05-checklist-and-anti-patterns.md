@@ -87,6 +87,7 @@ Use this binary checklist in every PR review, refactor plan, or AI agent prompt 
 
 ### Client Architecture, Plugins & Isolation
 - [ ] Zero `navigator.userAgent`, `window.<vendor>`, or `platform === '...'` checks outside `DeviceInfo`, `BackendAdapter`, `Analytics/QoS`, or `Config`.
+- [ ] Discriminants repeated `>= 2` files or crossing module/network/DOM boundaries lift to frozen `as const` L0 enum-objects + `createEnumGuard`/`createEnumParser` and closed-world `Record<ClosedEnum, ...>` maps (executed bottom-up `L0 → L1 → L2` from a read-only AST scan), while standard DOM/HTML/CSS tokens (`'div'`, `'click'`, `'hidden'`, `'change'`), one-off UI prose, and test-only mocks stay inline (`RFC-001-TOTAL-COUPLED-REGISTRIES`, `RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES`).
 - [ ] All platform-specific behavior is consumed via declarative capability flags, `VideoCapabilityProfile`, injected callbacks, or injected UI slots.
 - [ ] Cross-cutting subsystems self-register via `{ name, install, destroy }` and communicate over typed Event Buses with symmetric teardown—zero direct cross-imports between sibling feature plugins.
 - [ ] Multi-step reactive flows live in `watchers/` using named validators (`*RequiredStateValidate`) and named handlers (`watchThen*`) with full teardown in `destroy()`.

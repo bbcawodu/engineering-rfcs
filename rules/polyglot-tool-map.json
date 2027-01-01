@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "manifestVersion": "v2.86",
+  "manifestVersion": "v2.87",
   "totalActiveRules": 125,
   "languages": [
     "ts",

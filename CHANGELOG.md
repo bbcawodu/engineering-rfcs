@@ -13,6 +13,17 @@
 
 ---
 
+## `v2.87` — L0 Literal/Object Lifting Criterion, Anti-Over-Abstraction Boundary & Bottom-Up AST Audit (`#242`)
+
+**Manifest:** `125` active rules (`47` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `21` hybrid / `53` semantic; `39` aliases; schema `1.1`; active rule count unchanged).
+
+- **Codified in [`RFC-001 §6.7`](./rfcs/rfc-001/02-backend-middleware-di.md#67-total-coupled-registries--closed-world-domain-closure-must--rfc-001-total-coupled-registries), [`RFC-001 Checklist`](./rfcs/rfc-001/05-checklist-and-anti-patterns.md#client-architecture-plugins--isolation), [`examples/rfc-001-arch-and-types.md`](./examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries), and [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) (`Closes #242`):**
+  - **L0 Lifting Criterion (`>= 2` files / cross-boundary):** String discriminants repeated `>= 2` files or crossing module/network/DOM boundaries **MUST** lift into frozen `as const` L0 enum-objects paired with `createEnumGuard` / `createEnumParser`; duplicated `>= 2`-module config/dispatch objects or open `Record<string, ...>` maps **SHOULD** lift to closed-world `Record<ClosedEnum, ...>`.
+  - **Anti-Over-Abstraction Boundary (`MUST NOT` lift):** Standard DOM/HTML/CSS tokens (`'div'`, `'click'`, `'hidden'`, `'change'`), one-off UI prose/labels, test-only mock strings, and pedagogical inline literals stay inline.
+  - **Bottom-Up AST Audit:** Rank candidates via read-only TypeScript AST scan (`3,136` non-test `.ts`/`.tsx` files: `676` repeated discriminants, `1,449` open `Record<string, ...>`, `372` duplicated object signatures) and sweep bottom-up (`L0 contracts → L1 platform/shared → L2 apps`).
+
+---
+
 ## `v2.86` — Transitive Surface Impact Propagation, Mapped Regression Execution, Surface-Matched Visual Proof & `PM-017` (`#240`)
 
 **Manifest:** `125` active rules (`47` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `21` hybrid / `53` semantic; `39` aliases; schema `1.1`).
