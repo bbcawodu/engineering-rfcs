@@ -85,8 +85,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 124);
-    assert.equal((manifest as { version?: string }).version, 'v2.85');
+    assert.equal(result.ruleCount, 125);
+    assert.equal((manifest as { version?: string }).version, 'v2.86');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
@@ -714,6 +714,26 @@ describe('evaluateManifestParity', () => {
     assert.ok(
       rule.docUrl.includes(
         'v2.85/rfcs/rfc-001/03-readability-and-conventions.md#74-backwards-compatibility-additive-evolution--deprecation-discipline-must--should',
+      ),
+    );
+  });
+
+  it('registers v2.86 RFC-005-TRANSITIVE-SURFACE-IMPACT-AND-VISUAL-PROOF on RFC-005 §3.5', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string; examplesRef?: string; evidenceRef?: string }[];
+    };
+    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-005-TRANSITIVE-SURFACE-IMPACT-AND-VISUAL-PROOF');
+    assert.ok(rule, 'missing rule RFC-005-TRANSITIVE-SURFACE-IMPACT-AND-VISUAL-PROOF');
+    assert.equal(rule.rfc, 'RFC-005');
+    assert.equal(rule.section, '§3.5');
+    assert.equal(rule.tier, 'MUST');
+    assert.equal(rule.engine, 'hybrid');
+    assert.equal(rule.evidenceRef, 'PM-017');
+    assert.equal(rule.examplesRef, 'examples/rfc-005.md#rfc-005-transitive-surface-impact-and-visual-proof');
+    assert.ok(
+      rule.docUrl.includes(
+        'rfcs/rfc-005/03-ci-cd-architecture-and-contribution-sync.md#35-transitive-surface-impact-propagation-mapped-regression-execution--surface-matched-visual-proof-must--rfc-005-transitive-surface-impact-and-visual-proof',
       ),
     );
   });

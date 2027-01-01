@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.86` — Transitive Surface Impact Propagation, Mapped Regression Execution, Surface-Matched Visual Proof & `PM-017` (`#240`)
+
+**Manifest:** `125` active rules (`47` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `21` hybrid / `53` semantic; `39` aliases; schema `1.1`).
+
+- **Added [`RFC-005 §3.5` (`RFC-005-TRANSITIVE-SURFACE-IMPACT-AND-VISUAL-PROOF`, `MUST`, `hybrid`)](./rfcs/rfc-005/03-ci-cd-architecture-and-contribution-sync.md#35-transitive-surface-impact-propagation-mapped-regression-execution--surface-matched-visual-proof-must--rfc-005-transitive-surface-impact-and-visual-proof), [`examples/rfc-005.md`](./examples/rfc-005.md#rfc-005-transitive-surface-impact-and-visual-proof), [`rules/polyglot-tool-map.json`](./rules/polyglot-tool-map.json), and [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) (`Closes #240`):** Mandates reverse workspace dependency-graph propagation from changed packages/modules to all affected UI/runtime surfaces, execution of every regression suite registered for each transitively impacted surface before push/merge, hosted `https://` Before & After visual evidence covering each impacted surface (disallowing unverified text-only `"No visual change"` on direct surface rendering diffs without `0.00%` pixel-diff proof or explicit human exemption label), and local `check-changeset` parity across staged and unstaged working-tree diffs.
+- **Authored [`PM-017`](./docs/post-mortems/PM-017-transitive-surface-impact-and-precommit-parity.md) (`#240`):** Documents `PR #447`'s local pre-commit `check-changeset` working-tree blindspot and transitive player-surface impact gap, and links it from [`docs/post-mortems/README.md`](./docs/post-mortems/README.md).
+
+---
+
 ## `v2.85` — Additive-First Deprecation Contract, Zero Self-Consumption & `PM-016` (`#233`, `#234`)
 
 **Manifest:** `124` active rules (`46` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `20` hybrid / `53` semantic; `39` aliases; schema `1.1`; active rule count unchanged).

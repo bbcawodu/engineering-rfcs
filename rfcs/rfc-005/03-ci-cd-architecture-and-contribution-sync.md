@@ -107,7 +107,21 @@ A thin `spec/product-spec.json` provides disproportionate leverage for AI coding
 - [ ] **Post-Edit E2E Proof:** Bound `[SPEC-*]` E2E tests executed and passed *after* the final edit against the built bundle ([RFC-004 Section 3.1](../rfc-004/README.md#31-evidence-first-verification-zero-unverified-claims-must)).
 - [ ] **Post-Deploy Live-Origin Bookend & Delivery FSM *(for deployed SPAs & mirrors)*:** Post-merge `main` CI, `<origin>/version.json` SHA parity polling, deep-link HTML fallback, and live Chromium smoke/overflow + critical `[SPEC-*]` probes pass on the canonical public origin ([RFC-001 Section 10.12](../rfc-001/04c-post-deploy-and-delivery-fsm.md#1012-mandatory-post-merge-ci--post-deploy-live-origin-regression-gate-must)) and stamp the linked issue `delivery:live-verified` ([Section 10.12.5](../rfc-001/04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)).
 - [ ] **Zero Silent Weakening:** No `SPEC-*` invariant was deleted or downgraded from `blocking: true` without explicit human sign-off ([Section 3.3](#33-synchronizing-with-ai-agent-operating-rules-rfc-004--agentsmd)).
+- [ ] **Transitive Surface Impact, Mapped Regressions & Local Parity (`MUST` — `RFC-005-TRANSITIVE-SURFACE-IMPACT-AND-VISUAL-PROOF`):** Computed reverse workspace dependency-graph impact from changed packages/modules to all affected UI/runtime surfaces, executed every mapped regression suite before push/merge, attached hosted `https://` Before & After visual evidence for each impacted surface (no unverified text-only `"No visual change"` on direct surface rendering diffs without `0.00%` pixel-diff proof or explicit human exemption label), and verified local `check-changeset` parity across staged and unstaged working-tree diffs ([Section 3.5](#35-transitive-surface-impact-propagation-mapped-regression-execution--surface-matched-visual-proof-must--rfc-005-transitive-surface-impact-and-visual-proof)).
 - [ ] **Single-PR Cleanliness:** Any intentional product contract delta is updated cleanly in the same PR alongside code and tests ([Chapter 01 Section 1.4](./01-canonical-product-spec-schema.md#14-frictionless-single-pr-spec-first-workflow)).
+
+---
+
+## 3.5 Transitive Surface Impact Propagation, Mapped Regression Execution & Surface-Matched Visual Proof (`MUST` — `RFC-005-TRANSITIVE-SURFACE-IMPACT-AND-VISUAL-PROOF`)
+
+**Rule Examples:** [`RFC-005-TRANSITIVE-SURFACE-IMPACT-AND-VISUAL-PROOF`](../../examples/rfc-005.md#rfc-005-transitive-surface-impact-and-visual-proof)
+
+Shared UI, player, and media packages frequently alter downstream surfaces without touching app-local route files directly (`PM-017`). To close both the transitive-surface blindspot and pre-commit-vs-CI drift:
+
+1. **Reverse Workspace Dependency-Graph Propagation (`MUST`):** When a PR modifies shared packages or modules, governance and build tooling **MUST** traverse the workspace dependency graph in reverse to enumerate every transitively impacted UI and runtime surface (for example, `packages/media-core` or `packages/ui-player` propagating to player, workbench, and app composer surfaces).
+2. **Mapped Regression Execution (`MUST`):** Every regression and E2E suite registered for each transitively impacted surface **MUST** execute and pass before push or merge—passing only unit tests inside the edited leaf package is insufficient.
+3. **Surface-Matched Hosted Visual Evidence (`MUST`):** Every transitively impacted surface **MUST** have hosted `https://` Before & After visual evidence in `## Before & After Visual Evidence`. Unverified text-only `"No visual change"` claims on direct surface rendering diffs are **MUST NOT** allowed without `0.00%` pixel-diff proof or an explicit human-applied exemption label (`chore:no-ui-visual-change`).
+4. **Local Working-Tree `check-changeset` Parity (`MUST`):** Local pre-commit `check-changeset` execution **MUST** inspect staged and unstaged working-tree diffs in addition to committed branch diffs so local verification matches hosted CI `1:1`.
 
 ---
 

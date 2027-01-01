@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "manifestVersion": "v2.85",
-  "totalActiveRules": 124,
+  "manifestVersion": "v2.86",
+  "totalActiveRules": 125,
   "languages": [
     "ts",
     "python",
@@ -3353,6 +3353,64 @@
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-005.md#rfc-005-effectively-ui-dependency-bumps",
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Require Before & After visual evidence for effectively UI-changing dependency bumps and shared-workflow surface changes."
+      }
+    },
+    "RFC-005-TRANSITIVE-SURFACE-IMPACT-AND-VISUAL-PROOF": {
+      "rfc": "RFC-005",
+      "section": "\u00a73.5",
+      "tier": "MUST",
+      "ts": {
+        "tools": [
+          "build-once-gov"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/ts/rfc-005.md#rfc-005-transitive-surface-impact-and-visual-proof",
+        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (hybrid): Enforce transitive surface impact propagation, mapped regression execution, surface-matched visual evidence, and local working-tree check-changeset parity."
+      },
+      "python": {
+        "tools": [
+          "ruff",
+          "pyright"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/python/rfc-005.md#rfc-005-transitive-surface-impact-and-visual-proof",
+        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Enforce transitive surface impact propagation, mapped regression execution, surface-matched visual evidence, and local working-tree check-changeset parity."
+      },
+      "go": {
+        "tools": [
+          "go vet",
+          "golangci-lint"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/go/rfc-005.md#rfc-005-transitive-surface-impact-and-visual-proof",
+        "enforcement": "Enforce via go vet and golangci-lint analyzers: Enforce transitive surface impact propagation, mapped regression execution, surface-matched visual evidence, and local working-tree check-changeset parity."
+      },
+      "rust": {
+        "tools": [
+          "rustc",
+          "clippy"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/rust/rfc-005.md#rfc-005-transitive-surface-impact-and-visual-proof",
+        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Enforce transitive surface impact propagation, mapped regression execution, surface-matched visual evidence, and local working-tree check-changeset parity."
+      },
+      "java": {
+        "tools": [
+          "javac",
+          "error-prone"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/java/rfc-005.md#rfc-005-transitive-surface-impact-and-visual-proof",
+        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Enforce transitive surface impact propagation, mapped regression execution, surface-matched visual evidence, and local working-tree check-changeset parity."
+      },
+      "lean": {
+        "tools": [
+          "lean4",
+          "lake"
+        ],
+        "applicability": "formal-contract",
+        "exampleRef": "examples/lean/rfc-005.md#rfc-005-transitive-surface-impact-and-visual-proof",
+        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Enforce transitive surface impact propagation, mapped regression execution, surface-matched visual evidence, and local working-tree check-changeset parity."
       }
     },
     "RFC-004-WORKSTATION-TEARDOWN-HYGIENE": {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.85",
+  "version": "v2.86",
   "name": "Engineering RFC Executable Manifest",
   "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.85: 124 active rules across 39 aliases — 46 invariant, 62 org-recommended, 16 personal-preference).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
@@ -1495,6 +1495,37 @@
       "examplesRef": "examples/rfc-005.md#rfc-005-effectively-ui-dependency-bumps",
       "basis": "org-recommended",
       "evidenceRef": "PM-010"
+    },
+    {
+      "id": "RFC-005-TRANSITIVE-SURFACE-IMPACT-AND-VISUAL-PROOF",
+      "rfc": "RFC-005",
+      "section": "§3.5",
+      "title": "Enforce transitive surface impact propagation, mapped regression execution, surface-matched visual evidence, and local working-tree check-changeset parity",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-005/03-ci-cd-architecture-and-contribution-sync.md#35-transitive-surface-impact-propagation-mapped-regression-execution--surface-matched-visual-proof-must--rfc-005-transitive-surface-impact-and-visual-proof",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": [
+        "packages/**",
+        "apps/**",
+        "src/**",
+        "workbench/**",
+        "**/package.json",
+        "**/package-lock.json",
+        "**/pnpm-lock.yaml",
+        "**/yarn.lock"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/*.d.ts"
+      ],
+      "engine": "hybrid",
+      "rubric": "Verify that any PR modifying shared packages/modules computes reverse workspace dependency-graph propagation to enumerate every transitively impacted UI/runtime surface, executes every regression suite registered for each impacted surface before push/merge, attaches hosted https:// Before & After visual evidence specifically covering each transitively impacted surface (disallowing unverified text-only 'No visual change' on direct surface rendering diffs without 0.00% pixel-diff proof or explicit human exemption label), and runs local check-changeset parity across staged and unstaged working-tree diffs so pre-commit checks match hosted CI 1:1.",
+      "why": "PR #447 modified shared player/media modules while passing local pre-commit checks because check-changeset did not inspect working-tree diffs and downstream player surfaces were not transitively mapped to their regression suites or surface-matched visual evidence (PM-017).",
+      "fixSuggestion": "Run reverse workspace dependency-graph propagation from changed packages/modules to all affected UI/runtime surfaces, run every mapped regression suite before push/merge, attach hosted https:// Before & After visual evidence per impacted surface (or 0.00% pixel-diff proof / explicit human exemption label), and run build-once-gov check-changeset with staged/unstaged working-tree parity before commit.",
+      "examplesRef": "examples/rfc-005.md#rfc-005-transitive-surface-impact-and-visual-proof",
+      "basis": "invariant",
+      "evidenceRef": "PM-017"
     },
     {
       "id": "RFC-004-WORKSTATION-TEARDOWN-HYGIENE",
