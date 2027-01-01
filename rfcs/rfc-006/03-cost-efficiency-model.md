@@ -73,6 +73,8 @@ At each milestone (see the `~10–15` PR cadence in `RFC-004 Section 4.5`), reco
 
 ## 3.5 Proactive Optimization Scanning Across Measured Dimensions (`SHOULD`)
 
+**Rule Examples:** [`RFC-006-PROACTIVE-OPT-SCANNING`](../../examples/rfc-006.md#rfc-006-proactive-opt-scanning)
+
 AI coding agents and governance/agentic CLIs (`RFC-006-COST-LEDGER`) **SHOULD** scan across **measured dimensions** when appropriate—specifically at verification checkpoints, wave/PR/session boundaries, milestone Goodhart audits, or immediately upon observing a threshold breach—and surface concise, evidence-backed optimization opportunities ranked by `ROI / effort`:
 
 | Measured Domain | Concrete Telemetry Sources | Example Trigger & High-Leverage Lever |

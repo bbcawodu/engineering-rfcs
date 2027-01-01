@@ -38,15 +38,21 @@ flowchart LR
 
 ### 2.1 Boundary-First Clustering Over File-Count Thresholds (`SHOULD`)
 
+**Rule Examples:** [`RFC-001-ZERO-DEP-SHARED-CONTRACTS`](../../examples/rfc-001-arch-and-types.md#rfc-001-zero-dep-shared-contracts)
+
 * **Guidance:** Teams **SHOULD** group or split packages along **architectural boundaries**—dependency wave, runtime environment (pure JS/Worker vs. DOM/host APIs), change lifecycle, and standalone open-source adoptability—rather than arbitrary file-count minimums (`< 5` or `< 10` files).
 * **Plain Language:** A 4-file pure parser or conformance kit that works in any JS runtime has high standalone value and **SHOULD** stay independent. Conversely, three tiny UI packages that always change together, share the same DOM lifecycle, and sit in the same wave **SHOULD** be consolidated into one cohesive package.
 
 ### 2.2 Pragmatic Wave-Depth Flattening & Avoiding Goodhart Over-Flattening (`SHOULD`)
 
+**Rule Examples:** [`RFC-001-ZERO-DEP-SHARED-CONTRACTS`](../../examples/rfc-001-arch-and-types.md#rfc-001-zero-dep-shared-contracts)
+
 * **Guidance:** Multi-package monorepos **SHOULD** target a healthy topological depth (typically **`<= 4` waves / `maxDepth <= 3`**) by resolving genuine dependency inversions along the critical path (`criticalPath`), while stopping short of merges that break Ports & Adapters isolation or pull optional heavy SDKs into core bundles.
 * **Plain Language:** Dropping from 6 waves to 4 by removing legacy compat shims and type inversions speeds up builds and clarifies ownership. Trying to force 4 waves down to 3 by folding platform drivers back into core is a Goodhart trap—the metric looks smaller while bundle size and coupling get worse.
 
 ### 2.3 Wave-0 Pure-Type Boundary & The `>= 2` Cross-Domain Consumer Rule (`SHOULD`)
+
+**Rule Examples:** [`RFC-001-ZERO-DEP-SHARED-CONTRACTS`](../../examples/rfc-001-arch-and-types.md#rfc-001-zero-dep-shared-contracts)
 
 * **Guidance:** Pure TypeScript interfaces and type aliases (`0 B` compiled runtime cost) referenced by **`>= 2` sibling domain packages** **SHOULD** be lifted into domain-scoped Wave-0 subpaths (e.g., `types/runtime`, `types/device`, `types/media`). Single-domain types **SHOULD** remain local to their owning package. Once a Wave-0 types package grows past roughly `35–40` files, teams **SHOULD** split it by domain rather than letting it become a compile-time god-package.
 * **Plain Language:** When leaf subsystems only import an interface (such as an event-bus contract or device-context shape) from a heavy Wave-1 core package, they inherit Wave-1's entire build order unnecessarily. Lifting shared `>= 2`-consumer interfaces to Wave 0 eliminates phantom type-only edges and drops downstream leaf packages by a full wave—without bloating Wave 0 with private single-package types.
@@ -57,6 +63,8 @@ flowchart LR
 * **Plain Language:** Core playback policy decides *what* should happen (ABR caps, retry state machine, error classification); outer-wave drivers decide *how* a specific browser, TV firmware, or third-party SDK executes it.
 
 ### 2.5 Wire-Protocol Contracts vs. Transport vs. Execution Separation (`SHOULD`)
+
+**Rule Examples:** [`RFC-001-WIRE-CONTRACT-SEPARATION`](../../examples/rfc-001-arch-and-types.md#rfc-001-wire-contract-separation)
 
 * **Guidance:** Pure wire-protocol schemas, DTOs, and validators **SHOULD** remain decoupled from concrete HTTP/WebSocket transport clients and from playback or UI execution packages.
 * **Plain Language:** Separating "what the payload looks like" from "how bytes cross the network" lets mock servers, conformance suites, and alternative backend adapters share one contract at Wave 1 without dragging runtime fetch/retry code along.

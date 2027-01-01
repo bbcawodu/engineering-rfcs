@@ -26,6 +26,8 @@
 
 ## 2.1 Event-Driven Checkpoint Cadence (`MUST`)
 
+**Rule Examples:** [`RFC-006-EVENT-CHECKPOINT-CADENCE`](../../examples/rfc-006.md#rfc-006-event-checkpoint-cadence)
+
 The ledger **MUST** be written or refreshed at each event-driven checkpoint, **and within maximum staleness bounds (`<= 24 hours` during active waves, `<= 48 hours` hard staleness ceiling across ongoing work)** (`RFC-006-HANDOFF-LEDGER`, `hybrid`: `astRule: "handoff-freshness"` + live takeover parity):
 
 | Trigger | Action |
@@ -68,6 +70,8 @@ Required 7 sections:
 The ledger **MUST NOT** contain secrets or absolute local paths ([`RFC-004 Section 3.2`](../rfc-004/README.md#32-data-privacy--secret-isolation-boundary-must)) and **MUST** stay fresh across event-driven checkpoints within the `24h` active-wave / `48h` ceiling staleness window (`handoff-freshness`).
 
 ## 2.3 Context Echo & Model Neutrality (`SHOULD`)
+
+**Rule Examples:** [`RFC-006-CONTEXT-ECHO-NEUTRALITY`](../../examples/rfc-006.md#rfc-006-context-echo-neutrality)
 
 - **Context Echo:** before acting, a new model **SHOULD** restate (a) the top constraints and (b) the next step, so a misread is caught before an edit.
 - Instructions **SHOULD** be model-neutral (role tiers *planner / executor / mechanical*, not vendor tier names); vendor-specific quirks live only in adapter modules ([Section 1](./01-context-pack-schema.md)).

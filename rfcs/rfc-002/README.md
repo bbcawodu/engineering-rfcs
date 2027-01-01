@@ -46,6 +46,9 @@
 ## 2. Normative Requirements (`MUST` / `SHOULD`)
 
 ### 2.1 Deterministic Runtime Base-Path Precedence (`MUST`)
+
+**Rule Examples:** [`RFC-002-BASE-PATH-PRECEDENCE`](../../examples/rfc-002.md#rfc-002-base-path-precedence)
+
 Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in strict priority order:
 1. Explicit programmatic override
 2. `window.__BUILD_ONCE_BASE_PATH__`
@@ -54,12 +57,18 @@ Every SPA runtime **MUST** resolve its mount prefix dynamically at boot in stric
 5. Root fallback `'/'`
 
 ### 2.2 Packaged TV & Legacy Browser Safety (`MUST`)
+
+**Rule Examples:** [`RFC-002-PACKAGED-TV-SAFETY`](../../examples/rfc-002.md#rfc-002-packaged-tv-safety)
+
 - Packaged protocols (`file:`, `widget:`, `tizen:`, `webos:`, `capacitor:`) **MUST** resolve relative static assets via `./` and route redirects via `#/` hash URLs.
 - Open redirects (`//evil.example`, `javascript:`) **MUST** be sanitized at the redirect resolver boundary.
 - Runtime base-path libraries **MUST** ship an ES2017 `./legacy` export that does not assume `globalThis`.
 - Intra-app transitions **SHOULD** use SPA/hash navigation (reserving hard document reloads strictly for cross-app/cross-origin exits) with idempotent `visibilitychange` resume teardown.
 
 ### 2.3 Edge Routing & Split-Cache Invariants (`MUST`)
+
+**Rule Examples:** [`RFC-002-EDGE-ROUTING-SPLIT-CACHE`](../../examples/rfc-002.md#rfc-002-edge-routing-split-cache)
+
 - Bare subpath mounts (`/previews/pr-142`) **MUST** return `302` to trailing-slash canonical mounts (`/previews/pr-142/`).
 - Missing files containing a static extension (`.js`, `.css`, `.png`, `.json`) **MUST** return `404` and **MUST NOT** rewrite to `index.html`.
 - Hashed assets **MUST** carry `Cache-Control: public, max-age=31536000, immutable`; HTML entrypoints and `version.json` **MUST** use short revalidated caching (`max-age=300` or `no-store` when preview-gated).
@@ -97,6 +106,9 @@ Moved and expanded losslessly in [**Chapter 02 — Provider-Agnostic Delivery & 
 - **Injectable Static Host Stamping (`SHOULD`):** Delegate platform-specific base-path `<meta>` injection and SPA fallback artifacts (`404.html` + `.nojekyll` on GitHub Pages, `firebase.json` rewrites on Firebase Hosting, `_redirects` on Cloudflare Pages/Netlify, edge-routed `index.html` on S3/CloudFront) to a single platform CLI (`npx build-once-spa stamp-static --dist dist --platform <id> --base-path <path>`).
 
 ### 2.6 Constrained-Device UI Memory Reclamation & Bounded Telemetry (`SHOULD` — Tier 2 Soft Heuristic)
+
+**Rule Examples:** [`RFC-002-MEMORY-RECLAMATION-TELEMETRY`](../../examples/rfc-002.md#rfc-002-memory-reclamation-telemetry)
+
 - **Viewport Reclamation for Heavy Surfaces (`SHOULD`):** Media-heavy UI components (`SbcResponsiveImage`, `SbcCarousel`, `SbcRecyclerRail`) **SHOULD** coordinate through a single shared `IntersectionObserver` (`createViewportReclaimer`) with a hysteresis overscan band (`rootMargin: '320px 0px'`), eviction cooldown (`>= 1000ms` cancelling on scroll reversal), locked container dimensions (`min-height` / `aspect-ratio` + CSS `content-visibility: auto`) for `0.00` CLS, and a **focus-pin invariant** (`isPinned`) so active D-pad/keyboard focus is never evicted.
 - **Universal Deterministic Teardown (`MUST`):** Every Custom Element inheriting `BaseElement` **MUST** abort pending signals, run registered cleanups, disconnect observers, stop `<video>`/`<audio>` decoders, and clear `<img>` `src`/`srcset` on `disconnectedCallback()`, exposing live residency counters (`getComponentMemoryStats`) for diagnostics.
 - **Bounded Telemetry Ring Buffers (`SHOULD`):** Client operational telemetry (`createOpsSignalsClient`, `createTelemetryPipeline`) **SHOULD** enforce hard queue ceilings (`maxQueueSize`), strip PII, target neutral ad-blocker-safe endpoints (`/v1/ops/signals`), and flush via `navigator.sendBeacon` on `pagehide` so long offline sessions never leak JS heap memory.

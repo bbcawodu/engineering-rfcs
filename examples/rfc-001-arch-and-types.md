@@ -833,3 +833,42 @@ export const getTizenContext = () => ({ manufacturer: 'Samsung' });
 // Spread safe-default initialState first and override only diverging capabilities
 export const getTizenContext = () => ({ ...initialState.deviceContext, manufacturer: 'Samsung', exitAppCallback });
 ```
+
+## RFC-001-PLUGIN-LIFECYCLE
+
+> **Rule:** [RFC-001 (§4.4)](../rfcs/rfc-001/01-architecture-and-isolation.md#44-self-registering-plugin-lifecycle--named-reactive-watchers-must)
+
+**Counter-Example (Bad):**
+```ts
+export function mountPlayer(host: Host) {
+  host.on('route', () => { /* anonymous watcher, never torn down */ });
+}
+```
+
+**Example (Good):**
+```ts
+export const createPlayerPlugin = (host: Host, cfg: PlayerConfig): Plugin => {
+  if (!cfg.streamEndpoint) throw new TypeError('Missing streamEndpoint');
+  const stop = host.watch(watchThenLoadStream);
+  return { name: 'player', install: () => host.registerModule('player', slice), destroy: () => stop() };
+};
+```
+
+## RFC-001-WIRE-CONTRACT-SEPARATION
+
+> **Rule:** [RFC-001 (01b §2.5)](../rfcs/rfc-001/01b-graph-simplification-and-package-boundaries.md#25-wire-protocol-contracts-vs-transport-vs-execution-separation-should)
+
+**Counter-Example (Bad):**
+```ts
+// Wave-1 DTO package imports concrete HTTP transport and DOM player engine
+import { retryFetch } from '@example/http-transport';
+export interface PlaybackSessionDto { id: string; url: string; }
+```
+
+**Example (Good):**
+```ts
+// Pure Wave-1 wire contract: zero transport or execution imports
+export interface PlaybackSessionDto { readonly id: string; readonly url: string; }
+export const isPlaybackSessionDto = (v: unknown): v is PlaybackSessionDto =>
+  typeof v === 'object' && v !== null && typeof (v as PlaybackSessionDto).id === 'string';
+```
