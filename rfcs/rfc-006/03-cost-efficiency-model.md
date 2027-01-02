@@ -8,7 +8,7 @@
 [![Tier: SHOULD](https://img.shields.io/badge/Tier-SHOULD-6366f1.svg)](#33-ai-cost-ledger-should)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
-**Jump to:** &nbsp; [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**📊 11 Dimensions →**](#31-the-eleven-cost-dimensions) &nbsp;·&nbsp; [**🎚️ Levers →**](#32-levers) &nbsp;·&nbsp; [**🧾 Cost Ledger →**](#33-ai-cost-ledger-should) &nbsp;·&nbsp; [**🔎 Optimization Scan →**](#35-proactive-optimization-scanning-across-measured-dimensions-should) &nbsp;·&nbsp; [**⚡ Parallel Execution →**](#36-parallel-execution-of-independent-tasks-should--rfc-006-parallel-independent-execution) &nbsp;·&nbsp; [**🤝 Section 4 →**](./04-collaboration-and-personal-development.md)
+**Jump to:** &nbsp; [**🏠 RFC-006 Hub →**](./README.md) &nbsp;·&nbsp; [**📊 11 Dimensions →**](#31-the-eleven-cost-dimensions) &nbsp;·&nbsp; [**🎚️ Levers →**](#32-levers) &nbsp;·&nbsp; [**🧾 Cost Ledger →**](#33-ai-cost-ledger-should) &nbsp;·&nbsp; [**🔎 Optimization Scan →**](#35-proactive-optimization-scanning-across-measured-dimensions-should) &nbsp;·&nbsp; [**⚡ Parallel Execution →**](#36-parallel-execution-of-independent-tasks-should--rfc-006-parallel-independent-execution) &nbsp;·&nbsp; [**🔁 Map-Reduce →**](#37-map-reduce-convergence--uniform-lens-verification-must--rfc-006-map-reduce-sweep-convergence) &nbsp;·&nbsp; [**🤝 Section 4 →**](./04-collaboration-and-personal-development.md)
 
 </div>
 
@@ -109,6 +109,23 @@ Agents and workspace automation **SHOULD** run genuinely independent operations 
 | Rule ID | Tier | Check |
 | :--- | :---: | :--- |
 | `RFC-006-PARALLEL-INDEPENDENT-EXECUTION` | `SHOULD` | Independent tool calls, local/CI verification checks, and write-isolated work run concurrently while respecting shared-state, CI-race, DAG, quota, and Zone 1 exclusions |
+
+## 3.7 Map-Reduce Convergence & Uniform-Lens Verification (`MUST` — `RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE`)
+
+**Rule Examples:** [`RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE`](../../examples/rfc-006.md#rfc-006-map-reduce-sweep-convergence)
+
+Any parallelized or sharded migration, refactor, or audit (`Map_1..Map_k` over disjoint write sets) **MUST** conclude with a whole-graph **Reduce** sweep (`Reduce`) across shard seams under a **Uniform-Lens Pin**:
+
+1. **Uniform-Lens Pin:** Every `Map_i` worker and the `Reduce` verifier **MUST** run against the identical pinned rule manifest, scanner/toolchain version, and `L0`/module context cohort (`AGENTS.md` / `rfc-pin`). Mixed model tiers are permitted only when the rule, scanner, and verification lens are pinned identically across all shards (`Est. Pending Benchmark` for cross-tier defect variance).
+2. **Whole-Graph Reduce Sweep (`Reduce`):** After all `Map_i` shards land, a single post-merge `Reduce` pass **MUST** scan the integrated repository graph across shard boundaries to eliminate:
+   - **`1+1` cross-shard seam duplicates:** Two shards independently introducing the same helper, type, constant, or adapter in different modules.
+   - **Excluded pockets:** Files, barrels, or transitive consumers skipped by shard filters or sitting between shard ownership boundaries.
+   - **Heterogeneous-lens drift:** Contradictory patterns or stale rule assumptions left behind when one shard ran with a different rule version, flag, or suppressed check.
+3. **Convergence Gate:** The migration is complete only when the whole-graph `Reduce` pass reports zero cross-shard duplicates, zero unowned pockets, and `100%` uniform-lens verification pass.
+
+| Rule ID | Tier | Check |
+| :--- | :---: | :--- |
+| `RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE` | `MUST` | Sharded `Map_1..Map_k` migrations conclude with a whole-graph `Reduce` sweep across shard seams under an identical Uniform-Lens Pin, eliminating `1+1` seam duplicates, excluded pockets, and heterogeneous-lens drift |
 
 ---
 

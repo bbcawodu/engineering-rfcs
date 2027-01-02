@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.88",
+  "version": "v2.89",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.88: 127 active rules across 39 aliases — 47 invariant, 64 org-recommended, 16 personal-preference).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.89: 128 active rules across 39 aliases — 47 invariant, 65 org-recommended, 16 personal-preference).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -1874,6 +1874,29 @@
       "examplesRef": "examples/rfc-006.md#rfc-006-parallel-independent-execution",
       "basis": "org-recommended",
       "evidenceRef": "PM-011; Benchmark#2.34x-velocity"
+    },
+    {
+      "id": "RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE",
+      "rfc": "RFC-006",
+      "section": "§3.7",
+      "title": "Conclude sharded Map migrations with a whole-graph Reduce sweep under a Uniform-Lens Pin",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-006/03-cost-efficiency-model.md#37-map-reduce-convergence--uniform-lens-verification-must--rfc-006-map-reduce-sweep-convergence",
+      "tier": "MUST",
+      "weight": 10,
+      "appliesTo": [
+        "**/*"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**"
+      ],
+      "engine": "semantic",
+      "rubric": "Verify every parallelized or sharded migration (Map_1..Map_k over disjoint write sets) concludes with a single whole-graph Reduce sweep across shard seams under an identical Uniform-Lens Pin (same pinned manifest, scanner/toolchain version, and L0/module context cohort across all shards) so 1+1 cross-shard seam duplicates, excluded pockets, and heterogeneous-lens drift are eliminated before completion.",
+      "why": "Parallel Map_i workers over disjoint write sets optimize local shards in isolation, leaving 1+1 duplicate helpers at shard seams, unowned excluded pockets, and inconsistent fixes when shards run under heterogeneous rule or scanner cohorts.",
+      "fixSuggestion": "Pin the identical rule manifest, scanner version, and context cohort across all Map_1..Map_k workers, then run a post-merge whole-graph Reduce verification and deduplication sweep across shard seams before declaring the migration complete.",
+      "examplesRef": "examples/rfc-006.md#rfc-006-map-reduce-sweep-convergence",
+      "basis": "org-recommended",
+      "evidenceRef": "RFC-006#3.7; PM-018"
     },
     {
       "id": "RFC-001-NO-NON-NULL",

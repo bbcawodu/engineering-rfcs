@@ -86,7 +86,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | [**01 — Context Pack Schema**](./01-context-pack-schema.md) | Layers `L0`–`L5`, byte budgets, adapters, pins | `RFC-006-CONTEXT-BUDGET`, `RFC-006-SINGLE-SOURCE-ADAPTERS` (includes manifest-pinned RFC versions) |
 | [**02 — Model-Switch Protocol**](./02-model-switch-protocol.md) | Session boundaries, ledger, Context Echo | `RFC-006-HANDOFF-LEDGER`, `RFC-006-MULTI-TOOL-HANDOFF-ECHO` |
-| [**03 — Cost-Efficiency Model**](./03-cost-efficiency-model.md) | 11 cost dimensions, levers & measured optimization scan | `RFC-006-COST-LEDGER` (includes measured optimization scan) |
+| [**03 — Cost-Efficiency Model**](./03-cost-efficiency-model.md) | 11 cost dimensions, levers, measured optimization scan, parallel execution & Map-Reduce convergence | `RFC-006-COST-LEDGER`, `RFC-006-PARALLEL-INDEPENDENT-EXECUTION`, `RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE` |
 | [**04 — Collaboration & Personal Development**](./04-collaboration-and-personal-development.md) | Claims, assign-at-start, handoff format, review etiquette, learning loop | `RFC-006-COLLAB-CLAIMS` |
 
 ---
@@ -100,6 +100,8 @@ flowchart LR
 | `RFC-006-HANDOFF-LEDGER` | `MUST` | [2](./02-model-switch-protocol.md) | upgraded to `MUST` (`hybrid`, `v2.73`) |
 | `RFC-006-MULTI-TOOL-HANDOFF-ECHO` | `SHOULD` | [2.4](./02-model-switch-protocol.md) | stays `SHOULD` |
 | `RFC-006-COST-LEDGER` | `SHOULD` | [3](./03-cost-efficiency-model.md) | stays `SHOULD` (also covers measured optimization scan) |
+| `RFC-006-PARALLEL-INDEPENDENT-EXECUTION` | `SHOULD` | [3.6](./03-cost-efficiency-model.md#36-parallel-execution-of-independent-tasks-should--rfc-006-parallel-independent-execution) | stays `SHOULD` |
+| `RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE` | `MUST` | [3.7](./03-cost-efficiency-model.md#37-map-reduce-convergence--uniform-lens-verification-must--rfc-006-map-reduce-sweep-convergence) | `MUST` (`v2.89`) |
 | `RFC-006-COLLAB-CLAIMS` | `SHOULD` | [4](./04-collaboration-and-personal-development.md) | stays `SHOULD` |
 | `RFC-004-EXPLICIT-ZONE1-CONSENT` | `MUST` | [4.3](./04-collaboration-and-personal-development.md#43-ai-pr-review-etiquette-onboarding--human-ownership-should) | canonical cross-RFC `MUST` (includes no-unapproved-default-push) |
 

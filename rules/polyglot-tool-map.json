@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "manifestVersion": "v2.88",
-  "totalActiveRules": 127,
+  "manifestVersion": "v2.89",
+  "totalActiveRules": 128,
   "languages": [
     "ts",
     "python",
@@ -4180,6 +4180,64 @@
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-006.md#rfc-006-parallel-independent-execution",
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Run independent agent tool calls, verification tasks, and write-isolated work in parallel when safe."
+      }
+    },
+    "RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE": {
+      "rfc": "RFC-006",
+      "section": "\u00a73.7",
+      "tier": "MUST",
+      "ts": {
+        "tools": [
+          "build-once-gov"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/ts/rfc-006.md#rfc-006-map-reduce-sweep-convergence",
+        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Conclude sharded Map migrations with a whole-graph Reduce sweep under a Uniform-Lens Pin."
+      },
+      "python": {
+        "tools": [
+          "ruff",
+          "pyright"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/python/rfc-006.md#rfc-006-map-reduce-sweep-convergence",
+        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Conclude sharded Map migrations with a whole-graph Reduce sweep under a Uniform-Lens Pin."
+      },
+      "go": {
+        "tools": [
+          "go vet",
+          "golangci-lint"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/go/rfc-006.md#rfc-006-map-reduce-sweep-convergence",
+        "enforcement": "Enforce via go vet and golangci-lint analyzers: Conclude sharded Map migrations with a whole-graph Reduce sweep under a Uniform-Lens Pin."
+      },
+      "rust": {
+        "tools": [
+          "rustc",
+          "clippy"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/rust/rfc-006.md#rfc-006-map-reduce-sweep-convergence",
+        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Conclude sharded Map migrations with a whole-graph Reduce sweep under a Uniform-Lens Pin."
+      },
+      "java": {
+        "tools": [
+          "javac",
+          "error-prone"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/java/rfc-006.md#rfc-006-map-reduce-sweep-convergence",
+        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Conclude sharded Map migrations with a whole-graph Reduce sweep under a Uniform-Lens Pin."
+      },
+      "lean": {
+        "tools": [
+          "lean4",
+          "lake"
+        ],
+        "applicability": "formal-contract",
+        "exampleRef": "examples/lean/rfc-006.md#rfc-006-map-reduce-sweep-convergence",
+        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Conclude sharded Map migrations with a whole-graph Reduce sweep under a Uniform-Lens Pin."
       }
     },
     "RFC-001-NO-NON-NULL": {

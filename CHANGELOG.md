@@ -33,6 +33,14 @@
 
 ---
 
+## `v2.89` — Map-Reduce Convergence & Uniform-Lens Verification (`#270`)
+
+**Manifest:** `128` active rules (`47` `invariant` / `65` `org-recommended` / `16` `personal-preference`; `53` static mechanical / `21` hybrid / `54` semantic; `39` aliases; schema `1.1`).
+
+- **Added [`RFC-006 §3.7` (`RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE`, `MUST`, `semantic`)](./rfcs/rfc-006/03-cost-efficiency-model.md#37-map-reduce-convergence--uniform-lens-verification-must--rfc-006-map-reduce-sweep-convergence), [`examples/rfc-006.md`](./examples/rfc-006.md#rfc-006-map-reduce-sweep-convergence), polyglot [`examples/*/rfc-006.md`](./examples/ts/rfc-006.md#rfc-006-map-reduce-sweep-convergence), [`rules/polyglot-tool-map.json`](./rules/polyglot-tool-map.json), and [`rules/rfc-manifest.json`](./rules/rfc-manifest.json) (`Closes #270`):** Mandates that any parallelized/sharded migration (`Map_1..Map_k` over disjoint write sets) concludes with a whole-graph `Reduce` sweep across shard seams under an identical **Uniform-Lens Pin** (same pinned manifest, scanner/toolchain version, and `L0`/module context cohort across all shards) to eliminate `1+1` cross-shard seam duplicates, excluded pockets, and heterogeneous-lens drift.
+
+---
+
 ## `v2.86` — Transitive Surface Impact Propagation, Mapped Regression Execution, Surface-Matched Visual Proof & `PM-017` (`#240`)
 
 **Manifest:** `125` active rules (`47` `invariant` / `62` `org-recommended` / `16` `personal-preference`; `51` static mechanical / `21` hybrid / `53` semantic; `39` aliases; schema `1.1`).

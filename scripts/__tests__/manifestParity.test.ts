@@ -85,8 +85,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 127);
-    assert.equal((manifest as { version?: string }).version, 'v2.88');
+    assert.equal(result.ruleCount, 128);
+    assert.equal((manifest as { version?: string }).version, 'v2.89');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
@@ -763,5 +763,26 @@ describe('evaluateManifestParity', () => {
     assert.equal(uiCopy.astRule, 'no-inline-ui-copy');
     assert.equal(uiCopy.defaultMode, 'warn');
     assert.equal(uiCopy.examplesRef, 'examples/rfc-005.md#rfc-005-typed-ui-copy-catalogs');
+  });
+
+  it('registers v2.89 RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE on RFC-006 §3.7', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string; examplesRef?: string; evidenceRef?: string }[];
+    };
+
+    const mapReduce = manifest.rules.find((candidate) => candidate.id === 'RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE');
+    assert.ok(mapReduce, 'missing rule RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE');
+    assert.equal(mapReduce.rfc, 'RFC-006');
+    assert.equal(mapReduce.section, '§3.7');
+    assert.equal(mapReduce.tier, 'MUST');
+    assert.equal(mapReduce.engine, 'semantic');
+    assert.equal(mapReduce.evidenceRef, 'RFC-006#3.7; PM-018');
+    assert.equal(mapReduce.examplesRef, 'examples/rfc-006.md#rfc-006-map-reduce-sweep-convergence');
+    assert.ok(
+      mapReduce.docUrl.includes(
+        'rfcs/rfc-006/03-cost-efficiency-model.md#37-map-reduce-convergence--uniform-lens-verification-must--rfc-006-map-reduce-sweep-convergence',
+      ),
+    );
   });
 });
