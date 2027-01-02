@@ -85,8 +85,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 128);
-    assert.equal((manifest as { version?: string }).version, 'v2.89');
+    assert.equal(result.ruleCount, 129);
+    assert.equal((manifest as { version?: string }).version, 'v2.90');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
@@ -784,5 +784,25 @@ describe('evaluateManifestParity', () => {
         'rfcs/rfc-006/03-cost-efficiency-model.md#37-map-reduce-convergence--uniform-lens-verification-must--rfc-006-map-reduce-sweep-convergence',
       ),
     );
+  });
+
+  it('registers v2.90 RFC-001-REGEX-CONSTANTS-AND-STATELESS-FLAGS and strengthens RFC-005-TYPED-UI-COPY-CATALOGS', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; docUrl: string; examplesRef?: string; fixSuggestion?: string }[];
+    };
+
+    const regexRule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-REGEX-CONSTANTS-AND-STATELESS-FLAGS');
+    assert.ok(regexRule, 'missing rule RFC-001-REGEX-CONSTANTS-AND-STATELESS-FLAGS');
+    assert.equal(regexRule.rfc, 'RFC-001');
+    assert.equal(regexRule.section, '§7.12');
+    assert.equal(regexRule.tier, 'MUST');
+    assert.equal(regexRule.engine, 'hybrid');
+    assert.equal(regexRule.astRule, 'no-stateful-global-regex');
+    assert.equal(regexRule.examplesRef, 'examples/rfc-001-readability-and-gates.md#rfc-001-regex-constants-and-stateless-flags');
+
+    const uiCopy = manifest.rules.find((candidate) => candidate.id === 'RFC-005-TYPED-UI-COPY-CATALOGS');
+    assert.ok(uiCopy, 'missing rule RFC-005-TYPED-UI-COPY-CATALOGS');
+    assert.ok(uiCopy.fixSuggestion?.includes('Object.freeze'));
   });
 });

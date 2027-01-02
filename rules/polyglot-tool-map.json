@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "manifestVersion": "v2.89",
-  "totalActiveRules": 128,
+  "manifestVersion": "v2.90",
+  "totalActiveRules": 129,
   "languages": [
     "ts",
     "python",
@@ -7512,7 +7512,7 @@
         ],
         "applicability": "direct",
         "exampleRef": "examples/ts/rfc-005.md#rfc-005-typed-ui-copy-catalogs",
-        "enforcement": "Enforce via build-once-gov (ast: no-inline-ui-copy, defaultMode: warn): use per-domain *_LABEL_KEY + Readonly<Record<Key, string>> + t?.(key) ?? DEFAULT_LABELS[key] with per-domain tree-shaking."
+        "enforcement": "Enforce via build-once-gov (ast: no-inline-ui-copy, defaultMode: warn): use per-domain /*#__PURE__*/ Object.freeze({ ... } as const) *_LABEL_KEY + computed Readonly<Record<Key, string>> + t?.(key) ?? DEFAULT_LABELS[key] (never raw as const string tuples) with per-domain tree-shaking."
       },
       "python": {
         "tools": [
@@ -7558,6 +7558,66 @@
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-005.md#rfc-005-typed-ui-copy-catalogs",
         "enforcement": "Model per-domain UI copy catalog as a total function LabelKey -> String verified by lake build."
+      }
+    },
+    "RFC-001-REGEX-CONSTANTS-AND-STATELESS-FLAGS": {
+      "rfc": "RFC-001",
+      "section": "\u00a77.12",
+      "tier": "MUST",
+      "ts": {
+        "tools": [
+          "tsc",
+          "eslint",
+          "build-once-gov"
+        ],
+        "applicability": "direct",
+        "exampleRef": "examples/ts/rfc-001.md#rfc-001-regex-constants-and-stateless-flags",
+        "enforcement": "Enforce via build-once-gov (hybrid/ast: no-stateful-global-regex): hoist repeated/non-trivial domain regexes into named constants and ban module-level /g or /y regexes in .test()/.exec() without lastIndex = 0 reset or matchAll()."
+      },
+      "python": {
+        "tools": [
+          "ruff",
+          "pyright"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/python/rfc-001.md#rfc-001-regex-constants-and-stateless-flags",
+        "enforcement": "Enforce via ruff: hoist repeated/non-trivial regexes via module-level re.compile() and avoid mutable regex state."
+      },
+      "go": {
+        "tools": [
+          "golangci-lint",
+          "go vet"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/go/rfc-001.md#rfc-001-regex-constants-and-stateless-flags",
+        "enforcement": "Enforce via golangci-lint: compile non-trivial regexp.Regexp at package level rather than inside hot paths."
+      },
+      "rust": {
+        "tools": [
+          "cargo clippy",
+          "rustc"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/rust/rfc-001.md#rfc-001-regex-constants-and-stateless-flags",
+        "enforcement": "Enforce via cargo clippy: hoist repeated/non-trivial Regex compilation into LazyLock/OnceLock static constants."
+      },
+      "java": {
+        "tools": [
+          "javac",
+          "error-prone"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/java/rfc-001.md#rfc-001-regex-constants-and-stateless-flags",
+        "enforcement": "Enforce via Error Prone: hoist Pattern.compile() into static final constants and create fresh Matcher instances per call."
+      },
+      "lean": {
+        "tools": [
+          "lean4",
+          "lake"
+        ],
+        "applicability": "formal-contract",
+        "exampleRef": "examples/lean/rfc-001.md#rfc-001-regex-constants-and-stateless-flags",
+        "enforcement": "Model pattern matchers as pure stateless predicates without mutable cursor state."
       }
     }
   }
