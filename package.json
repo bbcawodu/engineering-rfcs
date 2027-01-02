@@ -33,11 +33,14 @@
     "verify:examples": "node scripts/verify-examples-parity.ts --require-all",
     "test": "node --test \"scripts/**/__tests__/*.test.ts\" && npm run verify:examples",
     "typecheck": "tsc --noEmit",
-    "lint": "npx --yes @build-once-spa/governance@0.39.0 lint",
-    "context:sync": "npx --yes @build-once-spa/governance@0.39.0 context sync",
-    "context:check": "npx --yes @build-once-spa/governance@0.39.0 context check",
-    "doc:budget": "npx --yes @build-once-spa/governance@0.39.0 check-doc-budget",
-    "quality:check": "npx --yes @build-once-spa/governance@0.39.0 check-quality"
+    "lint": "npx --yes @build-once-spa/governance@0.57.1 lint",
+    "context:sync": "npx --yes @build-once-spa/governance@0.57.1 context sync",
+    "context:check": "npx --yes @build-once-spa/governance@0.57.1 context check",
+    "doc:budget": "npx --yes @build-once-spa/governance@0.57.1 check-doc-budget",
+    "quality:check": "npx --yes @build-once-spa/governance@0.57.1 check-quality"
+  },
+  "devDependencies": {
+    "@build-once-spa/governance": "^0.57.1"
   },
   "license": "MIT"
 }
