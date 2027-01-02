@@ -91,7 +91,7 @@ AI coding agents and governance/agentic CLIs (`RFC-006-COST-LEDGER`) **SHOULD** 
 
 ## 3.6 Parallel Execution of Independent Tasks (`SHOULD` — `RFC-006-PARALLEL-INDEPENDENT-EXECUTION`)
 
-**Rule Examples:** [`RFC-006-PARALLEL-INDEPENDENT-EXECUTION`](../../examples/rfc-006.md#rfc-006-parallel-independent-execution)
+**Rule Examples:** [`RFC-006-PARALLEL-INDEPENDENT-EXECUTION`](../../examples/rfc-006.md#rfc-006-parallel-independent-execution) · [`RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE`](../../examples/rfc-006.md#rfc-006-map-reduce-sweep-convergence)
 
 Agents and workspace automation **SHOULD** run genuinely independent operations concurrently across three layers instead of serializing them:
 

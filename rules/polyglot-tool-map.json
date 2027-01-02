@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "manifestVersion": "v2.91",
-  "totalActiveRules": 131,
+  "totalActiveRules": 113,
   "languages": [
     "ts",
     "python",
@@ -13,7 +13,7 @@
   "rules": {
     "RFC-001-TS-NO-ANY": {
       "rfc": "RFC-001",
-      "section": "\u00a710.4",
+      "section": "§10.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -74,7 +74,7 @@
     },
     "RFC-001-TS-NO-SUPPRESSION": {
       "rfc": "RFC-001",
-      "section": "\u00a710.4",
+      "section": "§10.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -135,7 +135,7 @@
     },
     "RFC-001-NO-DOUBLE-CAST": {
       "rfc": "RFC-001",
-      "section": "\u00a74",
+      "section": "§4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -196,7 +196,7 @@
     },
     "RFC-001-ZERO-PLATFORM-LEAK": {
       "rfc": "RFC-001",
-      "section": "\u00a74.1",
+      "section": "§4.1",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -256,7 +256,7 @@
     },
     "RFC-001-SELECTOR-ONLY-STATE": {
       "rfc": "RFC-001",
-      "section": "\u00a77.3",
+      "section": "§7.3",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -316,7 +316,7 @@
     },
     "RFC-001-NO-EMPTY-CATCH": {
       "rfc": "RFC-001",
-      "section": "\u00a710.4",
+      "section": "§10.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -374,69 +374,9 @@
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Forbid silent uncommented empty catch blocks."
       }
     },
-    "RFC-001-NO-CONTROLLER-ENV": {
-      "rfc": "RFC-001",
-      "section": "\u00a76.6",
-      "tier": "MUST",
-      "ts": {
-        "tools": [
-          "tsc",
-          "eslint",
-          "build-once-gov"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/ts/rfc-001.md#rfc-001-no-controller-env",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (ast): Forbid direct process.env reads inside controllers/."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/python/rfc-001.md#rfc-001-no-controller-env",
-        "enforcement": "Enforce via pyright/mypy strict mode and ruff rules: Forbid direct process.env reads inside controllers/."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/go/rfc-001.md#rfc-001-no-controller-env",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Forbid direct process.env reads inside controllers/."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/rust/rfc-001.md#rfc-001-no-controller-env",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Forbid direct process.env reads inside controllers/."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/java/rfc-001.md#rfc-001-no-controller-env",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Forbid direct process.env reads inside controllers/."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/lean/rfc-001.md#rfc-001-no-controller-env",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Forbid direct process.env reads inside controllers/."
-      }
-    },
     "RFC-001-MODULARITY-CEILING": {
       "rfc": "RFC-001",
-      "section": "\u00a75",
+      "section": "§5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -496,7 +436,7 @@
     },
     "RFC-001-BACKWARDS-COMPAT-ADDITIVE": {
       "rfc": "RFC-001",
-      "section": "\u00a77.4",
+      "section": "§7.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -554,7 +494,7 @@
     },
     "RFC-001-SEMANTIC-READABILITY": {
       "rfc": "RFC-001",
-      "section": "\u00a77.5",
+      "section": "§7.5",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -564,7 +504,7 @@
         ],
         "applicability": "direct",
         "exampleRef": "examples/ts/rfc-001.md#rfc-001-semantic-readability",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (ast): Enforce \u00a77.5 visual phase spacing and exported contract JSDoc."
+        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (ast): Enforce §7.5 visual phase spacing and exported contract JSDoc."
       },
       "python": {
         "tools": [
@@ -573,7 +513,7 @@
         ],
         "applicability": "direct",
         "exampleRef": "examples/python/rfc-001.md#rfc-001-semantic-readability",
-        "enforcement": "Enforce via pyright/mypy strict mode and ruff rules: Enforce \u00a77.5 visual phase spacing and exported contract JSDoc."
+        "enforcement": "Enforce via pyright/mypy strict mode and ruff rules: Enforce §7.5 visual phase spacing and exported contract JSDoc."
       },
       "go": {
         "tools": [
@@ -582,7 +522,7 @@
         ],
         "applicability": "direct",
         "exampleRef": "examples/go/rfc-001.md#rfc-001-semantic-readability",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Enforce \u00a77.5 visual phase spacing and exported contract JSDoc."
+        "enforcement": "Enforce via go vet and golangci-lint analyzers: Enforce §7.5 visual phase spacing and exported contract JSDoc."
       },
       "rust": {
         "tools": [
@@ -591,7 +531,7 @@
         ],
         "applicability": "direct",
         "exampleRef": "examples/rust/rfc-001.md#rfc-001-semantic-readability",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Enforce \u00a77.5 visual phase spacing and exported contract JSDoc."
+        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Enforce §7.5 visual phase spacing and exported contract JSDoc."
       },
       "java": {
         "tools": [
@@ -600,7 +540,7 @@
         ],
         "applicability": "direct",
         "exampleRef": "examples/java/rfc-001.md#rfc-001-semantic-readability",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Enforce \u00a77.5 visual phase spacing and exported contract JSDoc."
+        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Enforce §7.5 visual phase spacing and exported contract JSDoc."
       },
       "lean": {
         "tools": [
@@ -609,72 +549,12 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/lean/rfc-001.md#rfc-001-semantic-readability",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Enforce \u00a77.5 visual phase spacing and exported contract JSDoc."
-      }
-    },
-    "RFC-001-STRONGLY-TYPED-FIRST": {
-      "rfc": "RFC-001",
-      "section": "\u00a77.7",
-      "tier": "SHOULD",
-      "ts": {
-        "tools": [
-          "tsc",
-          "eslint",
-          "build-once-gov"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/ts/rfc-001.md#rfc-001-strongly-typed-first",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (ast): Language-agnostic strongly-typed-first code, scripts, and automation (Advisory)."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/python/rfc-001.md#rfc-001-strongly-typed-first",
-        "enforcement": "Enforce via pyright/mypy strict mode and ruff rules: Language-agnostic strongly-typed-first code, scripts, and automation (Advisory)."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/go/rfc-001.md#rfc-001-strongly-typed-first",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Language-agnostic strongly-typed-first code, scripts, and automation (Advisory)."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/rust/rfc-001.md#rfc-001-strongly-typed-first",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Language-agnostic strongly-typed-first code, scripts, and automation (Advisory)."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/java/rfc-001.md#rfc-001-strongly-typed-first",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Language-agnostic strongly-typed-first code, scripts, and automation (Advisory)."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/lean/rfc-001.md#rfc-001-strongly-typed-first",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Language-agnostic strongly-typed-first code, scripts, and automation (Advisory)."
+        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Enforce §7.5 visual phase spacing and exported contract JSDoc."
       }
     },
     "RFC-001-NO-COVERAGE-AUTOUPDATE": {
       "rfc": "RFC-001",
-      "section": "\u00a710.4",
+      "section": "§10.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -733,7 +613,7 @@
     },
     "RFC-002-NO-FILE-LINK-DEPS": {
       "rfc": "RFC-002",
-      "section": "\u00a72.4",
+      "section": "§2.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -792,7 +672,7 @@
     },
     "RFC-003-NO-WILDCARD-IAM": {
       "rfc": "RFC-003",
-      "section": "\u00a73.1",
+      "section": "§3.1",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -851,7 +731,7 @@
     },
     "RFC-003-NO-RAW-FETCH-UI": {
       "rfc": "RFC-003",
-      "section": "\u00a72.6",
+      "section": "§2.6",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -910,7 +790,7 @@
     },
     "RFC-003-ES2017-ERROR-CAUSE": {
       "rfc": "RFC-003",
-      "section": "\u00a72.6",
+      "section": "§2.6",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -969,7 +849,7 @@
     },
     "RFC-001-NO-CYCLES": {
       "rfc": "RFC-001",
-      "section": "\u00a75.2",
+      "section": "§5.2",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1028,7 +908,7 @@
     },
     "RFC-001-UI-CRAFT-POLISH": {
       "rfc": "RFC-001",
-      "section": "\u00a710.8",
+      "section": "§10.8",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1086,7 +966,7 @@
     },
     "RFC-001-EXPLICIT-DATA-CONTRACTS": {
       "rfc": "RFC-001",
-      "section": "\u00a710.10",
+      "section": "§10.10",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1144,7 +1024,7 @@
     },
     "RFC-001-ECOSYSTEM-PROPAGATION-MATRIX": {
       "rfc": "RFC-001",
-      "section": "\u00a710.11",
+      "section": "§10.11",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1202,7 +1082,7 @@
     },
     "RFC-001-POST-DEPLOY-REGRESSION": {
       "rfc": "RFC-001",
-      "section": "\u00a710.12",
+      "section": "§10.12",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1260,7 +1140,7 @@
     },
     "RFC-001-DELIVERY-LIFECYCLE-FSM": {
       "rfc": "RFC-001",
-      "section": "\u00a710.12.5",
+      "section": "§10.12.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1319,7 +1199,7 @@
     },
     "RFC-002-CLOUD-AGNOSTIC-BOUNDARY": {
       "rfc": "RFC-002",
-      "section": "\u00a72.5",
+      "section": "§2.5",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1377,7 +1257,7 @@
     },
     "RFC-003-PROVIDER-AGNOSTIC-SECURITY-PORTS": {
       "rfc": "RFC-003",
-      "section": "\u00a72.7",
+      "section": "§2.7",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1436,7 +1316,7 @@
     },
     "RFC-004-NO-PLACEHOLDER-STUBS": {
       "rfc": "RFC-004",
-      "section": "\u00a73.6",
+      "section": "§3.6",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1495,7 +1375,7 @@
     },
     "RFC-004-PRIVACY-AND-NO-FABRICATION": {
       "rfc": "RFC-004",
-      "section": "\u00a73.2",
+      "section": "§3.2",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1553,7 +1433,7 @@
     },
     "RFC-004-AI-ACCOUNTABILITY-AND-VERIFICATION": {
       "rfc": "RFC-004",
-      "section": "\u00a74.1",
+      "section": "§4.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1611,7 +1491,7 @@
     },
     "RFC-004-GOODHART-INVARIANT-AUDIT": {
       "rfc": "RFC-004",
-      "section": "\u00a74.5",
+      "section": "§4.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1670,7 +1550,7 @@
     },
     "RFC-006-CONTEXT-BUDGET": {
       "rfc": "RFC-006",
-      "section": "\u00a71.2",
+      "section": "§1.2",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1728,7 +1608,7 @@
     },
     "RFC-006-SINGLE-SOURCE-ADAPTERS": {
       "rfc": "RFC-006",
-      "section": "\u00a71.3",
+      "section": "§1.3",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1736,7 +1616,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/ts/rfc-006.md#rfc-006-single-source-adapters",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Generate vendor adapter files from one canonical AGENTS.md source and verify the full source \u2192 dist \u2192 installed chain."
+        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Generate vendor adapter files from one canonical AGENTS.md source and verify the full source → dist → installed chain."
       },
       "python": {
         "tools": [
@@ -1745,7 +1625,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/python/rfc-006.md#rfc-006-single-source-adapters",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Generate vendor adapter files from one canonical AGENTS.md source and verify the full source \u2192 dist \u2192 installed chain."
+        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Generate vendor adapter files from one canonical AGENTS.md source and verify the full source → dist → installed chain."
       },
       "go": {
         "tools": [
@@ -1754,7 +1634,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/go/rfc-006.md#rfc-006-single-source-adapters",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source \u2192 dist \u2192 installed chain."
+        "enforcement": "Enforce via go vet and golangci-lint analyzers: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source → dist → installed chain."
       },
       "rust": {
         "tools": [
@@ -1763,7 +1643,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/rust/rfc-006.md#rfc-006-single-source-adapters",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source \u2192 dist \u2192 installed chain."
+        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source → dist → installed chain."
       },
       "java": {
         "tools": [
@@ -1772,7 +1652,7 @@
         ],
         "applicability": "idiomatic-analog",
         "exampleRef": "examples/java/rfc-006.md#rfc-006-single-source-adapters",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source \u2192 dist \u2192 installed chain."
+        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source → dist → installed chain."
       },
       "lean": {
         "tools": [
@@ -1781,12 +1661,12 @@
         ],
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-006.md#rfc-006-single-source-adapters",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source \u2192 dist \u2192 installed chain."
+        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Generate vendor adapter files from one canonical AGENTS.md source and verify the full source → dist → installed chain."
       }
     },
     "RFC-006-HANDOFF-LEDGER": {
       "rfc": "RFC-006",
-      "section": "\u00a72.1\u2013\u00a72.2",
+      "section": "§2.1–§2.2",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -1845,7 +1725,7 @@
     },
     "RFC-006-COST-LEDGER": {
       "rfc": "RFC-006",
-      "section": "\u00a73.3",
+      "section": "§3.3",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1903,7 +1783,7 @@
     },
     "RFC-006-COLLAB-CLAIMS": {
       "rfc": "RFC-006",
-      "section": "\u00a74.1",
+      "section": "§4.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -1961,7 +1841,7 @@
     },
     "RFC-005-PRODUCT-SPEC-CONTRACT": {
       "rfc": "RFC-005",
-      "section": "\u00a71.3",
+      "section": "§1.3",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2019,7 +1899,7 @@
     },
     "RFC-005-PLAYER-CONTROLS-INTEGRATED": {
       "rfc": "RFC-005",
-      "section": "\u00a72.1",
+      "section": "§2.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2077,7 +1957,7 @@
     },
     "RFC-005-SUBTITLE-DIAGNOSTICS": {
       "rfc": "RFC-005",
-      "section": "\u00a72.1",
+      "section": "§2.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2135,7 +2015,7 @@
     },
     "RFC-005-DISPLAY-MATRIX": {
       "rfc": "RFC-005",
-      "section": "RFC-005 \u00a72.4",
+      "section": "RFC-005 §2.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -2193,7 +2073,7 @@
     },
     "RFC-005-BOX-CONTAINMENT": {
       "rfc": "RFC-005",
-      "section": "RFC-005 \u00a72.4",
+      "section": "RFC-005 §2.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -2251,7 +2131,7 @@
     },
     "RFC-005-GUIDED-ACCESSIBILITY": {
       "rfc": "RFC-005",
-      "section": "RFC-005 \u00a72.5",
+      "section": "RFC-005 §2.5",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2307,67 +2187,9 @@
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Universal Cognitive Accessibility & Interactive Guided-Discovery Standard (Middle-Schooler UI Floor + High-Schooler Docs Floor)."
       }
     },
-    "RFC-005-PR-VISUAL-EVIDENCE": {
-      "rfc": "RFC-005",
-      "section": "RFC-005 \u00a72.6",
-      "tier": "SHOULD",
-      "ts": {
-        "tools": [
-          "build-once-gov"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/ts/rfc-005.md#rfc-005-pr-visual-evidence",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Before & After Visual Evidence on Effectively-UI-Changing Pull Requests (Zero Git-History Bloat)."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/python/rfc-005.md#rfc-005-pr-visual-evidence",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Before & After Visual Evidence on Effectively-UI-Changing Pull Requests (Zero Git-History Bloat)."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/go/rfc-005.md#rfc-005-pr-visual-evidence",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Before & After Visual Evidence on Effectively-UI-Changing Pull Requests (Zero Git-History Bloat)."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/rust/rfc-005.md#rfc-005-pr-visual-evidence",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Before & After Visual Evidence on Effectively-UI-Changing Pull Requests (Zero Git-History Bloat)."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/java/rfc-005.md#rfc-005-pr-visual-evidence",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Before & After Visual Evidence on Effectively-UI-Changing Pull Requests (Zero Git-History Bloat)."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "formal-contract",
-        "exampleRef": "examples/lean/rfc-005.md#rfc-005-pr-visual-evidence",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Before & After Visual Evidence on Effectively-UI-Changing Pull Requests (Zero Git-History Bloat)."
-      }
-    },
     "RFC-001-DOC-WORD-BUDGET": {
       "rfc": "RFC-001",
-      "section": "\u00a715.1",
+      "section": "§15.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2427,7 +2249,7 @@
     },
     "RFC-001-PR-DIFF-BUDGET": {
       "rfc": "RFC-001",
-      "section": "\u00a715.2",
+      "section": "§15.2",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2483,125 +2305,9 @@
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Keep authored Pull Requests <= 400 changed lines soft (<= 1,000 hard)."
       }
     },
-    "RFC-001-CHANGESET-HUMAN-READABILITY": {
-      "rfc": "RFC-001",
-      "section": "\u00a715.2.1",
-      "tier": "SHOULD",
-      "ts": {
-        "tools": [
-          "build-once-gov"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/ts/rfc-001.md#rfc-001-changeset-human-readability",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Prioritize human readability across authored diffs, PR descriptions, and .changeset release notes."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/python/rfc-001.md#rfc-001-changeset-human-readability",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Prioritize human readability across authored diffs, PR descriptions, and .changeset release notes."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/go/rfc-001.md#rfc-001-changeset-human-readability",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Prioritize human readability across authored diffs, PR descriptions, and .changeset release notes."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/rust/rfc-001.md#rfc-001-changeset-human-readability",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Prioritize human readability across authored diffs, PR descriptions, and .changeset release notes."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/java/rfc-001.md#rfc-001-changeset-human-readability",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Prioritize human readability across authored diffs, PR descriptions, and .changeset release notes."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "formal-contract",
-        "exampleRef": "examples/lean/rfc-001.md#rfc-001-changeset-human-readability",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Prioritize human readability across authored diffs, PR descriptions, and .changeset release notes."
-      }
-    },
-    "RFC-001-LOSSLESS-MODULAR-DECOMPOSITION": {
-      "rfc": "RFC-001",
-      "section": "\u00a715.3",
-      "tier": "SHOULD",
-      "ts": {
-        "tools": [
-          "build-once-gov"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/ts/rfc-001.md#rfc-001-lossless-modular-decomposition",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Decompose into linked files rather than truncating semantic meaning to satisfy size budgets."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/python/rfc-001.md#rfc-001-lossless-modular-decomposition",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Decompose into linked files rather than truncating semantic meaning to satisfy size budgets."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/go/rfc-001.md#rfc-001-lossless-modular-decomposition",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Decompose into linked files rather than truncating semantic meaning to satisfy size budgets."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/rust/rfc-001.md#rfc-001-lossless-modular-decomposition",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Decompose into linked files rather than truncating semantic meaning to satisfy size budgets."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/java/rfc-001.md#rfc-001-lossless-modular-decomposition",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Decompose into linked files rather than truncating semantic meaning to satisfy size budgets."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "formal-contract",
-        "exampleRef": "examples/lean/rfc-001.md#rfc-001-lossless-modular-decomposition",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Decompose into linked files rather than truncating semantic meaning to satisfy size budgets."
-      }
-    },
     "RFC-004-SHARED-DEPENDENCY-FANOUT": {
       "rfc": "RFC-004",
-      "section": "\u00a73.8",
+      "section": "§3.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -2659,7 +2365,7 @@
     },
     "RFC-007-FOCUSED-CONTEXT-PROFILES": {
       "rfc": "RFC-007",
-      "section": "\u00a72",
+      "section": "§2",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2717,7 +2423,7 @@
     },
     "RFC-007-LEAST-PRIVILEGE-TOOL-FLOOR": {
       "rfc": "RFC-007",
-      "section": "\u00a73",
+      "section": "§3",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -2775,7 +2481,7 @@
     },
     "RFC-007-SESSION-OBSERVABILITY-LEDGER": {
       "rfc": "RFC-007",
-      "section": "\u00a74",
+      "section": "§4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2833,7 +2539,7 @@
     },
     "RFC-007-AUTOMATED-ROLLBACK-AND-REVERT": {
       "rfc": "RFC-007",
-      "section": "\u00a75",
+      "section": "§5",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -2889,125 +2595,9 @@
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Support automated origin rollback with SHA verification, unmerged auto-revert PRs, and uniform AGENTIC_KILL_SWITCH."
       }
     },
-    "RFC-006-MULTI-TOOL-HANDOFF-ECHO": {
-      "rfc": "RFC-006",
-      "section": "\u00a72.4",
-      "tier": "SHOULD",
-      "ts": {
-        "tools": [
-          "build-once-gov"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/ts/rfc-006.md#rfc-006-multi-tool-handoff-echo",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Enforce privacy egress pre-checks and verifiable Turn-1 Context Echo digests on multi-tool handoffs."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/python/rfc-006.md#rfc-006-multi-tool-handoff-echo",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Enforce privacy egress pre-checks and verifiable Turn-1 Context Echo digests on multi-tool handoffs."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/go/rfc-006.md#rfc-006-multi-tool-handoff-echo",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Enforce privacy egress pre-checks and verifiable Turn-1 Context Echo digests on multi-tool handoffs."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/rust/rfc-006.md#rfc-006-multi-tool-handoff-echo",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Enforce privacy egress pre-checks and verifiable Turn-1 Context Echo digests on multi-tool handoffs."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/java/rfc-006.md#rfc-006-multi-tool-handoff-echo",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Enforce privacy egress pre-checks and verifiable Turn-1 Context Echo digests on multi-tool handoffs."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "formal-contract",
-        "exampleRef": "examples/lean/rfc-006.md#rfc-006-multi-tool-handoff-echo",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Enforce privacy egress pre-checks and verifiable Turn-1 Context Echo digests on multi-tool handoffs."
-      }
-    },
-    "RFC-007-COMPACT-MCP-TOOL-FLOOR": {
-      "rfc": "RFC-007",
-      "section": "\u00a73.4",
-      "tier": "SHOULD",
-      "ts": {
-        "tools": [
-          "build-once-gov"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/ts/rfc-007.md#rfc-007-compact-mcp-tool-floor",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Expose delta-first --compact CLI output, <= 600-token stdio MCP floor, and agent-native llms.txt discovery."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/python/rfc-007.md#rfc-007-compact-mcp-tool-floor",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Expose delta-first --compact CLI output, <= 600-token stdio MCP floor, and agent-native llms.txt discovery."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/go/rfc-007.md#rfc-007-compact-mcp-tool-floor",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Expose delta-first --compact CLI output, <= 600-token stdio MCP floor, and agent-native llms.txt discovery."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/rust/rfc-007.md#rfc-007-compact-mcp-tool-floor",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Expose delta-first --compact CLI output, <= 600-token stdio MCP floor, and agent-native llms.txt discovery."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/java/rfc-007.md#rfc-007-compact-mcp-tool-floor",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Expose delta-first --compact CLI output, <= 600-token stdio MCP floor, and agent-native llms.txt discovery."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "formal-contract",
-        "exampleRef": "examples/lean/rfc-007.md#rfc-007-compact-mcp-tool-floor",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Expose delta-first --compact CLI output, <= 600-token stdio MCP floor, and agent-native llms.txt discovery."
-      }
-    },
     "RFC-004-API-FIRST-AND-OUTCOME-ONLY-WEB-GATES": {
       "rfc": "RFC-004",
-      "section": "\u00a73.1 / \u00a73.5",
+      "section": "§3.1 / §3.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3065,7 +2655,7 @@
     },
     "RFC-004-EXPLICIT-ZONE1-CONSENT": {
       "rfc": "RFC-004",
-      "section": "\u00a73.3 / \u00a73.8",
+      "section": "§3.3 / §3.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3123,7 +2713,7 @@
     },
     "RFC-004-CONSUMER-REFERENCE-HYGIENE": {
       "rfc": "RFC-004",
-      "section": "\u00a74.6",
+      "section": "§4.6",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3181,7 +2771,7 @@
     },
     "RFC-004-EXTERNAL-CLAIM-VALIDATION": {
       "rfc": "RFC-004",
-      "section": "\u00a73.9",
+      "section": "§3.9",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3239,7 +2829,7 @@
     },
     "RFC-004-COMPOSITION-ROOT-DEFAULTS": {
       "rfc": "RFC-004",
-      "section": "\u00a74.7",
+      "section": "§4.7",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3297,67 +2887,9 @@
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Keep repository-specific defaults and env/config boundaries only at the composition root and require injected values in reusable modules."
       }
     },
-    "RFC-005-EFFECTIVELY-UI-DEPENDENCY-BUMPS": {
-      "rfc": "RFC-005",
-      "section": "\u00a72.6",
-      "tier": "MUST",
-      "ts": {
-        "tools": [
-          "build-once-gov"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/ts/rfc-005.md#rfc-005-effectively-ui-dependency-bumps",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Require Before & After visual evidence for effectively UI-changing dependency bumps and shared-workflow surface changes."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/python/rfc-005.md#rfc-005-effectively-ui-dependency-bumps",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Require Before & After visual evidence for effectively UI-changing dependency bumps and shared-workflow surface changes."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/go/rfc-005.md#rfc-005-effectively-ui-dependency-bumps",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Require Before & After visual evidence for effectively UI-changing dependency bumps and shared-workflow surface changes."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/rust/rfc-005.md#rfc-005-effectively-ui-dependency-bumps",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Require Before & After visual evidence for effectively UI-changing dependency bumps and shared-workflow surface changes."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/java/rfc-005.md#rfc-005-effectively-ui-dependency-bumps",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Require Before & After visual evidence for effectively UI-changing dependency bumps and shared-workflow surface changes."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "formal-contract",
-        "exampleRef": "examples/lean/rfc-005.md#rfc-005-effectively-ui-dependency-bumps",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Require Before & After visual evidence for effectively UI-changing dependency bumps and shared-workflow surface changes."
-      }
-    },
     "RFC-005-TRANSITIVE-SURFACE-IMPACT-AND-VISUAL-PROOF": {
       "rfc": "RFC-005",
-      "section": "\u00a73.5",
+      "section": "§3.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3415,7 +2947,7 @@
     },
     "RFC-004-WORKSTATION-TEARDOWN-HYGIENE": {
       "rfc": "RFC-004",
-      "section": "\u00a74.8",
+      "section": "§4.8",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3473,7 +3005,7 @@
     },
     "RFC-004-CLICKABLE-REFERENCE-HYGIENE": {
       "rfc": "RFC-004",
-      "section": "\u00a74.9",
+      "section": "§4.9",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3533,7 +3065,7 @@
     },
     "RFC-005-LIVING-VISUAL-DOCS": {
       "rfc": "RFC-005",
-      "section": "\u00a72.7",
+      "section": "§2.7",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3593,7 +3125,7 @@
     },
     "RFC-001-ATOMIC-TASK-EFFORT-CAP": {
       "rfc": "RFC-001",
-      "section": "\u00a715.5",
+      "section": "§15.5",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3652,7 +3184,7 @@
     },
     "RFC-001-WORKFLOW-STAGE-DAG": {
       "rfc": "RFC-001",
-      "section": "\u00a710.4.1",
+      "section": "§10.4.1",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3712,7 +3244,7 @@
     },
     "RFC-004-EXPLICIT-INSTRUCTIONS-AND-MERGE-QUEUES": {
       "rfc": "RFC-004",
-      "section": "\u00a74.10",
+      "section": "§4.10",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3772,7 +3304,7 @@
     },
     "RFC-004-PROGRESS-OBSERVABILITY-AND-PEDAGOGY": {
       "rfc": "RFC-004",
-      "section": "\u00a74.11",
+      "section": "§4.11",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3830,7 +3362,7 @@
     },
     "RFC-004-SKILLS-TOOLS-INVENTORY-AND-AUDIT": {
       "rfc": "RFC-004",
-      "section": "\u00a74.13",
+      "section": "§4.13",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -3888,7 +3420,7 @@
     },
     "RFC-001-NO-SIBLING-REPO-PATHS": {
       "rfc": "RFC-001",
-      "section": "\u00a77.8",
+      "section": "§7.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -3948,7 +3480,7 @@
     },
     "RFC-004-CLEAN-ROOM-INVARIANT-VERIFICATION": {
       "rfc": "RFC-004",
-      "section": "\u00a73.10",
+      "section": "§3.10",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4004,69 +3536,9 @@
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Ship automated clean-room transfer regression tests with newly promoted behavioral invariants."
       }
     },
-    "RFC-001-DIRECTORY-LANDING-README": {
-      "rfc": "RFC-001",
-      "section": "\u00a715.6",
-      "tier": "SHOULD",
-      "ts": {
-        "tools": [
-          "tsc",
-          "eslint",
-          "build-once-gov"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/ts/rfc-001.md#rfc-001-directory-landing-readme",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (ast): Provide concise landing READMEs in curated browsable doc directories without boilerplate in helpers."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/python/rfc-001.md#rfc-001-directory-landing-readme",
-        "enforcement": "Enforce via pyright/mypy strict mode and ruff rules: Provide concise landing READMEs in curated browsable doc directories without boilerplate in helpers."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/go/rfc-001.md#rfc-001-directory-landing-readme",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Provide concise landing READMEs in curated browsable doc directories without boilerplate in helpers."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/rust/rfc-001.md#rfc-001-directory-landing-readme",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Provide concise landing READMEs in curated browsable doc directories without boilerplate in helpers."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/java/rfc-001.md#rfc-001-directory-landing-readme",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Provide concise landing READMEs in curated browsable doc directories without boilerplate in helpers."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/lean/rfc-001.md#rfc-001-directory-landing-readme",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Provide concise landing READMEs in curated browsable doc directories without boilerplate in helpers."
-      }
-    },
     "RFC-001-LIVING-PACKAGE-DOCS-SYNC": {
       "rfc": "RFC-001",
-      "section": "\u00a715.7",
+      "section": "§15.7",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4124,67 +3596,9 @@
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Keep package and site READMEs synchronized with current public exports and valid links."
       }
     },
-    "RFC-006-PARALLEL-INDEPENDENT-EXECUTION": {
-      "rfc": "RFC-006",
-      "section": "\u00a73.6",
-      "tier": "SHOULD",
-      "ts": {
-        "tools": [
-          "build-once-gov"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/ts/rfc-006.md#rfc-006-parallel-independent-execution",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (semantic): Run independent agent tool calls, verification tasks, and write-isolated work in parallel when safe."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/python/rfc-006.md#rfc-006-parallel-independent-execution",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Run independent agent tool calls, verification tasks, and write-isolated work in parallel when safe."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/go/rfc-006.md#rfc-006-parallel-independent-execution",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Run independent agent tool calls, verification tasks, and write-isolated work in parallel when safe."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/rust/rfc-006.md#rfc-006-parallel-independent-execution",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Run independent agent tool calls, verification tasks, and write-isolated work in parallel when safe."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/java/rfc-006.md#rfc-006-parallel-independent-execution",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Run independent agent tool calls, verification tasks, and write-isolated work in parallel when safe."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "formal-contract",
-        "exampleRef": "examples/lean/rfc-006.md#rfc-006-parallel-independent-execution",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Run independent agent tool calls, verification tasks, and write-isolated work in parallel when safe."
-      }
-    },
     "RFC-006-MAP-REDUCE-SWEEP-CONVERGENCE": {
       "rfc": "RFC-006",
-      "section": "\u00a73.7",
+      "section": "§3.7",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4242,7 +3656,7 @@
     },
     "RFC-001-NO-NON-NULL": {
       "rfc": "RFC-001",
-      "section": "\u00a710.4",
+      "section": "§10.4",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4303,7 +3717,7 @@
     },
     "RFC-001-NO-SIBLING-SHIMS": {
       "rfc": "RFC-001",
-      "section": "\u00a75",
+      "section": "§5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4363,7 +3777,7 @@
     },
     "RFC-001-ONE-CLASS-PER-FILE": {
       "rfc": "RFC-001",
-      "section": "\u00a75",
+      "section": "§5",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4423,7 +3837,7 @@
     },
     "RFC-001-STRICT-TSCONFIG": {
       "rfc": "RFC-001",
-      "section": "\u00a77.7",
+      "section": "§7.7",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4484,7 +3898,7 @@
     },
     "RFC-005-NO-INLINE-STYLES": {
       "rfc": "RFC-005",
-      "section": "\u00a72.4",
+      "section": "§2.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4544,7 +3958,7 @@
     },
     "RFC-005-THEME-TOKENS": {
       "rfc": "RFC-005",
-      "section": "\u00a72.4",
+      "section": "§2.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4604,7 +4018,7 @@
     },
     "RFC-001-DOMAIN-TYPE-MODULES": {
       "rfc": "RFC-001",
-      "section": "\u00a77.1",
+      "section": "§7.1",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -4664,7 +4078,7 @@
     },
     "RFC-001-GRANULAR-COLOCATED-UNIT-TESTS": {
       "rfc": "RFC-001",
-      "section": "\u00a710",
+      "section": "§10",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4724,7 +4138,7 @@
     },
     "RFC-001-COVERAGE-SCOPE-COMPLETENESS": {
       "rfc": "RFC-001",
-      "section": "\u00a710",
+      "section": "§10",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4782,69 +4196,9 @@
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Require coverage.includes to cover every active non-CLI source root."
       }
     },
-    "RFC-001-ASSIGN-AT-WORK-START": {
-      "rfc": "RFC-001",
-      "section": "\u00a710.4",
-      "tier": "MUST",
-      "ts": {
-        "tools": [
-          "tsc",
-          "eslint",
-          "build-once-gov"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/ts/rfc-001.md#rfc-001-assign-at-work-start",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (ast): Create tickets unassigned and assign/claim only at implementation start."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/python/rfc-001.md#rfc-001-assign-at-work-start",
-        "enforcement": "Enforce via pyright/mypy strict mode and ruff rules: Create tickets unassigned and assign/claim only at implementation start."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/go/rfc-001.md#rfc-001-assign-at-work-start",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Create tickets unassigned and assign/claim only at implementation start."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/rust/rfc-001.md#rfc-001-assign-at-work-start",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Create tickets unassigned and assign/claim only at implementation start."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/java/rfc-001.md#rfc-001-assign-at-work-start",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Create tickets unassigned and assign/claim only at implementation start."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/lean/rfc-001.md#rfc-001-assign-at-work-start",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Create tickets unassigned and assign/claim only at implementation start."
-      }
-    },
     "RFC-001-SPA-SRC-TOPOLOGY": {
       "rfc": "RFC-001",
-      "section": "\u00a77.1",
+      "section": "§7.1",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -4902,69 +4256,9 @@
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Enforce the opt-in feature-first browser SPA src/ topology and entry barrels."
       }
     },
-    "RFC-001-SPA-LAYER-BOUNDARIES": {
-      "rfc": "RFC-001",
-      "section": "\u00a77.1",
-      "tier": "SHOULD",
-      "ts": {
-        "tools": [
-          "tsc",
-          "eslint",
-          "build-once-gov"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/ts/rfc-001.md#rfc-001-spa-layer-boundaries",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (ast): Enforce one-way app -> routes -> features -> components -> shared SPA layer boundaries."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/python/rfc-001.md#rfc-001-spa-layer-boundaries",
-        "enforcement": "Enforce via pyright/mypy strict mode and ruff rules: Enforce one-way app -> routes -> features -> components -> shared SPA layer boundaries."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/go/rfc-001.md#rfc-001-spa-layer-boundaries",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Enforce one-way app -> routes -> features -> components -> shared SPA layer boundaries."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/rust/rfc-001.md#rfc-001-spa-layer-boundaries",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Enforce one-way app -> routes -> features -> components -> shared SPA layer boundaries."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/java/rfc-001.md#rfc-001-spa-layer-boundaries",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Enforce one-way app -> routes -> features -> components -> shared SPA layer boundaries."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/lean/rfc-001.md#rfc-001-spa-layer-boundaries",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Enforce one-way app -> routes -> features -> components -> shared SPA layer boundaries."
-      }
-    },
     "RFC-001-GRANULAR-SUBPATH-IMPORTS": {
       "rfc": "RFC-001",
-      "section": "\u00a77.6",
+      "section": "§7.6",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5024,7 +4318,7 @@
     },
     "RFC-001-NO-INTERNAL-BARRELS": {
       "rfc": "RFC-001",
-      "section": "\u00a74.5",
+      "section": "§4.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5084,7 +4378,7 @@
     },
     "RFC-001-EXPLICIT-PACKAGE-BOUNDARIES": {
       "rfc": "RFC-001",
-      "section": "\u00a74.5",
+      "section": "§4.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5144,7 +4438,7 @@
     },
     "RFC-001-CLEAN-NPM-TARBALL": {
       "rfc": "RFC-001",
-      "section": "\u00a74.5",
+      "section": "§4.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5202,69 +4496,9 @@
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Enforce fail-closed package.json files allowlists, publish condition stripping, and clean npm tarballs."
       }
     },
-    "RFC-001-NO-UNNECESSARY-JS-FILES": {
-      "rfc": "RFC-001",
-      "section": "\u00a77.7",
-      "tier": "MUST",
-      "ts": {
-        "tools": [
-          "tsc",
-          "eslint",
-          "build-once-gov"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/ts/rfc-001.md#rfc-001-no-unnecessary-js-files",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (ast): Forbid unnecessary untyped .js/.mjs/.cjs files in strict TypeScript repositories."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/python/rfc-001.md#rfc-001-no-unnecessary-js-files",
-        "enforcement": "Enforce via pyright/mypy strict mode and ruff rules: Forbid unnecessary untyped .js/.mjs/.cjs files in strict TypeScript repositories."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/go/rfc-001.md#rfc-001-no-unnecessary-js-files",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Forbid unnecessary untyped .js/.mjs/.cjs files in strict TypeScript repositories."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/rust/rfc-001.md#rfc-001-no-unnecessary-js-files",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Forbid unnecessary untyped .js/.mjs/.cjs files in strict TypeScript repositories."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/java/rfc-001.md#rfc-001-no-unnecessary-js-files",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Forbid unnecessary untyped .js/.mjs/.cjs files in strict TypeScript repositories."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/lean/rfc-001.md#rfc-001-no-unnecessary-js-files",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Forbid unnecessary untyped .js/.mjs/.cjs files in strict TypeScript repositories."
-      }
-    },
     "RFC-001-PREFER-ARROW-FUNCTIONS": {
       "rfc": "RFC-001",
-      "section": "\u00a75.4",
+      "section": "§5.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -5324,7 +4558,7 @@
     },
     "RFC-001-DETERMINISTIC-MODULE-PLACEMENT": {
       "rfc": "RFC-001",
-      "section": "\u00a74.6",
+      "section": "§4.6",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5383,7 +4617,7 @@
     },
     "RFC-001-RUNTIME-ENGINE-HYGIENE": {
       "rfc": "RFC-001",
-      "section": "\u00a74.9",
+      "section": "§4.9",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5442,7 +4676,7 @@
     },
     "RFC-001-BUG-REGRESSION-TEST": {
       "rfc": "RFC-001",
-      "section": "\u00a710.4",
+      "section": "§10.4",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -5500,7 +4734,7 @@
     },
     "RFC-001-SHARED-CORE-HARNESS-FIRST": {
       "rfc": "RFC-001",
-      "section": "\u00a74.10",
+      "section": "§4.10",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -5558,7 +4792,7 @@
     },
     "RFC-001-NO-REFLECT-ANY-ESCAPE": {
       "rfc": "RFC-001",
-      "section": "\u00a74.11",
+      "section": "§4.11",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5616,68 +4850,9 @@
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Forbid Reflect.get/set/construct and object-typed widening wrappers used to bypass DOM/WebIDL type checks."
       }
     },
-    "RFC-001-NO-DUCK-TYPE-CLONES": {
-      "rfc": "RFC-001",
-      "section": "\u00a74.12",
-      "tier": "MUST",
-      "ts": {
-        "tools": [
-          "tsc",
-          "build-once-gov"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/ts/rfc-001.md#rfc-001-no-duck-type-clones",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (hybrid): Forbid hand-copied *Like duck-type interfaces that duplicate reachable workspace domain types."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/python/rfc-001.md#rfc-001-no-duck-type-clones",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Forbid hand-copied *Like duck-type interfaces that duplicate reachable workspace domain types."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/go/rfc-001.md#rfc-001-no-duck-type-clones",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Forbid hand-copied *Like duck-type interfaces that duplicate reachable workspace domain types."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/rust/rfc-001.md#rfc-001-no-duck-type-clones",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Forbid hand-copied *Like duck-type interfaces that duplicate reachable workspace domain types."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/java/rfc-001.md#rfc-001-no-duck-type-clones",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Forbid hand-copied *Like duck-type interfaces that duplicate reachable workspace domain types."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/lean/rfc-001.md#rfc-001-no-duck-type-clones",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Forbid hand-copied *Like duck-type interfaces that duplicate reachable workspace domain types."
-      }
-    },
     "RFC-001-REAL-API-TEST-FIDELITY": {
       "rfc": "RFC-001",
-      "section": "\u00a710.3b",
+      "section": "§10.3b",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5736,7 +4911,7 @@
     },
     "RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE": {
       "rfc": "RFC-001",
-      "section": "\u00a74.13",
+      "section": "§4.13",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5796,7 +4971,7 @@
     },
     "RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS": {
       "rfc": "RFC-005",
-      "section": "\u00a72.8",
+      "section": "§2.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5855,7 +5030,7 @@
     },
     "RFC-001-NO-SYNONYM-ALIASES": {
       "rfc": "RFC-001",
-      "section": "\u00a77.11",
+      "section": "§7.11",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -5915,7 +5090,7 @@
     },
     "RFC-002-CONTAINER-WORKLOAD-PORT": {
       "rfc": "RFC-002",
-      "section": "\u00a72.5",
+      "section": "§2.5",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -5973,7 +5148,7 @@
     },
     "RFC-003-STATEFUL-RESOURCE-CLAIM-PORT": {
       "rfc": "RFC-003",
-      "section": "\u00a72.7",
+      "section": "§2.7",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6032,7 +5207,7 @@
     },
     "RFC-001-SINGLE-LIFECYCLE-OWNER": {
       "rfc": "RFC-001",
-      "section": "\u00a74.14",
+      "section": "§4.14",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6092,7 +5267,7 @@
     },
     "RFC-001-PAIRED-GLOBAL-LISTENERS": {
       "rfc": "RFC-001",
-      "section": "\u00a74.15",
+      "section": "§4.15",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6152,7 +5327,7 @@
     },
     "RFC-004-PRE-PUSH-PARITY-GATE": {
       "rfc": "RFC-004",
-      "section": "\u00a74.14",
+      "section": "§4.14",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6210,7 +5385,7 @@
     },
     "RFC-001-SOUND-TYPE-GUARDS": {
       "rfc": "RFC-001",
-      "section": "\u00a74.16",
+      "section": "§4.16",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6269,7 +5444,7 @@
     },
     "RFC-001-LAZY-NON-ENTRY-ROUTES": {
       "rfc": "RFC-001",
-      "section": "\u00a74.17",
+      "section": "§4.17",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6327,7 +5502,7 @@
     },
     "RFC-001-ZERO-DEP-SHARED-CONTRACTS": {
       "rfc": "RFC-001",
-      "section": "\u00a74.18",
+      "section": "§4.18",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6387,7 +5562,7 @@
     },
     "RFC-005-ATOMIC-HYDRATION-AND-ROUTE-COMMIT": {
       "rfc": "RFC-005",
-      "section": "\u00a74.7",
+      "section": "§4.7",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6446,7 +5621,7 @@
     },
     "RFC-001-TOTAL-COUPLED-REGISTRIES": {
       "rfc": "RFC-001",
-      "section": "\u00a76.7",
+      "section": "§6.7",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6506,7 +5681,7 @@
     },
     "RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE": {
       "rfc": "RFC-001",
-      "section": "\u00a76.8",
+      "section": "§6.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6565,7 +5740,7 @@
     },
     "RFC-005-PROD-LAUNCH-UX-FLOOR": {
       "rfc": "RFC-005",
-      "section": "\u00a74.8",
+      "section": "§4.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6624,7 +5799,7 @@
     },
     "RFC-004-INSTRUMENT-FIRST-RELEASE-QUALIFICATION": {
       "rfc": "RFC-004",
-      "section": "\u00a73.11",
+      "section": "§3.11",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6682,7 +5857,7 @@
     },
     "RFC-005-BOUNDED-LIVE-STREAM-UI": {
       "rfc": "RFC-005",
-      "section": "\u00a74.9",
+      "section": "§4.9",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6741,7 +5916,7 @@
     },
     "RFC-001-HIGH-SIGNAL-DOCS": {
       "rfc": "RFC-001",
-      "section": "\u00a71 / \u00a710",
+      "section": "§1 / §10",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -6799,7 +5974,7 @@
     },
     "RFC-003-CONSTRAINED-DEVICE-RESILIENCE": {
       "rfc": "RFC-003",
-      "section": "\u00a72.8",
+      "section": "§2.8",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6857,7 +6032,7 @@
     },
     "RFC-001-TICKET-AND-BOARD-HYGIENE": {
       "rfc": "RFC-001",
-      "section": "\u00a710.4 / \u00a710.12.7 / \u00a710.13",
+      "section": "§10.4 / §10.12.7 / §10.13",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6915,7 +6090,7 @@
     },
     "RFC-004-PLAN-APPROVAL-GATE": {
       "rfc": "RFC-004",
-      "section": "\u00a73.3",
+      "section": "§3.3",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -6973,7 +6148,7 @@
     },
     "RFC-001-MAXIMAL-UNIVERSAL-PORT-KERNEL": {
       "rfc": "RFC-001",
-      "section": "\u00a74.19",
+      "section": "§4.19",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -7032,7 +6207,7 @@
     },
     "RFC-004-WAIVER-AND-DISPUTE-GOVERNANCE": {
       "rfc": "RFC-004",
-      "section": "\u00a74.15",
+      "section": "§4.15",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -7090,7 +6265,7 @@
     },
     "RFC-001-NO-ORPHAN-DEFERRED-MODULE": {
       "rfc": "RFC-001",
-      "section": "\u00a74.20",
+      "section": "§4.20",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -7149,7 +6324,7 @@
     },
     "RFC-004-FREQUENT-BASE-REBASE": {
       "rfc": "RFC-004",
-      "section": "\u00a74.16",
+      "section": "§4.16",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -7205,126 +6380,9 @@
         "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Rebase feature branches frequently onto origin/main to fail fast on conflicts and prevent stale superseded literals."
       }
     },
-    "RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES": {
-      "rfc": "RFC-001",
-      "section": "\u00a74.21",
-      "tier": "MUST",
-      "ts": {
-        "tools": [
-          "tsc",
-          "build-once-gov"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/ts/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (hybrid): Forbid wide string, widened string unions, and untyped Record<string, unknown> on closed domain state/params; export frozen L0 enum-objects and runtime guards."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/python/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Forbid wide str and untyped dict[str, object] on closed domain state/params; export StrEnum/Literal and runtime validators."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/go/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Forbid wide string and map[string]any on closed domain state/params; export typed string constants and validators."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/rust/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Forbid wide String/&str and untyped HashMap on closed domain state/params; export exhaustive enums."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/java/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Forbid wide String and Map<String, Object> on closed domain state/params; export enum and record contracts."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "formal-contract",
-        "exampleRef": "examples/lean/rfc-001.md#rfc-001-strict-closed-param-and-state-types",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Forbid wide String on closed domain state/params; model finite domains as inductive types."
-      }
-    },
-    "RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC": {
-      "rfc": "RFC-004",
-      "section": "\u00a74.17",
-      "tier": "MUST",
-      "ts": {
-        "tools": [
-          "build-once-gov"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/ts/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
-        "enforcement": "Enforce via tsc --strict, ESLint, and build-once-gov (hybrid): Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/python/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
-        "enforcement": "Enforce via Python type/lint analog (pyright + ruff): Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
-      },
-      "go": {
-        "tools": [
-          "go vet",
-          "golangci-lint"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/go/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
-        "enforcement": "Enforce via go vet and golangci-lint analyzers: Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
-      },
-      "rust": {
-        "tools": [
-          "rustc",
-          "clippy"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/rust/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
-        "enforcement": "Enforce via rustc type/exhaustiveness checks and clippy lints: Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/java/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
-        "enforcement": "Enforce via javac, Error Prone, and SpotBugs checks: Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "formal-contract",
-        "exampleRef": "examples/lean/rfc-004.md#rfc-004-post-wave-context-and-gov-sync",
-        "enforcement": "Model as Lean 4 inductive/Prop contract verified by lake build: Bump pinned RFC manifest & governance package in context hub, re-run context sync + local install, and run repo sync after a governance/RFC wave merges."
-      }
-    },
     "RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT": {
       "rfc": "RFC-004",
-      "section": "\u00a74.18",
+      "section": "§4.18",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -7383,7 +6441,7 @@
     },
     "RFC-004-REACTIVE-CI-SETTLEMENT": {
       "rfc": "RFC-004",
-      "section": "\u00a74.12.1",
+      "section": "§4.12.1",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -7440,69 +6498,9 @@
         "enforcement": "Model as Lean 4 inductive settlement state machine verified by lake build: every pushed PR reaches Settled (Passed | Failed | Conflicting) without dropping pending state."
       }
     },
-    "RFC-001-CANONICAL-CONFIG-DEFAULTS": {
-      "rfc": "RFC-001",
-      "section": "\u00a76.7",
-      "tier": "SHOULD",
-      "ts": {
-        "tools": [
-          "tsc",
-          "eslint",
-          "build-once-gov"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/ts/rfc-001.md#rfc-001-canonical-config-defaults",
-        "enforcement": "Enforce via build-once-gov (ast: no-repeated-config-defaults, defaultMode: warn): lift repeated config defaults into frozen as const objects while keeping -1, 0, 1, 2, 10, 100, indices, bitmasks, and single-use bounds inline."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/python/rfc-001.md#rfc-001-canonical-config-defaults",
-        "enforcement": "Enforce via ruff and pyright: lift repeated config defaults into frozen dataclasses/Final constants while keeping trivial literals inline."
-      },
-      "go": {
-        "tools": [
-          "golangci-lint",
-          "go vet"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/go/rfc-001.md#rfc-001-canonical-config-defaults",
-        "enforcement": "Enforce via golangci-lint (mnd/goconst) and go vet: centralize repeated config defaults while excluding trivial literals and indices."
-      },
-      "rust": {
-        "tools": [
-          "cargo clippy",
-          "rustc"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/rust/rfc-001.md#rfc-001-canonical-config-defaults",
-        "enforcement": "Enforce via cargo clippy: lift repeated domain config defaults into typed const structs while keeping trivial literals inline."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/java/rfc-001.md#rfc-001-canonical-config-defaults",
-        "enforcement": "Enforce via javac and Error Prone: centralize repeated config defaults in immutable final records while keeping trivial literals inline."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "formal-contract",
-        "exampleRef": "examples/lean/rfc-001.md#rfc-001-canonical-config-defaults",
-        "enforcement": "Model canonical config defaults as a single structure verified by lake build so consumers reference one source of truth."
-      }
-    },
     "RFC-005-TYPED-UI-COPY-CATALOGS": {
       "rfc": "RFC-005",
-      "section": "\u00a72b",
+      "section": "§2b",
       "tier": "SHOULD",
       "ts": {
         "tools": [
@@ -7562,7 +6560,7 @@
     },
     "RFC-001-REGEX-CONSTANTS-AND-STATELESS-FLAGS": {
       "rfc": "RFC-001",
-      "section": "\u00a77.12",
+      "section": "§7.12",
       "tier": "MUST",
       "ts": {
         "tools": [
@@ -7620,69 +6618,9 @@
         "enforcement": "Model pattern matchers as pure stateless predicates without mutable cursor state."
       }
     },
-    "RFC-001-COUPLED-ERROR-REGISTRIES": {
-      "rfc": "RFC-001",
-      "section": "\u00a76.9",
-      "tier": "MUST",
-      "ts": {
-        "tools": [
-          "tsc",
-          "eslint",
-          "build-once-gov"
-        ],
-        "applicability": "direct",
-        "exampleRef": "examples/ts/rfc-001.md#rfc-001-coupled-error-registries",
-        "enforcement": "Enforce via build-once-gov (hybrid/ast: coupled-error-registries): couple *ErrorCode* frozen enum-objects 1:1 to exhaustive Readonly<Record<ErrorCode, ErrorDescriptor>> using computed [ERROR_CODE.KEY] keys and forbid raw inline HTTP status codes at DomainError throw sites."
-      },
-      "python": {
-        "tools": [
-          "ruff",
-          "pyright"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/python/rfc-001.md#rfc-001-coupled-error-registries",
-        "enforcement": "Enforce via pyright + ruff: couple domain ErrorCode enums 1:1 to frozen MappingProxyType descriptor tables rather than passing raw HTTP status codes at raise sites."
-      },
-      "go": {
-        "tools": [
-          "golangci-lint",
-          "go vet"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/go/rfc-001.md#rfc-001-coupled-error-registries",
-        "enforcement": "Enforce via go vet + golangci-lint: derive HTTP status and default message from a typed error-code descriptor map rather than raw inline status codes."
-      },
-      "rust": {
-        "tools": [
-          "cargo clippy",
-          "rustc"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/rust/rfc-001.md#rfc-001-coupled-error-registries",
-        "enforcement": "Enforce via rustc exhaustive match: derive HTTP status and default message directly from domain ErrorCode enum variants."
-      },
-      "java": {
-        "tools": [
-          "javac",
-          "error-prone"
-        ],
-        "applicability": "idiomatic-analog",
-        "exampleRef": "examples/java/rfc-001.md#rfc-001-coupled-error-registries",
-        "enforcement": "Enforce via javac + Error Prone: couple domain ErrorCode enum constants directly to HTTP status and default message fields."
-      },
-      "lean": {
-        "tools": [
-          "lean4",
-          "lake"
-        ],
-        "applicability": "formal-contract",
-        "exampleRef": "examples/lean/rfc-001.md#rfc-001-coupled-error-registries",
-        "enforcement": "Model error descriptor lookup as a total function ErrorCode -> Nat x String verified by lake build."
-      }
-    },
     "RFC-001-CLOSED-LITERAL-BOUNDARY": {
       "rfc": "RFC-001",
-      "section": "\u00a76.10",
+      "section": "§6.10",
       "tier": "MUST",
       "ts": {
         "tools": [

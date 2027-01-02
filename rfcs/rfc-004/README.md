@@ -223,7 +223,8 @@ To capture real failures and prevent rule bloat with **zero quiet-cycle bureaucr
 
 1. **Event-Driven & Multi-Signal Triggers (Immediate / Automated):** Trigger a Goodhart & Anti-Ceremony combo audit when **any** of the following fire:
    - **(a) CI-Blind Escape, 3-Strike, or P0/P1 / `delivery:verification-failed` reopen** ([RFC-001 Section 14.1 C](../rfc-001/README.md#c-design-shift-detection--automatic-amendment-triggers) & [Section 10.12.5](../rfc-001/04c-post-deploy-and-delivery-fsm.md#10125-deterministic-5-state-ticket-delivery-lifecycle-fsm-must)) — open a blameless post-mortem using [docs/post-mortems/POST_MORTEM_TEMPLATE.md](../../docs/post-mortems/POST_MORTEM_TEMPLATE.md).
-   - **(b) Quantitative Manifest Budget & Drift Thresholds:** `maxActiveRules` (`135`), `maxTotalRubricWords` (`5500`), `maxSingleRubricWords` (`120`), `maxManifestBytes` (`160000`), `maxUpdatesSinceLastAudit` (`5` minor/version bumps since `lastAuditedVersion`), or overlapping/high-waiver rule clusters.
+   - **(b) Quantitative Manifest Budget & Drift Thresholds:** `maxActiveRules` (`125`), `maxTotalRubricWords` (`5500`), `maxSingleRubricWords` (`120`), `maxManifestBytes` (`160000`), `maxUpdatesSinceLastAudit` (`5` minor/version bumps since `lastAuditedVersion`), or overlapping/high-waiver rule clusters.
+   - *(Ratchet Guardrail: `maxActiveRules` MUST NOT be increased inside feature or rule-addition PRs; ceiling changes require a dedicated RFC-004 ADR.)*
    - **(c) Signal-Gated Monthly Safety Net:** [`.github/workflows/goodhart-invariant-audit.yml`](../../.github/workflows/goodhart-invariant-audit.yml) runs on the **1st Monday of each month (`0 14 1-7 * 1`)** and **ONLY** triggers when real signal occurred (`>= 1` regression/reopen/rule-addition, `>= 10` merged PRs, or a manifest budget threshold breach); when quiet, it logs `Quiet cycle — 0 audit theater` and exits `0`.
 2. **Formal Rule Lifecycle (`MUST`):** Every manifest rule follows `experimental -> active -> deprecated -> retired`, tracked via `lastAuditedVersion`, `ruleAliases`, and `supersededBy` so consolidated/retired IDs remain backwards-compatible for downstream configs.
 3. **Output & Human-Guarded Zone 1 Gate (`MUST`):** Automated combo analysis emits a **deterministic pruning/tightening proposal + Draft PR** strictly gated by **Zone 1 human approval**—**NEVER auto-merged**.
@@ -236,7 +237,7 @@ To capture real failures and prevent rule bloat with **zero quiet-cycle bureaucr
 
 ```mermaid
 flowchart LR
-    TRIG["Multi-Signal Triggers\n(Escape / 3-Strike / 1st-Monday /\n>130 Rules / >5500w / >120w / >160KB / >5 Bumps)"] --> CHECK{"Real Signal or\nThreshold Breach?"}
+    TRIG["Multi-Signal Triggers\n(Escape / 3-Strike / 1st-Monday /\n>125 Rules / >5500w / >120w / >160KB / >5 Bumps)"] --> CHECK{"Real Signal or\nThreshold Breach?"}
     CHECK -->|"No"| QUIET["Log: Quiet Cycle\n(0 Audit Theater, Exit 0)"]
     CHECK -->|"Yes"| AUDIT["Combo Goodhart + Anti-Ceremony Analysis\n(Tighten Proxies + Prune/Alias Rules)"]
     AUDIT --> DRAFT["Deterministic Proposal + Draft PR\n(Zone 1 Human-Guarded — NEVER Auto-Merged)"]

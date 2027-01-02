@@ -192,7 +192,7 @@ Production application bundles **MUST NOT** import or emit test runners, mock se
 
 ### 6.9 Coupled Domain Error Registries & Derived HTTP Statuses (`MUST` — `RFC-001-COUPLED-ERROR-REGISTRIES`)
 
-**Rule Examples:** [`RFC-001-COUPLED-ERROR-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-coupled-error-registries)
+**Rule Examples:** [`RFC-001-COUPLED-ERROR-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-coupled-error-registries) · [`RFC-001-TOTAL-COUPLED-REGISTRIES`](../../examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries)
 
 When a `DomainError` constructor or factory accepts a raw inline HTTP status code alongside an error code (`throw new DomainError(ErrorCode.NOT_FOUND, 404, 'Missing')`), different handlers inevitably emit conflicting HTTP statuses (`400` vs. `404` vs. `422`) and inconsistent default messages for the same domain failure.
 
@@ -207,13 +207,13 @@ Unclassified inline string and numeric literals scattered across runtime modules
 
 1. **Five Scattered Runtime Literal Classes (in Precedence Order):**
    * **`PROTOCOL_TRANSPORT` (`MUST`):** Wire/HTTP methods, status codes, headers, content types, URL/API paths, storage/query keys, and RPC/event channel strings outside L0 protocol, route, or transport SSOT catalogs.
-   * **`UI_DOM_INTERACTION` (`MUST`):** DOM tag names, CSS selectors, `data-*` attributes, ARIA roles/states, keyboard event keys, and UI event names outside dedicated UI/DOM adapter registries or component boundary constants.
+   * **`UI_DOM_INTERACTION` (`MUST`):** Custom `data-*` attributes, `sbc-*` / `app:*` custom-element/event contracts, non-trivial CSS selectors, ARIA roles/states, and keyboard event keys outside dedicated UI/DOM adapter registries or component boundary constants. Explicitly defers to `§6.7.8`: trivial built-in HTML tag names and standard WebIDL/DOM event names (`'div'`, `'span'`, `'click'`, `'hidden'`, `'change'`) **MUST NOT** be flagged or lifted.
    * **`UNTYPED_DISCRIMINANT_OR_KEY` (`MUST`):** String discriminants, finite state/action tags, error codes, and `Record<string, ...>` property keys that belong in frozen `as const` L0 enum-objects referenced via computed `[ENUM.KEY]` keys.
    * **`MAGIC_NUMERIC_CONFIG` (`MUST`):** Domain timeouts, retry counts, backoff durations, buffer/cache caps, ports, and threshold numbers scattered across runtime modules outside frozen `*_DEFAULTS` configuration objects.
    * **`DIAGNOSTIC_LOG_MESSAGE` (`MUST` for domain/API/CLI errors & structured telemetry; `SHOULD` / audited for internal debug assertions):** Human-facing error messages, structured telemetry event strings, and CLI diagnostics that **MUST** derive from coupled error or telemetry registries rather than ad-hoc inline prose.
 2. **Two Explicit Closed-World Boundary Exemptions:**
    * **`STRUCTURAL_OR_SSOT`:** Module import/export specifiers, TypeScript type-level literals, `Object.freeze({ ... } as const)` SSOT catalog definitions themselves, and test/fixture data.
-   * **`LANGUAGE_PRIMITIVE`:** `typeof` comparison strings (`'string'`, `'object'`, `'function'`, `'undefined'`, `'boolean'`, `'number'`), 1-character separators and empty string (`''`, `','`, `'/'`, `':'`, `' '`), base integers (`0`, `1`, `-1`, `2`), and standard encodings (`'utf8'`, `'hex'`, `'base64'`).
+   * **`LANGUAGE_PRIMITIVE`:** `typeof` comparison strings (`'string'`, `'object'`, `'function'`, `'undefined'`, `'boolean'`, `'number'`), 1-character separators and short delimiters (`''`, `','`, `'/'`, `':'`, `' '`, `', '`), base integers (`0`, `1`, `-1`, `2`), stringified ARIA/DOM booleans (`'true'`, `'false'`), standard encodings (`'utf8'`, `'hex'`, `'base64'`), and trivial built-in HTML tags/events (`'div'`, `'span'`, `'click'`, `'hidden'`, `'change'`) per `§6.7.8`.
 3. **100.0% Zero-Silent-Drop Accounting Invariant (`MUST`):** Every AST literal node in a scanned module **MUST** be accounted for exhaustively across the 5 scattered classes, the 2 boundary exemption buckets, or an explicit `UNCLASSIFIED_RESIDUAL` bucket such that `sum(5 classes + 2 boundary buckets + UNCLASSIFIED_RESIDUAL) === 100%` of AST literal nodes—zero silent drops are permitted.
 
 ---
