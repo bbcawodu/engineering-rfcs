@@ -85,8 +85,8 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 129);
-    assert.equal((manifest as { version?: string }).version, 'v2.90');
+    assert.equal(result.ruleCount, 130);
+    assert.equal((manifest as { version?: string }).version, 'v2.91');
   });
 
   it('registers v2.57 runtime engine hygiene (with folded v2.75 runtime-floor and upper-bound aliases) on RFC-001 §4.9', () => {
@@ -804,5 +804,25 @@ describe('evaluateManifestParity', () => {
     const uiCopy = manifest.rules.find((candidate) => candidate.id === 'RFC-005-TYPED-UI-COPY-CATALOGS');
     assert.ok(uiCopy, 'missing rule RFC-005-TYPED-UI-COPY-CATALOGS');
     assert.ok(uiCopy.fixSuggestion?.includes('Object.freeze'));
+  });
+
+  it('registers v2.91 RFC-001-COUPLED-ERROR-REGISTRIES and strengthens RFC-001-TOTAL-COUPLED-REGISTRIES with computed enum keys', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; docUrl: string; examplesRef?: string; fixSuggestion?: string }[];
+    };
+
+    const coupledError = manifest.rules.find((candidate) => candidate.id === 'RFC-001-COUPLED-ERROR-REGISTRIES');
+    assert.ok(coupledError, 'missing rule RFC-001-COUPLED-ERROR-REGISTRIES');
+    assert.equal(coupledError.rfc, 'RFC-001');
+    assert.equal(coupledError.section, '§6.9');
+    assert.equal(coupledError.tier, 'MUST');
+    assert.equal(coupledError.engine, 'hybrid');
+    assert.equal(coupledError.astRule, 'coupled-error-registries');
+    assert.equal(coupledError.examplesRef, 'examples/rfc-001-arch-and-types.md#rfc-001-coupled-error-registries');
+
+    const coupledRegistries = manifest.rules.find((candidate) => candidate.id === 'RFC-001-TOTAL-COUPLED-REGISTRIES');
+    assert.ok(coupledRegistries, 'missing rule RFC-001-TOTAL-COUPLED-REGISTRIES');
+    assert.ok(coupledRegistries.fixSuggestion?.includes('[ENUM.KEY]'));
   });
 });

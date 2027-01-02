@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "manifestVersion": "v2.90",
-  "totalActiveRules": 129,
+  "manifestVersion": "v2.91",
+  "totalActiveRules": 130,
   "languages": [
     "ts",
     "python",
@@ -7618,6 +7618,66 @@
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-001.md#rfc-001-regex-constants-and-stateless-flags",
         "enforcement": "Model pattern matchers as pure stateless predicates without mutable cursor state."
+      }
+    },
+    "RFC-001-COUPLED-ERROR-REGISTRIES": {
+      "rfc": "RFC-001",
+      "section": "\u00a76.9",
+      "tier": "MUST",
+      "ts": {
+        "tools": [
+          "tsc",
+          "eslint",
+          "build-once-gov"
+        ],
+        "applicability": "direct",
+        "exampleRef": "examples/ts/rfc-001.md#rfc-001-coupled-error-registries",
+        "enforcement": "Enforce via build-once-gov (hybrid/ast: coupled-error-registries): couple *ErrorCode* frozen enum-objects 1:1 to exhaustive Readonly<Record<ErrorCode, ErrorDescriptor>> using computed [ERROR_CODE.KEY] keys and forbid raw inline HTTP status codes at DomainError throw sites."
+      },
+      "python": {
+        "tools": [
+          "ruff",
+          "pyright"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/python/rfc-001.md#rfc-001-coupled-error-registries",
+        "enforcement": "Enforce via pyright + ruff: couple domain ErrorCode enums 1:1 to frozen MappingProxyType descriptor tables rather than passing raw HTTP status codes at raise sites."
+      },
+      "go": {
+        "tools": [
+          "golangci-lint",
+          "go vet"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/go/rfc-001.md#rfc-001-coupled-error-registries",
+        "enforcement": "Enforce via go vet + golangci-lint: derive HTTP status and default message from a typed error-code descriptor map rather than raw inline status codes."
+      },
+      "rust": {
+        "tools": [
+          "cargo clippy",
+          "rustc"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/rust/rfc-001.md#rfc-001-coupled-error-registries",
+        "enforcement": "Enforce via rustc exhaustive match: derive HTTP status and default message directly from domain ErrorCode enum variants."
+      },
+      "java": {
+        "tools": [
+          "javac",
+          "error-prone"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/java/rfc-001.md#rfc-001-coupled-error-registries",
+        "enforcement": "Enforce via javac + Error Prone: couple domain ErrorCode enum constants directly to HTTP status and default message fields."
+      },
+      "lean": {
+        "tools": [
+          "lean4",
+          "lake"
+        ],
+        "applicability": "formal-contract",
+        "exampleRef": "examples/lean/rfc-001.md#rfc-001-coupled-error-registries",
+        "enforcement": "Model error descriptor lookup as a total function ErrorCode -> Nat x String verified by lake build."
       }
     }
   }

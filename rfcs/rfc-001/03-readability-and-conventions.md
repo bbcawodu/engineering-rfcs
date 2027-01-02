@@ -453,7 +453,7 @@ execFileSync('npx', ['@scope/cli', 'lint']);
 
 Route, loader, handler, and component registries typed as `Partial<Record<UnionId, ...>>` or `Record<string, ...>` allow missing handlers and typoed keys to pass `tsc` silently.
 
-* **Exhaustive Maps (`MUST`):** Finite domain registries (`*Routes`, `*Loaders`, `*Registry`, `*Handlers`, `*Views`) **MUST** use exhaustive `Record<UnionId, ...>` or `satisfies Record<UnionId, ...>` rather than `Partial<Record<...>>` or loose `Record<string, ...>` (`exhaustive-typed-registries`).
+* **Exhaustive Maps (`MUST`):** Finite domain registries (`*Routes`, `*Loaders`, `*Registry`, `*Handlers`, `*Views`) **MUST** use exhaustive `Record<UnionId, ...>` or `satisfies Record<UnionId, ...>` with computed `[ENUM.KEY]` property keys (never bare string keys like `'force-update': ...`) rather than `Partial<Record<...>>` or loose `Record<string, ...>` (`exhaustive-typed-registries`).
 * **Frozen Constant Contracts (`MUST`):** Exported `*_EVENTS`, `*_TAGS`, `*_ROUTES`, and single-scheme `STORAGE_KEYS` maps **MUST** use `as const` (or `Object.freeze({ ... } as const)`).
 * **Exemptions:** Open-ended user/API dictionaries (`Record<string, JsonValue>`) in `serializers/`, `parsers/`, and `tests/`.
 

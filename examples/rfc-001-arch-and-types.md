@@ -557,10 +557,15 @@ export function resolveView(key: string) {
 const reducers: Record<string, (s: unknown, p: unknown) => unknown> = { 'NOTIFICATION/PUSH': (s) => s };
 store.dispatch('NOTIFICATIONS/PUSH', { message: 'Saved' });
 
-// Unfrozen bare union + raw >= 3-branch string-literal dispatch chain:
+// Unfrozen bare union + raw >= 3-branch string-literal dispatch chain + bare string keys:
 type TrackSwitchMode = 'instant' | 'smooth' | 'keyframe';
+const bareKeyHandlers: Record<TrackSwitchMode, () => void> = {
+  'instant': () => startPlayback(true),
+  'smooth': () => startPlayback(false),
+  'keyframe': () => startPlayback(false),
+};
 function runPlayerCommand(cmd: string, mode: TrackSwitchMode) {
-  if (cmd === 'play') return startPlayback(mode === 'instant');
+  if (cmd === 'play') return bareKeyHandlers[mode]();
   else if (cmd === 'pause') return pausePlayback();
   else if (cmd === 'seek') return seekPlayback();
 }
@@ -621,6 +626,56 @@ export function createViewResolver<TKey extends string>(
     return loader;
   };
 }
+```
+
+## RFC-001-COUPLED-ERROR-REGISTRIES
+
+> **Rule:** [RFC-001 (02-backend-middleware-di.md)](../rfcs/rfc-001/02-backend-middleware-di.md#69-coupled-domain-error-registries--derived-http-statuses-must--rfc-001-coupled-error-registries)
+
+**Counter-Example (Bad):**
+```ts
+// DomainError accepts raw inline HTTP status codes at throw sites, drifting from the error code
+export class DomainError extends Error {
+  constructor(
+    public readonly code: string,
+    public readonly httpStatus: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+throw new DomainError('INVOICE_NOT_FOUND', 400, 'Invoice missing'); // wrong status 400 vs 404 elsewhere!
+```
+
+**Example (Good):**
+```ts
+export const BILLING_ERROR_CODE = /*#__PURE__*/ Object.freeze({
+  INVOICE_NOT_FOUND: 'INVOICE_NOT_FOUND',
+  DUPLICATE_CHARGE: 'DUPLICATE_CHARGE',
+} as const);
+export type BillingErrorCode = (typeof BILLING_ERROR_CODE)[keyof typeof BILLING_ERROR_CODE];
+
+export interface ErrorDescriptor {
+  readonly httpStatus: number;
+  readonly defaultMessage: string;
+}
+
+export const BILLING_ERROR_REGISTRY: Readonly<Record<BillingErrorCode, ErrorDescriptor>> = Object.freeze({
+  [BILLING_ERROR_CODE.INVOICE_NOT_FOUND]: { httpStatus: 404, defaultMessage: 'Invoice not found' },
+  [BILLING_ERROR_CODE.DUPLICATE_CHARGE]: { httpStatus: 409, defaultMessage: 'Charge already recorded' },
+});
+
+export class DomainError extends Error {
+  public readonly httpStatus: number;
+  constructor(public readonly code: BillingErrorCode, detail?: string) {
+    const descriptor = BILLING_ERROR_REGISTRY[code];
+    super(detail ?? descriptor.defaultMessage);
+    this.httpStatus = descriptor.httpStatus;
+  }
+}
+
+throw new DomainError(BILLING_ERROR_CODE.INVOICE_NOT_FOUND);
 ```
 
 ## RFC-001-NO-TEST-OR-MOCK-IN-PROD-BUNDLE

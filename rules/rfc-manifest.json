@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.90",
+  "version": "v2.91",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.90: 129 active rules across 39 aliases — 48 invariant, 65 org-recommended, 16 personal-preference).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.91: 130 active rules across 39 aliases — 49 invariant, 65 org-recommended, 16 personal-preference).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -2826,8 +2826,8 @@
       ],
       "engine": "ast",
       "astRule": "total-coupled-registries",
-      "why": "Uncoupled string keys across paired tables (routes vs viewRegistry, navItems vs routes), duplicated >=2-file discriminants/object shapes, or loose Record<string, Reducer> + raw dispatch literals pass tsc when entries drift and mask miswired handlers.",
-      "fixSuggestion": "Use cohesive fusion, a shared <TKey extends string> span with assertAllKeysCovered, or frozen L0 enum-objects + createEnumGuard/createEnumParser + closed-world Record<ClosedEnum, ...> (swept bottom-up L0->L1->L2 after an AST scan); keep standard DOM/HTML/CSS tokens, one-off UI prose, and test mocks inline.",
+      "why": "Uncoupled string keys across paired tables (routes vs viewRegistry, navItems vs routes), duplicated >=2-file discriminants/object shapes, bare string keys ('force-update': ...) in Record<ClosedEnum, T> maps, or loose Record<string, Reducer> + raw dispatch literals pass tsc when entries drift and mask miswired handlers.",
+      "fixSuggestion": "Use cohesive fusion, a shared <TKey extends string> span with assertAllKeysCovered, or frozen L0 enum-objects + createEnumGuard/createEnumParser + closed-world Record<ClosedEnum, ...> using computed [ENUM.KEY] property keys instead of bare string keys (swept bottom-up L0->L1->L2 after an AST scan); keep standard DOM/HTML/CSS tokens, one-off UI prose, and test mocks inline.",
       "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-total-coupled-registries",
       "basis": "invariant",
       "evidenceRef": "TS-Handbook#exhaustiveness-checking"
@@ -3291,6 +3291,35 @@
       "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-regex-constants-and-stateless-flags",
       "basis": "invariant",
       "evidenceRef": "ECMA-262#RegExp.prototype.lastIndex; RFC-001#7.12"
+    },
+    {
+      "id": "RFC-001-COUPLED-ERROR-REGISTRIES",
+      "rfc": "RFC-001",
+      "section": "§6.9",
+      "title": "Couple domain *ErrorCode* enums 1:1 to exhaustive Readonly<Record<ErrorCode, ErrorDescriptor>> registries deriving httpStatus and defaultMessage, and forbid raw inline HTTP status codes in DomainError constructors/factories",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-001/02-backend-middleware-di.md#69-coupled-domain-error-registries--derived-http-statuses-must--rfc-001-coupled-error-registries",
+      "tier": "MUST",
+      "weight": 9,
+      "appliesTo": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.mts",
+        "**/*.cts"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/__tests__/**",
+        "tests/**"
+      ],
+      "engine": "hybrid",
+      "astRule": "coupled-error-registries",
+      "rubric": "Verify that (1) every domain *ErrorCode* frozen enum-object is coupled 1:1 to an exhaustive Readonly<Record<ErrorCode, ErrorDescriptor>> using computed [ERROR_CODE.KEY] property keys that derive httpStatus and defaultMessage; and (2) DomainError constructors and throw/factory sites take the ErrorCode and derive status/message from the registry rather than accepting raw inline HTTP status codes (e.g., 400, 404, 409, 500) at throw sites.",
+      "why": "Allowing DomainError constructors or throw sites to pass raw inline HTTP status codes decouples error codes from transport semantics, causing identical domain failures to emit inconsistent HTTP statuses and duplicate default messages across handlers.",
+      "fixSuggestion": "Define a frozen *ErrorCode* enum-object coupled 1:1 to an exhaustive Readonly<Record<ErrorCode, ErrorDescriptor>> using computed [ERROR_CODE.KEY] keys for httpStatus and defaultMessage, and construct/throw DomainError(code, detail?) so status is derived centrally.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-coupled-error-registries",
+      "basis": "invariant",
+      "evidenceRef": "RFC-001#6.9; TS-Handbook#exhaustiveness-checking"
     }
   ],
   "ruleAliases": [
