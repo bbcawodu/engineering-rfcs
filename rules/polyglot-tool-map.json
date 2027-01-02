@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "manifestVersion": "v2.91",
-  "totalActiveRules": 130,
+  "totalActiveRules": 131,
   "languages": [
     "ts",
     "python",
@@ -7678,6 +7678,66 @@
         "applicability": "formal-contract",
         "exampleRef": "examples/lean/rfc-001.md#rfc-001-coupled-error-registries",
         "enforcement": "Model error descriptor lookup as a total function ErrorCode -> Nat x String verified by lake build."
+      }
+    },
+    "RFC-001-CLOSED-LITERAL-BOUNDARY": {
+      "rfc": "RFC-001",
+      "section": "\u00a76.10",
+      "tier": "MUST",
+      "ts": {
+        "tools": [
+          "tsc",
+          "eslint",
+          "build-once-gov"
+        ],
+        "applicability": "direct",
+        "exampleRef": "examples/ts/rfc-001.md#rfc-001-closed-literal-boundary",
+        "enforcement": "Enforce via audit-literals AST census: partition 100% of AST literal nodes across the 5 scattered classes, 2 boundary exemptions (STRUCTURAL_OR_SSOT, LANGUAGE_PRIMITIVE), and UNCLASSIFIED_RESIDUAL."
+      },
+      "python": {
+        "tools": [
+          "ruff",
+          "pyright"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/python/rfc-001.md#rfc-001-closed-literal-boundary",
+        "enforcement": "Enforce via ruff + pyright: lift scattered protocol/config/discriminant literals into frozen StrEnum or MappingProxyType catalogs while exempting language primitives."
+      },
+      "go": {
+        "tools": [
+          "golangci-lint",
+          "go vet"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/go/rfc-001.md#rfc-001-closed-literal-boundary",
+        "enforcement": "Enforce via go vet + golangci-lint (mnd/goconst): lift scattered protocol, config, and discriminant literals into typed const blocks while exempting structural primitives."
+      },
+      "rust": {
+        "tools": [
+          "cargo clippy",
+          "rustc"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/rust/rfc-001.md#rfc-001-closed-literal-boundary",
+        "enforcement": "Enforce via rustc + clippy: model discriminants, protocol keys, and config defaults as typed enums/const items while keeping primitive bounds inline."
+      },
+      "java": {
+        "tools": [
+          "javac",
+          "error-prone"
+        ],
+        "applicability": "idiomatic-analog",
+        "exampleRef": "examples/java/rfc-001.md#rfc-001-closed-literal-boundary",
+        "enforcement": "Enforce via javac + Error Prone: centralize protocol, config, and discriminant literals in enums and static final constants while exempting base primitives."
+      },
+      "lean": {
+        "tools": [
+          "lean4",
+          "lake"
+        ],
+        "applicability": "formal-contract",
+        "exampleRef": "examples/lean/rfc-001.md#rfc-001-closed-literal-boundary",
+        "enforcement": "Model literal census classification as a total partition over AST literal nodes verified by lake build."
       }
     }
   }

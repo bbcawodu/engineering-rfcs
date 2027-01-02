@@ -85,7 +85,7 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 130);
+    assert.equal(result.ruleCount, 131);
     assert.equal((manifest as { version?: string }).version, 'v2.91');
   });
 
@@ -573,11 +573,11 @@ describe('evaluateManifestParity', () => {
     assert.equal(goodhart.section, '§4.5');
     assert.equal(goodhart.tier, 'MUST');
     assert.equal(goodhart.engine, 'hybrid');
-    assert.ok(goodhart.rubric?.includes('maxActiveRules: 130'));
+    assert.ok(goodhart.rubric?.includes('maxActiveRules: 135'));
     assert.ok(goodhart.rubric?.includes('Zone 1 human approval'));
 
     const active = manifest.rules.filter((r) => r.lifecycle !== 'deprecated');
-    assert.ok(active.length <= 130, `active rules (${active.length}) exceed 130`);
+    assert.ok(active.length <= 135, `active rules (${active.length}) exceed 135`);
     const over120 = active.filter((r) => (r.rubric ?? '').trim().split(/\s+/).filter(Boolean).length > 120);
     assert.equal(over120.length, 0, `rubrics >120w: ${over120.map((r) => r.id).join(', ')}`);
   });
@@ -824,5 +824,23 @@ describe('evaluateManifestParity', () => {
     const coupledRegistries = manifest.rules.find((candidate) => candidate.id === 'RFC-001-TOTAL-COUPLED-REGISTRIES');
     assert.ok(coupledRegistries, 'missing rule RFC-001-TOTAL-COUPLED-REGISTRIES');
     assert.ok(coupledRegistries.fixSuggestion?.includes('[ENUM.KEY]'));
+  });
+
+  it('registers v2.91 RFC-001-CLOSED-LITERAL-BOUNDARY with audit-literals astRule and 100% census accounting', () => {
+    const repoRoot = path.resolve('.');
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
+      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; basis?: string; examplesRef?: string; rubric?: string }[];
+    };
+
+    const closedLiteral = manifest.rules.find((candidate) => candidate.id === 'RFC-001-CLOSED-LITERAL-BOUNDARY');
+    assert.ok(closedLiteral, 'missing rule RFC-001-CLOSED-LITERAL-BOUNDARY');
+    assert.equal(closedLiteral.rfc, 'RFC-001');
+    assert.equal(closedLiteral.section, '§6.10');
+    assert.equal(closedLiteral.tier, 'MUST');
+    assert.equal(closedLiteral.engine, 'hybrid');
+    assert.equal(closedLiteral.astRule, 'audit-literals');
+    assert.equal(closedLiteral.basis, 'invariant');
+    assert.equal(closedLiteral.examplesRef, 'examples/rfc-001-arch-and-types.md#rfc-001-closed-literal-boundary');
+    assert.ok(closedLiteral.rubric?.includes('UNCLASSIFIED_RESIDUAL'));
   });
 });

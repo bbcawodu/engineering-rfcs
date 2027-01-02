@@ -199,6 +199,23 @@ When a `DomainError` constructor or factory accepts a raw inline HTTP status cod
 1. **1:1 Coupled Error Descriptor Registry (`MUST`):** Every domain `*ErrorCode*` frozen `as const` enum-object **MUST** be coupled `1:1` to an exhaustive `Readonly<Record<ErrorCode, ErrorDescriptor>>` using computed `[ERROR_CODE.KEY]` property keys that centrally declare `httpStatus` and `defaultMessage`.
 2. **No Raw Inline HTTP Status Codes at `throw` Sites (`MUST NOT`):** `DomainError` constructors and factories **MUST NOT** accept raw inline HTTP status codes at `throw` sites; callers pass the `ErrorCode` (and optional contextual detail/cause), and `DomainError` derives `httpStatus` and `defaultMessage` directly from the coupled descriptor registry.
 
+### 6.10 Closed-World Literal & Census Boundary (`MUST` — `RFC-001-CLOSED-LITERAL-BOUNDARY`)
+
+**Rule Examples:** [`RFC-001-CLOSED-LITERAL-BOUNDARY`](../../examples/rfc-001-arch-and-types.md#rfc-001-closed-literal-boundary)
+
+Unclassified inline string and numeric literals scattered across runtime modules silently recreate untyped protocols, brittle DOM selectors, uncoupled dictionary keys, magic timeouts, and inconsistent error messages. Conversely, naive "ban all literals" rules generate false-positive noise on language primitives and single-source-of-truth (SSOT) catalogs. Static and hybrid literal audits **MUST** classify every AST literal node under a closed-world census boundary:
+
+1. **Five Scattered Runtime Literal Classes (in Precedence Order):**
+   * **`PROTOCOL_TRANSPORT` (`MUST`):** Wire/HTTP methods, status codes, headers, content types, URL/API paths, storage/query keys, and RPC/event channel strings outside L0 protocol, route, or transport SSOT catalogs.
+   * **`UI_DOM_INTERACTION` (`MUST`):** DOM tag names, CSS selectors, `data-*` attributes, ARIA roles/states, keyboard event keys, and UI event names outside dedicated UI/DOM adapter registries or component boundary constants.
+   * **`UNTYPED_DISCRIMINANT_OR_KEY` (`MUST`):** String discriminants, finite state/action tags, error codes, and `Record<string, ...>` property keys that belong in frozen `as const` L0 enum-objects referenced via computed `[ENUM.KEY]` keys.
+   * **`MAGIC_NUMERIC_CONFIG` (`MUST`):** Domain timeouts, retry counts, backoff durations, buffer/cache caps, ports, and threshold numbers scattered across runtime modules outside frozen `*_DEFAULTS` configuration objects.
+   * **`DIAGNOSTIC_LOG_MESSAGE` (`MUST` for domain/API/CLI errors & structured telemetry; `SHOULD` / audited for internal debug assertions):** Human-facing error messages, structured telemetry event strings, and CLI diagnostics that **MUST** derive from coupled error or telemetry registries rather than ad-hoc inline prose.
+2. **Two Explicit Closed-World Boundary Exemptions:**
+   * **`STRUCTURAL_OR_SSOT`:** Module import/export specifiers, TypeScript type-level literals, `Object.freeze({ ... } as const)` SSOT catalog definitions themselves, and test/fixture data.
+   * **`LANGUAGE_PRIMITIVE`:** `typeof` comparison strings (`'string'`, `'object'`, `'function'`, `'undefined'`, `'boolean'`, `'number'`), 1-character separators and empty string (`''`, `','`, `'/'`, `':'`, `' '`), base integers (`0`, `1`, `-1`, `2`), and standard encodings (`'utf8'`, `'hex'`, `'base64'`).
+3. **100.0% Zero-Silent-Drop Accounting Invariant (`MUST`):** Every AST literal node in a scanned module **MUST** be accounted for exhaustively across the 5 scattered classes, the 2 boundary exemption buckets, or an explicit `UNCLASSIFIED_RESIDUAL` bucket such that `sum(5 classes + 2 boundary buckets + UNCLASSIFIED_RESIDUAL) === 100%` of AST literal nodes—zero silent drops are permitted.
+
 ---
 
 ## Where to Go Next
