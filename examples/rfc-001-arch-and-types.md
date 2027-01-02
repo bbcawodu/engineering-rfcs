@@ -927,3 +927,31 @@ export interface PlaybackSessionDto { readonly id: string; readonly url: string;
 export const isPlaybackSessionDto = (v: unknown): v is PlaybackSessionDto =>
   typeof v === 'object' && v !== null && typeof (v as PlaybackSessionDto).id === 'string';
 ```
+
+## RFC-001-CLOSED-LITERAL-BOUNDARY
+
+> **Rule:** [RFC-001 (§6.10)](../rfcs/rfc-001/02-backend-middleware-di.md#610-closed-world-literal--census-boundary-must--rfc-001-closed-literal-boundary)
+
+**Counter-Example (Bad):**
+```ts
+// Scattered runtime literals across protocol, DOM, discriminant, config, and diagnostic classes
+export async function syncSession(btn: HTMLElement, state: Record<string, string>) {
+  if (state['mode'] === 'offline') return; // UNTYPED_DISCRIMINANT_OR_KEY
+  btn.setAttribute('data-sync-state', 'pending'); // UI_DOM_INTERACTION
+  const res = await fetch('/api/v1/session', { method: 'POST' }); // PROTOCOL_TRANSPORT
+  if (!res.ok) throw new Error('Session sync failed after 4500ms'); // DIAGNOSTIC_LOG_MESSAGE + MAGIC_NUMERIC_CONFIG
+}
+```
+
+**Example (Good):**
+```ts
+// SSOT catalogs + coupled defaults (STRUCTURAL_OR_SSOT) while language primitives stay inline (LANGUAGE_PRIMITIVE)
+const SYNC_MODE = /*#__PURE__*/ Object.freeze({ OFFLINE: 'offline' } as const);
+const SYNC_ROUTES = /*#__PURE__*/ Object.freeze({ SESSION: '/api/v1/session' } as const);
+const SYNC_DEFAULTS = /*#__PURE__*/ Object.freeze({ TIMEOUT_MS: 4_500 } as const);
+
+export function formatParts(parts: readonly string[]): string {
+  // LANGUAGE_PRIMITIVE exemptions: typeof 'string', '', ',', 0, 1, 'utf8'
+  return parts.filter((p) => typeof p === 'string' && p.length > 0).join(',');
+}
+```

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1",
   "version": "v2.91",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.91: 130 active rules across 39 aliases — 49 invariant, 65 org-recommended, 16 personal-preference).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.91: 131 active rules across 39 aliases — 50 invariant, 65 org-recommended, 16 personal-preference).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -719,9 +719,9 @@
         "**/*.d.ts"
       ],
       "engine": "hybrid",
-      "rubric": "Enforce Auto-Triggered Goodhart + Anti-Ceremony Combo Analysis & Human-Guarded Changeset Gate (RFC-004 §4.5, Closes #192): trigger audit on CI-Blind Escapes, 3-strike error classes, P0/P1/delivery:verification-failed reopens, OR manifest thresholds (maxActiveRules: 130, maxTotalRubricWords: 5500, maxSingleRubricWords: 120, maxManifestBytes: 160000, maxUpdatesSinceLastAudit: 5 bumps since lastAuditedVersion, or overlapping/high-waiver rule clusters). Manage formal rule lifecycle (experimental -> active -> deprecated -> retired) via ruleAliases/supersededBy. Output deterministic pruning/tightening proposal + Draft PR strictly gated by Zone 1 human approval (NEVER auto-merged). Enforce anti-ceremony clauses: semantic checklist coverage (no verbatim wording theater) and single-source manifest stats (no multi-file manual badge churn).",
-      "why": "Optimizing synthetic proxies lets real regressions ship while unchecked rule growth (>130 rules, >5500 rubric words) and ceremony theater erode developer trust and inflate context/CI overhead.",
-      "fixSuggestion": "Trigger Goodhart + Anti-Ceremony combo audits on escapes or manifest thresholds (130 rules, 5500 rubric words, 120w/rubric, 160KB manifest, 5 bumps), manage rule lifecycles via aliases, and open a Draft PR gated strictly by Zone 1 human approval.",
+      "rubric": "Enforce Auto-Triggered Goodhart + Anti-Ceremony Combo Analysis & Human-Guarded Changeset Gate (RFC-004 §4.5, Closes #192): trigger audit on CI-Blind Escapes, 3-strike error classes, P0/P1/delivery:verification-failed reopens, OR manifest thresholds (maxActiveRules: 135, maxTotalRubricWords: 5500, maxSingleRubricWords: 120, maxManifestBytes: 160000, maxUpdatesSinceLastAudit: 5 bumps since lastAuditedVersion, or overlapping/high-waiver rule clusters). Manage formal rule lifecycle (experimental -> active -> deprecated -> retired) via ruleAliases/supersededBy. Output deterministic pruning/tightening proposal + Draft PR strictly gated by Zone 1 human approval (NEVER auto-merged). Enforce anti-ceremony clauses: semantic checklist coverage (no verbatim wording theater) and single-source manifest stats (no multi-file manual badge churn).",
+      "why": "Optimizing synthetic proxies lets real regressions ship while unchecked rule growth (>135 rules, >5500 rubric words) and ceremony theater erode developer trust and inflate context/CI overhead.",
+      "fixSuggestion": "Trigger Goodhart + Anti-Ceremony combo audits on escapes or manifest thresholds (135 rules, 5500 rubric words, 120w/rubric, 160KB manifest, 5 bumps), manage rule lifecycles via aliases, and open a Draft PR gated strictly by Zone 1 human approval.",
       "examplesRef": "examples/rfc-004.md#rfc-004-goodhart-invariant-audit",
       "basis": "invariant",
       "evidenceRef": "PM-001; PM-013"
@@ -3320,6 +3320,35 @@
       "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-coupled-error-registries",
       "basis": "invariant",
       "evidenceRef": "RFC-001#6.9; TS-Handbook#exhaustiveness-checking"
+    },
+    {
+      "id": "RFC-001-CLOSED-LITERAL-BOUNDARY",
+      "rfc": "RFC-001",
+      "section": "§6.10",
+      "title": "Classify scattered runtime literals across 5 ordered classes and 2 explicit boundary exemptions with 100.0% zero-silent-drop AST literal accounting",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-001/02-backend-middleware-di.md#610-closed-world-literal--census-boundary-must--rfc-001-closed-literal-boundary",
+      "tier": "MUST",
+      "weight": 9,
+      "appliesTo": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.mts",
+        "**/*.cts"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/__tests__/**",
+        "tests/**"
+      ],
+      "engine": "hybrid",
+      "astRule": "audit-literals",
+      "rubric": "Verify that literal audits partition every AST literal node exhaustively across 5 ordered scattered classes (PROTOCOL_TRANSPORT, UI_DOM_INTERACTION, UNTYPED_DISCRIMINANT_OR_KEY, MAGIC_NUMERIC_CONFIG, DIAGNOSTIC_LOG_MESSAGE), 2 explicit boundary exemptions (STRUCTURAL_OR_SSOT, LANGUAGE_PRIMITIVE), and UNCLASSIFIED_RESIDUAL so sum(5 classes + 2 boundary buckets + UNCLASSIFIED_RESIDUAL) === 100% with zero silent drops.",
+      "why": "Unclassified inline literals recreate untyped protocols, brittle DOM selectors, magic configs, and inconsistent diagnostics, while naive ban-all-literals checks create noise on language primitives and SSOT catalogs.",
+      "fixSuggestion": "Lift scattered literals into frozen L0 SSOT catalogs, coupled error/telemetry registries, or *_DEFAULTS config objects while keeping STRUCTURAL_OR_SSOT and LANGUAGE_PRIMITIVE literals exempt under 100% AST census accounting.",
+      "examplesRef": "examples/rfc-001-arch-and-types.md#rfc-001-closed-literal-boundary",
+      "basis": "invariant",
+      "evidenceRef": "RFC-001#6.10; TS-Handbook#const-assertions"
     }
   ],
   "ruleAliases": [
