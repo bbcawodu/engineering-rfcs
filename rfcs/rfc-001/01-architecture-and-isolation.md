@@ -227,7 +227,7 @@ Using `Reflect.get({ ... }, ...)`, `Reflect.set(root, ...)`, or `const holder: o
 
 ### 4.12 No Hand-Copied `*Like` Duck-Type Clones (`MUST` — `RFC-001-NO-DUCK-TYPE-CLONES`)
 
-**Rule Examples:** [`RFC-001-NO-DUCK-TYPE-CLONES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-duck-type-clones)
+**Rule Examples:** [`RFC-001-NO-DUCK-TYPE-CLONES`](../../examples/rfc-001-arch-and-types.md#rfc-001-no-duck-type-clones) · [`RFC-001-SOUND-TYPE-GUARDS`](../../examples/rfc-001-arch-and-types.md#rfc-001-sound-type-guards)
 
 Duplicating canonical workspace interfaces as local `*Like` structural clones causes silent contract drift when the upstream type evolves.
 

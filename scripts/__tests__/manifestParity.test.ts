@@ -85,7 +85,7 @@ describe('evaluateManifestParity', () => {
     });
     assert.equal(result.ok, true, result.errors.join('\n'));
     assert.equal(result.rfcCount, 7);
-    assert.equal(result.ruleCount, 131);
+    assert.equal(result.ruleCount, 113);
     assert.equal((manifest as { version?: string }).version, 'v2.91');
   });
 
@@ -200,16 +200,17 @@ describe('evaluateManifestParity', () => {
     assert.equal(found.astRule, 'prefer-arrow-functions');
   });
 
-  it('registers all four v2.53 mechanical ast rules cleanly on RFC-001', () => {
+  it('registers all four v2.53 mechanical ast rules cleanly on RFC-001 (with NO-UNNECESSARY-JS-FILES folded into STRICT-TSCONFIG)', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
       rules: { id: string; rfc: string; tier: string; engine: string; astRule?: string }[];
+      ruleAliases?: { id: string; canonicalId: string; retiredIn?: string }[];
     };
     const expected: ReadonlyArray<readonly [string, string]> = [
       ['RFC-001-NO-INTERNAL-BARRELS', 'no-undeclared-barrel-file'],
       ['RFC-001-EXPLICIT-PACKAGE-BOUNDARIES', 'explicit-package-boundaries'],
       ['RFC-001-CLEAN-NPM-TARBALL', 'clean-npm-tarball'],
-      ['RFC-001-NO-UNNECESSARY-JS-FILES', 'no-unnecessary-js-files'],
+      ['RFC-001-STRICT-TSCONFIG', 'strict-tsconfig'],
     ];
     for (const [id, astRule] of expected) {
       const found = manifest.rules.find((candidate) => candidate.id === id);
@@ -219,6 +220,8 @@ describe('evaluateManifestParity', () => {
       assert.equal(found.engine, 'ast');
       assert.equal(found.astRule, astRule);
     }
+    const jsAlias = manifest.ruleAliases?.find((a) => a.id === 'RFC-001-NO-UNNECESSARY-JS-FILES');
+    assert.ok(jsAlias && jsAlias.canonicalId === 'RFC-001-STRICT-TSCONFIG');
   });
 
   it('registers RFC-001-GRANULAR-SUBPATH-IMPORTS as a mechanical ast rule on RFC-001 §7.6', () => {
@@ -263,25 +266,22 @@ describe('evaluateManifestParity', () => {
     assert.equal(alias.retiredIn, 'v2.75');
   });
 
-  it('registers both v2.50 SPA topology rules as mechanical ast mappings on RFC-001 §7.1', () => {
+  it('registers both v2.50 SPA topology rules as mechanical ast mappings on RFC-001 §7.1 (with SPA-LAYER-BOUNDARIES aliased)', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
       rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; docUrl: string }[];
+      ruleAliases?: { id: string; canonicalId: string }[];
     };
-    const expected = [
-      { id: 'RFC-001-SPA-SRC-TOPOLOGY', tier: 'MUST', astRule: 'spa-src-topology' },
-      { id: 'RFC-001-SPA-LAYER-BOUNDARIES', tier: 'SHOULD', astRule: 'spa-layer-boundaries' },
-    ];
-    for (const entry of expected) {
-      const rule = manifest.rules.find((candidate) => candidate.id === entry.id);
-      assert.ok(rule, `missing rule ${entry.id}`);
-      assert.equal(rule.rfc, 'RFC-001');
-      assert.equal(rule.section, '§7.1');
-      assert.equal(rule.tier, entry.tier);
-      assert.equal(rule.engine, 'ast');
-      assert.equal(rule.astRule, entry.astRule);
-      assert.ok(rule.docUrl.includes('03-readability-and-conventions.md#711-browser-spa-application-src-topology'));
-    }
+    const rule = manifest.rules.find((candidate) => candidate.id === 'RFC-001-SPA-SRC-TOPOLOGY');
+    assert.ok(rule, 'missing rule RFC-001-SPA-SRC-TOPOLOGY');
+    assert.equal(rule.rfc, 'RFC-001');
+    assert.equal(rule.section, '§7.1');
+    assert.equal(rule.tier, 'MUST');
+    assert.equal(rule.engine, 'ast');
+    assert.equal(rule.astRule, 'spa-src-topology');
+    assert.ok(rule.docUrl.includes('03-readability-and-conventions.md#711-browser-spa-application-src-topology'));
+    const alias = manifest.ruleAliases?.find((a) => a.id === 'RFC-001-SPA-LAYER-BOUNDARIES');
+    assert.ok(alias && alias.canonicalId === 'RFC-001-SPA-SRC-TOPOLOGY');
   });
 
   it('promotes RFC-001-ATOMIC-TASK-EFFORT-CAP to hybrid enforcement on RFC-001 §15.5', () => {
@@ -333,15 +333,16 @@ describe('evaluateManifestParity', () => {
     assert.ok(rule.rubric?.includes('isolated reference harness'));
   });
 
-  it('registers all 7 v2.62 Distinguished-Engineer invariants from issue #147', () => {
+  it('registers all 7 v2.62 Distinguished-Engineer invariants from issue #147 (with NO-DUCK-TYPE-CLONES aliased)', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
       rules: { id: string; rfc: string; engine: string; astRule?: string }[];
+      ruleAliases?: { id: string; canonicalId: string }[];
     };
     const expected: readonly [string, string, string, string | undefined][] = [
       ['RFC-001-NO-REFLECT-ANY-ESCAPE', 'RFC-001', 'ast', 'no-reflect-any-escape'],
-      ['RFC-001-NO-DUCK-TYPE-CLONES', 'RFC-001', 'hybrid', undefined],
-      ['RFC-001-TOTAL-COUPLED-REGISTRIES', 'RFC-001', 'ast', 'total-coupled-registries'],
+      ['RFC-001-SOUND-TYPE-GUARDS', 'RFC-001', 'hybrid', undefined],
+      ['RFC-001-TOTAL-COUPLED-REGISTRIES', 'RFC-001', 'hybrid', 'total-coupled-registries'],
       ['RFC-001-REAL-API-TEST-FIDELITY', 'RFC-001', 'hybrid', undefined],
       ['RFC-001-WORKSPACE-DEP-AND-DIR-HYGIENE', 'RFC-001', 'ast', 'workspace-dep-and-dir-hygiene'],
       ['RFC-005-CONSTRUCTABLE-STYLES-AND-PATCHABLE-ELEMENTS', 'RFC-005', 'hybrid', undefined],
@@ -354,6 +355,8 @@ describe('evaluateManifestParity', () => {
       assert.equal(rule.engine, engine);
       if (astRule) assert.equal(rule.astRule, astRule);
     }
+    const duckAlias = manifest.ruleAliases?.find((a) => a.id === 'RFC-001-NO-DUCK-TYPE-CLONES');
+    assert.ok(duckAlias && duckAlias.canonicalId === 'RFC-001-SOUND-TYPE-GUARDS');
   });
 
   it('retires RFC-001-BARREL-EXPORTS via ruleAliases to RFC-001-NO-INTERNAL-BARRELS in v2.63', () => {
@@ -418,7 +421,7 @@ describe('evaluateManifestParity', () => {
     assert.equal(rule.rfc, 'RFC-001');
     assert.equal(rule.section, '§4.16');
     assert.equal(rule.tier, 'MUST');
-    assert.equal(rule.engine, 'semantic');
+    assert.equal(rule.engine, 'hybrid');
     assert.ok(rule.docUrl.includes('01-architecture-and-isolation.md#416-sound-type-guards--boundary-parsers-must--rfc-001-sound-type-guards'));
   });
 
@@ -499,7 +502,7 @@ describe('evaluateManifestParity', () => {
     assert.equal(coupled.rfc, 'RFC-001');
     assert.equal(coupled.section, '§6.7');
     assert.equal(coupled.tier, 'MUST');
-    assert.equal(coupled.engine, 'ast');
+    assert.equal(coupled.engine, 'hybrid');
     assert.equal(coupled.astRule, 'total-coupled-registries');
     assert.ok(coupled.docUrl.includes('v2.71/rfcs/rfc-001/02-backend-middleware-di.md#67-total-coupled-registries--closed-world-domain-closure-must--rfc-001-total-coupled-registries'));
 
@@ -560,24 +563,26 @@ describe('evaluateManifestParity', () => {
     assert.ok(liveStream.docUrl.includes('v2.73/rfcs/rfc-005/04-interactive-state-glossary-and-propagation.md#49-bounded-live-stream-ui-coalesced-rendering--queued-handoff-must--rfc-005-bounded-live-stream-ui'));
   });
 
-  it('upgrades RFC-004-GOODHART-INVARIANT-AUDIT (MUST/hybrid) and enforces v2.75 Goodhart budget caps', () => {
+  it('upgrades RFC-004-GOODHART-INVARIANT-AUDIT (MUST/hybrid) and enforces v2.91 Goodhart budget caps', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
       lastAuditedVersion?: string;
+      updatesSinceLastAudit?: number;
       rules: { id: string; rfc: string; section: string; tier: string; engine: string; rubric?: string; lifecycle?: string }[];
     };
-    assert.equal(manifest.lastAuditedVersion, 'v2.75');
+    assert.equal(manifest.lastAuditedVersion, 'v2.91');
+    assert.equal(manifest.updatesSinceLastAudit, 0);
     const goodhart = manifest.rules.find((candidate) => candidate.id === 'RFC-004-GOODHART-INVARIANT-AUDIT');
     assert.ok(goodhart, 'missing RFC-004-GOODHART-INVARIANT-AUDIT');
     assert.equal(goodhart.rfc, 'RFC-004');
     assert.equal(goodhart.section, '§4.5');
     assert.equal(goodhart.tier, 'MUST');
     assert.equal(goodhart.engine, 'hybrid');
-    assert.ok(goodhart.rubric?.includes('maxActiveRules: 135'));
+    assert.ok(goodhart.rubric?.includes('maxActiveRules: 125'));
     assert.ok(goodhart.rubric?.includes('Zone 1 human approval'));
 
     const active = manifest.rules.filter((r) => r.lifecycle !== 'deprecated');
-    assert.ok(active.length <= 135, `active rules (${active.length}) exceed 135`);
+    assert.ok(active.length <= 125, `active rules (${active.length}) exceed 125`);
     const over120 = active.filter((r) => (r.rubric ?? '').trim().split(/\s+/).filter(Boolean).length > 120);
     assert.equal(over120.length, 0, `rubrics >120w: ${over120.map((r) => r.id).join(', ')}`);
   });
@@ -623,42 +628,26 @@ describe('evaluateManifestParity', () => {
     assert.equal(frequentRebase.examplesRef, 'examples/rfc-004.md#rfc-004-frequent-base-rebase');
   });
 
-  it('registers v2.80 RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES on RFC-001 §4.21', () => {
+  it('aliases v2.80 RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES into RFC-001-TOTAL-COUPLED-REGISTRIES', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
-      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string; examplesRef?: string }[];
+      ruleAliases?: { id: string; canonicalId: string; retiredIn?: string }[];
     };
-    const closedParam = manifest.rules.find((candidate) => candidate.id === 'RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES');
-    assert.ok(closedParam, 'missing rule RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES');
-    assert.equal(closedParam.rfc, 'RFC-001');
-    assert.equal(closedParam.section, '§4.21');
-    assert.equal(closedParam.tier, 'MUST');
-    assert.equal(closedParam.engine, 'hybrid');
-    assert.equal(closedParam.examplesRef, 'examples/rfc-001-arch-and-types.md#rfc-001-strict-closed-param-and-state-types');
-    assert.ok(
-      closedParam.docUrl.includes(
-        'v2.80/rfcs/rfc-001/01-architecture-and-isolation.md#421-strict-closed-world-state--parameter-types-with-l0-runtime-enum-objects-must--rfc-001-strict-closed-param-and-state-types',
-      ),
-    );
+    const alias = manifest.ruleAliases?.find((a) => a.id === 'RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES');
+    assert.ok(alias, 'missing alias RFC-001-STRICT-CLOSED-PARAM-AND-STATE-TYPES');
+    assert.equal(alias.canonicalId, 'RFC-001-TOTAL-COUPLED-REGISTRIES');
+    assert.equal(alias.retiredIn, 'v2.91');
   });
 
-  it('registers v2.81 RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC on RFC-004 §4.17', () => {
+  it('aliases v2.81 RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC into RFC-006-SINGLE-SOURCE-ADAPTERS', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
-      rules: { id: string; rfc: string; section: string; tier: string; engine: string; docUrl: string; examplesRef?: string }[];
+      ruleAliases?: { id: string; canonicalId: string; retiredIn?: string }[];
     };
-    const postWaveSync = manifest.rules.find((candidate) => candidate.id === 'RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC');
-    assert.ok(postWaveSync, 'missing rule RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC');
-    assert.equal(postWaveSync.rfc, 'RFC-004');
-    assert.equal(postWaveSync.section, '§4.17');
-    assert.equal(postWaveSync.tier, 'MUST');
-    assert.equal(postWaveSync.engine, 'hybrid');
-    assert.equal(postWaveSync.examplesRef, 'examples/rfc-004.md#rfc-004-post-wave-context-and-gov-sync');
-    assert.ok(
-      postWaveSync.docUrl.includes(
-        'v2.81/rfcs/rfc-004/04d-pre-push-parity-gate.md#417-post-wave-context-hub--governance-package-sync-must--rfc-004-post-wave-context-and-gov-sync',
-      ),
-    );
+    const alias = manifest.ruleAliases?.find((a) => a.id === 'RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC');
+    assert.ok(alias, 'missing alias RFC-004-POST-WAVE-CONTEXT-AND-GOV-SYNC');
+    assert.equal(alias.canonicalId, 'RFC-006-SINGLE-SOURCE-ADAPTERS');
+    assert.equal(alias.retiredIn, 'v2.91');
   });
 
   it('registers v2.82 RFC-004-STAGE2-SELF-HOSTING-FIXED-POINT on RFC-004 §4.18', () => {
@@ -738,21 +727,15 @@ describe('evaluateManifestParity', () => {
     );
   });
 
-  it('registers v2.88 RFC-001-CANONICAL-CONFIG-DEFAULTS and RFC-005-TYPED-UI-COPY-CATALOGS', () => {
+  it('aliases v2.88 RFC-001-CANONICAL-CONFIG-DEFAULTS into CLOSED-LITERAL-BOUNDARY and registers RFC-005-TYPED-UI-COPY-CATALOGS', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
       rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; defaultMode?: string; docUrl: string; examplesRef?: string }[];
+      ruleAliases?: { id: string; canonicalId: string }[];
     };
 
-    const configDefaults = manifest.rules.find((candidate) => candidate.id === 'RFC-001-CANONICAL-CONFIG-DEFAULTS');
-    assert.ok(configDefaults, 'missing rule RFC-001-CANONICAL-CONFIG-DEFAULTS');
-    assert.equal(configDefaults.rfc, 'RFC-001');
-    assert.equal(configDefaults.section, '§6.7');
-    assert.equal(configDefaults.tier, 'SHOULD');
-    assert.equal(configDefaults.engine, 'ast');
-    assert.equal(configDefaults.astRule, 'no-repeated-config-defaults');
-    assert.equal(configDefaults.defaultMode, 'warn');
-    assert.equal(configDefaults.examplesRef, 'examples/rfc-001-arch-and-types.md#rfc-001-canonical-config-defaults');
+    const configAlias = manifest.ruleAliases?.find((a) => a.id === 'RFC-001-CANONICAL-CONFIG-DEFAULTS');
+    assert.ok(configAlias && configAlias.canonicalId === 'RFC-001-CLOSED-LITERAL-BOUNDARY');
 
     const uiCopy = manifest.rules.find((candidate) => candidate.id === 'RFC-005-TYPED-UI-COPY-CATALOGS');
     assert.ok(uiCopy, 'missing rule RFC-005-TYPED-UI-COPY-CATALOGS');
@@ -806,20 +789,15 @@ describe('evaluateManifestParity', () => {
     assert.ok(uiCopy.fixSuggestion?.includes('Object.freeze'));
   });
 
-  it('registers v2.91 RFC-001-COUPLED-ERROR-REGISTRIES and strengthens RFC-001-TOTAL-COUPLED-REGISTRIES with computed enum keys', () => {
+  it('aliases v2.91 RFC-001-COUPLED-ERROR-REGISTRIES into RFC-001-TOTAL-COUPLED-REGISTRIES with computed enum keys', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
-      rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; docUrl: string; examplesRef?: string; fixSuggestion?: string }[];
+      rules: { id: string; fixSuggestion?: string }[];
+      ruleAliases?: { id: string; canonicalId: string }[];
     };
 
-    const coupledError = manifest.rules.find((candidate) => candidate.id === 'RFC-001-COUPLED-ERROR-REGISTRIES');
-    assert.ok(coupledError, 'missing rule RFC-001-COUPLED-ERROR-REGISTRIES');
-    assert.equal(coupledError.rfc, 'RFC-001');
-    assert.equal(coupledError.section, '§6.9');
-    assert.equal(coupledError.tier, 'MUST');
-    assert.equal(coupledError.engine, 'hybrid');
-    assert.equal(coupledError.astRule, 'coupled-error-registries');
-    assert.equal(coupledError.examplesRef, 'examples/rfc-001-arch-and-types.md#rfc-001-coupled-error-registries');
+    const coupledErrorAlias = manifest.ruleAliases?.find((a) => a.id === 'RFC-001-COUPLED-ERROR-REGISTRIES');
+    assert.ok(coupledErrorAlias && coupledErrorAlias.canonicalId === 'RFC-001-TOTAL-COUPLED-REGISTRIES');
 
     const coupledRegistries = manifest.rules.find((candidate) => candidate.id === 'RFC-001-TOTAL-COUPLED-REGISTRIES');
     assert.ok(coupledRegistries, 'missing rule RFC-001-TOTAL-COUPLED-REGISTRIES');
@@ -830,6 +808,7 @@ describe('evaluateManifestParity', () => {
     const repoRoot = path.resolve('.');
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'rules', 'rfc-manifest.json'), 'utf8')) as {
       rules: { id: string; rfc: string; section: string; tier: string; engine: string; astRule?: string; basis?: string; examplesRef?: string; rubric?: string }[];
+      ruleAliases?: { id: string }[];
     };
 
     const closedLiteral = manifest.rules.find((candidate) => candidate.id === 'RFC-001-CLOSED-LITERAL-BOUNDARY');
@@ -839,8 +818,9 @@ describe('evaluateManifestParity', () => {
     assert.equal(closedLiteral.tier, 'MUST');
     assert.equal(closedLiteral.engine, 'hybrid');
     assert.equal(closedLiteral.astRule, 'audit-literals');
-    assert.equal(closedLiteral.basis, 'invariant');
+    assert.equal(closedLiteral.basis, 'org-recommended');
     assert.equal(closedLiteral.examplesRef, 'examples/rfc-001-arch-and-types.md#rfc-001-closed-literal-boundary');
     assert.ok(closedLiteral.rubric?.includes('UNCLASSIFIED_RESIDUAL'));
+    assert.equal(manifest.ruleAliases?.length, 57);
   });
 });
