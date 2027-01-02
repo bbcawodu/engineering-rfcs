@@ -809,3 +809,31 @@ it('handles nominal, invalid config, 429 no-retry, and token-reuse isolation', a
   await expect(loadProfile('revoked-family')).rejects.toMatchObject({ code: 'TOKEN_REUSE_REVOKED' });
 });
 ```
+
+## RFC-001-REGEX-CONSTANTS-AND-STATELESS-FLAGS
+
+> **Rule:** [RFC-001 (§7.12)](../rfcs/rfc-001/03-readability-and-conventions.md#712-regex-constants--stateless-flags-should--must--rfc-001-regex-constants-and-stateless-flags)
+
+**Counter-Example (Bad):**
+```ts
+// Module-level /g regex mutates lastIndex across .test() calls (alternating true/false bug),
+// and repeated domain regexes are re-allocated inside hot loops.
+const BEARER_TOKEN_RE = /^Bearer\s+([A-Za-z0-9._-]+)$/g;
+
+export const hasBearer = (header: string): boolean => BEARER_TOKEN_RE.test(header);
+export const parseCodec = (mime: string): boolean => /codecs="([^"]+)"/.test(mime) && /codecs="([^"]+)"/.exec(mime) !== null;
+```
+
+**Example (Good):**
+```ts
+// Stateless module-level constants for repeated/non-trivial domain regexes;
+// use matchAll() or local RegExp when global iteration is needed; keep trivial splits inline.
+const BEARER_TOKEN_RE = /^Bearer\s+([A-Za-z0-9._-]+)$/;
+const CODEC_PARAM_RE = /codecs="([^"]+)"/;
+const TAG_GLOBAL_RE = /#[a-z0-9_-]+/gi;
+
+export const hasBearer = (header: string): boolean => BEARER_TOKEN_RE.test(header);
+export const extractCodec = (mime: string): string | undefined => CODEC_PARAM_RE.exec(mime)?.[1];
+export const extractTags = (text: string): string[] => Array.from(text.matchAll(TAG_GLOBAL_RE), (m) => m[0]);
+export const splitWords = (raw: string): string[] => raw.trim().split(/\s+/);
+```

@@ -464,6 +464,13 @@ Route, loader, handler, and component registries typed as `Partial<Record<UnionI
 * **Ban Identity Synonyms (`SHOULD`):** App and downstream layers **SHOULD NOT** re-export pure identity type synonyms (`export type AppFoo = SharedFoo;`) or 1:1 pass-through wrapper functions that forward identical parameters unchanged (`no-synonym-aliases`).
 * **Exemptions:** Type aliases that specialize generics (`AppRouteMatch<WorkbenchRouteDefinition>`), wrappers that bind defaults or adapt types, and `@deprecated` SemVer migration aliases with a removal target.
 
+### 7.12 Regex Constants & Stateless Flags (`SHOULD` / `MUST` — `RFC-001-REGEX-CONSTANTS-AND-STATELESS-FLAGS`)
+
+**Rule Examples:** [`RFC-001-REGEX-CONSTANTS-AND-STATELESS-FLAGS`](../../examples/rfc-001-readability-and-gates.md#rfc-001-regex-constants-and-stateless-flags)
+
+* **Hoist Repeated or Non-Trivial Domain Regexes (`SHOULD`):** Regular expressions repeated across `>= 2` call sites or encoding non-trivial domain syntax (URI/protocol matchers, auth tokens, codec/header parsers, route patterns) **SHOULD** be hoisted into named module-level `UPPER_SNAKE_CASE` constants rather than re-allocated inside functions or hot loops. Keep trivial single-use character-class splits and trims (such as `/\s+/` or `/,/`) inline so simple string helpers stay readable.
+* **Ban Stateful `/g` or `/y` Module-Level Regexes (`MUST NOT`):** Module-level regex constants **MUST NOT** carry global (`/g`) or sticky (`/y`) flags when passed to `.test()` or `.exec()` without an explicit `regex.lastIndex = 0` reset before each call—or use stateless `String.prototype.matchAll()` / a locally constructed `new RegExp(...)` instead. Because `/g` and `/y` mutate `lastIndex` on every match, shared module constants silently alternate between `true` and `false` across consecutive calls.
+
 ---
 
 ## 8. Control Flow, State Invariants & Defensive Programming

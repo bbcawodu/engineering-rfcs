@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "version": "v2.89",
+  "version": "v2.90",
   "name": "Engineering RFC Executable Manifest",
-  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.89: 128 active rules across 39 aliases — 47 invariant, 65 org-recommended, 16 personal-preference).",
+  "description": "Machine-readable RFC-001 through RFC-007 executable rule manifest (v2.90: 129 active rules across 39 aliases — 48 invariant, 65 org-recommended, 16 personal-preference).",
   "homepage": "https://github.com/bbcawodu/engineering-rfcs",
   "defaultThresholds": {
     "failUnder": 85,
@@ -3240,8 +3240,8 @@
       "id": "RFC-005-TYPED-UI-COPY-CATALOGS",
       "rfc": "RFC-005",
       "section": "§2b",
-      "title": "Organize UI copy into per-domain *_LABEL_KEY enum-objects, Readonly<Record<Key, string>> catalogs, and t?.(key) ?? DEFAULT_LABELS[key] lookups",
-      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/v2.88/rfcs/rfc-005/02b-surface-craft-and-accessibility.md#29-typed-ui-copy-catalogs--tree-shakeable-i18n-keys-should--rfc-005-typed-ui-copy-catalogs",
+      "title": "Organize UI copy into frozen *_LABEL_KEY enum objects (/*#__PURE__*/ Object.freeze({ ... } as const)), computed Readonly<Record<Key, string>> catalogs, and t?.(key) ?? DEFAULT_LABELS[key] lookups",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-005/02b-surface-craft-and-accessibility.md#29-typed-ui-copy-catalogs--tree-shakeable-i18n-keys-should--rfc-005-typed-ui-copy-catalogs",
       "tier": "SHOULD",
       "weight": 6,
       "appliesTo": [
@@ -3257,11 +3257,40 @@
       "engine": "ast",
       "astRule": "no-inline-ui-copy",
       "defaultMode": "warn",
-      "why": "Inline UI copy literals block localization, drift across components, and resist static key auditing, while a single monolithic app-wide string dictionary defeats dead-code elimination on constrained Smart TV (Tizen/webOS) player bundles.",
-      "fixSuggestion": "Declare a per-domain frozen `*_LABEL_KEY` enum-object + `Readonly<Record<Key, string>>` `DEFAULT_LABELS` catalog, resolve via `t?.(key) ?? DEFAULT_LABELS[key]`, and keep catalogs split per domain so Smart TV bundles tree-shake unused copy.",
+      "why": "Inline UI copy literals and bare `as const` string tuples block localization, lose frozen enum-object key identity, and resist static key auditing, while a single monolithic app-wide string dictionary defeats dead-code elimination on constrained Smart TV (Tizen/webOS) player bundles.",
+      "fixSuggestion": "Declare a per-domain frozen `*_LABEL_KEY` enum object (`/*#__PURE__*/ Object.freeze({ ... } as const)`) + computed `Readonly<Record<Key, string>>` `DEFAULT_LABELS` catalog (never raw `as const` string tuples), resolve via `t?.(key) ?? DEFAULT_LABELS[key]`, and keep catalogs split per domain so Smart TV bundles tree-shake unused copy.",
       "examplesRef": "examples/rfc-005.md#rfc-005-typed-ui-copy-catalogs",
       "basis": "org-recommended",
       "evidenceRef": "W3C-I18N-Best-Practices; RFC-005#2.9"
+    },
+    {
+      "id": "RFC-001-REGEX-CONSTANTS-AND-STATELESS-FLAGS",
+      "rfc": "RFC-001",
+      "section": "§7.12",
+      "title": "Hoist repeated or non-trivial domain regexes into named constants and ban stateful /g or /y module-level regexes without lastIndex reset or matchAll",
+      "docUrl": "https://github.com/bbcawodu/engineering-rfcs/blob/main/rfcs/rfc-001/03-readability-and-conventions.md#712-regex-constants--stateless-flags-should--must--rfc-001-regex-constants-and-stateless-flags",
+      "tier": "MUST",
+      "weight": 8,
+      "appliesTo": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.mts",
+        "**/*.cts"
+      ],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/__tests__/**",
+        "tests/**"
+      ],
+      "engine": "hybrid",
+      "astRule": "no-stateful-global-regex",
+      "rubric": "Verify that (1) repeated (>= 2 call sites) or non-trivial domain regexes (URI, token, protocol, codec, or header matchers) are hoisted into named module-level UPPER_SNAKE_CASE constants rather than re-allocated inside functions or loops (SHOULD, keeping trivial single-use character-class splits/trims inline); and (2) module-level regex constants NEVER carry /g or /y flags when passed to .test() or .exec() without an explicit lastIndex = 0 reset or stateless .matchAll() (MUST).",
+      "why": "Re-compiling non-trivial or repeated regexes inside functions and loops obscures domain intent and allocates needlessly, while module-level /g or /y regexes retain mutable lastIndex state across .test()/.exec() calls and cause alternating true/false Heisenbugs.",
+      "fixSuggestion": "Hoist repeated or non-trivial domain regexes into named module-level constants without /g or /y flags; when global matching is required, use String.prototype.matchAll() or construct a fresh RegExp / reset regex.lastIndex = 0 before each .test() or .exec().",
+      "examplesRef": "examples/rfc-001-readability-and-gates.md#rfc-001-regex-constants-and-stateless-flags",
+      "basis": "invariant",
+      "evidenceRef": "ECMA-262#RegExp.prototype.lastIndex; RFC-001#7.12"
     }
   ],
   "ruleAliases": [

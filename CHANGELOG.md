@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.90` — Regex Constants & Stateless Flags (`RFC-001 §7.12`) & Frozen `*_LABEL_KEY` Copy Catalogs (`RFC-005 §2b`) (`#272`)
+
+**Manifest:** `129` active rules (`48` `invariant` / `65` `org-recommended` / `16` `personal-preference`; `53` static mechanical / `22` hybrid / `54` semantic; `39` aliases; schema `1.1`).
+
+- **Added [`RFC-001-REGEX-CONSTANTS-AND-STATELESS-FLAGS` (`RFC-001 §7.12`, `MUST`, `hybrid`, `ast: no-stateful-global-regex`)](./rfcs/rfc-001/03-readability-and-conventions.md#712-regex-constants--stateless-flags-should--must--rfc-001-regex-constants-and-stateless-flags):** Recommends (`SHOULD`) hoisting repeated (`>= 2` call sites) or non-trivial domain regexes into named module-level constants (keeping trivial splits/trims inline), and bans (`MUST NOT`) module-level `/g` or `/y` regex constants in `.test()`/`.exec()` without an explicit `lastIndex = 0` reset or stateless `matchAll()` ([`examples/rfc-001-readability-and-gates.md`](./examples/rfc-001-readability-and-gates.md#rfc-001-regex-constants-and-stateless-flags), polyglot [`examples/*/rfc-001.md`](./examples/ts/rfc-001.md#rfc-001-regex-constants-and-stateless-flags)).
+- **Strengthened [`RFC-005-TYPED-UI-COPY-CATALOGS` (`RFC-005 §2b`, `SHOULD`, `ast: no-inline-ui-copy`, `defaultMode: "warn"`)](./rfcs/rfc-005/02b-surface-craft-and-accessibility.md#29-typed-ui-copy-catalogs--tree-shakeable-i18n-keys-should--rfc-005-typed-ui-copy-catalogs):** Explicitly requires frozen `*_LABEL_KEY` enum objects (`/*#__PURE__*/ Object.freeze({ ... } as const)`) and computed `Readonly<Record<Key, string>>` catalog keys rather than bare `as const` string tuples ([`examples/rfc-005.md`](./examples/rfc-005.md#rfc-005-typed-ui-copy-catalogs)).
+
+---
+
 ## `v2.88` — Canonical Config Defaults (`RFC-001 §6.7`) & Typed UI Copy Catalogs (`RFC-005 §2b`) (`#258`)
 
 **Manifest:** `127` active rules (`47` `invariant` / `64` `org-recommended` / `16` `personal-preference`; `53` static mechanical / `21` hybrid / `53` semantic; `39` aliases; schema `1.1`).
