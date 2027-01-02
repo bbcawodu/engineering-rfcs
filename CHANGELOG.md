@@ -13,6 +13,15 @@
 
 ---
 
+## `v2.91` — Coupled Domain Error Registries (`RFC-001 §6.9`) & Computed `[ENUM.KEY]` Registry Keys (`RFC-001 §6.7 / §7.10`) (`#274`)
+
+**Manifest:** `130` active rules (`49` `invariant` / `65` `org-recommended` / `16` `personal-preference`; `53` static mechanical / `23` hybrid / `54` semantic; `39` aliases; schema `1.1`).
+
+- **Added [`RFC-001-COUPLED-ERROR-REGISTRIES` (`RFC-001 §6.9`, `MUST`, `hybrid`, `ast: coupled-error-registries`)](./rfcs/rfc-001/02-backend-middleware-di.md#69-coupled-domain-error-registries--derived-http-statuses-must--rfc-001-coupled-error-registries):** Requires domain `*ErrorCode*` frozen enum-objects to be coupled `1:1` to an exhaustive `Readonly<Record<ErrorCode, ErrorDescriptor>>` deriving `httpStatus` and `defaultMessage`, and forbids `DomainError` constructors/factories from accepting raw inline HTTP status codes at `throw` sites ([`examples/rfc-001-arch-and-types.md`](./examples/rfc-001-arch-and-types.md#rfc-001-coupled-error-registries), polyglot [`examples/*/rfc-001.md`](./examples/ts/rfc-001.md#rfc-001-coupled-error-registries)).
+- **Strengthened [`RFC-001-TOTAL-COUPLED-REGISTRIES` (`RFC-001 §6.7`, `MUST`, `ast: total-coupled-registries`)](./rfcs/rfc-001/02-backend-middleware-di.md#67-total-coupled-registries--closed-world-domain-closure-must--rfc-001-total-coupled-registries) & [`RFC-001 §7.10` (`RFC-001-EXHAUSTIVE-TYPED-REGISTRIES` alias)](./rfcs/rfc-001/03-readability-and-conventions.md#710-exhaustive-typed-registries-constant-maps--single-scheme-storage-keys-must--rfc-001-exhaustive-typed-registries):** Explicitly requires computed `[ENUM.KEY]` property keys in `Record<ClosedEnum, T>` lookup maps instead of bare string keys (`'force-update': ...`).
+
+---
+
 ## `v2.90` — Regex Constants & Stateless Flags (`RFC-001 §7.12`) & Frozen `*_LABEL_KEY` Copy Catalogs (`RFC-005 §2b`) (`#272`)
 
 **Manifest:** `129` active rules (`48` `invariant` / `65` `org-recommended` / `16` `personal-preference`; `53` static mechanical / `22` hybrid / `54` semantic; `39` aliases; schema `1.1`).
